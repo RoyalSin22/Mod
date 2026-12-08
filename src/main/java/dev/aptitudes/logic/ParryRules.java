@@ -37,16 +37,40 @@ public final class ParryRules {
 		return ticksSinceRaised >= 0 && ticksSinceRaised <= GuardRules.PERFECT_WINDOW_TICKS;
 	}
 
-	/** ¿Puede esta criatura ser parada? Un golpe a distancia, un jugador o un jefe/campeón no abren parada. */
-	public static boolean canParry(boolean attackerIsPlayer, boolean directMelee, boolean boss, boolean champion) {
-		return !attackerIsPlayer && directMelee && !boss && !champion;
+	/** Qué le hace la parada a la criatura. */
+	public enum Response {
+		/** Criatura normal: aturdimiento (con inmunidad posterior) y golpe de gracia. */
+		STUN,
+		/** Élite o campeón: daño de postura ({@link #POSTURE_DAMAGE}) y golpe de gracia; sin aturdimiento directo. */
+		POSTURE
 	}
 
-	/** Daño del golpe de gracia: el multiplicador se acota a [1, 4] por seguridad ante una configuración absurda. */
+	/** Daño de postura de una parada a un élite o campeón: el mismo que el parry contra los jefes. */
+	public static final double POSTURE_DAMAGE = GuardRules.PARRY_POSTURE_DAMAGE;
+
+	/** ¿Puede esta criatura ser parada? Un golpe a distancia, un jugador (sin PvP) o un jefe no abren parada. */
+	public static boolean canParry(boolean attackerIsPlayer, boolean directMelee, boolean boss) {
+		return !attackerIsPlayer && directMelee && !boss;
+	}
+
+	/** INT-2: élites y campeones (los campeones también llevan la etiqueta de élite) pierden postura; el resto se aturde. */
+	public static Response response(boolean eliteOrChampion) {
+		return eliteOrChampion ? Response.POSTURE : Response.STUN;
+	}
+
+	/**
+	 * Multiplicador del golpe de gracia, acotado a [1, 4] por seguridad ante una configuración absurda (NaN → 1). Desde
+	 * INT-2 se aplica dentro del multiplicador combinado de {@code RolePassives.modifyOutgoingDamage}, así que también lo
+	 * limita el tope {@code maxDamageMultiplier}.
+	 */
+	public static float finisherMultiplier(double configured) {
+		if (Double.isNaN(configured)) return 1.0f; // Math.min/max propagan NaN y el daño sería NaN
+		return (float) Math.max(MIN_MULTIPLIER, Math.min(MAX_MULTIPLIER, configured));
+	}
+
+	/** Daño del golpe de gracia por sí solo (sin el resto de multiplicadores ni el tope). */
 	public static float finisherDamage(float amount, double multiplier) {
-		if (Double.isNaN(multiplier)) return amount; // Math.min/max propagan NaN y el daño sería NaN
-		double m = Math.max(MIN_MULTIPLIER, Math.min(MAX_MULTIPLIER, multiplier));
-		return (float) (amount * m);
+		return amount * finisherMultiplier(multiplier);
 	}
 
 	/** Tick en el que caduca el golpe de gracia (long: la duración viene de la configuración). */

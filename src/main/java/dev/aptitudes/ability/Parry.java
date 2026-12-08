@@ -2,9 +2,11 @@ package dev.aptitudes.ability;
 
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.boss.AnimatedBossEntity;
+import dev.aptitudes.boss.AttackTags;
 import dev.aptitudes.boss.BossKind;
 import dev.aptitudes.boss.GuardTracker;
 import dev.aptitudes.config.AptitudesConfig;
+import dev.aptitudes.elite.ElitePosture;
 import dev.aptitudes.elite.Elites;
 import dev.aptitudes.logic.ParryRules;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -32,8 +34,8 @@ import net.minecraft.util.Formatting;
  * C7 · S3 Parada y contraataque. Las reglas puras y su descripción están en {@link ParryRules}.
  *
  * <p>Una criatura golpea cuerpo a cuerpo al jugador, el escudo lo bloquea y llevaba como mucho
- * {@code PERFECT_WINDOW_TICKS} alzado: parada. La criatura queda aturdida y el jugador tiene un plazo para asestarle un
- * golpe de gracia con daño extra ({@link #finisher}). No afecta a jugadores (sin PvP), jefes ni campeones. Toda la
+ * {@code PERFECT_WINDOW_TICKS} alzado: parada. Una criatura normal queda aturdida (un élite o campeón pierde postura) y el jugador tiene un plazo para asestarle un
+ * golpe de gracia con daño extra ({@link #finisher}). No afecta a jugadores (sin PvP) ni a jefes. Toda la
  * lógica es del servidor; no hay cliente nuevo. Sin mixins: usa {@code AFTER_DAMAGE} de Fabric.</p>
  */
 public final class Parry {
@@ -57,13 +59,17 @@ public final class Parry {
 		if (!cfg.parryEnabled || !(player.getWorld() instanceof ServerWorld world) || world.getServer() == null) return;
 		if (!(source.getAttacker() instanceof LivingEntity attacker)) return;
 		boolean directMelee = source.getSource() == attacker && !source.isIn(net.minecraft.registry.tag.DamageTypeTags.IS_PROJECTILE);
-		if (!ParryRules.canParry(attacker instanceof PlayerEntity, directMelee, isBoss(attacker), Elites.isChampion(attacker))) return;
+		if (!ParryRules.canParry(attacker instanceof PlayerEntity, directMelee, isBoss(attacker))) return;
 		int now = world.getServer().getTicks();
 		if (!ParryRules.inWindow(GuardTracker.ticksSinceRaised(player.getUuid(), now))) return;
 
 		BOOK.open(attacker.getUuid(), player.getUuid(), ParryRules.expiresAt(now, cfg.parryFinisherTicks));
-		// INT-2: sin aturdimientos encadenados; durante la inmunidad la parada solo abre el golpe de gracia.
-		if (cfg.parryStunTicks > 0 && BOOK.canStun(attacker.getUuid(), now)) {
+		boolean eliteOrChampion = Elites.isElite(attacker) || Elites.isChampion(attacker);
+		if (ParryRules.response(eliteOrChampion) == ParryRules.Response.POSTURE && attacker instanceof MobEntity eliteMob) {
+			// INT-2: élites y campeones pierden postura (como los jefes); si se rompe, ElitePosture pausa su IA.
+			ElitePosture.drain(eliteMob, world, ParryRules.POSTURE_DAMAGE, AttackTags.of());
+		} else if (cfg.parryStunTicks > 0 && BOOK.canStun(attacker.getUuid(), now)) {
+			// INT-2: sin aturdimientos encadenados; durante la inmunidad la parada solo abre el golpe de gracia.
 			int ticks = Math.min(ParryRules.MAX_STUN_TICKS, cfg.parryStunTicks);
 			BOOK.markStunned(attacker.getUuid(), now, ticks);
 			attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, ticks, 6)); // inmóvil
@@ -76,17 +82,18 @@ public final class Parry {
 	}
 
 	/**
-	 * Golpe de gracia: si {@code attacker} acaba de parar a {@code target} y lo golpea directamente a tiempo, multiplica
-	 * el daño y gasta la ventana. Llamado desde {@code RolePassives.modifyOutgoingDamage}.
+	 * Golpe de gracia: si {@code attacker} acaba de parar a {@code target} y lo golpea directamente a tiempo, devuelve el
+	 * multiplicador configurado y gasta la ventana; si no, 1. {@code RolePassives.modifyOutgoingDamage} lo multiplica
+	 * dentro del multiplicador combinado, así que el tope {@code maxDamageMultiplier} también lo limita (INT-2).
 	 */
-	public static float finisher(ServerPlayerEntity attacker, LivingEntity target, DamageSource source, float amount) {
+	public static float finisherMultiplier(ServerPlayerEntity attacker, LivingEntity target, DamageSource source) {
 		if (source.getSource() != attacker || !Aptitudes.config().parryEnabled || !(attacker.getWorld() instanceof ServerWorld world)
-				|| world.getServer() == null) return amount;
-		if (!BOOK.consume(target.getUuid(), attacker.getUuid(), world.getServer().getTicks())) return amount;
+				|| world.getServer() == null) return 1.0f;
+		if (!BOOK.consume(target.getUuid(), attacker.getUuid(), world.getServer().getTicks())) return 1.0f;
 		world.spawnParticles(ParticleTypes.ENCHANTED_HIT, target.getX(), target.getBodyY(0.6), target.getZ(), 18, 0.3, 0.4, 0.3, 0.4);
 		world.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, SoundCategory.PLAYERS, 1.0f, 0.8f);
 		attacker.sendMessage(Text.translatable("parry.aptitudes.finisher").formatted(Formatting.RED, Formatting.BOLD), true);
-		return ParryRules.finisherDamage(amount, Aptitudes.config().parryFinisherMultiplier);
+		return ParryRules.finisherMultiplier(Aptitudes.config().parryFinisherMultiplier);
 	}
 
 	/** Jefes con su propio sistema: los animados del mod, los de Aptitudes con etiqueta y los tres de vanilla. */

@@ -19,11 +19,16 @@ class ParryRulesTest {
 	}
 
 	@Test void onlyDirectMeleeFromNonBossCreaturesCanBeParried() {
-		assertTrue(ParryRules.canParry(false, true, false, false));
-		assertFalse(ParryRules.canParry(true, true, false, false), "sin PvP");
-		assertFalse(ParryRules.canParry(false, false, false, false), "proyectil o magia");
-		assertFalse(ParryRules.canParry(false, true, true, false), "jefe");
-		assertFalse(ParryRules.canParry(false, true, false, true), "campeón");
+		assertTrue(ParryRules.canParry(false, true, false));
+		assertFalse(ParryRules.canParry(true, true, false), "sin PvP");
+		assertFalse(ParryRules.canParry(false, false, false), "proyectil o magia");
+		assertFalse(ParryRules.canParry(false, true, true), "jefe");
+	}
+
+	@Test void elitesAndChampionsLosePostureInsteadOfBeingStunned() {
+		assertEquals(ParryRules.Response.STUN, ParryRules.response(false));
+		assertEquals(ParryRules.Response.POSTURE, ParryRules.response(true));
+		assertEquals(GuardRules.PARRY_POSTURE_DAMAGE, ParryRules.POSTURE_DAMAGE, "mismo daño de postura que el parry a los jefes");
 	}
 
 	@Test void finisherMultiplierIsClamped() {
@@ -31,6 +36,10 @@ class ParryRulesTest {
 		assertEquals(10f, ParryRules.finisherDamage(10f, 0.2), 1e-4, "nunca resta daño");
 		assertEquals(40f, ParryRules.finisherDamage(10f, 99), 1e-4, "tope ×4");
 		assertEquals(10f, ParryRules.finisherDamage(10f, Double.NaN), 1e-4, "NaN no puede dar daño NaN");
+		assertEquals(1.5f, ParryRules.finisherMultiplier(1.5), 1e-6);
+		assertEquals(1f, ParryRules.finisherMultiplier(Double.NaN), 1e-6);
+		assertEquals(1f, ParryRules.finisherMultiplier(Double.NEGATIVE_INFINITY), 1e-6);
+		assertEquals(4f, ParryRules.finisherMultiplier(Double.POSITIVE_INFINITY), 1e-6);
 	}
 
 	@Test void expiryIsComputedInLong() {

@@ -2025,7 +2025,11 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 2. Golpéalo cuerpo a cuerpo en el plazo (3 s): aviso «¡Golpe de gracia!» y el daño es ×1,5. Un segundo golpe ya no multiplica.
 3. Espera más de 3 s tras la parada: el golpe es normal. Cambia a un arco: la flecha no gasta el golpe de gracia.
 4. Un esqueleto o una flecha (a distancia) bloqueados con el escudo **no** abren parada.
-5. Un campeón, el Wither, el Dragón, el Warden y los jefes del mod no se aturden ni abren golpe de gracia.
+5. El Wither, el Dragón, el Warden y los jefes del mod no se aturden ni abren golpe de gracia.
+   Un élite o un campeón parado **no** queda inmóvil: pierde postura (25 de 60) y abre golpe de gracia; la tercera parada seguida (o una
+   parada tras varios golpes) rompe su postura y lo deja quieto unos segundos, como al romperla a golpes (INT-2).
+   Golpe de gracia y tope (INT-2): con muchos bonos apilados (combo alto, set, Marca de muerte) el golpe de gracia no supera
+   `maxDamageMultiplier` × daño base.
 6. Otro jugador con escudo golpeado por ti: sin parada (sin PvP).
 7. Inmunidad (INT-2): para al mismo zombi dos veces seguidas. La segunda parada, mientras sigue inmóvil o en los 3 s siguientes, anula el golpe y da
    «¡Parada!», pero **no** lo vuelve a inmovilizar; pasados esos 3 s, una nueva parada sí lo aturde. Repite con dos jugadores turnándose: el zombi

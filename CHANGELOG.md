@@ -11,6 +11,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   podían dejarla inmóvil sin fin. Durante la inmunidad la parada sigue anulando el golpe y abriendo el golpe de gracia; solo se omite el aturdimiento.
   Se conserva la implementación de `main` (decisión del autor; análisis en `docs/INT2_COMBATE_AVANZADO.md`). 4 pruebas nuevas en `ParryRulesTest`.
   Sin opción nueva de configuración. **Sin probar en partida.**
+- **Parada contra élites y campeones con postura** (decisión del autor). Ya no se aturden ni quedan excluidos: la parada les quita 25 de postura
+  (`GuardRules.PARRY_POSTURE_DAMAGE`, el mismo daño que el parry contra los jefes) mediante `ElitePosture.drain`, ahora público; al romperse la postura
+  se pausa su IA como siempre. Siguen abriendo golpe de gracia. Los campeones pasan de excluidos a parables. `ParryRules.canParry` ya no recibe el
+  campeón y `ParryRules.response` decide aturdir o quitar postura.
+- **El golpe de gracia entra en el tope combinado** (decisión del autor). Antes multiplicaba el daño fuera de `maxDamageMultiplier`; ahora es un factor
+  más del multiplicador combinado de `RolePassives.modifyOutgoingDamage` (`Parry.finisherMultiplier`). Puede bajar remates que ya estaban cerca del tope.
 
 ### Cambiado (limpieza y escalado de atributos, 2026-12-08)
 - **`attributeScaling` vuelve a `LINEAR` por defecto** (decisión del autor). El commit `8f12150` lo había dejado en `SOFTCAP` sin querer, aunque

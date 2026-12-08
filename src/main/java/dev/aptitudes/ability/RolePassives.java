@@ -215,7 +215,6 @@ public final class RolePassives {
 		// F2: el trance aumenta el daño que hace el jugador.
 		if (source.getAttacker() instanceof ServerPlayerEntity attacker) {
 			amount *= Trance.damageMultiplier(attacker);
-			amount = Parry.finisher(attacker, target, source, amount); // C7 · S3: golpe de gracia tras una parada
 			amount *= dev.aptitudes.event.Expeditions.damageMultiplier(attacker, target); // F5: jefe aturdido
 		}
 		amount = dev.aptitudes.alchemy.AlchemyEffects.incoming(target, source, amount);
@@ -277,6 +276,7 @@ public final class RolePassives {
 		if (synergyDamage > 1.0f) SynergyTracker.mark(player, 0);
 		multiplier *= synergyDamage;
 		multiplier *= Signatures.markMultiplier(target, player); // Asesino: Marca de muerte
+		if (direct) multiplier *= Parry.finisherMultiplier(player, target, source); // C7 · S3 / INT-2: golpe de gracia, dentro del tope
 		float result = PathEffects.outgoing(player, target, direct, amount * multiplier); // Sendas
 		// Tope del multiplicador combinado del mod (rol + set + mecánica + marca + críticos): evita remates
 		// de ×30 al apilar todas las fuentes. 0 = sin tope. Ver docs/BALANCE.md.
