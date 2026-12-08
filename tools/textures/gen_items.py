@@ -1237,16 +1237,22 @@ def main():
     folder = sys.argv[1]
     preview = sys.argv[sys.argv.index('--preview') + 1] if '--preview' in sys.argv else None
     rendered = {}
+    # El `<arma>_hd.png` solo lo usa un modelo 3D en mano (`models/item/<arma>_3d.json`). Desde v81 las armas Maestro
+    # van como lámina plana (MASTER_VOXEL = False en gen_weapon_models.py), así que sin ese modelo no se escribe.
+    # Si se reactiva el vóxel o se añade un modelo de Blockbench: genera el modelo y vuelve a ejecutar este script.
+    models = Path(folder).parent.parent / 'models' / 'item'
     for name, (tpl, colors) in ITEMS.items():
         art = weapon_art.override(name) or hd_items.override(name)
         img = art or render(T[tpl], colors)
+        stale = Path(folder) / f'{name}_hd.png'
         if art is not None and art.size[0] > weapon_art.GUI_SIZE:
-            art.save(f'{folder}/{name}_hd.png')  # textura del modelo 3D de la mano (V75: 64×64)
+            if (models / f'{name}_3d.json').exists():
+                art.save(stale)  # textura del modelo 3D de la mano (V75: 64×64)
+            elif stale.exists():
+                stale.unlink()  # sin modelo 3D, la textura de alta densidad no se usa (v81)
             img = weapon_art.downscale(art)  # el icono de inventario/HUD usa la versión reducida
-        else:
-            stale = Path(folder) / f'{name}_hd.png'
-            if stale.exists():
-                stale.unlink()  # el arte de alta densidad se retiró: vuelve la textura normal
+        elif stale.exists():
+            stale.unlink()  # el arte de alta densidad se retiró: vuelve la textura normal
         img.save(f'{folder}/{name}.png')
         rendered[name] = img
     if preview:

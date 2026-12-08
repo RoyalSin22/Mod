@@ -5,6 +5,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Cambiado (limpieza y escalado de atributos, 2026-12-08)
+- **`attributeScaling` vuelve a `LINEAR` por defecto** (decisión del autor). El commit `8f12150` lo había dejado en `SOFTCAP` sin querer, aunque
+  la documentación siempre decía LINEAR. Migración de configuración **revisión 85**: un `SOFTCAP` guardado antes de esa revisión pasa a `LINEAR`
+  (`ConfigMigration.attributeScaling`, con prueba). SOFTCAP y SATURATION siguen disponibles.
+- **Código sin uso borrado** (auditoría `docs/AUDITORIA_CODIGO_SIN_USAR.md` §1.1): `NodeIconRenderer.drawRoleLarge/drawManaOrb/drawKeystone`,
+  `TowersLayout.sealedCells`, `RoleTree.deeperNodes`, `BossArenas.raiseRuins` y `StructureSearch.running`.
+- **Texturas `_hd` de las 20 armas Maestro borradas**: desde v81 esas armas van como lámina plana y nadie cargaba las `*_weapon_master_hd.png`.
+  `gen_items.py` solo escribe `<arma>_hd.png` si existe un `<arma>_3d.json` hecho en Blockbench y borra la textura sobrante en otro caso.
+
 ### Añadido (V92–V99, efectos de batalla de los 20 roles e identidad de roles; rama integrada y renumerada)
 - **Renumeración.** Estas entradas venían de una rama paralela que usaba V83–V98; al integrarla se renumeran como V92–V99
   (equivalencias en `docs/RELEVO_ROLES.md`). Nada de V92–V99 se ha probado en partida salvo el Bersérker (V77–V78).

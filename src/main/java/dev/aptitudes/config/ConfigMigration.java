@@ -9,7 +9,7 @@ package dev.aptitudes.config;
  */
 public final class ConfigMigration {
 	/** Revisión actual de la configuración. */
-	public static final int CURRENT = 84;
+	public static final int CURRENT = 85;
 	/** Valor por defecto anterior y nuevo del nivel máximo de rol. */
 	public static final int OLD_MAX_ROLE_LEVEL = 30;
 	public static final int NEW_MAX_ROLE_LEVEL = 50;
@@ -59,6 +59,17 @@ public final class ConfigMigration {
 	 */
 	public static int eventSwitch(int fromRevision, int value) {
 		return fromRevision < 84 && value == 0 ? 1 : value;
+	}
+
+	/**
+	 * Revisión 85 (decisión del autor, 2026-12-08): {@code attributeScaling} vuelve a {@code LINEAR} por defecto. El commit
+	 * {@code 8f12150} (C5 Y5) cambió el valor por defecto a {@code SOFTCAP} sin decisión del autor, así que los archivos
+	 * creados desde entonces lo guardaron. Un {@code SOFTCAP} anterior a la revisión 85 se vuelve {@code LINEAR}.
+	 * Límite conocido, como en la revisión 84: no se distingue un SOFTCAP elegido a mano antes de esa fecha; quien lo
+	 * quiera debe volver a ponerlo (la revisión 85 ya no se toca).
+	 */
+	public static String attributeScaling(int fromRevision, String value) {
+		return fromRevision < 85 && "SOFTCAP".equalsIgnoreCase(value == null ? null : value.trim()) ? "LINEAR" : value;
 	}
 
 	/** v67: los puntos al evolucionar a Definitivo pasan de 5 a 10; un valor elegido a mano se respeta. */

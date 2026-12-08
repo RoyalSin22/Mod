@@ -196,7 +196,8 @@ de configuración con validación del servidor.
 2. **Límites específicos:** probabilidades ≤ 1 (`eliteChance`, `farmingExtraDropChancePerLevel`),
    afinidades ≤ 5, divisores ≥ 1 (`levelCostDivisor`, `soulLevelsPerPoint`, `rolePointsEveryLevels`),
    `attributeSoftCapSecond ≥ attributeSoftCapFirst`, niveles máximos 1-1000, etc.
-3. `attributeScaling` desconocido → `LINEAR` con aviso.
+3. `attributeScaling` desconocido → `LINEAR` con aviso. **Revisión 85:** un `SOFTCAP` guardado por un archivo anterior a esa revisión
+   vuelve a `LINEAR` (el commit `8f12150` lo había dejado por defecto sin querer); quien lo quiera debe volver a ponerlo.
 4. **Máximos (v66, auditoría):** los campos que solo tenían la validación general ahora también tienen un tope, muy
    por encima de su valor por defecto (los valores por defecto no cambian). Un valor mayor se reduce al tope sin aviso:
    XP por acción y de rol (enteros) ≤ 100 000; XP por vida máxima, por daño y de rol por daño ≤ 1000; bonificaciones

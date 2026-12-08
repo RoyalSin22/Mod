@@ -22,9 +22,9 @@ nada.** Cada borrado de la fase 2 necesita el visto bueno del autor (`AGENTS.md`
 |---|---|---|---|
 | `RoleMigrationRules` | `role/` | Solo lo usa su prueba; ninguna clase del juego lo llama | Comprobar si la migración de roles ya no hace falta; si es así, borrar la clase y su prueba |
 | `TempleRecurrenceRules` | `temple/` | Solo lo usa su prueba; **no está conectada** (decisión D-33/D-35) | Mantener mientras D-35 siga abierta; si el autor la cierra, borrar |
-| `NodeIconRenderer.drawRoleLarge`, `drawManaOrb`, `drawKeystone` | `client/screen/` | Nadie los llama | Borrar |
-| `TowersLayout.sealedCells` | `dungeon/` | Sin llamadas: resto de los sellos retirados (D-37) | Borrar |
-| `RoleTree.deeperNodes`, `BossArenas.raiseRuins`, `StructureSearch.running` | varios | Sin llamadas ni pruebas | Revisar uno a uno y borrar |
+| `NodeIconRenderer.drawRoleLarge`, `drawManaOrb`, `drawKeystone` | `client/screen/` | Nadie los llama | **Borrados (2026-12-08)** |
+| `TowersLayout.sealedCells` | `dungeon/` | Sin llamadas: resto de los sellos retirados (D-37) | **Borrado (2026-12-08)** |
+| `RoleTree.deeperNodes`, `BossArenas.raiseRuins`, `StructureSearch.running` | varios | Sin llamadas ni pruebas | **Borrados (2026-12-08)** |
 | 20 métodos de reglas puras usados solo por sus pruebas (`RuneRules.leechAmount`, `PieceBossRules.coreDamage`, `SynergyRules.*ForPath`, `TempleRules.leverCount`…) | `rune/`, `boss/`, `temple/`, `ability/`… | **Probados pero no conectados al juego**: o la mecánica no se terminó, o se sustituyó | **Decisión por método**: conectar (si era la cifra buena) o borrar con su prueba |
 | Opción `roleChangeCooldownMinutes` | `config/AptitudesConfig` | Marcada «Obsoleto» y no la lee nadie | Mantener el campo (por compatibilidad con los `aptitudes.json` existentes) pero **sacarlo de la pantalla de configuración** si aparece |
 

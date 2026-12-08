@@ -66,10 +66,6 @@ public final class StructureSearch {
 		JOBS.put(owner, new Job(world, kind, px, pz, onFound, onFail, onProgress));
 	}
 
-	public static boolean running(String owner) {
-		return JOBS.containsKey(owner);
-	}
-
 	private static void tick(MinecraftServer server) {
 		if (JOBS.isEmpty()) return;
 		for (Map.Entry<String, Job> entry : JOBS.entrySet()) {

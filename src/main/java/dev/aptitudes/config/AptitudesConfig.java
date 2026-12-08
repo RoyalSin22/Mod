@@ -350,11 +350,11 @@ public class AptitudesConfig {
 	/** Obsoleto: ya no se usa (el cambio de rol se hace con el ritual de la Hoguera). */
 	public int roleChangeCooldownMinutes = 0;
 	/**
-	 * Escalado de los puntos de atributo: LINEAR (por defecto, comportamiento original), SOFTCAP (lineal hasta
+	 * Escalado de los puntos de atributo: LINEAR (por defecto, comportamiento original; revisión 85), SOFTCAP (lineal hasta
 	 * {@link #attributeSoftCapFirst}, 50 % hasta {@link #attributeSoftCapSecond}, 20 % después) o SATURATION
 	 * (L·(1 − e^(−p/L)) con L = {@link #attributeSaturationPoints}). Ver docs/BALANCE.md.
 	 */
-	public String attributeScaling = "SOFTCAP";
+	public String attributeScaling = "LINEAR";
 	/** Tope del multiplicador de daño combinado de las fuentes del mod (×). 0 desactiva el tope. */
 	public double maxDamageMultiplier = 6.0;
 	public int attributeSoftCapFirst = 40;
@@ -466,6 +466,7 @@ public class AptitudesConfig {
 					cfg.threatDamagePerRing = ConfigMigration.threatDamagePerRing(from, cfg.threatDamagePerRing);
 					cfg.worldEventWeightSoulFog = ConfigMigration.eventSwitch(from, cfg.worldEventWeightSoulFog);
 					cfg.worldEventWeightEmberRain = ConfigMigration.eventSwitch(from, cfg.worldEventWeightEmberRain);
+					cfg.attributeScaling = ConfigMigration.attributeScaling(from, cfg.attributeScaling);
 					cfg.configRevision = ConfigMigration.CURRENT;
 				}
 			} catch (IOException | JsonParseException e) {
