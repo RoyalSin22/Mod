@@ -1,0 +1,70 @@
+# Auditoría de código y recursos sin usar (fase 1: inventario)
+
+**2026-12-08**, sobre `main` + la rama de efectos integrada (V92–V99). Encargo del autor: localizar lo que el mod carga pero no
+se ve ni se usa, lo que está a medio implementar y lo que sobra en el repositorio. **Esta fase solo inventaría: no se ha borrado
+nada.** Cada borrado de la fase 2 necesita el visto bueno del autor (`AGENTS.md` §4: no borrar trabajo válido sin autorización).
+
+## Método y fiabilidad
+
+| Búsqueda | Cómo | Fiabilidad |
+|---|---|---|
+| Clases Java sin referencias | Nombre de la clase buscado en el resto de `src/` y en los JSON de mixins y `fabric.mod.json` | Alta |
+| Métodos `public static` sin llamadas | Nombre del método buscado en `src/main` y `src/client` (con `::` incluido) | Media: no ve la reflexión; nombres repetidos ocultan casos |
+| Texturas, modelos y animaciones | Ruta o nombre buscado en Java y JSON | **Baja**: el código arma muchas rutas en tiempo de ejecución (`"slot/" + categoria + "_" + estado`) y GeckoLib carga `<textura>_glowmask.png` solo. Cada candidato se comprobó a mano |
+| Opciones de configuración | Campo leído (`.campo`) fuera de la propia configuración y su migración | Alta |
+| Scripts de `tools/` | Nombre del script citado en el repositorio o en el CI | Media |
+
+## 1. Hallazgos confirmados
+
+### 1.1 Código del mod
+
+| Qué | Dónde | Estado | Propuesta |
+|---|---|---|---|
+| `RoleMigrationRules` | `role/` | Solo lo usa su prueba; ninguna clase del juego lo llama | Comprobar si la migración de roles ya no hace falta; si es así, borrar la clase y su prueba |
+| `TempleRecurrenceRules` | `temple/` | Solo lo usa su prueba; **no está conectada** (decisión D-33/D-35) | Mantener mientras D-35 siga abierta; si el autor la cierra, borrar |
+| `NodeIconRenderer.drawRoleLarge`, `drawManaOrb`, `drawKeystone` | `client/screen/` | Nadie los llama | Borrar |
+| `TowersLayout.sealedCells` | `dungeon/` | Sin llamadas: resto de los sellos retirados (D-37) | Borrar |
+| `RoleTree.deeperNodes`, `BossArenas.raiseRuins`, `StructureSearch.running` | varios | Sin llamadas ni pruebas | Revisar uno a uno y borrar |
+| 20 métodos de reglas puras usados solo por sus pruebas (`RuneRules.leechAmount`, `PieceBossRules.coreDamage`, `SynergyRules.*ForPath`, `TempleRules.leverCount`…) | `rune/`, `boss/`, `temple/`, `ability/`… | **Probados pero no conectados al juego**: o la mecánica no se terminó, o se sustituyó | **Decisión por método**: conectar (si era la cifra buena) o borrar con su prueba |
+| Opción `roleChangeCooldownMinutes` | `config/AptitudesConfig` | Marcada «Obsoleto» y no la lee nadie | Mantener el campo (por compatibilidad con los `aptitudes.json` existentes) pero **sacarlo de la pantalla de configuración** si aparece |
+
+### 1.2 Recursos que el juego carga y no usa
+
+| Qué | Tamaño | Comprobación | Propuesta |
+|---|---|---|---|
+| 20 texturas `textures/item/<rol>_weapon_master_hd.png` | 77 KB | Las usaba el modelo 3D de las armas Maestro, retirado en v81; ya ningún modelo las cita. `gen_items.py` las sigue generando | Que `gen_items.py` no las escriba si no hay `<arma>_3d.json`, y borrarlas. **Ojo:** si el autor hace los modelos de Blockbench de M1, vuelven a hacer falta |
+| `textures/entity/gran_osario_quebrado_fisuras_fase3.png` | 1,4 KB | Nadie la carga | **No borrar:** es para F8 (capas del Gran Osario según la fase, pendiente) |
+| 12 modelos `models/item/<arma base>_3d.json` | 77 KB | Los carga `HandheldModels` por nombre armado en tiempo de ejecución | **Falso positivo**: se usan |
+| Texturas de `gui/k_ui`, `tree_ui`, `roles_ui`, `guide_ui`, `hud/slot` (150) | ~100 KB | Rutas armadas en `KUi`, `TreeUi`, `RolesUi`, `GuideUi`, `NodeIconRenderer` | **Falso positivo**; revisar solo las piezas de `guide_ui` (portrait, ribbon, corners) que I1 pide quitar |
+| Glowmasks de entidades (4) | ~11 KB | Las carga `AutoGlowingGeoLayer` de GeckoLib por convención | **Falso positivo** |
+| Geo y animaciones de 6 entidades | 1,5 MB | Rutas armadas en `BossRenderers`/`MobRenderers` | **Falso positivo** |
+| Sonidos `.ogg` fuera de `sounds.json` | 0 | — | Nada |
+
+### 1.3 Repositorio (no va dentro del mod, pero pesa al clonar)
+
+El historial de git pesa **38 MB**. Lo más pesado del árbol:
+
+| Qué | Tamaño | Propuesta |
+|---|---|---|
+| `tools/models/blockbench/studies/osario_v84/fase1…fase6` (183 archivos) | 19 MB | Copias de cada fase del Osario, ya aprobado (V84). Dejar solo la fase 6 o sacarlas a un archivo comprimido fuera del repositorio |
+| `tools/models/blockbench/ref/` (hojas de referencia PNG) | 12 MB | Conservar las de modelos sin terminar; mover las del Osario (aprobado) fuera |
+| `faceless_colossus.bbmodel` y `faceless_colossus_rebuild.bbmodel` | 2,7 MB | Dos versiones del Coloso: decidir cuál es la buena (MOB-4) y borrar la otra |
+| `docs/V88_fortaleza_concepto.png` | 3,6 MB | Concepto ya usado; puede reducirse a JPG o moverse |
+| 93 documentos en `docs/` | — | Muchos son planes cerrados (v28, v40–v45, PLAN_CODEX…). Propuesta: carpeta `docs/historico/` sin borrar nada |
+| `tools/textures/gen_contract_board.py`, `paint_faceless_additions.py` | — | Ningún documento ni el CI los usa. El primero probablemente lo sustituyó `gen_workstations.py`; el segundo fue de un solo uso (v65e). Borrar tras confirmarlo |
+
+> Borrar archivos del árbol **no reduce** el historial ya subido (los 38 MB). Para eso habría que reescribir la historia,
+> y `AGENTS.md` §4 lo prohíbe. Lo que sí se consigue es que cada cambio futuro y cada clon superficial pesen menos.
+
+## 2. Fase 2 propuesta (con permiso del autor)
+
+| Paso | Qué | Riesgo | Ejecutor |
+|---|---|---|---|
+| 2.1 | Borrar los métodos y la clase del §1.1 que el autor marque, con sus pruebas | Bajo: la compilación lo detecta | Claude |
+| 2.2 | Decidir método a método las 20 reglas «probadas pero no conectadas» | Medio: algunas pueden ser mecánicas a medio hacer | Autor decide, Claude ejecuta |
+| 2.3 | `gen_items.py` sin `_hd` cuando no hay modelo 3D; borrar los 20 PNG | Bajo | Codex |
+| 2.4 | Mover a `docs/historico/` los planes cerrados y sacar los estudios del Osario | Nulo para el juego | Codex |
+| 2.5 | **Optimización: auditoría de memoria del servidor** (OPT-1 de `PLAN_MAESTRO_PENDIENTES.md`): 64 archivos guardan estado en mapas estáticos y solo 15 limpian al desconectarse un jugador. Tabla por mapa y registro común de limpieza | Medio | Claude |
+| 2.6 | Claves de idioma sin usar | Bajo, pero con muchos falsos positivos (claves armadas en tiempo de ejecución) | Claude, con lista para revisión |
+
+Tras cada paso: `./gradlew build` y los `--check` del CI.

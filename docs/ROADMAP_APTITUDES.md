@@ -5,6 +5,13 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### V92–V99 — Efectos de batalla de los 20 roles e identidad de roles (rama integrada)
+- **Integrado el 2026-12-08** desde `claude/aptitudes-lore-audit-htenjq`, que usaba V83–V98; renumerado como V92–V99
+  (equivalencias en [`RELEVO_ROLES.md`](RELEVO_ROLES.md)). Efectos y gestos de los 19 roles restantes (V92–V93), bus de combate
+  y telemetría (V94), presupuesto de invocaciones (V95), feedback de golpe (V96), firmas, definitivas, piedras angulares y
+  evoluciones con guion propio (V97), posturas piloto (V98) e identidad mecánica de los pilotos (V99).
+- **Sin probar en partida** salvo el Bersérker. Planificados: V100 validación y accesibilidad, V101 equilibrio, V102 activas en PvP.
+
 ### V91 — Fortaleza visual, Fases 1 a 3
 - Herramientas de revisión y geometría implementadas: `FortressPalette`, exportación `.schem`,
   vistas Pillow, fachadas con profundidad, cubiertas inclinadas, ruinas, salas amuebladas y cofres

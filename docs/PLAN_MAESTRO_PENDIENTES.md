@@ -68,8 +68,8 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 
 | ID | Área | Qué | Estado | Ejecutor | Imágenes | Prio | Depende de |
 |---|---|---|---|---|---|---|---|
-| INT-1 | Otros chats | Integrar `claude/aptitudes-lore-audit-htenjq` (27 commits: efectos de batalla de los 20 roles, posturas, bus de combate) | En rama, **colisión de números V83–V91** | Claude | No | **P0** | Decisión del autor |
-| INT-2 | Otros chats | `claude/c7-combate-avanzado`: segunda implementación de Parada y Mensajes en el suelo (duplica lo de `main`) | Decisión | Claude | No | **P0** | — |
+| INT-1 | Otros chats | Integrar `claude/aptitudes-lore-audit-htenjq` (27 commits: efectos de batalla de los 20 roles, posturas, bus de combate) | **Fusionada y renumerada V92–V99** (2026-12-08, rama `claude/mod-pendientes-lista-2lldwa`); falta probar en partida | Claude | No | **P0** | — |
+| INT-2 | Otros chats | `claude/c7-combate-avanzado`: segunda implementación de Parada y Mensajes en el suelo (duplica lo de `main`). El autor pide un **combate avanzado con animaciones y mecánicas** | Diseño pendiente de aclarar | Claude | No | **P0** | — |
 | INT-3 | Otros chats | `codex/locate-estructuras`: evita generación síncrona al localizar | En rama | Claude revisa, Codex corrige | No | P1 | — |
 | INT-4 | Otros chats | `claude/practical-feynman-id8op1`: 4 documentos de diseño de torre y campamentos | En rama | Claude | No | P3 | — |
 | MOB-1 | Mobs | Custodio de las Cuatro Llaves: modelo de Blockbench, ataques propios y bono de vida | Parcial | Claude (código) + autor/Codex (modelo) | Sí | P1 | IA-1 |
@@ -77,7 +77,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | MOB-3 | Mobs | Escorificador de Hierro: escala, colisión y sincronía de `slam` | Parcial | Claude | No | P1 | IA-1 |
 | MOB-4 | Mobs | Jefes provisionales (Coloso, Guardián, Autómata y orbe) a Blockbench | Parcial | autor/Codex + Claude | Sí | P1 | — |
 | MOB-5 | Mobs | Gran Osario: capas, núcleos y clips ligados al estado (F8) | Parcial | Claude | No | P1 | — |
-| MOB-6 | Mobs | Criaturas propias para Eclipse y Lluvia de brasas (hoy vanilla) | **Decisión** (Cascorio y Wither ya descartados) | Claude diseña | Sí | P3 | Autor |
+| MOB-6 | Mobs | Criaturas propias para Eclipse y Lluvia de brasas (hoy vanilla) | **Aprobado explorar**: lluvia de ideas con `docs/PROMPT_CHATGPT_MOBS_EVENTOS.md` | Autor + ChatGPT → Claude | Sí | P2 | IA-1 |
 | IA-1 | IA | Marco común de ataques avisados para mobs (generalizar el patrón del Osario) | Sin hacer | Claude | No | **P1** | — |
 | IA-2 | IA | Comportamiento táctico: distancia, flanqueo, retirada, coordinación de grupo | Sin hacer | Claude | No | P2 | IA-1 |
 | IA-3 | IA | Coste de la IA: frecuencia de objetivos y pathfinding con muchos mobs | Sin hacer | Claude | No | P2 | OPT-2 |
@@ -100,7 +100,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | Sin hacer | Claude | No | **P1** | — |
 | OPT-2 | Optimización | Medir con spark (R4): 5–10 jugadores y eventos activos | Sin hacer | Autor + Claude | No | P1 | — |
 | OPT-3 | Optimización | Presupuesto de partículas y efectos en cliente | Sin hacer | Claude | No | P2 | INT-1 |
-| MEM-1 | Liberar memoria | Memoria del entorno de desarrollo y del cliente de pruebas | Sin hacer | Autor (con guía) | No | P2 | — |
+| MEM-1 | Liberar memoria | Código y recursos sin usar o a medio implementar, y peso del repositorio (definición del autor) | **Inventario hecho**: `docs/AUDITORIA_CODIGO_SIN_USAR.md`; borrados pendientes de permiso | Claude + Codex | No | P1 | — |
 | LOR-1 | Lore | Cerrar decisiones abiertas D-07, D-08, D-09, D-10, D-11, D-13, D-15, D-16, D-23, D-30 | Decisión | Claude propone | No | P2 | Autor |
 | LOR-2 | Lore | Lore de las estructuras V88–V91 (Mariscal, figuras sin rostro, campamentos) y entradas de Crónicas | Sin hacer | Claude | No | P2 | STR-1 |
 | LOR-3 | Lore | Textos de las Tres Torres (encargo de Codex sin entregar) | Sin hacer | Codex | No | P2 | — |
@@ -127,7 +127,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 
 | Rama | Commits fuera de `main` | Contenido | Riesgo |
 |---|---|---|---|
-| `claude/aptitudes-lore-audit-htenjq` | 27 (224 archivos, +22 677 líneas) | Efectos de batalla de los 19 roles restantes, firmas, definitivas y piedras angulares con guion visual, bus de eventos de combate y telemetría, presupuesto de invocaciones, «feedback» de golpe, posturas piloto, PvP con activas, `PLAN_IDENTIDAD_ROLES.md`, `RELEVO_ROLES.md`, `V98_IDENTIDAD_MECANICA.md` | **Alto**: usa los números V83–V98, y `main` ya usó V83–V91 para el Osario, las Tres Torres y las estructuras. Los commits y el CHANGELOG chocarán. La última fusión con `main` es anterior a V84–V91. |
+| `claude/aptitudes-lore-audit-htenjq` | 27 (224 archivos, +22 677 líneas) | Efectos de batalla de los 19 roles restantes, firmas, definitivas y piedras angulares con guion visual, bus de eventos de combate y telemetría, presupuesto de invocaciones, «feedback» de golpe, posturas piloto, PvP con activas, `PLAN_IDENTIDAD_ROLES.md`, `RELEVO_ROLES.md`, `V99_IDENTIDAD_MECANICA.md` | **Alto**: usa los números V83–V98, y `main` ya usó V83–V91 para el Osario, las Tres Torres y las estructuras. Los commits y el CHANGELOG chocarán. La última fusión con `main` es anterior a V84–V91. |
 | `claude/c7-combate-avanzado` | 5 (59 archivos) | `combat/Parries` y `combat/ParryRules`, Tiza de ceniza, mensajes en el suelo con pantalla propia | **Alto**: `main` ya tiene `ability/Parry`, `logic/ParryRules` y `message/GroundMessages`. Son **dos implementaciones** de lo mismo. |
 | `codex/locate-estructuras` | 1 (9 archivos) | Evita la generación síncrona al localizar estructuras grandes | Medio: corrige un posible bloqueo del servidor; revisar contra `StructureSearch` actual. |
 | `claude/practical-feynman-id8op1` | 6 (solo documentos) | Diseño de torre y campamentos, encargo V91 | Bajo: comprobar qué ya quedó reflejado en `V90_*.md` y `V91_*.md`. |
@@ -306,7 +306,7 @@ kits: los ganchos los pone Claude. Entrega un vídeo o capturas con /aptfx anim 
 ### EST — Estilos de pelea
 
 **Diagnóstico:** `main` tiene combos (`Combos`, `ComboCounter`), parada y golpe de gracia, y trance. La rama de INT-1 tiene
-`V97 posturas de combate piloto` (Bersérker, Lancero, Monje y Mago) y el documento `V98_IDENTIDAD_MECANICA.md`. Estamina y rodar
+`V97 posturas de combate piloto` (Bersérker, Lancero, Monje y Mago) y el documento `V99_IDENTIDAD_MECANICA.md`. Estamina y rodar
 (S4) está **aplazado por el autor** y no se propone.
 
 **Implementación:** EST-1 tras INT-1: evaluar las 4 posturas piloto en partida; si el autor las aprueba, extenderlas a los 16 roles
@@ -315,7 +315,7 @@ sueltos. Cada postura: un modificador claro (alcance, velocidad, defensa o recur
 
 **Prompt EST-1 (Claude):**
 ```
-TAREA: tras integrar INT-1, lee docs/V98_IDENTIDAD_MECANICA.md y el código de las posturas piloto. Propón en docs/ una tabla de
+TAREA: tras integrar INT-1, lee docs/V99_IDENTIDAD_MECANICA.md y el código de las posturas piloto. Propón en docs/ una tabla de
 posturas para los 16 roles restantes agrupadas en ≤ 6 plantillas (como role/KeystoneRules), con ventaja, contrapartida y cifras.
 No programes hasta que el autor apruebe la tabla. Nada de estamina ni esquiva (S4 aplazado).
 ```
