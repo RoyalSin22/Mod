@@ -51,6 +51,13 @@ class LoreRulesTest {
 		assertEquals(Set.of(LoreRules.LORE_ECLIPSE_SACRIFICE), LoreRules.unlocksOnDamnorathSacrifice());
 	}
 
+	/** D-13: solo el sacrificio del Damnorath desbloquea la entrada del sacrificio al empezar el Eclipse. */
+	@Test
+	void eclipseStartUnlocksTheSacrificeOnlyWithTheDamnorath() {
+		assertEquals(Set.of(LoreRules.LORE_ECLIPSE_SACRIFICE), LoreRules.unlocksOnEclipseStart(true));
+		assertEquals(Set.of(), LoreRules.unlocksOnEclipseStart(false));
+	}
+
 	@Test
 	void unlocksOnEclipseEnd() {
 		assertEquals(Set.of(LoreRules.LORE_ECLIPSE_AFTERMATH), LoreRules.unlocksOnEclipseEnd());

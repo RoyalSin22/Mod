@@ -77,6 +77,11 @@ public final class LoreManager {
 		unlockAll(player, LoreRules.unlocksOnDamnorathSacrifice());
 	}
 
+	/** D-13: al empezar un Eclipse; solo el sacrificio del Damnorath desbloquea la entrada del sacrificio. */
+	public static void unlocksOnEclipseStart(ServerPlayerEntity player, boolean damnorathSacrifice) {
+		unlockAll(player, LoreRules.unlocksOnEclipseStart(damnorathSacrifice));
+	}
+
 	/** Desbloquea lore al finalizar el Eclipse (evento global). */
 	public static void unlocksOnEclipseEnd(ServerPlayerEntity player) {
 		unlockAll(player, LoreRules.unlocksOnEclipseEnd());
