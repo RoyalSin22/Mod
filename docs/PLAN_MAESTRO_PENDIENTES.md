@@ -97,7 +97,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | STR-3 | Estructuras | Cripta en templos antiguos y regeneración de templos | Decisión | Claude | No | P3 | Autor |
 | GEN-1 | Generación | Medir frecuencia y coste de generación en varias semillas | Sin hacer | Codex (herramienta) + autor | No | P1 | INT-3 |
 | GEN-2 | Generación | Tablas de aparición de mobs del mod por bioma, evento y estructura | Parcial | Claude | No | P2 | MOB-* |
-| OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | Fases 1–2 hechas (`docs/AUDITORIA_MEMORIA.md`); espera aprobación de `util/SessionCleanup` | Claude | No | **P1** | — |
+| OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | Registro `util/SessionCleanup` y severidad alta (A1–A4) hechos; quedan media y baja (`docs/AUDITORIA_MEMORIA.md`) | Claude | No | **P1** | — |
 | OPT-2 | Optimización | Medir con spark (R4): 5–10 jugadores y eventos activos | Sin hacer | Autor + Claude | No | P1 | — |
 | OPT-3 | Optimización | Presupuesto de partículas y efectos en cliente | Sin hacer | Claude | No | P2 | INT-1 |
 | MEM-1 | Liberar memoria | Código y recursos sin usar o a medio implementar, y peso del repositorio (definición del autor) | **Fase 1 hecha** (2026-12-08): métodos sin llamadas y texturas `_hd` borrados; quedan reglas probadas sin conectar y peso del repositorio (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §1.1 y §1.3) | Claude + Codex | No | P1 | — |

@@ -5,6 +5,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (OPT-1, limpieza de memoria del servidor, 2026-12-08)
+- **Registro común `util/SessionCleanup`** (puro, `SessionCleanupTest`) y su enlace `SessionCleanupHooks` (desconexión, descarga y muerte de criaturas,
+  poda cada minuto y parada del servidor). Un gancho que falla no impide los demás y se registra en el log. Auditoría y diseño en `docs/AUDITORIA_MEMORIA.md`.
+- **Fugas de severidad alta corregidas** (A1–A4): las marcas por víctima del Asesino (`Signatures.DEATH_MARKS`) y del Cazador (`NewRoles.MARKS`) se olvidan
+  cuando la criatura muere o se descarga; las tareas diferidas de habilidades (`AbilityState.SCHEDULED`) se vacían al parar el servidor (antes, en un mundo
+  de un jugador, se ejecutaban en el siguiente mundo); las esperas en memoria del Amuleto del fénix, Segunda oportunidad, Renacer del bosque y la piedra
+  angular por combo se vacían al parar y se podan al cumplirse. Siguen sin borrarse al desconectar (reconectar no reinicia la espera). Antes, al cambiar de
+  mundo en la misma partida, podían quedar bloqueadas horas porque el tick del servidor vuelve a 0.
+- Sin cambios de balance. Única diferencia observable: una marca de 10–15 s se pierde si su criatura se descarga (o el jugador marcado se desconecta) antes de
+  caducar. **Sin probar en partida.**
+
 ### Cambiado (limpieza y escalado de atributos, 2026-12-08)
 - **`attributeScaling` vuelve a `LINEAR` por defecto** (decisión del autor). El commit `8f12150` lo había dejado en `SOFTCAP` sin querer, aunque
   la documentación siempre decía LINEAR. Migración de configuración **revisión 85**: un `SOFTCAP` guardado antes de esa revisión pasa a `LINEAR`

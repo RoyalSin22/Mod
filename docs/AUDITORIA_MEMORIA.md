@@ -1,6 +1,6 @@
 # Auditoría de memoria del servidor (OPT-1, fases 1–2)
 
-Fecha: 2026-12-08 · Rama `claude/opt1-auditoria-memoria` · Estado: **inventario y propuesta; no se ha migrado código**.
+Fecha: 2026-12-08 · Rama `claude/opt1-auditoria-memoria` · Estado: **§5 aprobado por el autor con la opción (a) para las esperas; A1–A4 migrados (§7)**.
 Ficha de origen: `docs/PLAN_MAESTRO_PENDIENTES.md` § «OPT — Optimización».
 
 ## 1. Alcance y método
@@ -222,3 +222,15 @@ Cada paso sin cambiar cifras ni reglas de juego; documentación en `CHANGELOG.md
 3. **Baliza de retorno (M5):** ¿debe sobrevivir a la reconexión dentro de la misma sesión (como hoy) o borrarse al
    desconectar?
 4. **Telemetría (M2):** ¿tope de entradas (propongo 20 000) o solo vaciado al parar?
+
+## 7. Estado de la migración
+
+| Paso | Estado |
+|---|---|
+| `util/SessionCleanup` (puro) + `SessionCleanupHooks` + `SessionCleanupTest` (9 pruebas) | Hecho. API final: `playerMap`, `entityMap`, `sessionOnly` (listas), `readyAtMap` (esperas: parada + poda cada `PERIOD_TICKS` = 1200), `pruneExpired`. |
+| A1 `Signatures.DEATH_MARKS`, A2 `NewRoles.MARKS` | Hecho con `entityMap` (muerte/descarga de criatura, desconexión, parada). |
+| A3 `AbilityState.SCHEDULED` | Hecho con `sessionOnly`. |
+| A4 `PHOENIX_READY`, `SECOND_CHANCE_READY`, `FOREST_REBIRTH_READY`, `KEYSTONE_COMBO_COOLDOWN` | Hecho con `readyAtMap` (opción (a) aprobada). |
+| Media M1–M6 | Pendiente. M5 (baliza) y M2 (tope de telemetría) siguen sin decisión del autor; mientras tanto se propone solo vaciarlos al parar. |
+| Baja (`PACIFIED`, `GADGET_HITS`, `BLEEDS`, `PENDING_DISCARD`) | Pendiente. |
+| Verificar en el jar que `ENTITY_UNLOAD` salta al morir | Pendiente; mientras tanto `SessionCleanupHooks` escucha también `AFTER_DEATH`. |
