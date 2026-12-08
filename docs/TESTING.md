@@ -2106,4 +2106,7 @@ a la desconexión y poda sin cambiar respuestas). En partida:
 2. **Reconectar no reinicia la espera:** en un servidor, activa el Amuleto del fénix, desconéctate y vuelve antes de 10 min: sigue en espera.
 3. **Marcas:** marca una criatura con el Asesino (firma) o el Cazador y mátala o aléjate hasta descargarla; no debe haber errores en el registro.
 4. **Tareas diferidas:** lanza una habilidad con varias fases y sal al menú en mitad de ella; al abrir otro mundo no debe ocurrir nada de la habilidad.
-5. Revisa el registro: no debe aparecer «Fallo al limpiar».
+5. **Índice de estructuras:** genera terreno nuevo, sal al menú en menos de 1 s y vuelve a entrar al mismo mundo: `/aptitudes locate` debe seguir encontrando
+   lo generado antes de salir; en otro mundo no deben aparecer estructuras del anterior.
+6. **Telemetría:** `/aptitudes telemetry` tras combatir conserva los datos de jugadores desconectados; al reiniciar el servidor sale vacía.
+7. Revisa el registro: no debe aparecer «Fallo al limpiar».

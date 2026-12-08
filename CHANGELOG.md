@@ -13,6 +13,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   de un jugador, se ejecutaban en el siguiente mundo); las esperas en memoria del Amuleto del fénix, Segunda oportunidad, Renacer del bosque y la piedra
   angular por combo se vacían al parar y se podan al cumplirse. Siguen sin borrarse al desconectar (reconectar no reinicia la espera). Antes, al cambiar de
   mundo en la misma partida, podían quedar bloqueadas horas porque el tick del servidor vuelve a 0.
+- **Severidad media (M1–M4, M6):** la retroalimentación de impactos se olvida al desconectar; la telemetría de combate se vacía al parar el servidor
+  (sin tope); el índice de estructuras hace un último volcado al parar y vacía su cola; la espera de la provocación se poda al cumplirse; la inmunidad
+  del Herbolista se olvida también al desconectarse el aliado. La baliza de retorno (M5) no cambia, por decisión del autor.
 - Sin cambios de balance. Única diferencia observable: una marca de 10–15 s se pierde si su criatura se descarga (o el jugador marcado se desconecta) antes de
   caducar. **Sin probar en partida.**
 

@@ -47,7 +47,7 @@ entidad · «—» = no aplica · «tick» = se poda en el bucle del servidor.
 
 | # | Campo | Clave → valor | Sale | D | S | M/U | Problema y arreglo propuesto |
 |---|---|---|---|---|---|---|---|
-| M1 | `ability/ImpactFeedback` (`lastImpact`, `lastBlock`, `lastHeal`, `lastDenied`) | UUID jugador → tick | `forget` solo en `AFTER_DEATH` del jugador | ✗ | ✗ | ✓ muerte | Cuatro enteros por jugador distinto que nunca muere. Añadir a la limpieza de desconexión y de parada. |
+| M1 | `ability/ImpactFeedback` (`lastImpact`, `lastBlock`, `lastHeal`, `lastDenied`) | UUID jugador → tick | `forget` solo en `AFTER_DEATH` del jugador | ✗ | ✗ | ✓ muerte | Cuatro enteros por jugador. **Corrección:** ya estaba acotado, porque `due` vacía cada mapa al pasar de 512 entradas (`MAX_TRACKED`); faltaba olvidarlo al desconectar y al parar. |
 | M2 | `ability/CombatTelemetry.samples` | (jugador, etiqueta, grupo) → muestra | solo `/aptitudes telemetry reset` | ✗ | ✗ | — | Diagnóstico: cientos de entradas por jugador (una por habilidad y escenario). Es deliberado conservarlo tras desconectar para el informe, pero no tiene tope. Propuesta: vaciar al parar y tope de entradas (como ya hace `firstHits` con `MAX_TRACKED_VICTIMS`). |
 | M3 | `world/StructureIndex.QUEUE` | cola de `Pending` (mundo, tipo, posición) desde hilos de generación | `drain` cada segundo | — | ✗ | — | La cola es segura entre hilos (`ConcurrentLinkedQueue`), pero no se vuelca ni se vacía al parar. Lo que quede (≤1 s de generación) se volcaría en el índice **del mundo siguiente** con el mismo id de dimensión. Propuesta: `drain` en `SERVER_STOPPING` (los mundos aún están abiertos) y `clear` en `SERVER_STOPPED`. |
 | M4 | `ability/Taunts.READY_AT` | UUID jugador → tick | `SERVER_STOPPED` | ✗ | ✓ | — | Crece con jugadores distintos de la sesión. Mismo caso que A4 (espera): podar caducados, no borrar al desconectar. |
@@ -231,6 +231,11 @@ Cada paso sin cambiar cifras ni reglas de juego; documentación en `CHANGELOG.md
 | A1 `Signatures.DEATH_MARKS`, A2 `NewRoles.MARKS` | Hecho con `entityMap` (muerte/descarga de criatura, desconexión, parada). |
 | A3 `AbilityState.SCHEDULED` | Hecho con `sessionOnly`. |
 | A4 `PHOENIX_READY`, `SECOND_CHANCE_READY`, `FOREST_REBIRTH_READY`, `KEYSTONE_COMBO_COOLDOWN` | Hecho con `readyAtMap` (opción (a) aprobada). |
-| Media M1–M6 | Pendiente. M5 (baliza) y M2 (tope de telemetría) siguen sin decisión del autor; mientras tanto se propone solo vaciarlos al parar. |
+| M1 `ImpactFeedback` | Hecho: `onPlayerLeft` + `onServerStopped`. |
+| M2 `CombatTelemetry` | Hecho: se vacía al parar, **sin tope** (decisión del autor). |
+| M3 `StructureIndex.QUEUE` | Hecho: `drain` en `SERVER_STOPPING` (mundos aún abiertos, se guarda con ellos) y `discardPending` en `SERVER_STOPPED`. Lo que se genere entre ambos eventos no se indexa; `/aptitudes locate` lo encuentra con la búsqueda activa. |
+| M4 `Taunts.READY_AT` | Hecho con `readyAtMap` (sigue sin borrarse al desconectar). |
+| M5 `Signatures.BEACONS` | **Sin cambios** (decisión del autor: la baliza se queda como está). Riesgo conocido: en un mundo de un jugador, una baliza guardada sobrevive al cambio de mundo en la misma partida. |
+| M6 `HerbalistKit.IMMUNITY` | Hecho con `playerMap` (se olvida también al desconectarse el aliado). |
 | Baja (`PACIFIED`, `GADGET_HITS`, `BLEEDS`, `PENDING_DISCARD`) | Pendiente. |
 | Verificar en el jar que `ENTITY_UNLOAD` salta al morir | Pendiente; mientras tanto `SessionCleanupHooks` escucha también `AFTER_DEATH`. |
