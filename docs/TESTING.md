@@ -2027,7 +2027,10 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 4. Un esqueleto o una flecha (a distancia) bloqueados con el escudo **no** abren parada.
 5. Un campeón, el Wither, el Dragón, el Warden y los jefes del mod no se aturden ni abren golpe de gracia.
 6. Otro jugador con escudo golpeado por ti: sin parada (sin PvP).
-7. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
+7. Inmunidad (INT-2): para al mismo zombi dos veces seguidas. La segunda parada, mientras sigue inmóvil o en los 3 s siguientes, anula el golpe y da
+   «¡Parada!», pero **no** lo vuelve a inmovilizar; pasados esos 3 s, una nueva parada sí lo aturde. Repite con dos jugadores turnándose: el zombi
+   no queda bloqueado de forma permanente.
+8. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
 
 # C7 · S5 — Mensajes en el suelo (verificación manual, pendiente)
 

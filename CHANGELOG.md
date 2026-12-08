@@ -5,6 +5,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (INT-2, parada, 2026-12-08)
+- **Parada sin aturdimientos encadenados.** Tras aturdir a una criatura con una parada, esa criatura no puede volver a aturdirse hasta 3 s después de
+  que acabe el aturdimiento (`ParryRules.STUN_IMMUNITY_TICKS` = 60, idea portada de la rama `claude/c7-combate-avanzado`). Antes, uno o varios jugadores
+  podían dejarla inmóvil sin fin. Durante la inmunidad la parada sigue anulando el golpe y abriendo el golpe de gracia; solo se omite el aturdimiento.
+  Se conserva la implementación de `main` (decisión del autor; análisis en `docs/INT2_COMBATE_AVANZADO.md`). 4 pruebas nuevas en `ParryRulesTest`.
+  Sin opción nueva de configuración. **Sin probar en partida.**
+
 ### Cambiado (limpieza y escalado de atributos, 2026-12-08)
 - **`attributeScaling` vuelve a `LINEAR` por defecto** (decisión del autor). El commit `8f12150` lo había dejado en `SOFTCAP` sin querer, aunque
   la documentación siempre decía LINEAR. Migración de configuración **revisión 85**: un `SOFTCAP` guardado antes de esa revisión pasa a `LINEAR`

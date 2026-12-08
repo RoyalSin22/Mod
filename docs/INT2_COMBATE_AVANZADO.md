@@ -1,6 +1,6 @@
 # INT-2 — Parada, mensajes en el suelo y propuesta de «combate avanzado»
 
-Estado: **análisis y diseño; sin cambios de código.** Tarea INT-2 de `docs/PLAN_MAESTRO_PENDIENTES.md`.
+Estado: **análisis y diseño.** Decisión del autor (2026-12-08): se conserva `main`; la inmunidad de 3 s (§1.5, punto 1) ya está portada. Tarea INT-2 de `docs/PLAN_MAESTRO_PENDIENTES.md`.
 Fecha: 2026-12-08. Base: `main` en `b4b088c` y `origin/claude/c7-combate-avanzado` (5 commits; base común `3381cce`, anterior a
 V84–V99).
 
@@ -78,7 +78,7 @@ Restricciones que respeta este documento: nada de linajes, razas, pactos ni here
 **Conservar `main` como base y portar piezas concretas de la rama**, en dos tandas independientes:
 
 **Parada — portar de la rama a `ability/Parry` / `logic/ParryRules` (sin cambiar sus nombres ni su gancho `AFTER_DAMAGE`):**
-1. **Inmunidad tras aturdir** (`STUN_IMMUNITY_TICKS`, `canStun`, `immuneUntil`) — corrige el riesgo de bloqueo encadenado. Prioritario.
+1. **Inmunidad tras aturdir** (`STUN_IMMUNITY_TICKS`, `canStun`, `immuneUntil`) — corrige el riesgo de bloqueo encadenado. **Hecho** (`ParryRules.STUN_IMMUNITY_TICKS`, `Book.canStun`/`markStunned`).
 2. **Élites y campeones con postura** en lugar de aturdimiento o exclusión: requiere el refactor `ElitePosture.drain(...)` de la rama
    (público, sin cambio de comportamiento para los golpes normales). Decisión del autor (P2).
 3. **Golpe de gracia dentro del tope combinado**: mover el ×1,5 al `multiplier` de `modifyOutgoingDamage` (como hace la rama) para que

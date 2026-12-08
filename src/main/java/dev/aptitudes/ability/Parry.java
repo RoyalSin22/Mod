@@ -62,8 +62,10 @@ public final class Parry {
 		if (!ParryRules.inWindow(GuardTracker.ticksSinceRaised(player.getUuid(), now))) return;
 
 		BOOK.open(attacker.getUuid(), player.getUuid(), ParryRules.expiresAt(now, cfg.parryFinisherTicks));
-		if (cfg.parryStunTicks > 0) {
+		// INT-2: sin aturdimientos encadenados; durante la inmunidad la parada solo abre el golpe de gracia.
+		if (cfg.parryStunTicks > 0 && BOOK.canStun(attacker.getUuid(), now)) {
 			int ticks = Math.min(ParryRules.MAX_STUN_TICKS, cfg.parryStunTicks);
+			BOOK.markStunned(attacker.getUuid(), now, ticks);
 			attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, ticks, 6)); // inmóvil
 			attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, ticks, 4)); // no hace daño
 			if (attacker instanceof MobEntity mob) mob.getNavigation().stop();

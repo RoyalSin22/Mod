@@ -69,4 +69,46 @@ class ParryRulesTest {
 		book.clear();
 		assertEquals(0, book.size());
 	}
+
+	@Test void immunityStartsAfterTheStunEnds() {
+		assertEquals(100 + 40 + ParryRules.STUN_IMMUNITY_TICKS, ParryRules.immuneUntil(100, 40));
+		assertEquals(100 + ParryRules.STUN_IMMUNITY_TICKS, ParryRules.immuneUntil(100, -5), "duración negativa = 0");
+		assertEquals(100 + ParryRules.MAX_STUN_TICKS + ParryRules.STUN_IMMUNITY_TICKS,
+				ParryRules.immuneUntil(100, Integer.MAX_VALUE), "acotado y sin desbordar");
+	}
+
+	@Test void aStunnedCreatureCannotBeStunnedAgainUntilImmunityEnds() {
+		ParryRules.Book book = new ParryRules.Book();
+		assertTrue(book.canStun(mob, 100), "nunca aturdida");
+		book.markStunned(mob, 100, 40);
+		long end = ParryRules.immuneUntil(100, 40);
+		assertFalse(book.canStun(mob, 120), "sigue aturdida");
+		assertFalse(book.canStun(mob, 140), "aturdimiento acabado, pero inmune");
+		assertFalse(book.canStun(mob, end - 1));
+		assertTrue(book.canStun(mob, end), "la inmunidad incluye solo hasta end - 1");
+		assertTrue(book.canStun(UUID.randomUUID(), 120), "la inmunidad es por criatura");
+	}
+
+	@Test void immunityDoesNotBlockTheFinisher() {
+		ParryRules.Book book = new ParryRules.Book();
+		book.markStunned(mob, 100, 40);
+		book.open(mob, player, 200);
+		assertFalse(book.canStun(mob, 150));
+		assertTrue(book.consume(mob, player, 150), "la parada durante la inmunidad sigue dando golpe de gracia");
+	}
+
+	@Test void immunityIsPrunedForgottenAndCleared() {
+		ParryRules.Book book = new ParryRules.Book();
+		UUID other = UUID.randomUUID();
+		book.markStunned(mob, 0, 40);
+		book.markStunned(other, 1000, 40);
+		book.prune(ParryRules.immuneUntil(0, 40));
+		assertEquals(1, book.immuneCount());
+		book.forget(other);
+		assertEquals(0, book.immuneCount());
+		book.markStunned(mob, 0, 40);
+		book.clear();
+		assertEquals(0, book.immuneCount());
+		assertTrue(book.canStun(mob, 1));
+	}
 }

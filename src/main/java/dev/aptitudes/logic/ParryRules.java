@@ -23,6 +23,12 @@ public final class ParryRules {
 	public static final int MAX_FINISHER_TICKS = 200;
 	public static final double MIN_MULTIPLIER = 1.0;
 	public static final double MAX_MULTIPLIER = 4.0;
+	/**
+	 * INT-2: tras un aturdimiento, ticks en los que la misma criatura no puede volver a aturdirse (3 s), contados desde que
+	 * acaba el aturdimiento. Evita que uno o varios jugadores la encadenen sin fin. La parada sigue abriendo el golpe de
+	 * gracia durante la inmunidad; solo se omite el aturdimiento. Provisional: validar en partida.
+	 */
+	public static final int STUN_IMMUNITY_TICKS = 60;
 
 	private ParryRules() {}
 
@@ -48,11 +54,31 @@ public final class ParryRules {
 		return now + Math.max(MIN_FINISHER_TICKS, Math.min(MAX_FINISHER_TICKS, (long) finisherTicks));
 	}
 
-	/** Golpes de gracia abiertos: criatura → jugador que puede asestarlo y tick de caducidad. */
+	/** Fin de la inmunidad de un aturdimiento que empieza en {@code now} y dura {@code stunTicks} (acotado a [0, MAX]). */
+	public static long immuneUntil(long now, int stunTicks) {
+		return now + Math.max(0, Math.min(MAX_STUN_TICKS, (long) stunTicks)) + STUN_IMMUNITY_TICKS;
+	}
+
+	/**
+	 * Golpes de gracia abiertos (criatura → jugador que puede asestarlo y tick de caducidad) e inmunidad al aturdimiento
+	 * (criatura → primer tick en que se puede volver a aturdir).
+	 */
 	public static final class Book {
 		private record Mark(UUID player, long expiresAt) {}
 
 		private final Map<UUID, Mark> marks = new HashMap<>();
+		private final Map<UUID, Long> stunImmunity = new HashMap<>();
+
+		/** ¿Se puede aturdir ahora a {@code target}? No mientras siga aturdida o dentro de su inmunidad posterior. */
+		public boolean canStun(UUID target, long now) {
+			Long until = stunImmunity.get(target);
+			return until == null || now >= until;
+		}
+
+		/** Anota un aturdimiento de {@code target} que empieza en {@code now} y dura {@code stunTicks}. */
+		public void markStunned(UUID target, long now, int stunTicks) {
+			stunImmunity.put(target, immuneUntil(now, stunTicks));
+		}
 
 		/** Abre (o renueva) el golpe de gracia sobre {@code target} para {@code player}. */
 		public void open(UUID target, UUID player, long expiresAt) {
@@ -74,19 +100,28 @@ public final class ParryRules {
 
 		public void forget(UUID target) {
 			marks.remove(target);
+			stunImmunity.remove(target);
 		}
 
 		/** Borra los caducados; se llama de vez en cuando para que el mapa no crezca. */
 		public void prune(long now) {
 			marks.values().removeIf(m -> now >= m.expiresAt());
+			stunImmunity.values().removeIf(until -> now >= until);
 		}
 
 		public void clear() {
 			marks.clear();
+			stunImmunity.clear();
 		}
 
+		/** Golpes de gracia abiertos. */
 		public int size() {
 			return marks.size();
+		}
+
+		/** Criaturas con inmunidad al aturdimiento anotada. */
+		public int immuneCount() {
+			return stunImmunity.size();
 		}
 	}
 }
