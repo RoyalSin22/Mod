@@ -171,7 +171,7 @@ dentro del `multiplier`), `logic/StanceRules` (exponer «quieto con postura»), 
 **Riesgos de balance.** Se apila con combos, Trance, Sendas y críticos: el bonus va **dentro** del tope combinado. Puede hacer que
 quedarse quieto sea óptimo contra mobs lentos: la carga debe exigir 1–1,5 s y cancelarse al recibir daño.
 
-**Decisiones del autor.** (B1) ¿Sin tecla (recomendado) o con tecla propia? (B2) ¿Solo armas cuerpo a cuerpo o también lanzas y
+**Decisiones del autor.** (B1) **Decidido: sin tecla nueva.** (B2) ¿Solo armas cuerpo a cuerpo o también lanzas y
 armas de evolución con reglas propias? (B3) ¿Rompe escudos de jugadores?
 
 ### Fase C — Encadenamiento con las posturas (estilos de pelea)
@@ -251,10 +251,10 @@ requisito de ninguna fase anterior**: A–D funcionan sin ella.
 2. **Inmunidad tras aturdir** (3 s): ¿de acuerdo en portarla ya, como corrección?
 3. **Élites y campeones:** ¿aturdidos (como hoy `main`, campeones excluidos) o con daño de postura (como la rama)?
 4. **Golpe de gracia y tope combinado:** ¿lo metemos dentro del tope (puede bajar remates actuales)?
-5. **Valores por defecto en conflicto:** aturdimiento 40 o 30 ticks; notas por jugador 3 o 10; caducidad 7 o 30 días.
+5. ~~**Valores por defecto en conflicto**~~ **Decidido (2026-12-08):** se quedan los de `main`: aturdimiento 40 ticks, 3 notas por jugador, caducidad 7 días. Sin cambios de código.
 6. **Mensajes en el suelo:** ¿quieres la Tiza de ceniza y su pantalla, el catálogo «plantilla + palabra» por comando, las
    recompensas al autor, o nada de eso por ahora?
-7. **Golpe cargado:** ¿sin tecla nueva (quieto + ataque cargado, recomendado) o con tecla propia?
+7. ~~**Golpe cargado**~~ **Decidido (2026-12-08):** sin tecla nueva (quieto o agachado con postura activa + ataque cargado al máximo); sin payload C2S.
 8. **Encadenamiento:** ¿solo para los 4 roles con postura hasta completar EST-1?
 9. **IA-1:** ¿esperamos a su marco para la fase D o adelantamos las etiquetas `PARRYABLE`/`UNBLOCKABLE` en jefes y Osario?
 10. **Estamina y esquiva (S4):** siguen aplazadas; ¿alguna condición para reabrirlas?
