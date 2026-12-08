@@ -92,6 +92,14 @@ public final class LoreRules {
 		return Set.of(LORE_ECLIPSE_SACRIFICE);
 	}
 
+	/**
+	 * Desbloqueos al empezar un Eclipse (D-13, 2026-12-08). Solo el sacrificio del Damnorath anota la entrada del sacrificio
+	 * («La llama consumió la reliquia»); el Astrolabio del Ocaso, el comando y el calendario no desbloquean nada al empezar.
+	 */
+	public static Set<String> unlocksOnEclipseStart(boolean damnorathSacrifice) {
+		return damnorathSacrifice ? unlocksOnDamnorathSacrifice() : Set.of();
+	}
+
 	/** Desbloqueos al finalizar el Eclipse (evento global). */
 	public static Set<String> unlocksOnEclipseEnd() {
 		return Set.of(LORE_ECLIPSE_AFTERMATH);

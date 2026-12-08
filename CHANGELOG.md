@@ -16,6 +16,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Balance:** daño por golpe sin cambios (×1,0); el daño por segundo teórico baja ~50 % (Escorificador) y ~60 % (Custodio) porque ahora avisan y se
   recuperan. **Sin probar en partida** (guion en `docs/TESTING.md`).
 
+### Corregido y cambiado (decisiones de lore LOR-1, 2026-12-08)
+- **Crónicas del Eclipse:** la entrada del sacrificio («La llama consumió la reliquia») solo se desbloquea al sacrificar un Damnorath en la
+  Hoguera. Antes se desbloqueaba al empezar cualquier Eclipse (Astrolabio del Ocaso, `/aptitudes eclipse start` o calendario). Regla pura
+  `LoreRules.unlocksOnEclipseStart`, con prueba; `EclipseManager.startBySummon` recibe si hubo sacrificio (D-13).
+- **Bestiario:** el consejo y el lore del Custodio ya no nombran el «sello» retirado en V87 (D-10); el lore del Coloso Sin Rostro lo presenta
+  como la armadura del Mariscal movida por un Eco (D-07). Cinco idiomas.
+- **Decisiones de lore cerradas** en `docs/lore/DECISIONES_PENDIENTES.md`: D-07, D-08, D-09, D-10, D-11, D-13, D-15, D-16, D-23, D-24, D-27,
+  D-29 y D-30.
+
 ### Cambiado (limpieza y escalado de atributos, 2026-12-08)
 - **`attributeScaling` vuelve a `LINEAR` por defecto** (decisión del autor). El commit `8f12150` lo había dejado en `SOFTCAP` sin querer, aunque
   la documentación siempre decía LINEAR. Migración de configuración **revisión 85**: un `SOFTCAP` guardado antes de esa revisión pasa a `LINEAR`
