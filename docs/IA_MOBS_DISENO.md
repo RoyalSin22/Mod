@@ -1,6 +1,6 @@
 # IA-1 — Marco común de ataques avisados para mobs normales (diseño)
 
-**Estado:** diseño, pendiente de aprobación del autor. No hay código todavía.
+**Estado:** aprobado por el autor el 2026-12-08 con `triggerAnim` (pregunta 1). Fase 2 programada en la misma rama; sin probar en partida.
 **Ficha:** `docs/PLAN_MAESTRO_PENDIENTES.md`, sección «IA — Rediseño de la IA de los mobs».
 **Rama:** `claude/ia1-ataques-avisados`.
 **Alcance del código (fase 2):** `mob/ai/**` (nuevo), `mob/CustodioEntity`, `mob/EscorificadorEntity`, pruebas y documentación.
@@ -208,3 +208,17 @@ un `raycast` de colisión desde los pies hasta el punto de contacto, como el Osa
    que `mob/ai` se registre por su cuenta desde `CustodioEntity`/`EscorificadorEntity` la primera vez que se crea el goal?
 5. **Defecto del Custodio (§1):** lo corrijo desde Java (claves completas). ¿O prefieres que se corrija en `gen_mob_models.py`
    (tarea de modelos, MOB-1)?
+
+## 10. Decisiones tomadas
+
+| Pregunta | Decisión |
+|---|---|
+| 1. Sincronía | **`triggerAnim`** (autor, 2026-12-08). |
+| 2. Balance | Sin respuesta: se mantiene ×1,0 (no se cambian valores de balance sin el autor). |
+| 3. Turnos | Sin respuesta: capacidad fija 2 (`AttackTokenRules.DEFAULT_CAPACITY`), sin opción de configuración. |
+| 4. Registro | Sin respuesta: el goal registra la limpieza la primera vez que se crea (`TelegraphedAttackGoal.registerLifecycle`); `NewMobs` no se toca. |
+| 5. Custodio | Sin respuesta: corregido desde Java con las claves completas (`MobMoves.CUSTODIO_*`); el generador no cambia. |
+
+Diferencias de la implementación respecto a §3: la selección exige visión siempre (sin campo `needsSight`), el círculo va siempre delante
+(no bajo el objetivo) y el reloj de cada ataque es una clase pura aparte (`AttackClock`), probada con JUnit. El golpe usa
+`target.damage` con `mobAttack`, como el Osario: no aplica los encantamientos del arma que lleve el mob (los de este marco no llevan).

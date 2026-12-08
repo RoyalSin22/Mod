@@ -2096,3 +2096,25 @@ Con operador, supervivencia y dificultad Normal o superior (en Pacífico no apar
 8. **Controlador:** la Piedra de la Vigilia del patio no se rompe en supervivencia. Con un jefe despierto, `/kill` del jefe cuenta como derrota (es lo esperado).
 9. Revisa el registro del servidor: sin excepciones al despertar jefes ni al colocar los cofres.
 
+
+# IA-1 — Ataques avisados de Custodio y Escorificador (verificación manual, pendiente)
+
+Diseño en `docs/IA_MOBS_DISENO.md`. Pruebas automáticas: `mob/ai/MoveSelectorRulesTest`, `AttackTokenRulesTest`, `TelegraphedMoveTest`
+y `TelegraphedClipResourcesTest`. En supervivencia, dificultad Normal, con `/summon aptitudes:escorificador_hierro` y
+`/summon aptitudes:custodio_cuatro_llaves`.
+
+1. **Animaciones del Custodio:** antes de IA-1 no se movía (claves sin prefijo). Ahora debe respirar en reposo y andar al perseguirte.
+2. **Aviso visible:** el Escorificador se para, levanta los brazos y suelta llamas y un chasquido de horno ~0,2 s después de empezar; el golpe cae a 0,5 s.
+   El Custodio abre los brazos con partículas de cera y el sonido de una bombilla de cobre; cierra a 1 s.
+3. **Daño solo en la ventana:** quédate delante y aléjate 3 bloques en cuanto veas el aviso: no recibes daño. Quédate quieto: recibes un único golpe
+   (8 de daño en Normal), aunque el área siga activa un tick más.
+4. **Área y frente:** el golpe del Escorificador cae delante (círculo de 1,6 bloques a 1,2 bloques); ponerte detrás o a un lado durante el aviso lo esquiva.
+   El cono del Custodio (70°, 3,5 bloques) alcanza a dos jugadores juntos delante de él.
+5. **Cancelación:** durante los primeros 0,4 s (Escorificador) o 0,8 s (Custodio) pasa a creativo (objetivo no válido): el ataque
+   se corta y vuelve a intentarlo poco después; no hay daño.
+6. **No golpean a aliados:** pon dos Escorificadores y un zombi pegados al jugador: los golpes de área no dañan al otro Escorificador ni al zombi.
+   Una invocación de jugador que ataque al Escorificador sí puede recibir el golpe.
+7. **Turnos de grupo:** con tres Escorificadores sobre el mismo jugador, como mucho dos están en aviso o golpe a la vez; el tercero espera a unos 3 bloques.
+8. **Paredes:** el golpe no atraviesa un muro de un bloque entre el mob y el jugador.
+9. **Limpieza:** mata a un mob a mitad del aviso y descarga el chunk: los demás siguen atacando con normalidad (la ficha caduca o se libera).
+10. Revisa el registro del servidor: sin excepciones de GeckoLib por animaciones inexistentes.

@@ -5,6 +5,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (IA-1, marco común de ataques avisados para mobs normales)
+- **Ataques avisados para Custodio y Escorificador** (`mob/ai`). Sustituyen a `MeleeAttackGoal`: el mob se para, avisa con el clip de GeckoLib
+  (`triggerAnim`, decisión del autor), partículas y sonido, y solo hace daño en la ventana de impacto, una vez por objetivo, con un área propia
+  (cono del Custodio, círculo frontal del Escorificador) que respeta paredes y `AbilityState.shouldBlockTarget` y no golpea a otros mobs.
+- **Turnos de grupo** (`AttackTokenRules`): como mucho dos atacantes a la vez por jugador entre todos los mobs del marco; fichas con caducidad.
+- Reglas puras `TelegraphedMove`, `MoveSelectorRules`, `TelegraphedGeometry`, `AttackClock` y `MobMoves`, con cuatro clases de pruebas JUnit,
+  incluida la del contrato con los `.animation.json`. Diseño en `docs/IA_MOBS_DISENO.md`. El Osario no cambia.
+- **Corregido:** el Custodio no reproducía ninguna animación (pedía `idle` y su JSON tiene `animation.custodio_cuatro_llaves.idle`).
+- **Balance:** daño por golpe sin cambios (×1,0); el daño por segundo teórico baja ~50 % (Escorificador) y ~60 % (Custodio) porque ahora avisan y se
+  recuperan. **Sin probar en partida** (guion en `docs/TESTING.md`).
+
 ### Cambiado (limpieza y escalado de atributos, 2026-12-08)
 - **`attributeScaling` vuelve a `LINEAR` por defecto** (decisión del autor). El commit `8f12150` lo había dejado en `SOFTCAP` sin querer, aunque
   la documentación siempre decía LINEAR. Migración de configuración **revisión 85**: un `SOFTCAP` guardado antes de esa revisión pasa a `LINEAR`
