@@ -104,6 +104,20 @@ public class SessionCleanupTest {
 	}
 
 	@Test
+	public void sessionMapClearsOnlyOnStop() {
+		SessionCleanup c = new SessionCleanup();
+		Map<UUID, Integer> map = c.sessionMap("m", new HashMap<>());
+		map.put(A, 1);
+		c.firePlayerLeft(A);
+		c.fireEntityGone(A);
+		c.firePeriodic(1_000_000);
+		assertEquals(Map.of(A, 1), map);
+		c.fireServerStopped();
+		assertTrue(map.isEmpty());
+		assertEquals(1, c.count(SessionCleanup.Scope.SERVER_STOPPED));
+	}
+
+	@Test
 	public void readyAtMapSurvivesDisconnectAndPrunesOnlyExpired() {
 		SessionCleanup c = new SessionCleanup();
 		Map<UUID, Integer> ready = c.readyAtMap("r", new HashMap<>());

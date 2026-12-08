@@ -227,7 +227,7 @@ Cada paso sin cambiar cifras ni reglas de juego; documentación en `CHANGELOG.md
 
 | Paso | Estado |
 |---|---|
-| `util/SessionCleanup` (puro) + `SessionCleanupHooks` + `SessionCleanupTest` (9 pruebas) | Hecho. API final: `playerMap`, `entityMap`, `sessionOnly` (listas), `readyAtMap` (esperas: parada + poda cada `PERIOD_TICKS` = 1200), `pruneExpired`. |
+| `util/SessionCleanup` (puro) + `SessionCleanupHooks` + `SessionCleanupTest` (10 pruebas) | Hecho. API final: `playerMap`, `entityMap`, `sessionOnly` (listas), `sessionMap` (mapas solo de sesión), `readyAtMap` (esperas: parada + poda cada `PERIOD_TICKS` = 1200), `pruneExpired`. |
 | A1 `Signatures.DEATH_MARKS`, A2 `NewRoles.MARKS` | Hecho con `entityMap` (muerte/descarga de criatura, desconexión, parada). |
 | A3 `AbilityState.SCHEDULED` | Hecho con `sessionOnly`. |
 | A4 `PHOENIX_READY`, `SECOND_CHANCE_READY`, `FOREST_REBIRTH_READY`, `KEYSTONE_COMBO_COOLDOWN` | Hecho con `readyAtMap` (opción (a) aprobada). |
@@ -237,5 +237,5 @@ Cada paso sin cambiar cifras ni reglas de juego; documentación en `CHANGELOG.md
 | M4 `Taunts.READY_AT` | Hecho con `readyAtMap` (sigue sin borrarse al desconectar). |
 | M5 `Signatures.BEACONS` | **Sin cambios** (decisión del autor: la baliza se queda como está). Riesgo conocido: en un mundo de un jugador, una baliza guardada sobrevive al cambio de mundo en la misma partida. |
 | M6 `HerbalistKit.IMMUNITY` | Hecho con `playerMap` (se olvida también al desconectarse el aliado). |
-| Baja (`PACIFIED`, `GADGET_HITS`, `BLEEDS`, `PENDING_DISCARD`) | Pendiente. |
+| Baja (`PACIFIED`, `GADGET_HITS`, `BLEEDS`, `PENDING_DISCARD`) | Hecho: `sessionMap` (nuevo atajo: solo se vacía al parar) para los tres mapas y `sessionOnly` para la lista. Su poda periódica no cambia. Observación sin corregir: una entidad añadida a `PENDING_DISCARD` en el último tick antes de parar se guarda con el mundo en vez de retirarse (caso límite; ya ocurría antes). |
 | Verificar en el jar que `ENTITY_UNLOAD` salta al morir | Pendiente; mientras tanto `SessionCleanupHooks` escucha también `AFTER_DEATH`. |

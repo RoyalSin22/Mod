@@ -87,7 +87,8 @@ public final class BerserkerKit {
 	private record Fissure(ServerWorld world, UUID owner, List<Vec3d> points, long until) {}
 
 	private static final Map<UUID, State> STATES = new HashMap<>();
-	private static final Map<UUID, Bleed> BLEEDS = new HashMap<>();
+	private static final Map<UUID, Bleed> BLEEDS =
+			dev.aptitudes.util.SessionCleanup.global().sessionMap("berserker.bleeds", new HashMap<>());
 	private static final List<Fissure> FISSURES = new ArrayList<>();
 	/** Daño de las propias habilidades: no consume Cadena ni Eco, ni prende con Sangre hirviente. */
 	private static boolean skillDamage;

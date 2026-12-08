@@ -95,6 +95,13 @@ public final class SessionCleanup {
 		return map;
 	}
 
+	/** Mapa que solo vive mientras dura el servidor: se vacía al parar. Devuelve el mismo mapa. */
+	public <K, V> Map<K, V> sessionMap(String name, Map<K, V> map) {
+		Objects.requireNonNull(map, "map");
+		onServerStopped(name, map::clear);
+		return map;
+	}
+
 	/** Lista que solo vive mientras dura el servidor: se vacía al parar. Devuelve la misma lista. */
 	public <E> List<E> sessionOnly(String name, List<E> collection) {
 		Objects.requireNonNull(collection, "collection");

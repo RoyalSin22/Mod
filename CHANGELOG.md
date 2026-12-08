@@ -16,6 +16,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Severidad media (M1–M4, M6):** la retroalimentación de impactos se olvida al desconectar; la telemetría de combate se vacía al parar el servidor
   (sin tope); el índice de estructuras hace un último volcado al parar y vacía su cola; la espera de la provocación se poda al cumplirse; la inmunidad
   del Herbolista se olvida también al desconectarse el aliado. La baliza de retorno (M5) no cambia, por decisión del autor.
+- **Severidad baja:** criaturas apaciguadas, golpes de artilugio del Ingeniero, sangrados del Bersérker y entidades pendientes de retirar se vacían al
+  parar el servidor (`SessionCleanup.sessionMap`, nuevo).
 - Sin cambios de balance. Única diferencia observable: una marca de 10–15 s se pierde si su criatura se descarga (o el jugador marcado se desconecta) antes de
   caducar. **Sin probar en partida.**
 

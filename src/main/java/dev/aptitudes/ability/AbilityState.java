@@ -41,8 +41,10 @@ public final class AbilityState {
 	private static final Map<UUID, Riposte> RIPOSTES = new HashMap<>();
 	private static final Map<UUID, Summon> SUMMONS = new HashMap<>();
 	/** mob → tick hasta el que no puede tomar como objetivo a ningún jugador. */
-	private static final Map<UUID, Integer> PACIFIED = new HashMap<>();
-	private static final List<Entity> PENDING_DISCARD = new ArrayList<>();
+	private static final Map<UUID, Integer> PACIFIED =
+			dev.aptitudes.util.SessionCleanup.global().sessionMap("ability_state.pacified", new HashMap<>());
+	private static final List<Entity> PENDING_DISCARD =
+			dev.aptitudes.util.SessionCleanup.global().sessionOnly("ability_state.pending_discard", new ArrayList<>());
 	/** Tareas diferidas (habilidades con varias fases o efectos por oleadas). */
 	private record Scheduled(int runAt, Runnable task) {}
 	private static final List<Scheduled> SCHEDULED =
