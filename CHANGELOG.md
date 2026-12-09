@@ -5,6 +5,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Cambiado (crónica del Eclipse con el Astrolabio, 2026-12-09)
+- **La crónica del Eclipse** (`event.eclipse_chronicle`, EVENT-003) se anota ahora con las dos convocatorias: Damnorath y Astrolabio del Ocaso.
+  La entrada del sacrificio («La llama consumió la reliquia») sigue exigiendo el Damnorath. La crónica tiene fuente propia,
+  `LoreRules.LORE_ECLIPSE_WITNESSED` (`eclipse_witnessed_lore`); `unlocksOnEclipseStart` la concede en ambos casos. El comando y el
+  calendario siguen sin desbloquear nada al empezar.
+- **Migración al entrar** (`LoreRules.migrateOnJoin`, gancho en `LoreManager`): quien ya tenía la crónica por el sacrificio recibe el id nuevo
+  y no la pierde. Prueba `guide/EclipseChronicleRulesTest`; `LoreRulesTest` y `LoreFlowTest` ajustadas al nuevo comportamiento.
+
 ### Añadido (IA-1, marco común de ataques avisados para mobs normales)
 - **Ataques avisados para Custodio y Escorificador** (`mob/ai`). Sustituyen a `MeleeAttackGoal`: el mob se para, avisa con el clip de GeckoLib
   (`triggerAnim`, decisión del autor), partículas y sonido, y solo hace daño en la ventana de impacto, una vez por objetivo, con un área propia

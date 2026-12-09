@@ -54,8 +54,8 @@ class LoreRulesTest {
 	/** D-13: solo el sacrificio del Damnorath desbloquea la entrada del sacrificio al empezar el Eclipse. */
 	@Test
 	void eclipseStartUnlocksTheSacrificeOnlyWithTheDamnorath() {
-		assertEquals(Set.of(LoreRules.LORE_ECLIPSE_SACRIFICE), LoreRules.unlocksOnEclipseStart(true));
-		assertEquals(Set.of(), LoreRules.unlocksOnEclipseStart(false));
+		assertEquals(Set.of(LoreRules.LORE_ECLIPSE_SACRIFICE, LoreRules.LORE_ECLIPSE_WITNESSED), LoreRules.unlocksOnEclipseStart(true));
+		assertEquals(Set.of(LoreRules.LORE_ECLIPSE_WITNESSED), LoreRules.unlocksOnEclipseStart(false), "el Astrolabio solo anota la crónica");
 	}
 
 	@Test
