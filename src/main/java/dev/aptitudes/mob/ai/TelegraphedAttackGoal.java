@@ -1,8 +1,7 @@
 package dev.aptitudes.mob.ai;
 
 import dev.aptitudes.ability.AbilityState;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import dev.aptitudes.util.SessionCleanup;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.entity.attribute.EntityAttributes;
@@ -21,7 +20,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * IA-1: goal común de ataques avisados para mobs normales. Estados acercarse → aviso → golpe → recuperación, con el
@@ -30,7 +28,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class TelegraphedAttackGoal<T extends MobEntity & TelegraphedMob> extends Goal {
 	private static final Map<ServerWorld, AttackTokenRules> TOKENS = new WeakHashMap<>();
-	private static final AtomicBoolean LIFECYCLE = new AtomicBoolean();
 	private static final int CANCEL_TICKS = 4;
 	private static final int RETRY_TICKS = 4;
 	private static final int REPATH_TICKS = 8;
@@ -56,22 +53,15 @@ public final class TelegraphedAttackGoal<T extends MobEntity & TelegraphedMob> e
 		for (TelegraphedMove move : mob.telegraphedMoves()) stand = Math.min(stand, move.reach().preferred());
 		this.standDistance = stand == Double.MAX_VALUE ? 1.5 : stand;
 		setControls(EnumSet.of(Control.MOVE, Control.LOOK));
-		registerLifecycle();
 	}
 
-	/**
-	 * Limpieza de fichas al descargar entidades y al parar el servidor. Se registra la primera vez que se crea un goal,
-	 * para no tocar el registro de entidades (los eventos de Fabric admiten registros tardíos).
-	 */
-	private static void registerLifecycle() {
-		if (!LIFECYCLE.compareAndSet(false, true)) return;
-		ServerEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
-			AttackTokenRules tokens = TOKENS.get(world);
-			if (tokens == null) return;
-			if (entity instanceof TelegraphedMob) tokens.removeHolder(entity.getUuid());
-			if (entity instanceof PlayerEntity) tokens.removeTarget(entity.getUuid());
-		});
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> TOKENS.keySet().removeIf(world -> world.getServer() == server));
+	// Limpieza de fichas con el registro común (OPT-1): al morir o descargarse un mob, al irse un jugador y al parar.
+	// Las fichas además caducan solas, así que un evento perdido no deja un turno bloqueado.
+	static {
+		SessionCleanup cleanup = SessionCleanup.global();
+		cleanup.onEntityGone("mob_ai.attack_tokens.holder", id -> TOKENS.values().forEach(tokens -> tokens.removeHolder(id)));
+		cleanup.onPlayerLeft("mob_ai.attack_tokens.target", id -> TOKENS.values().forEach(tokens -> tokens.removeTarget(id)));
+		cleanup.onServerStopped("mob_ai.attack_tokens", TOKENS::clear);
 	}
 
 	@Override
