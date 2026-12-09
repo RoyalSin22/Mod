@@ -124,6 +124,10 @@ animaciones generadas (nunca JSON a mano); ningún mixin nuevo salvo necesidad d
 
 ### Fase A — Parada legible (consolidar S3 + animación propia)
 
+> **Estado (2026-12-09): implementada salvo el clip GeckoLib `stagger` (pasa a la fase D, con IA-1) y la parada tardía `LATE` (A3, sin
+> decidir).** Gestos `parry_deflect`/`parry_riposte` en `combat.json`, `FxIds.PARRY`/`RIPOSTE` (71–72) con `client/fx/ParryClientFx`, sonidos
+> `parry_perfect`/`parry_riposte` y anulación del golpe cuerpo a cuerpo de la criatura aturdida. Sin probar en partida.
+
 **Mecánica.** La parada de `main` con las piezas 1–4 de §1.5. Además, un **resultado graduado** sin cambiar la ventana:
 `PERFECT` (0–4 ticks: aturde o quita postura y abre golpe de gracia) y, opcional, `LATE` (5–8 ticks: solo desvía el empuje, sin
 aturdir). La ventana sigue siendo la de `GuardRules`: una sola definición para mobs y jefes.

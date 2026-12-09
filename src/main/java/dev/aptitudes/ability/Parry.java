@@ -8,7 +8,9 @@ import dev.aptitudes.boss.GuardTracker;
 import dev.aptitudes.config.AptitudesConfig;
 import dev.aptitudes.elite.ElitePosture;
 import dev.aptitudes.elite.Elites;
+import dev.aptitudes.logic.FxIds;
 import dev.aptitudes.logic.ParryRules;
+import dev.aptitudes.sound.ModSounds;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -22,13 +24,12 @@ import net.minecraft.entity.boss.dragon.EnderDragonEntity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.WardenEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.math.Vec3d;
 
 /**
  * C7 · S3 Parada y contraataque. Las reglas puras y su descripción están en {@link ParryRules}.
@@ -40,6 +41,8 @@ import net.minecraft.util.Formatting;
  */
 public final class Parry {
 	private static final ParryRules.Book BOOK = new ParryRules.Book();
+	/** Oro de la parada: el mismo para los 20 roles (es una mecánica común, no de rol). */
+	private static final int PARRY_COLOR = 0xFFC94A;
 
 	private Parry() {}
 
@@ -65,7 +68,8 @@ public final class Parry {
 
 		BOOK.open(attacker.getUuid(), player.getUuid(), ParryRules.expiresAt(now, cfg.parryFinisherTicks));
 		boolean eliteOrChampion = Elites.isElite(attacker) || Elites.isChampion(attacker);
-		if (ParryRules.response(eliteOrChampion) == ParryRules.Response.POSTURE && attacker instanceof MobEntity eliteMob) {
+		ParryRules.Response response = attacker instanceof MobEntity ? ParryRules.response(eliteOrChampion) : ParryRules.Response.STUN;
+		if (response == ParryRules.Response.POSTURE && attacker instanceof MobEntity eliteMob) {
 			// INT-2: élites y campeones pierden postura (como los jefes); si se rompe, ElitePosture pausa su IA.
 			ElitePosture.drain(eliteMob, world, ParryRules.POSTURE_DAMAGE, AttackTags.of());
 		} else if (cfg.parryStunTicks > 0 && BOOK.canStun(attacker.getUuid(), now)) {
@@ -76,8 +80,12 @@ public final class Parry {
 			attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, ticks, 4)); // no hace daño
 			if (attacker instanceof MobEntity mob) mob.getNavigation().stop();
 		}
-		world.spawnParticles(ParticleTypes.CRIT, attacker.getX(), attacker.getBodyY(0.6), attacker.getZ(), 14, 0.35, 0.4, 0.35, 0.3);
-		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_SHIELD_BLOCK, SoundCategory.PLAYERS, 1.0f, 1.7f);
+		// INT-2 (fase A): gesto del escudo, destello y sonido propios; el cliente los dibuja con su calidad (FxIds.PARRY).
+		Vec3d toAttacker = new Vec3d(attacker.getX() - player.getX(), 0, attacker.getZ() - player.getZ());
+		toAttacker = toAttacker.lengthSquared() < 1e-6 ? player.getRotationVec(1.0f) : toAttacker.normalize();
+		FxEvents.on(player, FxIds.PARRY, PARRY_COLOR, ParryRules.fxPower(response), toAttacker, player.getRandom().nextInt());
+		world.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.PARRY_PERFECT, SoundCategory.PLAYERS, 1.0f,
+				0.95f + player.getRandom().nextFloat() * 0.1f);
 		player.sendMessage(Text.translatable("parry.aptitudes.success").formatted(Formatting.GOLD, Formatting.BOLD), true);
 	}
 
@@ -90,10 +98,24 @@ public final class Parry {
 		if (source.getSource() != attacker || !Aptitudes.config().parryEnabled || !(attacker.getWorld() instanceof ServerWorld world)
 				|| world.getServer() == null) return 1.0f;
 		if (!BOOK.consume(target.getUuid(), attacker.getUuid(), world.getServer().getTicks())) return 1.0f;
-		world.spawnParticles(ParticleTypes.ENCHANTED_HIT, target.getX(), target.getBodyY(0.6), target.getZ(), 18, 0.3, 0.4, 0.3, 0.4);
-		world.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_CRIT, SoundCategory.PLAYERS, 1.0f, 0.8f);
+		Vec3d at = new Vec3d(target.getX(), target.getBodyY(0.6), target.getZ());
+		FxEvents.onAt(attacker, at, FxIds.RIPOSTE, PARRY_COLOR, 0f, attacker.getRotationVec(1.0f), attacker.getRandom().nextInt());
+		world.playSound(null, at.x, at.y, at.z, ModSounds.PARRY_RIPOSTE, SoundCategory.PLAYERS, 1.0f, 0.95f + attacker.getRandom().nextFloat() * 0.1f);
 		attacker.sendMessage(Text.translatable("parry.aptitudes.finisher").formatted(Formatting.RED, Formatting.BOLD), true);
 		return ParryRules.finisherMultiplier(Aptitudes.config().parryFinisherMultiplier);
+	}
+
+	/**
+	 * INT-2 (fase A): una criatura aturdida por una parada no puede golpear cuerpo a cuerpo mientras dure el aturdimiento (la
+	 * Debilidad solo rebaja el daño; esto anula el golpe y sus efectos). Sus proyectiles ya lanzados y explosiones sí llegan.
+	 * Llamado desde {@code RolePassives.allowIncomingDamage}.
+	 *
+	 * @return {@code false} si el golpe no debe llegar
+	 */
+	public static boolean allowIncoming(ServerPlayerEntity victim, DamageSource source) {
+		if (!Aptitudes.config().parryEnabled || victim.getServer() == null) return true;
+		if (!(source.getAttacker() instanceof MobEntity mob) || source.getSource() != mob) return true;
+		return !BOOK.isStunned(mob.getUuid(), victim.getServer().getTicks());
 	}
 
 	/** Jefes con su propio sistema: los animados del mod, los de Aptitudes con etiqueta y los tres de vanilla. */

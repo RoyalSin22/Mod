@@ -120,4 +120,24 @@ class ParryRulesTest {
 		assertEquals(0, book.immuneCount());
 		assertTrue(book.canStun(mob, 1));
 	}
+
+	@Test void aStunnedCreatureIsStunnedOnlyForTheStunDuration() {
+		ParryRules.Book book = new ParryRules.Book();
+		assertFalse(book.isStunned(mob, 100), "nunca aturdida");
+		book.markStunned(mob, 100, 40);
+		assertTrue(book.isStunned(mob, 100));
+		assertTrue(book.isStunned(mob, 139));
+		assertFalse(book.isStunned(mob, 140), "el aturdimiento acaba; empieza la inmunidad");
+		assertFalse(book.canStun(mob, 140));
+		book.markStunned(UUID.randomUUID(), 0, Integer.MAX_VALUE);
+		book.markStunned(player, 0, -10);
+		assertFalse(book.isStunned(player, 0), "duración negativa = sin aturdimiento");
+		book.forget(mob);
+		assertFalse(book.isStunned(mob, 120));
+	}
+
+	@Test void fxPowerTellsStunFromPosture() {
+		assertEquals(0f, ParryRules.fxPower(ParryRules.Response.STUN));
+		assertEquals(1f, ParryRules.fxPower(ParryRules.Response.POSTURE));
+	}
 }

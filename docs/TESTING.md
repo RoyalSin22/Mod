@@ -2034,7 +2034,13 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 7. Inmunidad (INT-2): para al mismo zombi dos veces seguidas. La segunda parada, mientras sigue inmóvil o en los 3 s siguientes, anula el golpe y da
    «¡Parada!», pero **no** lo vuelve a inmovilizar; pasados esos 3 s, una nueva parada sí lo aturde. Repite con dos jugadores turnándose: el zombi
    no queda bloqueado de forma permanente.
-8. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
+8. Fase A (INT-2): en tercera persona (F5), al parar el brazo del escudo barre hacia fuera y salen chispas doradas hacia el zombi con un sonido
+   metálico agudo; contra un élite o campeón las chispas son rojizas con brasas. El golpe de gracia hace una estocada de remate, un tajo dorado y un
+   sonido grave. Con `playerAnimations` desactivado no hay gesto; con `impactFeedback` desactivado no hay partículas (el sonido sigue).
+9. Fase A: mientras el zombi está aturdido (unos 2 s) no te hace daño aunque te alcance; al acabar el aturdimiento vuelve a golpear.
+   Un esqueleto aturdido a corta distancia sigue pudiendo disparar flechas ya tensadas.
+10. Comprueba que el sonido de bloqueo común (V96) y el de parada no saturan al sonar juntos.
+11. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
 
 # C7 · S5 — Mensajes en el suelo (verificación manual, pendiente)
 

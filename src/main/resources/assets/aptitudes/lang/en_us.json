@@ -3881,6 +3881,8 @@
   "subtitles.aptitudes.feedback_block": "A blow is blocked",
   "subtitles.aptitudes.feedback_heal": "Healing takes hold",
   "subtitles.aptitudes.feedback_denied": "Not enough energy",
+  "subtitles.aptitudes.parry_perfect": "A perfect parry",
+  "subtitles.aptitudes.parry_riposte": "A finishing blow lands",
   "subtitles.aptitudes.grand_berserker": "A berserker's roar shakes the air",
   "subtitles.aptitudes.grand_elementalist": "The elements converge",
   "subtitles.aptitudes.grand_shapeshifter": "Flesh and bone shift",

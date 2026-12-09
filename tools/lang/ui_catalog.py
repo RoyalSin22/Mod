@@ -1872,6 +1872,8 @@ subtitles.aptitudes.feedback_crit¦Um golpe crítico¦Un coup critique¦Ein krit
 subtitles.aptitudes.feedback_block¦Um golpe é bloqueado¦Un coup est paré¦Ein Schlag wird geblockt
 subtitles.aptitudes.feedback_heal¦A cura faz efeito¦Un soin fait effet¦Eine Heilung wirkt
 subtitles.aptitudes.feedback_denied¦Falta energia¦Pas assez d'énergie¦Nicht genug Energie
+subtitles.aptitudes.parry_perfect¦Aparo perfeito¦Parade parfaite¦Perfekte Parade
+subtitles.aptitudes.parry_riposte¦Golpe de misericórdia¦Coup de grâce¦Gnadenstoß
 subtitles.aptitudes.grand_berserker¦O rugido de um berserker sacode o ar¦Le rugissement d'un berserker secoue l'air¦Das Brüllen eines Berserkers erschüttert die Luft
 subtitles.aptitudes.grand_elementalist¦Os elementos convergem¦Les éléments convergent¦Die Elemente vereinen sich
 subtitles.aptitudes.grand_shapeshifter¦Carne e osso se transformam¦La chair et l'os changent¦Fleisch und Knochen wandeln sich

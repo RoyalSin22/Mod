@@ -5,6 +5,20 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (INT-2, combate avanzado, fase A: parada legible, 2026-12-09)
+- **Gestos de parada y golpe de gracia** (Player Animation Library, comunes a los 20 roles): `parry_deflect` (el escudo barre hacia fuera,
+  impacto en el tick 2) y `parry_riposte` (estocada de remate, tick 1), en el nuevo `player_animations/combat.json` (generado con
+  `tools/models/gen_player_animations.py`). Siguen la opción de cliente `playerAnimations`.
+- **Efectos propios** `FxIds.PARRY` (71) y `FxIds.RIPOSTE` (72), dibujados por `client/fx/ParryClientFx`: abanico de chispas doradas hacia el
+  atacante (rojizas y con brasas si es un élite o campeón que pierde postura), destello, sacudida corta para quien para; tajo diagonal y chispas
+  en el golpe de gracia. Sustituyen a las partículas vanilla que mandaba el servidor. Siguen `impactFeedback` y `fxIntensity`.
+- **Sonidos propios** `parry_perfect` y `parry_riposte` (síntesis original con `tools/audio/gen_sounds.py`), con subtítulos en los 10 idiomas.
+- **Una criatura aturdida por una parada ya no golpea cuerpo a cuerpo** mientras dura el aturdimiento (antes solo la Debilidad le rebajaba el
+  daño, pero el golpe y sus efectos llegaban). `ParryRules.Book.isStunned`, gancho en `RolePassives.allowIncomingDamage` vía
+  `Parry.allowIncoming`. Sus proyectiles y explosiones sí llegan. 2 pruebas nuevas en `ParryRulesTest`.
+- Fuera de esta fase: el clip GeckoLib `stagger` de los mobs del mod (se coordinará con el marco `mob/ai` de IA-1, fase D) y la parada tardía
+  (`LATE`, pendiente de decisión). **Sin probar en partida.**
+
 ### Corregido (INT-2, parada, 2026-12-08)
 - **Parada sin aturdimientos encadenados.** Tras aturdir a una criatura con una parada, esa criatura no puede volver a aturdirse hasta 3 s después de
   que acabe el aturdimiento (`ParryRules.STUN_IMMUNITY_TICKS` = 60, idea portada de la rama `claude/c7-combate-avanzado`). Antes, uno o varios jugadores

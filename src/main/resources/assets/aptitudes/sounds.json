@@ -575,6 +575,18 @@
       "aptitudes:feedback_denied"
     ]
   },
+  "parry_perfect": {
+    "subtitle": "subtitles.aptitudes.parry_perfect",
+    "sounds": [
+      "aptitudes:parry_perfect"
+    ]
+  },
+  "parry_riposte": {
+    "subtitle": "subtitles.aptitudes.parry_riposte",
+    "sounds": [
+      "aptitudes:parry_riposte"
+    ]
+  },
   "grand_berserker": {
     "subtitle": "subtitles.aptitudes.grand_berserker",
     "sounds": [

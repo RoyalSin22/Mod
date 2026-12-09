@@ -45,6 +45,11 @@ public final class ParryRules {
 		POSTURE
 	}
 
+	/** Valor {@code power} del efecto {@code FxIds.PARRY}: 0 = aturdimiento, 1 = postura (el cliente cambia el color del destello). */
+	public static float fxPower(Response response) {
+		return response == Response.POSTURE ? 1f : 0f;
+	}
+
 	/** Daño de postura de una parada a un élite o campeón: el mismo que el parry contra los jefes. */
 	public static final double POSTURE_DAMAGE = GuardRules.PARRY_POSTURE_DAMAGE;
 
@@ -91,17 +96,30 @@ public final class ParryRules {
 		private record Mark(UUID player, long expiresAt) {}
 
 		private final Map<UUID, Mark> marks = new HashMap<>();
-		private final Map<UUID, Long> stunImmunity = new HashMap<>();
+		/** Aturdimiento anotado: primer tick sin aturdir y primer tick en que se puede volver a aturdir. */
+		private record Stun(long stunnedUntil, long immuneUntil) {}
+
+		private final Map<UUID, Stun> stuns = new HashMap<>();
 
 		/** ¿Se puede aturdir ahora a {@code target}? No mientras siga aturdida o dentro de su inmunidad posterior. */
 		public boolean canStun(UUID target, long now) {
-			Long until = stunImmunity.get(target);
-			return until == null || now >= until;
+			Stun s = stuns.get(target);
+			return s == null || now >= s.immuneUntil();
 		}
 
-		/** Anota un aturdimiento de {@code target} que empieza en {@code now} y dura {@code stunTicks}. */
+		/**
+		 * INT-2 (fase A): ¿sigue aturdida {@code target}? Mientras lo esté, sus golpes cuerpo a cuerpo no llegan (la Debilidad
+		 * reduce el daño, pero no cancela el golpe ni sus efectos).
+		 */
+		public boolean isStunned(UUID target, long now) {
+			Stun s = stuns.get(target);
+			return s != null && now < s.stunnedUntil();
+		}
+
+		/** Anota un aturdimiento de {@code target} que empieza en {@code now} y dura {@code stunTicks} (acotado a [0, MAX]). */
 		public void markStunned(UUID target, long now, int stunTicks) {
-			stunImmunity.put(target, immuneUntil(now, stunTicks));
+			long ticks = Math.max(0, Math.min(MAX_STUN_TICKS, (long) stunTicks));
+			stuns.put(target, new Stun(now + ticks, immuneUntil(now, stunTicks)));
 		}
 
 		/** Abre (o renueva) el golpe de gracia sobre {@code target} para {@code player}. */
@@ -124,18 +142,18 @@ public final class ParryRules {
 
 		public void forget(UUID target) {
 			marks.remove(target);
-			stunImmunity.remove(target);
+			stuns.remove(target);
 		}
 
 		/** Borra los caducados; se llama de vez en cuando para que el mapa no crezca. */
 		public void prune(long now) {
 			marks.values().removeIf(m -> now >= m.expiresAt());
-			stunImmunity.values().removeIf(until -> now >= until);
+			stuns.values().removeIf(st -> now >= st.immuneUntil());
 		}
 
 		public void clear() {
 			marks.clear();
-			stunImmunity.clear();
+			stuns.clear();
 		}
 
 		/** Golpes de gracia abiertos. */
@@ -145,7 +163,7 @@ public final class ParryRules {
 
 		/** Criaturas con inmunidad al aturdimiento anotada. */
 		public int immuneCount() {
-			return stunImmunity.size();
+			return stuns.size();
 		}
 	}
 }

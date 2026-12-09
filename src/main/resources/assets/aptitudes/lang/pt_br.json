@@ -3881,6 +3881,8 @@
   "subtitles.aptitudes.feedback_block": "Um golpe é bloqueado",
   "subtitles.aptitudes.feedback_heal": "A cura faz efeito",
   "subtitles.aptitudes.feedback_denied": "Falta energia",
+  "subtitles.aptitudes.parry_perfect": "Aparo perfeito",
+  "subtitles.aptitudes.parry_riposte": "Golpe de misericórdia",
   "subtitles.aptitudes.grand_berserker": "O rugido de um berserker sacode o ar",
   "subtitles.aptitudes.grand_elementalist": "Os elementos convergem",
   "subtitles.aptitudes.grand_shapeshifter": "Carne e osso se transformam",

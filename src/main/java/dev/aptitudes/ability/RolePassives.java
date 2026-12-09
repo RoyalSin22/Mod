@@ -326,6 +326,9 @@ public final class RolePassives {
 		if (!(source.getAttacker() instanceof LivingEntity attacker) || attacker == player) return true;
 		boolean melee = source.getSource() == attacker;
 
+		// C7 · S3 / INT-2 (fase A): una criatura aturdida por una parada no golpea cuerpo a cuerpo.
+		if (!Parry.allowIncoming(player, source)) return false;
+
 		// Monje – Nirvana / Asesino – Ejecución sombría: intocable por criaturas.
 		if (AbilityState.isUntouchable(player)) return false;
 

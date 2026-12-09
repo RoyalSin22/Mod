@@ -3881,6 +3881,8 @@
   "subtitles.aptitudes.feedback_block": "Un coup est paré",
   "subtitles.aptitudes.feedback_heal": "Un soin fait effet",
   "subtitles.aptitudes.feedback_denied": "Pas assez d'énergie",
+  "subtitles.aptitudes.parry_perfect": "Parade parfaite",
+  "subtitles.aptitudes.parry_riposte": "Coup de grâce",
   "subtitles.aptitudes.grand_berserker": "Le rugissement d'un berserker secoue l'air",
   "subtitles.aptitudes.grand_elementalist": "Les éléments convergent",
   "subtitles.aptitudes.grand_shapeshifter": "La chair et l'os changent",

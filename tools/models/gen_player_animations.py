@@ -43,7 +43,8 @@ IMPACT_TICKS = {"berserker_rage": 4, "berserker_war_cry": 8, "berserker_slam": 3
                 "shapeshifter_howl": 5,
                 "hunter_mark": 3, "hunter_trap": 3, "hunter_volley": 4, "hunter_falcon": 4, "bard_song": 4, "bard_dissonance": 3, "warlock_curse": 3, "warlock_bolt": 3, "warlock_imps": 5, "warlock_doom": 4, "tamer_command": 4, "tamer_stampede": 3,
                 "elementalist_bolt": 3, "elementalist_burst": 4,
-                "grand_signature": 5, "grand_ultimate": 8, "evolved_cast": 3}
+                "grand_signature": 5, "grand_ultimate": 8, "evolved_cast": 3,
+                "parry_deflect": 2, "parry_riposte": 1}
 
 
 def kf(vec, easing=OUT):
@@ -743,6 +744,34 @@ def build_grand():
     return {"format_version": "1.8.0", "animations": anims}
 
 
+def build_combat():
+    """INT-2 (fase A): gestos comunes de combate, iguales para los 20 roles."""
+    anims = {}
+
+    # ---- Parada (0,45 s): el brazo izquierdo (escudo) barre hacia fuera en el tick 2 y el cuerpo recula medio paso.
+    # Solo se mueve el brazo del escudo; el derecho acompaña un poco hacia atrás, preparando la réplica.
+    deflect_l = {0: [-62, 18, -10], 0.05: ([-74, 26, -14], OUT), 0.10: ([-58, -34, -52], SMASH), 0.18: ([-58, -34, -52], HOLD),
+                 0.45: (NEUTRAL, SOFT)}
+    deflect_r = {0: NEUTRAL, 0.10: ([18, -6, 14], OUT), 0.18: ([18, -6, 14], HOLD), 0.45: (NEUTRAL, SOFT)}
+    anims["parry_deflect"] = animation(False, {
+        "left_arm": bone(rot=deflect_l),
+        "right_arm": bone(rot=deflect_r),
+        "torso": bone(rot={0: NEUTRAL, 0.10: ([-6, -14, 0], SMASH), 0.18: ([-6, -14, 0], HOLD), 0.45: (NEUTRAL, SOFT)}),
+        "head": bone(rot={0: NEUTRAL, 0.10: ([-4, 8, 0], BACK), 0.18: ([-4, 8, 0], HOLD), 0.45: (NEUTRAL, SOFT)}),
+        "body": bone(pos={0: NEUTRAL, 0.10: ([0, -0.6, 0], SMASH), 0.18: ([0, -0.6, 0], HOLD), 0.45: (NEUTRAL, SOFT)}),
+    })
+    # ---- Réplica (0,5 s): el golpe ya ha salido; el brazo derecho remata en estocada (tick 1) y se recoge.
+    riposte_r = {0: [-70, 10, 10], 0.05: ([-96, -6, -4], SMASH), 0.16: ([-96, -6, -4], HOLD), 0.50: (NEUTRAL, SOFT)}
+    anims["parry_riposte"] = animation(False, {
+        "right_arm": bone(rot=riposte_r),
+        "left_arm": bone(rot={0: NEUTRAL, 0.05: ([22, 0, -10], OUT), 0.16: ([22, 0, -10], HOLD), 0.50: (NEUTRAL, SOFT)}),
+        "torso": bone(rot={0: [4, 10, 0], 0.05: ([14, -16, 0], SMASH), 0.16: ([14, -16, 0], HOLD), 0.50: (NEUTRAL, SOFT)}),
+        "head": bone(rot={0: NEUTRAL, 0.05: ([8, -6, 0], BACK), 0.16: ([8, -6, 0], HOLD), 0.50: (NEUTRAL, SOFT)}),
+        "body": bone(pos={0: NEUTRAL, 0.05: ([0, -1.0, 0], SMASH), 0.16: ([0, -1.0, 0], HOLD), 0.50: (NEUTRAL, SOFT)}),
+    })
+    return {"format_version": "1.8.0", "animations": anims}
+
+
 def _breathe(base, amp, length=2.0):
     """Ciclo de respiración: la pose base sube y baja unos grados y vuelve al principio (bucle)."""
     a = [base[0] + amp, base[1], base[2]]
@@ -779,7 +808,8 @@ FILES = {"berserker.json": build_berserker, "mage.json": build_mage, "assassin.j
          "druid.json": build_druid, "merchant.json": build_merchant, "monk.json": build_monk,
          "gunslinger.json": build_gunslinger, "weaponsummoner.json": build_weaponsummoner, "shapeshifter.json": build_shapeshifter,
          "hunter.json": build_hunter, "bard.json": build_bard, "warlock.json": build_warlock, "tamer.json": build_tamer,
-         "elementalist.json": build_elementalist, "grand.json": build_grand, "stance.json": build_stance}
+         "elementalist.json": build_elementalist, "grand.json": build_grand, "stance.json": build_stance,
+         "combat.json": build_combat}
 
 
 
