@@ -29,6 +29,23 @@ public final class ParryRules {
 	 * gracia durante la inmunidad; solo se omite el aturdimiento. Provisional: validar en partida.
 	 */
 	public static final int STUN_IMMUNITY_TICKS = 60;
+	/** INT-2 (fase A): ticks máximos de la parada tardía tras la ventana perfecta (límite de {@code parryLateTicks}). */
+	public static final int MAX_LATE_TICKS = 10;
+	/**
+	 * INT-2: un jugador parado en PvP (solo si su grupo o el servidor permiten el daño entre ellos) queda frenado como mucho 1 s, aunque
+	 * {@code parryStunTicks} sea mayor: contra un jugador, 2 s inmóvil es una ejecución segura.
+	 */
+	public static final int PVP_MAX_STUN_TICKS = 20;
+
+	/** Momento del bloqueo respecto a la ventana de guardia perfecta. */
+	public enum Timing {
+		/** Dentro de {@link GuardRules#PERFECT_WINDOW_TICKS}: parada completa. */
+		PERFECT,
+		/** Justo después (hasta {@code parryLateTicks} más): solo abre un golpe de gracia reducido, sin aturdir ni quitar postura. */
+		LATE,
+		/** Fuera de tiempo: bloqueo normal del escudo. */
+		NONE
+	}
 
 	private ParryRules() {}
 
@@ -50,12 +67,38 @@ public final class ParryRules {
 		return response == Response.POSTURE ? 1f : 0f;
 	}
 
+	/** Valor {@code power} del efecto {@code FxIds.PARRY} para una parada tardía (el cliente la dibuja más pequeña y plateada). */
+	public static final float FX_LATE = 2f;
+
 	/** Daño de postura de una parada a un élite o campeón: el mismo que el parry contra los jefes. */
 	public static final double POSTURE_DAMAGE = GuardRules.PARRY_POSTURE_DAMAGE;
 
-	/** ¿Puede esta criatura ser parada? Un golpe a distancia, un jugador (sin PvP) o un jefe no abren parada. */
-	public static boolean canParry(boolean attackerIsPlayer, boolean directMelee, boolean boss) {
-		return !attackerIsPlayer && directMelee && !boss;
+	/**
+	 * ¿Se puede parar este golpe? Un golpe a distancia o de un jefe no abre parada; el de un jugador, solo si la parada en PvP está
+	 * activada ({@code parryPvp}). Que el daño entre esos dos jugadores esté permitido (grupo con fuego amigo, PvP del servidor) ya lo ha
+	 * decidido el juego antes: si no lo estuviera, el golpe no llegaría al escudo.
+	 */
+	public static boolean canParry(boolean attackerIsPlayer, boolean pvpParry, boolean directMelee, boolean boss) {
+		return directMelee && !boss && (!attackerIsPlayer || pvpParry);
+	}
+
+	/** Momento del bloqueo: perfecto, tardío ({@code lateTicks} acotado a [0, {@link #MAX_LATE_TICKS}]) o ninguno. */
+	public static Timing timing(int ticksSinceRaised, int lateTicks) {
+		if (inWindow(ticksSinceRaised)) return Timing.PERFECT;
+		int late = Math.max(0, Math.min(MAX_LATE_TICKS, lateTicks));
+		return ticksSinceRaised > GuardRules.PERFECT_WINDOW_TICKS && ticksSinceRaised <= GuardRules.PERFECT_WINDOW_TICKS + late
+				? Timing.LATE : Timing.NONE;
+	}
+
+	/** Ticks de aturdimiento: los configurados (acotados), y como mucho {@link #PVP_MAX_STUN_TICKS} contra un jugador. */
+	public static int stunTicks(int configured, boolean againstPlayer) {
+		int ticks = Math.max(0, Math.min(MAX_STUN_TICKS, configured));
+		return againstPlayer ? Math.min(PVP_MAX_STUN_TICKS, ticks) : ticks;
+	}
+
+	/** Multiplicador del golpe de gracia tras una parada tardía: la mitad del extra (×1,5 → ×1,25). */
+	public static float lateFinisherMultiplier(double configured) {
+		return 1f + (finisherMultiplier(configured) - 1f) / 2f;
 	}
 
 	/** INT-2: élites y campeones (los campeones también llevan la etiqueta de élite) pierden postura; el resto se aturde. */
@@ -93,7 +136,7 @@ public final class ParryRules {
 	 * (criatura → primer tick en que se puede volver a aturdir).
 	 */
 	public static final class Book {
-		private record Mark(UUID player, long expiresAt) {}
+		private record Mark(UUID player, long expiresAt, boolean late) {}
 
 		private final Map<UUID, Mark> marks = new HashMap<>();
 		/** Aturdimiento anotado: primer tick sin aturdir y primer tick en que se puede volver a aturdir. */
@@ -124,7 +167,12 @@ public final class ParryRules {
 
 		/** Abre (o renueva) el golpe de gracia sobre {@code target} para {@code player}. */
 		public void open(UUID target, UUID player, long expiresAt) {
-			marks.put(target, new Mark(player, expiresAt));
+			open(target, player, expiresAt, false);
+		}
+
+		/** Abre el golpe de gracia; {@code late} = tras una parada tardía (multiplicador reducido). */
+		public void open(UUID target, UUID player, long expiresAt, boolean late) {
+			marks.put(target, new Mark(player, expiresAt, late));
 		}
 
 		/** ¿Está abierto para este jugador y esta criatura? */
@@ -135,9 +183,14 @@ public final class ParryRules {
 
 		/** Gasta el golpe de gracia: devuelve {@code true} una sola vez por parada. */
 		public boolean consume(UUID target, UUID player, long now) {
-			if (!isOpen(target, player, now)) return false;
-			marks.remove(target);
-			return true;
+			return consumeTiming(target, player, now) != Timing.NONE;
+		}
+
+		/** Gasta el golpe de gracia y dice de qué parada venía ({@link Timing#NONE} si no había ninguno abierto). */
+		public Timing consumeTiming(UUID target, UUID player, long now) {
+			if (!isOpen(target, player, now)) return Timing.NONE;
+			Mark m = marks.remove(target);
+			return m.late() ? Timing.LATE : Timing.PERFECT;
 		}
 
 		public void forget(UUID target) {

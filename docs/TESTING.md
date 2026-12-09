@@ -2040,7 +2040,11 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 9. Fase A: mientras el zombi está aturdido (unos 2 s) no te hace daño aunque te alcance; al acabar el aturdimiento vuelve a golpear.
    Un esqueleto aturdido a corta distancia sigue pudiendo disparar flechas ya tensadas.
 10. Comprueba que el sonido de bloqueo común (V96) y el de parada no saturan al sonar juntos.
-11. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
+11. Parada tardía: alza el escudo un poco antes de lo ideal (unos 5–8 ticks antes del golpe). Aviso gris «¡Parada tardía!», chispas plateadas
+    pequeñas, el zombi **no** queda inmóvil y el siguiente golpe hace ×1,25. Con `parryLateTicks = 0` ese bloqueo es un bloqueo normal.
+12. PvP: dos jugadores en el mismo grupo con fuego amigo desactivado no pueden pararse (el golpe ni llega). El líder activa el fuego amigo: al parar
+    el golpe del otro, este queda frenado 1 s, sin poder golpear cuerpo a cuerpo, y el golpe de gracia multiplica. Con `parryPvp = false`, nada.
+13. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
 
 # C7 · S5 — Mensajes en el suelo (verificación manual, pendiente)
 

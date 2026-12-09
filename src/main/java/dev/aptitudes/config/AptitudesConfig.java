@@ -250,6 +250,10 @@ public class AptitudesConfig {
 	public int parryFinisherTicks = 60;
 	/** Multiplicador de daño del golpe de gracia. */
 	public double parryFinisherMultiplier = 1.5;
+	/** INT-2: ticks de parada tardía tras la ventana perfecta (solo golpe de gracia reducido); 0 = sin parada tardía. */
+	public int parryLateTicks = 4;
+	/** INT-2: la parada también funciona contra jugadores cuando el daño entre ellos está permitido (fuego amigo del grupo o PvP). */
+	public boolean parryPvp = true;
 	// ---------- Gran Osario Quebrado, jefe de la Niebla (V68) ----------
 	/** Activa la aparición del jefe al final de la Niebla de almas. */
 	public boolean osarioBossEnabled = true;
@@ -672,6 +676,7 @@ public class AptitudesConfig {
 		c.parryFinisherTicks = clamp(c.parryFinisherTicks, dev.aptitudes.logic.ParryRules.MIN_FINISHER_TICKS, dev.aptitudes.logic.ParryRules.MAX_FINISHER_TICKS);
 		c.parryFinisherMultiplier = Double.isNaN(c.parryFinisherMultiplier) ? 1.5
 				: Math.max(dev.aptitudes.logic.ParryRules.MIN_MULTIPLIER, Math.min(dev.aptitudes.logic.ParryRules.MAX_MULTIPLIER, c.parryFinisherMultiplier));
+		c.parryLateTicks = clamp(c.parryLateTicks, 0, dev.aptitudes.logic.ParryRules.MAX_LATE_TICKS);
 		c.osarioBossFogPercent = clamp(c.osarioBossFogPercent, 10, 100);
 		c.osarioBossLingerTicks = clamp(c.osarioBossLingerTicks, 0, 72_000);
 		c.osarioBossMinDamagePercent = clamp(c.osarioBossMinDamagePercent, 1, 100);

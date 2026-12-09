@@ -46,4 +46,15 @@ class ParryConfigValidationTest {
 		assertEquals(60, c.parryFinisherTicks);
 		assertEquals(1.5, c.parryFinisherMultiplier, 1e-9);
 	}
+
+	@Test
+	void lateParryAndPvpParryHaveSafeDefaultsAndBounds() {
+		AptitudesConfig c = new AptitudesConfig();
+		assertEquals(4, c.parryLateTicks);
+		assertTrue(c.parryPvp);
+		c.parryLateTicks = Integer.MAX_VALUE;
+		assertEquals(dev.aptitudes.logic.ParryRules.MAX_LATE_TICKS, AptitudesConfig.validated(c).parryLateTicks);
+		c.parryLateTicks = -7;
+		assertEquals(0, AptitudesConfig.validated(c).parryLateTicks);
+	}
 }

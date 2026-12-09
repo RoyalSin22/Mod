@@ -124,8 +124,7 @@ animaciones generadas (nunca JSON a mano); ningún mixin nuevo salvo necesidad d
 
 ### Fase A — Parada legible (consolidar S3 + animación propia)
 
-> **Estado (2026-12-09): implementada salvo el clip GeckoLib `stagger` (pasa a la fase D, con IA-1) y la parada tardía `LATE` (A3, sin
-> decidir).** Gestos `parry_deflect`/`parry_riposte` en `combat.json`, `FxIds.PARRY`/`RIPOSTE` (71–72) con `client/fx/ParryClientFx`, sonidos
+> **Estado (2026-12-09): implementada salvo el clip GeckoLib `stagger` (pasa a la fase D, con IA-1) y la parada tardía `LATE` (A3).** Gestos `parry_deflect`/`parry_riposte` en `combat.json`, `FxIds.PARRY`/`RIPOSTE` (71–72) con `client/fx/ParryClientFx`, sonidos
 > `parry_perfect`/`parry_riposte` y anulación del golpe cuerpo a cuerpo de la criatura aturdida. Sin probar en partida.
 
 **Mecánica.** La parada de `main` con las piezas 1–4 de §1.5. Además, un **resultado graduado** sin cambiar la ventana:
@@ -150,8 +149,8 @@ aturdir). La ventana sigue siendo la de `GuardRules`: una sola definición para 
 **Riesgos de balance.** La inmunidad **reduce** la fuerza actual (bien). Meter el ×1,5 dentro del tope puede bajar remates altos.
 Postura en élites hace la parada más fuerte contra ellos que hoy (25 de 60 de postura por parada: tres paradas rompen a un élite).
 
-**Decisiones del autor.** (A1) ¿Élites y campeones con postura? (A2) ¿Golpe de gracia dentro del tope? (A3) ¿Parada tardía `LATE`?
-(A4) ¿La parada funciona contra jugadores en PvP? Hoy no; recomendación: seguir sin PvP.
+**Decisiones del autor (2026-12-08/09).** (A1) Élites y campeones con postura: **sí**. (A2) Golpe de gracia dentro del tope: **sí**. (A3) Parada
+tardía: **sí** (`parryLateTicks`, hecho). (A4) PvP: **sí, según el fuego amigo que decide el líder del grupo** (`parryPvp`, hecho).
 
 ### Fase B — Golpe cargado
 
@@ -175,7 +174,7 @@ dentro del `multiplier`), `logic/StanceRules` (exponer «quieto con postura»), 
 **Riesgos de balance.** Se apila con combos, Trance, Sendas y críticos: el bonus va **dentro** del tope combinado. Puede hacer que
 quedarse quieto sea óptimo contra mobs lentos: la carga debe exigir 1–1,5 s y cancelarse al recibir daño.
 
-**Decisiones del autor.** (B1) **Decidido: sin tecla nueva.** (B2) ¿Solo armas cuerpo a cuerpo o también lanzas y
+**Decisiones del autor.** (B1) **Decidido: sin tecla nueva.** (B2) **Decidido: cuerpo a cuerpo, lanzas y armas de evolución.** (B3) **Decidido: sí rompe escudos de jugadores.** Texto original: (B2) ¿Solo armas cuerpo a cuerpo o también lanzas y
 armas de evolución con reglas propias? (B3) ¿Rompe escudos de jugadores?
 
 ### Fase C — Encadenamiento con las posturas (estilos de pelea)

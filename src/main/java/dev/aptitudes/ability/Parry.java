@@ -36,7 +36,7 @@ import net.minecraft.util.math.Vec3d;
  *
  * <p>Una criatura golpea cuerpo a cuerpo al jugador, el escudo lo bloquea y llevaba como mucho
  * {@code PERFECT_WINDOW_TICKS} alzado: parada. Una criatura normal queda aturdida (un élite o campeón pierde postura) y el jugador tiene un plazo para asestarle un
- * golpe de gracia con daño extra ({@link #finisher}). No afecta a jugadores (sin PvP) ni a jefes. Toda la
+ * golpe de gracia con daño extra ({@link #finisher}). No afecta a jefes; contra jugadores solo con {@code parryPvp} y si el daño entre ellos está permitido. Toda la
  * lógica es del servidor; no hay cliente nuevo. Sin mixins: usa {@code AFTER_DAMAGE} de Fabric.</p>
  */
 public final class Parry {
@@ -60,29 +60,45 @@ public final class Parry {
 	private static void onBlocked(ServerPlayerEntity player, DamageSource source) {
 		AptitudesConfig cfg = Aptitudes.config();
 		if (!cfg.parryEnabled || !(player.getWorld() instanceof ServerWorld world) || world.getServer() == null) return;
-		if (!(source.getAttacker() instanceof LivingEntity attacker)) return;
+		if (!(source.getAttacker() instanceof LivingEntity attacker) || attacker == player) return;
 		boolean directMelee = source.getSource() == attacker && !source.isIn(net.minecraft.registry.tag.DamageTypeTags.IS_PROJECTILE);
-		if (!ParryRules.canParry(attacker instanceof PlayerEntity, directMelee, isBoss(attacker))) return;
+		boolean againstPlayer = attacker instanceof PlayerEntity;
+		// PvP: si el golpe llegó al escudo, el grupo (fuego amigo) y el servidor ya permitían el daño entre los dos.
+		if (!ParryRules.canParry(againstPlayer, cfg.parryPvp, directMelee, isBoss(attacker))) return;
 		int now = world.getServer().getTicks();
-		if (!ParryRules.inWindow(GuardTracker.ticksSinceRaised(player.getUuid(), now))) return;
+		ParryRules.Timing timing = ParryRules.timing(GuardTracker.ticksSinceRaised(player.getUuid(), now), cfg.parryLateTicks);
+		if (timing == ParryRules.Timing.NONE) return;
 
-		BOOK.open(attacker.getUuid(), player.getUuid(), ParryRules.expiresAt(now, cfg.parryFinisherTicks));
+		Vec3d toAttacker = new Vec3d(attacker.getX() - player.getX(), 0, attacker.getZ() - player.getZ());
+		toAttacker = toAttacker.lengthSquared() < 1e-6 ? player.getRotationVec(1.0f) : toAttacker.normalize();
+		boolean late = timing == ParryRules.Timing.LATE;
+		BOOK.open(attacker.getUuid(), player.getUuid(), ParryRules.expiresAt(now, cfg.parryFinisherTicks), late);
+		if (late) {
+			// INT-2: parada tardía. Ni aturde ni quita postura: solo deja un golpe de gracia reducido.
+			FxEvents.on(player, FxIds.PARRY, PARRY_COLOR, ParryRules.FX_LATE, toAttacker, player.getRandom().nextInt());
+			world.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.PARRY_PERFECT, SoundCategory.PLAYERS, 0.7f,
+					0.75f + player.getRandom().nextFloat() * 0.08f);
+			player.sendMessage(Text.translatable("parry.aptitudes.late").formatted(Formatting.GRAY), true);
+			return;
+		}
+
 		boolean eliteOrChampion = Elites.isElite(attacker) || Elites.isChampion(attacker);
 		ParryRules.Response response = attacker instanceof MobEntity ? ParryRules.response(eliteOrChampion) : ParryRules.Response.STUN;
 		if (response == ParryRules.Response.POSTURE && attacker instanceof MobEntity eliteMob) {
 			// INT-2: élites y campeones pierden postura (como los jefes); si se rompe, ElitePosture pausa su IA.
 			ElitePosture.drain(eliteMob, world, ParryRules.POSTURE_DAMAGE, AttackTags.of());
 		} else if (cfg.parryStunTicks > 0 && BOOK.canStun(attacker.getUuid(), now)) {
-			// INT-2: sin aturdimientos encadenados; durante la inmunidad la parada solo abre el golpe de gracia.
-			int ticks = Math.min(ParryRules.MAX_STUN_TICKS, cfg.parryStunTicks);
-			BOOK.markStunned(attacker.getUuid(), now, ticks);
-			attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, ticks, 6)); // inmóvil
-			attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, ticks, 4)); // no hace daño
-			if (attacker instanceof MobEntity mob) mob.getNavigation().stop();
+			// INT-2: sin aturdimientos encadenados; durante la inmunidad la parada solo abre el golpe de gracia. Contra un jugador,
+			// como mucho 1 s y sin Debilidad (su golpe cuerpo a cuerpo lo anula allowIncoming mientras dure).
+			int ticks = ParryRules.stunTicks(cfg.parryStunTicks, againstPlayer);
+			if (ticks > 0) {
+				BOOK.markStunned(attacker.getUuid(), now, ticks);
+				attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, ticks, againstPlayer ? 3 : 6));
+				if (!againstPlayer) attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, ticks, 4)); // no hace daño
+				if (attacker instanceof MobEntity mob) mob.getNavigation().stop();
+			}
 		}
 		// INT-2 (fase A): gesto del escudo, destello y sonido propios; el cliente los dibuja con su calidad (FxIds.PARRY).
-		Vec3d toAttacker = new Vec3d(attacker.getX() - player.getX(), 0, attacker.getZ() - player.getZ());
-		toAttacker = toAttacker.lengthSquared() < 1e-6 ? player.getRotationVec(1.0f) : toAttacker.normalize();
 		FxEvents.on(player, FxIds.PARRY, PARRY_COLOR, ParryRules.fxPower(response), toAttacker, player.getRandom().nextInt());
 		world.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.PARRY_PERFECT, SoundCategory.PLAYERS, 1.0f,
 				0.95f + player.getRandom().nextFloat() * 0.1f);
@@ -91,18 +107,21 @@ public final class Parry {
 
 	/**
 	 * Golpe de gracia: si {@code attacker} acaba de parar a {@code target} y lo golpea directamente a tiempo, devuelve el
-	 * multiplicador configurado y gasta la ventana; si no, 1. {@code RolePassives.modifyOutgoingDamage} lo multiplica
-	 * dentro del multiplicador combinado, así que el tope {@code maxDamageMultiplier} también lo limita (INT-2).
+	 * multiplicador configurado (la mitad del extra tras una parada tardía) y gasta la ventana; si no, 1.
+	 * {@code RolePassives.modifyOutgoingDamage} lo multiplica dentro del multiplicador combinado, así que el tope
+	 * {@code maxDamageMultiplier} también lo limita (INT-2).
 	 */
 	public static float finisherMultiplier(ServerPlayerEntity attacker, LivingEntity target, DamageSource source) {
 		if (source.getSource() != attacker || !Aptitudes.config().parryEnabled || !(attacker.getWorld() instanceof ServerWorld world)
 				|| world.getServer() == null) return 1.0f;
-		if (!BOOK.consume(target.getUuid(), attacker.getUuid(), world.getServer().getTicks())) return 1.0f;
+		ParryRules.Timing timing = BOOK.consumeTiming(target.getUuid(), attacker.getUuid(), world.getServer().getTicks());
+		if (timing == ParryRules.Timing.NONE) return 1.0f;
 		Vec3d at = new Vec3d(target.getX(), target.getBodyY(0.6), target.getZ());
 		FxEvents.onAt(attacker, at, FxIds.RIPOSTE, PARRY_COLOR, 0f, attacker.getRotationVec(1.0f), attacker.getRandom().nextInt());
 		world.playSound(null, at.x, at.y, at.z, ModSounds.PARRY_RIPOSTE, SoundCategory.PLAYERS, 1.0f, 0.95f + attacker.getRandom().nextFloat() * 0.1f);
 		attacker.sendMessage(Text.translatable("parry.aptitudes.finisher").formatted(Formatting.RED, Formatting.BOLD), true);
-		return ParryRules.finisherMultiplier(Aptitudes.config().parryFinisherMultiplier);
+		double configured = Aptitudes.config().parryFinisherMultiplier;
+		return timing == ParryRules.Timing.LATE ? ParryRules.lateFinisherMultiplier(configured) : ParryRules.finisherMultiplier(configured);
 	}
 
 	/**
@@ -114,8 +133,9 @@ public final class Parry {
 	 */
 	public static boolean allowIncoming(ServerPlayerEntity victim, DamageSource source) {
 		if (!Aptitudes.config().parryEnabled || victim.getServer() == null) return true;
-		if (!(source.getAttacker() instanceof MobEntity mob) || source.getSource() != mob) return true;
-		return !BOOK.isStunned(mob.getUuid(), victim.getServer().getTicks());
+		// Criaturas y, en PvP, jugadores parados: su golpe cuerpo a cuerpo no llega mientras dure el aturdimiento.
+		if (!(source.getAttacker() instanceof LivingEntity attacker) || source.getSource() != attacker) return true;
+		return !BOOK.isStunned(attacker.getUuid(), victim.getServer().getTicks());
 	}
 
 	/** Jefes con su propio sistema: los animados del mod, los de Aptitudes con etiqueta y los tres de vanilla. */

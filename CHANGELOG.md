@@ -5,6 +5,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (INT-2, parada tardía y parada en PvP, 2026-12-09; decisiones del autor)
+- **Parada tardía:** un bloqueo hasta `parryLateTicks` (4) ticks después de la ventana perfecta no aturde ni quita postura, pero abre un golpe de
+  gracia con la mitad del extra (×1,25 con el valor por defecto). Aviso «¡Parada tardía!», chispas plateadas más pequeñas y sonido más grave.
+- **Parada en PvP** (`parryPvp`, activada): funciona contra jugadores cuando el daño entre ellos está permitido (el líder del grupo decide el fuego
+  amigo con el interruptor que ya existía; fuera de grupo manda el PvP del servidor). Contra un jugador: aturdimiento de 1 s como mucho, sin
+  Debilidad, su golpe cuerpo a cuerpo no llega mientras dure y el golpe de gracia funciona igual (dentro del tope combinado).
+- `ParryRules`: `Timing` (PERFECT/LATE/NONE), `timing`, `stunTicks`, `lateFinisherMultiplier`, `Book.consumeTiming`; `canParry` recibe la
+  opción de PvP. 7 pruebas nuevas en `ParryRulesTest` y 1 en `ParryConfigValidationTest`. **Sin probar en partida.**
+
 ### Añadido (INT-2, combate avanzado, fase A: parada legible, 2026-12-09)
 - **Gestos de parada y golpe de gracia** (Player Animation Library, comunes a los 20 roles): `parry_deflect` (el escudo barre hacia fuera,
   impacto en el tick 2) y `parry_riposte` (estocada de remate, tick 1), en el nuevo `player_animations/combat.json` (generado con

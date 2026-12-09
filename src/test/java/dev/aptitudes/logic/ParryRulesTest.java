@@ -19,10 +19,51 @@ class ParryRulesTest {
 	}
 
 	@Test void onlyDirectMeleeFromNonBossCreaturesCanBeParried() {
-		assertTrue(ParryRules.canParry(false, true, false));
-		assertFalse(ParryRules.canParry(true, true, false), "sin PvP");
-		assertFalse(ParryRules.canParry(false, false, false), "proyectil o magia");
-		assertFalse(ParryRules.canParry(false, true, true), "jefe");
+		assertTrue(ParryRules.canParry(false, false, true, false));
+		assertFalse(ParryRules.canParry(false, true, false, false), "proyectil o magia");
+		assertFalse(ParryRules.canParry(false, true, true, true), "jefe");
+	}
+
+	@Test void playersCanBeParriedOnlyWithPvpParry() {
+		assertTrue(ParryRules.canParry(true, true, true, false));
+		assertFalse(ParryRules.canParry(true, false, true, false), "parada en PvP desactivada");
+		assertFalse(ParryRules.canParry(true, true, false, false), "un jugador a distancia no abre parada");
+	}
+
+	@Test void timingSplitsPerfectLateAndNone() {
+		int w = GuardRules.PERFECT_WINDOW_TICKS;
+		assertEquals(ParryRules.Timing.PERFECT, ParryRules.timing(0, 4));
+		assertEquals(ParryRules.Timing.PERFECT, ParryRules.timing(w, 4));
+		assertEquals(ParryRules.Timing.LATE, ParryRules.timing(w + 1, 4));
+		assertEquals(ParryRules.Timing.LATE, ParryRules.timing(w + 4, 4));
+		assertEquals(ParryRules.Timing.NONE, ParryRules.timing(w + 5, 4));
+		assertEquals(ParryRules.Timing.NONE, ParryRules.timing(w + 1, 0), "0 = sin parada tardía");
+		assertEquals(ParryRules.Timing.NONE, ParryRules.timing(GuardRules.NOT_BLOCKING, 4));
+		assertEquals(ParryRules.Timing.LATE, ParryRules.timing(w + ParryRules.MAX_LATE_TICKS, Integer.MAX_VALUE), "acotado");
+		assertEquals(ParryRules.Timing.NONE, ParryRules.timing(w + ParryRules.MAX_LATE_TICKS + 1, Integer.MAX_VALUE));
+	}
+
+	@Test void stunAgainstPlayersIsCapped() {
+		assertEquals(40, ParryRules.stunTicks(40, false));
+		assertEquals(ParryRules.PVP_MAX_STUN_TICKS, ParryRules.stunTicks(40, true));
+		assertEquals(10, ParryRules.stunTicks(10, true));
+		assertEquals(0, ParryRules.stunTicks(-3, false));
+		assertEquals(ParryRules.MAX_STUN_TICKS, ParryRules.stunTicks(Integer.MAX_VALUE, false));
+	}
+
+	@Test void lateFinisherIsHalfTheBonus() {
+		assertEquals(1.25f, ParryRules.lateFinisherMultiplier(1.5), 1e-6);
+		assertEquals(2.5f, ParryRules.lateFinisherMultiplier(99), 1e-6, "tope ×4 → ×2,5");
+		assertEquals(1f, ParryRules.lateFinisherMultiplier(Double.NaN), 1e-6);
+	}
+
+	@Test void aFinisherRemembersWhichParryOpenedIt() {
+		ParryRules.Book book = new ParryRules.Book();
+		book.open(mob, player, 200, true);
+		assertEquals(ParryRules.Timing.LATE, book.consumeTiming(mob, player, 100));
+		book.open(mob, player, 200);
+		assertEquals(ParryRules.Timing.PERFECT, book.consumeTiming(mob, player, 100));
+		assertEquals(ParryRules.Timing.NONE, book.consumeTiming(mob, player, 100));
 	}
 
 	@Test void elitesAndChampionsLosePostureInsteadOfBeingStunned() {

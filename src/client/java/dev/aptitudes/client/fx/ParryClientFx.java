@@ -14,12 +14,13 @@ import java.util.Random;
 /**
  * INT-2 (fase A): la parada y el golpe de gracia, iguales para los 20 roles. La parada hace barrer el escudo hacia fuera
  * ({@code parry_deflect}) y deja un abanico dorado delante del que para (rojizo si la criatura es un élite o campeón y lo que pierde
- * es postura); el golpe de gracia remata con una estocada ({@code parry_riposte}) y un tajo en el punto de impacto. El gesto sigue
+ * es postura; plateado y más pequeño si es una parada tardía); el golpe de gracia remata con una estocada ({@code parry_riposte}) y un tajo en el punto de impacto. El gesto sigue
  * la opción {@code playerAnimations}; las partículas, {@code impactFeedback} y {@code fxIntensity}.
  */
 final class ParryClientFx {
 	private static final int GOLD = 0xFFC94A;
 	private static final int EMBER = 0xFF7A3A;
+	private static final int STEEL = 0xCFD8DC;
 
 	private ParryClientFx() {
 	}
@@ -37,20 +38,22 @@ final class ParryClientFx {
 		Entity e = FxClient.entity(world, p.entityId());
 		if (e != null) PlayerAnims.play(e, PlayerAnimIds.PARRY_DEFLECT);
 		if (!FeedbackClientFx.enabled()) return;
-		boolean posture = p.power() >= 0.5f;
+		boolean late = p.power() >= 1.5f; // ParryRules.FX_LATE
+		boolean posture = !late && p.power() >= 0.5f;
 		Random rng = new Random(p.seed());
 		Vec3d base = e != null ? e.getPos() : new Vec3d(p.x(), p.y(), p.z());
 		Vec3d front = horizontal(p, e);
 		Vec3d side = new Vec3d(-front.z, 0, front.x);
 		Vec3d at = base.add(front.multiply(0.75)).add(0, 1.15, 0);
-		ParticleEffect tint = ParticleFx.transition(posture ? EMBER : GOLD, 0xFFFFFF, 1.1f);
+		ParticleEffect tint = ParticleFx.transition(late ? STEEL : posture ? EMBER : GOLD, 0xFFFFFF, late ? 0.8f : 1.1f);
 		// Abanico de chispas que se abre hacia el atacante, como el filo del escudo al desviar.
-		int fan = FxClient.n(16);
+		int fan = FxClient.n(late ? 7 : 16);
 		for (int i = 0; i < fan; i++) {
 			double a = (i / (double) Math.max(1, fan - 1) - 0.5) * Math.PI * 0.9;
 			Vec3d dir = front.multiply(Math.cos(a)).add(side.multiply(Math.sin(a))).multiply(0.18 + rng.nextDouble() * 0.08);
 			FxClient.spawn(tint, at.x, at.y + (rng.nextDouble() - 0.5) * 0.3, at.z, dir.x, 0.02 + rng.nextDouble() * 0.04, dir.z);
 		}
+		if (late) return; // la tardía no aturde: sin destello ni sacudida
 		FxClient.spawn(ParticleTypes.FLASH, at.x, at.y, at.z, 0, 0, 0);
 		if (posture) {
 			// Postura: chispas pesadas que caen, el golpe le ha costado al élite.

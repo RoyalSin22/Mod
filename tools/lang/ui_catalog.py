@@ -1971,6 +1971,7 @@ summon.disabled¦O Eclipse está desativado neste servidor.¦L’Éclipse est d�
 add('parry.aptitudes.', """
 success¦Aparada!¦Parade !¦Parade!
 finisher¦Golpe de misericórdia!¦Coup de grâce !¦Gnadenstoß!
+late¦Aparada tardia!¦Parade tardive !¦Späte Parade!
 """)
 
 add('message.aptitudes.', """
