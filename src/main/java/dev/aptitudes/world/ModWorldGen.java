@@ -45,6 +45,9 @@ public final class ModWorldGen {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTicks() % 20 == 0) StructureIndex.drain(server);
 		});
+		// OPT-1 (M3): último volcado con los mundos aún abiertos (se guarda con ellos) y cola vacía al terminar.
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(StructureIndex::drain);
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server -> StructureIndex.discardPending());
 		// T3d: en chunks nuevos el Templo del Custodio sustituye al templo sellado antiguo (v64), cuyo feature y datos siguen
 		// registrados para que los templos ya generados en mundos existentes sigan funcionando.
 		for (String id : new String[]{"tower", "bonfire_shrine", "camp", "custodian_temple", "three_towers"}) {

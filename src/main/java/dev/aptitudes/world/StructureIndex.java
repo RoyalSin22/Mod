@@ -55,6 +55,14 @@ public final class StructureIndex extends PersistentState {
 		}
 	}
 
+	/**
+	 * Olvida lo que quede en la cola sin volcar (OPT-1, M3). Se llama en {@code SERVER_STOPPED}, después del último
+	 * {@link #drain} en {@code SERVER_STOPPING}: así nada del mundo cerrado acaba en el índice del siguiente.
+	 */
+	public static void discardPending() {
+		QUEUE.clear();
+	}
+
 	void add(String kind, long pos) {
 		List<Long> list = byKind.computeIfAbsent(kind, k -> new ArrayList<>());
 		if (!list.contains(pos)) {
