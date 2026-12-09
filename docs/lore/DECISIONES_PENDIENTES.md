@@ -33,7 +33,7 @@
 | D-09 | **Eclipses posteriores:** «pulsan» la Fractura **sin ensancharla**; no hay contador acumulativo por mundo | 02, 06 |
 | D-10 | **Custodio en el bestiario:** ya existía (v67 G1). Su consejo y su lore dejan de nombrar el «sello» retirado en V87 y hablan de las cámaras del templo | bestiario |
 | D-11 | Cerrada por D-40 (Damnorath) | 07 |
-| D-13 | **Desbloqueos de eventos:** los recibe quien está en el Overworld cuando ocurre. Corrección: la entrada del sacrificio («La llama consumió la reliquia») solo se desbloquea con el sacrificio real del Damnorath, no con el Astrolabio, el comando ni el calendario (`LoreRules.unlocksOnEclipseStart`, `EclipseManager.startBySummon`) | V71, código |
+| D-13 | **Desbloqueos de eventos:** los recibe quien está en el Overworld cuando ocurre. Corrección: la entrada del sacrificio («La llama consumió la reliquia») solo se desbloquea con el sacrificio real del Damnorath, no con el Astrolabio, el comando ni el calendario (`LoreRules.unlocksOnEclipseStart`, `EclipseManager.startBySummon`). Ampliación (autor, 2026-12-09): la crónica del Eclipse se anota también con el Astrolabio (`LORE_ECLIPSE_WITNESSED`, con migración al entrar) | V71, código |
 | D-15 | Cerrada: las crónicas viven en la pestaña «Crónicas» del Grimorio (V71) | V71 |
 | D-16 | **«Primer encuentro» / «primera participación»:** estar en el Overworld cuando empieza el evento (como funciona hoy) | V71 |
 | D-23 | **Espera de la Niebla:** se cuenta desde que **empieza** (`lastFogStart`); deja de ser provisional | 09 |

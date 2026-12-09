@@ -5,6 +5,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Cambiado (crónica del Eclipse con el Astrolabio, 2026-12-09)
+- **La crónica del Eclipse** (`event.eclipse_chronicle`, EVENT-003) se anota ahora con las dos convocatorias: Damnorath y Astrolabio del Ocaso.
+  La entrada del sacrificio («La llama consumió la reliquia») sigue exigiendo el Damnorath. La crónica tiene fuente propia,
+  `LoreRules.LORE_ECLIPSE_WITNESSED` (`eclipse_witnessed_lore`); `unlocksOnEclipseStart` la concede en ambos casos. El comando y el
+  calendario siguen sin desbloquear nada al empezar.
+- **Migración al entrar** (`LoreRules.migrateOnJoin`, gancho en `LoreManager`): quien ya tenía la crónica por el sacrificio recibe el id nuevo
+  y no la pierde. Prueba `guide/EclipseChronicleRulesTest`; `LoreRulesTest` y `LoreFlowTest` ajustadas al nuevo comportamiento.
+
 ### Corregido y cambiado (decisiones de lore LOR-1, 2026-12-08)
 - **Crónicas del Eclipse:** la entrada del sacrificio («La llama consumió la reliquia») solo se desbloquea al sacrificar un Damnorath en la
   Hoguera. Antes se desbloqueaba al empezar cualquier Eclipse (Astrolabio del Ocaso, `/aptitudes eclipse start` o calendario). Regla pura

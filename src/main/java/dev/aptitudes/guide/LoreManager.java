@@ -19,8 +19,13 @@ public final class LoreManager {
 
 	/** Registra los hooks de sincronización de lore. */
 	public static void register() {
-		// Al conectarse, sincronizar el estado de lore del jugador.
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> sync(handler.getPlayer()));
+		// Al conectarse, migrar lo que haga falta y sincronizar el estado de lore del jugador.
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			ServerPlayerEntity player = handler.getPlayer();
+			Set<String> migrated = LoreRules.migrateOnJoin(id -> isUnlocked(player, id));
+			if (!migrated.isEmpty()) unlockAll(player, migrated); // unlockAll ya sincroniza; sync de nuevo es inofensivo
+			sync(player);
+		});
 	}
 
 	/**
