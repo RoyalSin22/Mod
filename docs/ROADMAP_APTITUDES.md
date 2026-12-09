@@ -5,6 +5,13 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### IA-1 — Marco común de ataques avisados (Claude, sin validar en partida)
+
+- Hecho: `mob/ai` (`TelegraphedMove`, `MoveSelectorRules`, `TelegraphedGeometry`, `AttackClock`, `AttackTokenRules`, `MobMoves`,
+  `TelegraphedMob`, `TelegraphedAttackGoal`); Custodio y Escorificador migrados con un ataque provisional cada uno; animaciones del Custodio corregidas.
+- Pendiente: prueba en partida (`docs/TESTING.md`, IA-1); repertorios propios en MOB-1 (Custodio) y MOB-3 (Escorificador); decidir si el daño
+  sube para compensar el aviso; turnos configurables (`mobAttackTokens`) si hace falta; migrar el Osario solo si sus pruebas quedan idénticas.
+
 ### V92–V99 — Efectos de batalla de los 20 roles e identidad de roles (rama integrada)
 - **Integrado el 2026-12-08** desde `claude/aptitudes-lore-audit-htenjq`, que usaba V83–V98; renumerado como V92–V99
   (equivalencias en [`RELEVO_ROLES.md`](RELEVO_ROLES.md)). Efectos y gestos de los 19 roles restantes (V92–V93), bus de combate

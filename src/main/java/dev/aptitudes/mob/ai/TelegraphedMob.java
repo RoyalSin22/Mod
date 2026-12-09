@@ -1,0 +1,26 @@
+package dev.aptitudes.mob.ai;
+
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.Vec3d;
+
+import java.util.List;
+
+/**
+ * IA-1: lo que un mob ofrece a {@link TelegraphedAttackGoal}. El goal no conoce GeckoLib: la entidad dispara el clip con
+ * {@code triggerAnim} en {@link #playTelegraphedMove}.
+ */
+public interface TelegraphedMob {
+	/** Repertorio; el orden decide los empates de peso. */
+	List<TelegraphedMove> telegraphedMoves();
+
+	/** Dispara la animación del ataque (en el servidor; GeckoLib la envía a los clientes que siguen al mob). */
+	void playTelegraphedMove(TelegraphedMove move);
+
+	/** Aviso visible y audible en el tick {@code warning}; {@code front} es un punto delante del mob. */
+	default void telegraphWarning(ServerWorld world, TelegraphedMove move, Vec3d front) {
+	}
+
+	/** Efecto del impacto en el tick {@code impact}; {@code center} es el centro del área en el suelo. */
+	default void telegraphImpact(ServerWorld world, TelegraphedMove move, Vec3d center) {
+	}
+}
