@@ -216,7 +216,7 @@ un `raycast` de colisión desde los pies hasta el punto de contacto, como el Osa
 | 1. Sincronía | **`triggerAnim`** (autor, 2026-12-08). |
 | 2. Balance | Sin respuesta: se mantiene ×1,0 (no se cambian valores de balance sin el autor). |
 | 3. Turnos | Sin respuesta: capacidad fija 2 (`AttackTokenRules.DEFAULT_CAPACITY`), sin opción de configuración. |
-| 4. Registro | Sin respuesta: el goal registra la limpieza la primera vez que se crea (`TelegraphedAttackGoal.registerLifecycle`); `NewMobs` no se toca. |
+| 4. Registro | Sin respuesta: la limpieza de fichas usa el registro común `util/SessionCleanup` de OPT-1 (bloque estático de `TelegraphedAttackGoal`); `NewMobs` no se toca. |
 | 5. Custodio | Sin respuesta: corregido desde Java con las claves completas (`MobMoves.CUSTODIO_*`); el generador no cambia. |
 
 Diferencias de la implementación respecto a §3: la selección exige visión siempre (sin campo `needsSight`), el círculo va siempre delante

@@ -37,6 +37,8 @@ public final class CombatTelemetry implements CombatEvents.Listener {
 
 	public static void register() {
 		CombatEvents.addListener(INSTANCE);
+		// OPT-1 (M2): se conserva tras desconectar para el informe, pero no sobrevive al servidor (decisión del autor: sin tope).
+		dev.aptitudes.util.SessionCleanup.global().onServerStopped("combat_telemetry", INSTANCE::reset);
 	}
 
 	public static CombatTelemetry get() {

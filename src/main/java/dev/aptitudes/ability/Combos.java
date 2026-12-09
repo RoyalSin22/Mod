@@ -40,7 +40,8 @@ import java.util.UUID;
 public final class Combos {
 	private static final Map<UUID, ComboCounter> COUNTERS = new HashMap<>();
 	/** v65 C5 Y5: cooldown de remate de piedra angular (UUID → tick del servidor cuando termina). */
-	private static final Map<UUID, Long> KEYSTONE_COMBO_COOLDOWN = new HashMap<>();
+	private static final Map<UUID, Long> KEYSTONE_COMBO_COOLDOWN =
+			dev.aptitudes.util.SessionCleanup.global().readyAtMap("combos.keystone_combo_cooldown", new HashMap<>());
 	/** Evita que el daño del propio remate cuente como golpe de combo. */
 	private static boolean finishing;
 
