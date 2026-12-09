@@ -2118,3 +2118,18 @@ y `TelegraphedClipResourcesTest`. En supervivencia, dificultad Normal, con `/sum
 8. **Paredes:** el golpe no atraviesa un muro de un bloque entre el mob y el jugador.
 9. **Limpieza:** mata a un mob a mitad del aviso y descarga el chunk: los demás siguen atacando con normalidad (la ficha caduca o se libera).
 10. Revisa el registro del servidor: sin excepciones de GeckoLib por animaciones inexistentes.
+
+# OPT-1 — limpieza de memoria del servidor (verificación manual, pendiente)
+
+Automático: `SessionCleanupTest` (orden, fallos aislados, nombres duplicados, mapas por jugador y por criatura, listas de sesión, esperas que sobreviven
+a la desconexión y poda sin cambiar respuestas). En partida:
+
+1. **Esperas tras cambiar de mundo (un jugador):** juega en un mundo hasta activar el Amuleto del fénix o la Segunda oportunidad (Defensa 50), sal al
+   menú y abre otro mundo. Debe poder volver a salvarte sin esperar (antes podía quedar bloqueado horas).
+2. **Reconectar no reinicia la espera:** en un servidor, activa el Amuleto del fénix, desconéctate y vuelve antes de 10 min: sigue en espera.
+3. **Marcas:** marca una criatura con el Asesino (firma) o el Cazador y mátala o aléjate hasta descargarla; no debe haber errores en el registro.
+4. **Tareas diferidas:** lanza una habilidad con varias fases y sal al menú en mitad de ella; al abrir otro mundo no debe ocurrir nada de la habilidad.
+5. **Índice de estructuras:** genera terreno nuevo, sal al menú en menos de 1 s y vuelve a entrar al mismo mundo: `/aptitudes locate` debe seguir encontrando
+   lo generado antes de salir; en otro mundo no deben aparecer estructuras del anterior.
+6. **Telemetría:** `/aptitudes telemetry` tras combatir conserva los datos de jugadores desconectados; al reiniciar el servidor sale vacía.
+7. Revisa el registro: no debe aparecer «Fallo al limpiar».

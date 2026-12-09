@@ -51,7 +51,8 @@ public final class NewRoles {
 	}
 
 	/** Marcas del Cazador: objetivo → [dueño, tick de fin, bonificación ×100]. */
-	private static final Map<UUID, Object[]> MARKS = new HashMap<>();
+	private static final Map<UUID, Object[]> MARKS =
+			dev.aptitudes.util.SessionCleanup.global().entityMap("new_roles.marks", new HashMap<>());
 	private static final Map<UUID, State> STATES = new HashMap<>();
 	private static boolean registered;
 
