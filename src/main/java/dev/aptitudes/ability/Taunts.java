@@ -24,7 +24,8 @@ import java.util.UUID;
  */
 public final class Taunts {
 	/** Cuándo puede volver a provocar cada jugador (tick del mundo). */
-	private static final Map<UUID, Long> READY_AT = new HashMap<>();
+	private static final Map<UUID, Long> READY_AT =
+			dev.aptitudes.util.SessionCleanup.global().readyAtMap("taunts.ready_at", new HashMap<>());
 	/** Provocaciones activas: mob → provocación. */
 	private static final Map<UUID, Active> ACTIVE = new HashMap<>();
 
@@ -35,8 +36,7 @@ public final class Taunts {
 	public static void register() {
 		ServerTickEvents.END_SERVER_TICK.register(server -> tick());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
-			READY_AT.clear();
-			ACTIVE.clear();
+			ACTIVE.clear(); // READY_AT lo vacía y poda SessionCleanup (OPT-1, M4)
 		});
 	}
 
