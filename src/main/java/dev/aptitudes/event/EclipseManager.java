@@ -231,8 +231,7 @@ public final class EclipseManager {
 		playToAll(world, dev.aptitudes.sound.ModSounds.ECLIPSE_START, 1.0f);
 		long eventTime = forced ? 0 : EclipseRules.timeInDay(world.getTimeOfDay());
 		syncAll(server, eventTime);
-		// V71: quienes están en el Overworld al empezar el Eclipse lo anotan en sus Crónicas.
-		for (ServerPlayerEntity p : world.getPlayers()) dev.aptitudes.guide.LoreManager.unlocksOnDamnorathSacrifice(p);
+		// D-13 (2026-12-08): la entrada del sacrificio ya no se desbloquea aquí, sino solo en startBySummon con un Damnorath.
 	}
 
 	/** Termina el eclipse; si {@code completed}, premia a los supervivientes del Mundo Normal. */
@@ -639,10 +638,15 @@ public final class EclipseManager {
 		player.sendMessage(text.copy().formatted(Formatting.RED), true);
 	}
 
-	/** C3: inicia el Eclipse convocado por un jugador (Astrolabio o Damnorath). Hay que haber comprobado {@link #summonVerdict}. */
-	public static void startBySummon(ServerPlayerEntity summoner) {
+	/**
+	 * C3: inicia el Eclipse convocado por un jugador (Astrolabio o Damnorath). Hay que haber comprobado {@link #summonVerdict}.
+	 * {@code damnorathSacrifice}: D-13, solo el sacrificio del Damnorath anota la entrada del sacrificio en las Crónicas de
+	 * quienes están en el Overworld (V71); el Astrolabio no la desbloquea.
+	 */
+	public static void startBySummon(ServerPlayerEntity summoner, boolean damnorathSacrifice) {
 		ServerWorld overworld = summoner.getServer().getOverworld();
 		start(summoner.getServer(), overworld, EclipseState.get(overworld), true, EclipseRules.dayOf(overworld.getTimeOfDay()));
+		for (ServerPlayerEntity p : overworld.getPlayers()) dev.aptitudes.guide.LoreManager.unlocksOnEclipseStart(p, damnorathSacrifice);
 		dev.aptitudes.achievement.Achievements.grant(summoner, dev.aptitudes.achievement.Achievement.ECLIPSE_CALLER);
 	}
 }

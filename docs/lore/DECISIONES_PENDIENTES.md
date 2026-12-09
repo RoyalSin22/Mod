@@ -18,22 +18,8 @@
 | D-26 | Los 3 sellos de invocación se retirarán con migración; la Lluvia de brasas tiene espera de 5 días; el calendario rotativo desaparece por completo; la Niebla empieza al hablar con el aldeano | 09 |
 | D-31 | T2: el autor delegó los nombres y la receta. Elegidos por el redactor: **Núcleo del Osario** (`nucleo_osario`), **Ancla del Velo** (`ancla_del_velo`), receta sin forma 3 Jirón + 2 Núcleo + 3 Fragmentos de alma + 1 diamante y probabilidad del 85 % para ambos drops. Los ids son permanentes una vez publicados. **El autor aprobó los nombres y delegó en el redactor las cifras del botín** (2026-11-14) | 09, BALANCE |
 | D-19 | Fase 2a autorizada; camino 1 del CI (respaldo en inglés en pt/fr/de, generado por script) | tools/lang/gen_lore_lang.py |
-
-## Abiertas (propuestas del redactor, a confirmar)
-
-| Id | Pregunta | Recomendación |
-|---|---|---|
-| D-07 | ¿Qué papel narrativo tiene el Coloso Sin Rostro? | Dejarlo sin papel fijado; no figura en el borrador |
-| D-08 | ¿Los «Cuatro Sellos» y las cuatro llaves tienen relación simbólica? | Atractivo, pero no afirmar hasta confirmarlo |
-| D-09 | ¿Los Eclipses posteriores «pulsan» la Fractura sin ensancharla, o son acumulativos? | Pulsan sin ensanchar: evita contradecir el cierre del segundo arco |
-| D-10 | ¿Se añade una entrada de bestiario al Custodio? | Cambio de código: encargo aparte |
-| D-11 | Nombre definitivo del artefacto | Aceptado como provisional; decidir si cambia |
-| D-23 | Pendiente menor: ¿los 10 días de la Niebla se cuentan desde que se inicia o desde que termina? (A-8) | Responder |
-| D-27 | Plan por tandas de `10_PLAN_DE_IMPLEMENTACION.md`: autorizar T0 y la tanda inicial (T1 y T2), y la política de ramas (una por tanda o commits en la rama actual) | Autorizar |
-| D-29 | T0/T1 autorizadas; commits por tanda en la rama actual. El caballero coronado de la imagen de referencia no es un mob real (lo añadió la IA que generó la imagen) | 10 |
-| D-30 | T1: Mayús + clic derecho como forma de «hablar» con el aldeano (provisional, para no quitar el comercio) y espera contada desde el inicio del evento (A-8, provisional) | 09, 10 |
 | D-32 | T3: el autor delegó las decisiones del templo; el redactor propone el diseño de `11_DISENO_T3_TEMPLO.md` (Feature de 31×31 en dos niveles, Autómata dormido en el atrio, Puerta del Custodio con el Ancla, templos antiguos intactos). Falta autorizar T3 | 11 |
-| D-33 (resuelta) | **Suministro de Behelit:** la regeneración de templos (`TempleRecurrenceRules`) no está conectada al juego, así que cada mundo tiene un número finito de templos. El autor quiere poder tener varios Behelit y usar uno cada 3 días. Opciones: (a) conectar la regeneración (cambio de mecánica), (b) subir la frecuencia de templos, (c) recompensa repetible por jugador. Recomendación: (a) | 11, 10 |
+| D-33 | **Suministro de Behelit:** la regeneración de templos (`TempleRecurrenceRules`) no está conectada al juego, así que cada mundo tiene un número finito de templos. El autor quiere poder tener varios Behelit y usar uno cada 3 días. Opciones: (a) conectar la regeneración (cambio de mecánica), (b) subir la frecuencia de templos, (c) recompensa repetible por jugador. Recomendación: (a) | 11, 10 |
 | D-34 | **T4:** el contenido de las cuatro cámaras lo eligió el redactor por delegación (ver `docs/BALANCE.md`). El Relicario con el Vaso de vida se **mantiene** en la cámara del Custodio con su llave de siempre; los dos cofres antiguos se sustituyen por las cámaras. Los cofres son normales (en grupo se reparte el botín). El Behelit entra en la tabla de diamante en T5 | 09, BALANCE |
 | D-35 | **D-33 resuelta por el autor:** se **sube la frecuencia** del templo (opción 2), de 1 de cada 400 a 1 de cada 120 chunks. La regeneración de templos (`TempleRecurrenceRules`) sigue sin conectarse; si tras el playtest los Behelits no bastan, se reabre | 11, BALANCE |
 | D-36 | **La Niebla de almas se convoca desde el tablón de contratos** (autor, 2026-11-24): oferta diaria especial «Convocar la Niebla de almas» (Normal o superior), que al aceptarla inicia el evento y se completa al sobrevivirlo. El aldeano del gremio deja de iniciarla. Sustituye a D-30 en lo del aldeano | 09, CONFIGURATION |
@@ -41,10 +27,24 @@
 | D-38 | **«Las Tres Torres Señoriales»** (autor, 2026-11-24): el dungeon del Coloso (final) y el Guardián (subjefe) son tres torres de superficie, más raras que el Templo del Custodio y de alta dificultad. Lore: al caer el Primer Eclipse, el líder de la casa corrompió su alma y esta se infundió en su armadura; sus vasallos, igual. Recompensa: un logro y una Plantilla de ascensión. «Casa», «Señor» y «vasallos» son solo ambientación (exclusión de `AGENTS.md` §3). Diseño: `V86_DUNGEON_COLOSO.md`; encargo: `PROMPT_DUNGEON_TRES_TORRES.md` | V86 |
 | D-39 | **Nombre de la orden de las Tres Torres Señoriales: «Vigilia de las Tres Almenas»** (autor, 2026-11-24), elegido entre diez opciones. Es una **orden** (institución), no una casa; su líder es el **Mariscal**, sin nombre propio. Sin referencias a Juego de Tronos ni a linajes (`AGENTS.md` §3). Reparto: Claude el código, Codex los textos (`PROMPT_CODEX_TRES_TORRES_TEXTOS.md`) | V86 |
 | D-40 | **Nombre del artefacto de la Hoguera: «Damnorath» («Embrión de la ruina»)** (autor, 2026-11-24). Resuelve D-11 y sustituye a «Resonador del Umbral» (D-21) y al término interno «Behelit». Solo cambian los nombres visibles y los internos de clase; **no** cambian el id de registro `resonador_del_umbral` ni el id de lore `behelit_lore_unlocked` (guardados en mundos). El epíteto no es el diseño: el objeto sigue siendo un aro hueco con un anillo de luz abierto, sin forma de huevo ni de embrión (`PROMPT_ARTE_ARTEFACTOS_ECLIPSE.md`) | 07, V86 |
-| D-24 | Referencia gráfica del bestiario y rediseño del Grimorio | El autor la tiene; pendiente de recibirla |
-| D-13 | ¿Quién recibe los desbloqueos nacidos de un evento de mundo (LORE-013/014, EVENT-003)? | Solo jugadores presentes en el Eclipse; los desconectados lo reciben al volver a entrar si lo completó. A decidir |
-| D-15 | ¿Dónde viven las crónicas de eventos de la Colección II? | Sin estructura hoy; no decidido |
-| D-16 | Definir «primer encuentro documentado» y «primera participación» en un evento | Sin definición en el código |
+| D-41 | **Decisiones de lore cerradas por el autor (2026-12-08)**, a partir de las opciones de LOR-1 (`docs/PLAN_MAESTRO_PENDIENTES.md`). Detalle en las filas D-07 a D-30 de abajo | LOR-1 |
+| D-07 | **Coloso Sin Rostro:** es la armadura del Mariscal (D-38, D-39), movida por un Eco atado al metal; no es la Conciencia actuando, que respeta la «influencia temporal» de 01 §1.6. Aplicado al texto del bestiario (`bestiary.aptitudes.faceless_colossus.lore`) | 01, bestiario |
+| D-08 | **Cuatro Sellos y cuatro llaves:** la relación se **insinúa sin afirmarla**; ningún texto la confirma | 03, 09 |
+| D-09 | **Eclipses posteriores:** «pulsan» la Fractura **sin ensancharla**; no hay contador acumulativo por mundo | 02, 06 |
+| D-10 | **Custodio en el bestiario:** ya existía (v67 G1). Su consejo y su lore dejan de nombrar el «sello» retirado en V87 y hablan de las cámaras del templo | bestiario |
+| D-11 | Cerrada por D-40 (Damnorath) | 07 |
+| D-13 | **Desbloqueos de eventos:** los recibe quien está en el Overworld cuando ocurre. Corrección: la entrada del sacrificio («La llama consumió la reliquia») solo se desbloquea con el sacrificio real del Damnorath, no con el Astrolabio, el comando ni el calendario (`LoreRules.unlocksOnEclipseStart`, `EclipseManager.startBySummon`) | V71, código |
+| D-15 | Cerrada: las crónicas viven en la pestaña «Crónicas» del Grimorio (V71) | V71 |
+| D-16 | **«Primer encuentro» / «primera participación»:** estar en el Overworld cuando empieza el evento (como funciona hoy) | V71 |
+| D-23 | **Espera de la Niebla:** se cuenta desde que **empieza** (`lastFogStart`); deja de ser provisional | 09 |
+| D-24 | Cerrada: el arte del Grimorio ya está integrado (v67 G5) | v67 |
+| D-27 | Cerrada: las tandas T1–T7b están implementadas | 10 |
+| D-29 | Decisión ya tomada (T0/T1 autorizadas; el caballero coronado de la imagen no es un mob) | 10 |
+| D-30 | Sustituida: lo del aldeano por D-36 (tablón de contratos) y la espera por D-23 | 09 |
+
+## Abiertas (propuestas del redactor, a confirmar)
+
+Ninguna (2026-12-08: el autor cerró todas las abiertas; D-35 se reabre si, tras probar en partida, los Damnorath no bastan).
 
 ## No decididas y no inventadas
 
