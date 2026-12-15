@@ -5,6 +5,45 @@ inventario verificado leyendo el código y los JSON; las partes 3–5 son ideas 
 exclusiones de `AGENTS.md` §3: ninguna idea usa linajes, razas, pactos ni herencias. «Orden», «gremio» y «cargo»
 son instituciones, no ascendencia.
 
+## 0. Decisiones del autor (2026-12-15)
+
+| # | Pregunta | Respuesta | Cómo la leo (a confirmar) |
+|---|---|---|---|
+| 1 | ¿Alinear torre, santuario y campamento con la Vigilia? | **Sí** | Las tres estructuras antiguas pasan a ser parte del lore de la Vigilia de las Tres Almenas (puestos, refugios y campamentos de su entorno). Sin tocar `BossKind` ni ids de registro |
+| 2 | ¿Variantes por bioma? | **Sí, para campamentos y santuario de Hoguera; el Templo del Custodio solo en el desierto** | Campamento y santuario: misma planta, otra «piel» por bioma. Custodio: **no tiene variantes; solo se genera en biomas de desierto** (ver riesgo R1) |
+| 3 | ¿Rareza del Custodio? | **Debe seguir siendo una estructura rara** | No se baja la región de 32×32. Se mantiene (y la restricción de desierto la hará aún más rara) |
+| 4 | ¿Cuántas estructuras nuevas? | **«Con esas estructuras estamos bien»** | Se acepta la lista de §5 (N1–N8) como el alcance máximo; se implementan una a una, no todas a la vez |
+
+### Riesgos que se derivan de estas decisiones
+
+- **R1 · Custodio solo en desierto + región de 32×32.** Hoy la rejilla designa **un chunk por región** sin mirar el
+  bioma. Si ese chunk no es desierto, el templo no sale. En un mundo con poco desierto podría no existir ningún
+  Templo del Custodio, y **sin él no hay Damnorath ni Vasos de vida** (la cadena de progresión se rompe). Hay
+  que decidir una de estas soluciones antes de implementarlo:
+  | Opción | Cómo | Efecto |
+  |---|---|---|
+  | A | La rejilla elige, dentro de cada región, **un chunk de desierto** (búsqueda en la región) y no genera nada si no hay desierto | Rareza controlada; regiones sin desierto quedan vacías |
+  | B | Igual que A, pero con **respaldo**: si el mundo no tiene desierto cerca del punto de aparición, se permite en badlands o en el bioma más árido disponible | Evita mundos sin Damnorath |
+  | C | Solo filtrar por bioma sin tocar la rejilla | La más sencilla, pero la más impredecible: puede no salir en todo el mundo |
+  Recomendación: **B**, y comprobar con `/aptitudes locate custodian_temple` en varias semillas.
+- **R2 · Mundos ya generados.** Los templos que ya existen en otros biomas siguen donde están; solo los chunks nuevos
+  obedecen la nueva regla.
+- **R3 · «Desierto» es ambiguo.** ¿Solo `minecraft:desert`, o también badlands/mesa y variantes? Ver pregunta 1 abajo.
+- **R4 · Variantes por bioma = más recursos y pruebas.** Cada variante añade paleta, textos opcionales y pruebas
+  de plano; se limita a 4–5 pieles por estructura (ver §3.5 y fase 1).
+
+### Plan por fases (propuesta; una versión por fase, sin implementar)
+
+| Fase | Contenido | Tipo |
+|---|---|---|
+| E1 | Variantes por bioma de campamento y santuario (4–5 pieles) + paleta e iluminación comunes | Código + recursos |
+| E2 | Templo del Custodio solo en desierto (opción A/B de R1) + prueba de generación por semilla | Código + `RegionGridPlacement` |
+| E3 | Torre en ruinas v2 y alineación del lore con la Vigilia (campamentos, santuario, torre): textos, diarios, bestiario | Código + lore |
+| E4 | Narrativa ambiental y salas secretas en Custodio y Torres | Código + lore |
+| E5… | Estructuras nuevas N1–N8, **una por versión**, empezando por N1 y N6 | Código + recursos + lore |
+
+Nada se implementa hasta que apruebes este plan y resuelvas las preguntas de abajo.
+
 ## 1. Inventario real
 
 | Estructura | Id / clase | Tamaño | Frecuencia | Contenido hoy | Estado |
@@ -244,7 +283,7 @@ clara (silueta + sonido) y hit-box simple, para no repetir la carga de los model
 5. **Estructuras nuevas** (§5): empezar por N1 (Mina del Eco) y N6 (Aldea del Velo, evento).
 6. **Estructuras de Nether** (H6) en una versión posterior.
 
-## 8. Preguntas abiertas (necesito tu decisión)
+## 8. Preguntas del primer repaso (contestadas en §0; quedan nuevas al final)
 
 1. ¿Quieres **alinear las estructuras antiguas** (torre, santuario, campamento) con el lore de la Vigilia, o
    mantenerlas independientes?
@@ -265,3 +304,13 @@ clara (silueta + sonido) y hit-box simple, para no repetir la carga de los model
   `StructureBuilder.suitable`.
 - Que el templo antiguo «ya no se coloca» sale del bucle de `ModWorldGen`, que no lo incluye; no lo comprobé en un mundo.
 - H12 (dos sistemas de jefe) es una lectura rápida de `BossKind`/`BossManager` frente a `temple/` y `dungeon/`: conviene confirmarla antes de actuar.
+
+## 10. Preguntas nuevas tras las decisiones del 2026-12-15
+
+1. **Desierto:** ¿solo `desert`, o también `badlands` y sus variantes (mesa, bosque de mesa erosionada)?
+2. **Respaldo del Custodio (R1):** ¿aceptas la opción B (bioma árido alternativo si el mundo no tiene desierto) o
+   prefieres A pura, aun con el riesgo de mundos sin Damnorath?
+3. **Alcance de «esas estructuras»:** ¿las ocho (N1–N8, incluida la del Nether N4 y la de cimas N8) o solo las de
+   superficie y subsuelo del Overworld (N1, N2, N3, N5, N6, N7)?
+4. **Variantes de campamento y santuario:** ¿qué biomas quieres cubrir? Propuesta: llanura/bosque, desierto,
+   nieve, pantano y mesa.
