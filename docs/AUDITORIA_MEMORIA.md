@@ -16,10 +16,15 @@ Ficha de origen: `docs/PLAN_MAESTRO_PENDIENTES.md` § «OPT — Optimización».
   más los 7 singletons citados.
 - Para cada una se leyó en el código dónde se añade, dónde se borra y qué gancho la limpia. Ganchos registrados hoy:
   15 `DISCONNECT`, 19 `SERVER_STOPPING/STOPPED`, 9 `ENTITY_UNLOAD` y varios `AFTER_DEATH`.
-- **No verificado** (pendiente antes de migrar): (a) que `ServerEntityEvents.ENTITY_UNLOAD` de Fabric 0.116.6 salte
-  también al morir o al hacer `discard()` la entidad, no solo al descargar el chunk. El código actual ya lo da por hecho
-  (`Elites`, `Parry`) y Context7 no lo aclara; hay que mirarlo en el jar cuando la caché de Gradle esté disponible
-  (en esta sesión Maven Central devolvió 429). (b) Las colecciones *dentro* de los `State` de cada kit (p. ej., listas de
+- **(a) Verificado el 2026-12-09** en las fuentes de `fabric-lifecycle-events-v1` 2.6.0+0865547519 (el módulo de Fabric API
+  0.116.6+1.21.1, descargado de maven.fabricmc.net): `ENTITY_UNLOAD` se dispara desde
+  `ServerWorldServerEntityHandlerMixin`, al principio de `ServerWorld.ServerEntityHandler.stopTracking`, «antes de que la
+  entidad se retire del mundo». Además, `LifecycleEventsImpl` lo dispara para todas las entidades cargadas cuando un mundo
+  se cierra (`ServerWorldEvents.UNLOAD`), así que también salta al parar el servidor. Que vanilla llame a `stopTracking` al
+  retirar una entidad por cualquier motivo (muerte, `discard()`, descarga del chunk) viene de la cadena de 1.21.1
+  `Entity.remove` → `ServerEntityManager.Listener.remove` → `updateLoadStatus` → `stopTracking`; esa parte **no** se ha
+  podido leer en esta sesión (sin la caché de Gradle no hay fuentes de Minecraft). Al morir, el evento llega cuando termina la
+  animación de muerte (unos 20 ticks después de `AFTER_DEATH`). (b) Las colecciones *dentro* de los `State` de cada kit (p. ej., listas de
   objetivos dentro del estado del jugador) se liberan con su `State`; no se auditaron campo por campo.
 
 ### Leyenda
@@ -194,7 +199,7 @@ private static final Map<UUID, Object[]> DEATH_MARKS =
 | Nombres únicos por gancho | Diagnóstico en el registro de errores y detección de registros dobles | Hay que inventar 120 nombres estables (`paquete.campo`) |
 | Fallos aislados (`try/catch` por gancho) | Hoy un `forget` que lanza deja sin limpiar al resto | Hay que registrar el fallo, no tragárselo (regla de `silent-failure-hunter`) |
 | Las **esperas** (A4, M4) solo se vacían al parar y se podan al caducar | Borrarlas al desconectar permitiría reiniciar el Amuleto del fénix reconectando | No resuelve que sean ticks del servidor; ver §6 |
-| `ENTITY_UNLOAD` como único gancho de criatura | Un solo punto en vez de `AFTER_DEATH` + descarga | Depende de §1 (a); si no salta al morir, se añade `AFTER_DEATH` en el enlace, no en cada sistema |
+| `ENTITY_UNLOAD` como único gancho de criatura | Un solo punto en vez de `AFTER_DEATH` + descarga | §1 (a) verificado. Se mantiene también `AFTER_DEATH` en el enlace: limpia en el momento de la muerte en vez de unos 20 ticks después y olvidar dos veces es inocuo |
 | No se migran los mapas que ya están bien de golpe | Minimiza el diff y el riesgo de conflictos con otras ramas | Convivirán ganchos antiguos y el registro durante la transición |
 | `StructureIndex.QUEUE` queda fuera del registro genérico | Es productor/consumidor entre hilos; necesita `drain` en `SERVER_STOPPING` antes del `clear` | Se trata aparte con la skill `java-concurrency` |
 
@@ -238,4 +243,4 @@ Cada paso sin cambiar cifras ni reglas de juego; documentación en `CHANGELOG.md
 | M5 `Signatures.BEACONS` | **Sin cambios** (decisión del autor: la baliza se queda como está). Riesgo conocido: en un mundo de un jugador, una baliza guardada sobrevive al cambio de mundo en la misma partida. |
 | M6 `HerbalistKit.IMMUNITY` | Hecho con `playerMap` (se olvida también al desconectarse el aliado). |
 | Baja (`PACIFIED`, `GADGET_HITS`, `BLEEDS`, `PENDING_DISCARD`) | Hecho: `sessionMap` (nuevo atajo: solo se vacía al parar) para los tres mapas y `sessionOnly` para la lista. Su poda periódica no cambia. Observación sin corregir: una entidad añadida a `PENDING_DISCARD` en el último tick antes de parar se guarda con el mundo en vez de retirarse (caso límite; ya ocurría antes). |
-| Verificar en el jar que `ENTITY_UNLOAD` salta al morir | Pendiente; mientras tanto `SessionCleanupHooks` escucha también `AFTER_DEATH`. |
+| Verificar en el jar que `ENTITY_UNLOAD` salta al morir | Hecho (§1 a): la parte de Fabric está verificada en sus fuentes; la cadena interna de vanilla no se ha podido leer. `AFTER_DEATH` se mantiene como refuerzo. |

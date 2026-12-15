@@ -565,6 +565,12 @@ Si tienes las dos, cuenta la del rol principal.
 | Santuario de Hoguera | 150 | Hoguera encendida, cofre con fragmentos, frascos y a veces una Ofrenda |
 | Campamento | 200 | Cuatro formas y siete tipos: cazadores, brujos, bandidos, mercaderes asaltados, desertores, cultistas del Velo y buscadores de reliquias; alarma y botín temático |
 
+Los campamentos nuevos tienen tres accesos y se organizan alrededor de una plaza, una vigía,
+un camino entre carros o dos bancales. Busca el puesto de trabajo del grupo. Además del cofre
+visible hay un alijo bajo un bloque que destaca entre los materiales del puesto. Al verte, el
+capitán o un centinela puede alertar a sus compañeros. El contrato de limpieza se completa
+al derrotar al capitán del tipo indicado.
+
 Las tablas de botín están en `data/aptitudes/loot_table/chests/` y la rareza en
 `data/aptitudes/worldgen/placed_feature/` (editables con un datapack).
 

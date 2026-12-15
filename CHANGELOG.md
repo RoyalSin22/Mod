@@ -13,6 +13,35 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Migración al entrar** (`LoreRules.migrateOnJoin`, gancho en `LoreManager`): quien ya tenía la crónica por el sacrificio recibe el id nuevo
   y no la pierde. Prueba `guide/EclipseChronicleRulesTest`; `LoreRulesTest` y `LoreFlowTest` ajustadas al nuevo comportamiento.
 
+### Cambiado (V93, campamentos)
+- Los cuatro campamentos tienen perímetros abiertos y plantas distintas: plaza radial,
+  fortín con vigía, camino entre carros y terraza escalonada con pabellón.
+- Cada tipo de campamento incorpora un puesto propio, desde el secadero de los cazadores
+  hasta la excavación con fósil de los buscadores.
+- Los caminos mezclan materiales locales y dejan parches de terreno natural. Las tiendas
+  ganan altura, remiendos de lona, umbrales de losa y bases de piedra para los postes.
+- Los faroles marcan accesos, giros y puestos. Los bancos y los suministros se agrupan
+  según la actividad de cada escena.
+- La alarma avisa al grupo con una campana y alcanza a miembros que se cargan después.
+  El centinela del círculo vigila desde un punto con visión al acceso sur.
+- El exportador genera los 28 esquemas y láminas para revisar las plantas, las escenas y la luz.
+  Cada variante incluye un plano por altura, cuatro fachadas y un corte por el capitán.
+  El laboratorio de Minecraft guarda las capturas de día y de noche y las mediciones
+  de colocación en llano y pendiente.
+- La terraza tiene dos bancales, subidas laterales, un patio con fogata y un mirador
+  abierto con cubierta de lona y faroles colgados.
+- El cofre oculto se integra en el puesto de cada campamento. Cada temática tiene una
+  cubierta que sirve de pista para encontrar el alijo.
+- Los siete puestos ganan una escena secundaria de trabajo, descanso o deterioro,
+  como una cocina apagada entre la mercancía y una mesa de clasificación junto a la cata.
+
+### Corregido (V93, campamentos)
+- Los enemigos de campamentos nuevos reciben su grupo, oficio y equipo antes de que Minecraft
+  guarde sus datos en el chunk. Así se conserva la información que usan la alarma y los
+  contratos de limpieza al cargar la zona.
+- Las nuevas colocaciones conservan los troncos en los márgenes libres. Si un árbol
+  ocupa un paso o un edificio, se descarta el sitio antes de colocar el campamento.
+
 ### Añadido (IA-1, marco común de ataques avisados para mobs normales)
 - **Ataques avisados para Custodio y Escorificador** (`mob/ai`). Sustituyen a `MeleeAttackGoal`: el mob se para, avisa con el clip de GeckoLib
   (`triggerAnim`, decisión del autor), partículas y sonido, y solo hace daño en la ventana de impacto, una vez por objetivo, con un área propia
