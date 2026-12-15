@@ -314,3 +314,15 @@ clara (silueta + sonido) y hit-box simple, para no repetir la carga de los model
    superficie y subsuelo del Overworld (N1, N2, N3, N5, N6, N7)?
 4. **Variantes de campamento y santuario:** ¿qué biomas quieres cubrir? Propuesta: llanura/bosque, desierto,
    nieve, pantano y mesa.
+
+## 11. Respuestas del autor a las preguntas nuevas (2026-12-15)
+
+| # | Pregunta | Respuesta |
+|---|---|---|
+| 1 | ¿«Desierto» incluye badlands? | **Sí**, badlands y sus variantes (mesa, bosque de mesa, mesa erosionada) |
+| 2 | ¿Respaldo de bioma árido para el Custodio? | **Sí, aceptado** (opción B de R1) |
+| 3 | ¿Qué estructuras nuevas? | **Solo las del Overworld** (N1, N2, N3, N5, N6, N7, N8). La del Nether (N4) se pensará después |
+| 4 | ¿Variantes de campamento y santuario? | **Sí:** llanura/bosque, desierto, nieve, pantano y mesa |
+| 5 | ¿Quién rediseña? | **ChatGPT se encarga del rediseño** de las estructuras. Claude solo escribe el plan y los prompts; el código lo harán Claude/Codex después, sobre lo que entregue ChatGPT |
+
+El plan y los prompts están en [`PLAN_ESTRUCTURAS.md`](PLAN_ESTRUCTURAS.md) y [`PROMPT_CHATGPT_ESTRUCTURAS.md`](PROMPT_CHATGPT_ESTRUCTURAS.md).
