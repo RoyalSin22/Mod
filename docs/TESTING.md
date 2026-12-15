@@ -32,6 +32,69 @@ de dibujar también las cuatro elevaciones. La comprobación en partida sigue pe
 Verificación del 2026-11-27: `.\gradlew.bat --offline build --console=plain` terminó con
 **BUILD SUCCESSFUL**; `python tools/lang/check_lang.py` y `git diff --check` pasaron.
 
+## V93 — Alarma y recorridos de campamentos
+
+`CampLayoutTest` recorre las 28 variantes y comprueba accesos, cofres, vigía, terraza y espacio
+de aparición para los encuentros. El GameTest de la alarma usa entidades reales en el servidor
+y un jugador conectado en memoria. Comprueba la visión inicial, el modo creativo, la
+separación entre sitios y el aviso a un guardia que llega tarde.
+
+```powershell
+.\gradlew.bat -I tools/testing/camp/runtime.init.gradle --offline runCampQa
+```
+
+El informe se escribe en `build/camp-qa/server/gametest.xml`.
+
+La revisión visual usa un mundo plano nuevo con tramos de tierra a la misma altura o en
+dos escalones. Ejecuta la `Feature` registrada y guarda pares de capturas con la cámara fija
+a altura de jugador. El CSV distingue calentamiento, muestras y casos de rechazo. Los
+chunks están cargados cuando empieza el cronómetro de cada colocación. El laboratorio
+también coloca una acacia después de calcular la altura del terreno para reproducir el
+orden de decoración entre vecinos. Comprueba la conservación de sus siete troncos en el
+margen y el rechazo previo a la escritura cuando la acacia ocupa el camino.
+
+```powershell
+.\gradlew.bat -I tools/testing/camp/runtime.init.gradle -PcampVisualQa --offline runCampVisualQa
+```
+
+Los resultados quedan en `build/camp-qa/client/screenshots/` y `build/camp-qa/client/generation.csv`.
+
+Para repetir solo las vistas de la nueva terraza, usa `-PcampVisualQa=terrace`. La prueba
+comprueba la orientación de las dos subidas en Minecraft y mide la luz de bloque en el
+mirador. Los resultados se guardan en `build/camp-qa/terrace-redesign/`.
+
+Para comprobar los siete escondites, usa `-PcampVisualQa=stashes`. El cliente de laboratorio
+genera un campamento por tema, compara las tablas de los dos cofres y verifica que retirar
+la cubierta permite abrir el inventario y generar botín. Las capturas de cada cubierta se
+guardan en `build/camp-qa/stashes/screenshots/`.
+
+Con `-PcampVisualQa=scenes`, el laboratorio comprueba los escondites y verifica los bloques
+característicos de las escenas secundarias, incluida la fogata apagada y la orientación de la
+estantería. Guarda las vistas de día y de noche en `build/camp-qa/scenes/screenshots/`.
+
+El modo natural crea un mundo normal dentro de `build/camp-qa/natural-<semilla>/`. Usa el
+índice de decoración de Minecraft y una estimación de altura para seleccionar candidatos.
+La generación del mundo coloca las estructuras. Se comprueban el índice de Aptitudes, el
+material de la entrada y de la pista, las tablas de ambos cofres, el capitán y el tamaño del
+grupo en llanura, desierto y sabana. También se comprueban los oficios, la persistencia y
+el equipo de los centinelas según el anillo. La cámara toma vistas desde el acceso y desde el
+interior de cada planta. Las semillas de referencia son 75 y 293.
+
+```powershell
+.\gradlew.bat -I tools/testing/camp/runtime.init.gradle -PcampVisualQa=natural -PcampWorldSeed=75 --offline runCampVisualQa
+```
+
+En la primera ubicación, el cliente y un jugador simulado en el servidor activan la alarma.
+El laboratorio espera a que se descarguen el chunk y las entidades, vuelve a cargar la zona y
+compara los identificadores y las etiquetas de alerta. Al derrotar al capitán, verifica que
+ambos miembros del grupo completen el contrato correcto y mantengan a cero el de otro tipo.
+Consulta `natural.csv`, `screenshots/` y el registro de la ejecución para ver los resultados.
+
+La tarea `gradlew.bat exportCampSchems` escribe los esquemas y los planos de lectura por
+capas en `build/camps/`. El plano usa la misma paleta que el esquema. En el juego el bioma,
+el terreno y el anillo influyen en los materiales. La geometría se puede contrastar en
+WorldEdit. El comportamiento del botín y de los encuentros se comprueba en Minecraft.
+
 ## V90 — Torre menor y campamentos
 
 `TowerCompoundLayoutTest` recorre las dos formas de torre con tres grados de daño y verifica entrada, sótano,

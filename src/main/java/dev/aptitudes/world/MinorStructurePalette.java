@@ -9,7 +9,7 @@ import net.minecraft.world.biome.BiomeKeys;
 
 /** Materiales compartidos de torre y campamento, por anillo de Amenaza y bioma. */
 record MinorStructurePalette(BlockState stone, BlockState cracked, BlockState accent, BlockState wood,
-		BlockState ground, BlockState light) {
+		BlockState ground, BlockState light, BlockState timber) {
 	static MinorStructurePalette of(StructureWorldAccess world, BlockPos origin, int ring) {
 		var biome = world.getBiome(origin);
 		boolean desert = biome.matchesKey(BiomeKeys.DESERT);
@@ -36,6 +36,11 @@ record MinorStructurePalette(BlockState stone, BlockState cracked, BlockState ac
 				: desert ? Blocks.SANDSTONE.getDefaultState()
 				: ring >= 2 ? Blocks.GRAVEL.getDefaultState() : Blocks.COARSE_DIRT.getDefaultState();
 		BlockState light = ring >= 4 ? Blocks.SOUL_LANTERN.getDefaultState() : Blocks.LANTERN.getDefaultState();
-		return new MinorStructurePalette(stone, cracked, accent, wood, ground, light);
+		BlockState timber = badlands || desert ? Blocks.STRIPPED_ACACIA_LOG.getDefaultState()
+				: biome.isIn(BiomeTags.IS_JUNGLE) ? Blocks.STRIPPED_JUNGLE_LOG.getDefaultState()
+				: biome.isIn(BiomeTags.IS_TAIGA) ? Blocks.STRIPPED_SPRUCE_LOG.getDefaultState()
+				: biome.matchesKey(BiomeKeys.SWAMP) || biome.matchesKey(BiomeKeys.MANGROVE_SWAMP)
+				? Blocks.STRIPPED_DARK_OAK_LOG.getDefaultState() : Blocks.STRIPPED_OAK_LOG.getDefaultState();
+		return new MinorStructurePalette(stone, cracked, accent, wood, ground, light, timber);
 	}
 }

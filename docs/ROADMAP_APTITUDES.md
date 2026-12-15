@@ -5,6 +5,19 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### V93 — Campamentos en la rama de diseño
+- Cuatro plantas abiertas y siete escenas temáticas. La rama tiene planos, esquemas y
+  capturas del laboratorio de Minecraft en llano y pendiente. La terraza de dos bancales
+  tiene un patio bajo, dos accesos laterales y un mirador con faroles.
+- La prioridad 8 integra el cofre oculto en cada puesto mediante una cubierta temática.
+  La prioridad 9 completa los siete puestos con escenas secundarias de oficio o deterioro.
+  La [auditoría de campamentos](estructuras/11_CAMPAMENTOS.md) registra el diseño y las pruebas.
+- La prioridad 10 corrige el guardado de los ocupantes en chunks nuevos. Se verificaron
+  seis sitios naturales de dos semillas. En ambos sitios de llanura se comprobó la alarma,
+  la descarga y recarga, y el progreso de dos contratos por jugador con una segunda conexión
+  simulada. El balance de la Plantilla de ascensión queda documentado sin cambiar el botín.
+  Los textos narrativos siguen como propuestas. Queda la validación con dos clientes humanos.
+
 ### V91 — Fortaleza visual, Fases 1 a 3
 - Herramientas de revisión y geometría implementadas: `FortressPalette`, exportación `.schem`,
   vistas Pillow, fachadas con profundidad, cubiertas inclinadas, ruinas, salas amuebladas y cofres

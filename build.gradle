@@ -124,6 +124,20 @@ sourceSets {
 		compileClasspath += sourceSets.main.output
 		runtimeClasspath += sourceSets.main.output
 	}
+	campPreview {
+		java.srcDir 'tools/camp/java'
+		compileClasspath += sourceSets.main.output
+		runtimeClasspath += sourceSets.main.output
+	}
+}
+
+tasks.register('exportCampSchems', JavaExec) {
+	group = 'aptitudes'
+	description = 'Exporta las 28 variantes de campamento a build/camps para WorldEdit'
+	dependsOn tasks.named('campPreviewClasses')
+	classpath = sourceSets.campPreview.runtimeClasspath
+	mainClass = 'dev.aptitudes.tools.CampExport'
+	args layout.buildDirectory.dir('camps').get().asFile.absolutePath
 }
 
 tasks.register('exportFortressSchem', JavaExec) {
