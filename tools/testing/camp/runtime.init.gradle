@@ -1,0 +1,47 @@
+// Banco aislado. Estos recursos quedan fuera del JAR del mod.
+gradle.projectsEvaluated {
+	def host = gradle.rootProject
+	def lab = host.file('tools/testing/camp')
+	def qa = host.sourceSets.create('campQa')
+	qa.java.setSrcDirs([new File(lab, 'java')])
+	qa.resources.setSrcDirs([new File(lab, 'resources')])
+	qa.compileClasspath += host.sourceSets.main.output + host.sourceSets.main.compileClasspath
+	qa.runtimeClasspath += host.sourceSets.main.runtimeClasspath
+	host.loom.mods.create('camp_validation') { sourceSet qa }
+	host.loom.runs.create('campQa') {
+		server()
+		source qa
+		runDir 'build/camp-qa/server'
+		vmArg '-Dfabric-api.gametest'
+		vmArg "-Dfabric-api.gametest.report-file=${host.file('build/camp-qa/server/gametest.xml').absolutePath}"
+		vmArg '-Xmx2G'
+		programArg 'nogui'
+	}
+	if (host.hasProperty('campVisualQa')) {
+		def mode = host.property('campVisualQa')
+		def worldSeed = host.findProperty('campWorldSeed')?.toString()?.toLong() ?: 75L
+		def visual = host.sourceSets.create('campVisualQa')
+		visual.java.setSrcDirs([new File(lab, 'client')])
+		visual.compileClasspath += host.sourceSets.client.compileClasspath + host.sourceSets.main.output + qa.output
+		visual.runtimeClasspath += host.sourceSets.client.runtimeClasspath + qa.output
+		visual.runtimeClasspath += host.configurations.testRuntimeClasspath.filter {
+			it.name.startsWith('mochafloats-') || it.name.startsWith('javassist-')
+		}
+		host.loom.mods.getByName('camp_validation').sourceSet(visual)
+		host.loom.runs.create('campVisualQa') {
+			client()
+			source visual
+			runDir(mode == 'natural' ? "build/camp-qa/natural-${worldSeed}" :
+					mode == 'terrace' ? 'build/camp-qa/terrace-redesign' :
+					mode == 'stashes' ? 'build/camp-qa/stashes' :
+					mode == 'scenes' ? 'build/camp-qa/scenes' : 'build/camp-qa/client')
+			vmArg '-Dcamp.visual.qa=true'
+			if (mode == 'natural') vmArg "-Dcamp.natural.seed=${worldSeed}"
+			if (mode == 'terrace') vmArg '-Dcamp.visual.terrace=true'
+			if (mode == 'stashes') vmArg '-Dcamp.visual.stashes=true'
+			if (mode == 'scenes') vmArg '-Dcamp.visual.scenes=true'
+			vmArg '-Xmx3G'
+			programArgs '--username', 'CampQA', '--width', '1280', '--height', '720'
+		}
+	}
+}
