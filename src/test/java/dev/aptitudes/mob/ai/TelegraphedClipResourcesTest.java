@@ -31,7 +31,7 @@ class TelegraphedClipResourcesTest {
 
 	@Test
 	void warningsAreReadable() {
-		for (TelegraphedMove move : List.of(MobMoves.CUSTODIO_KEYS_TURN, MobMoves.ESCORIFICADOR_SLAM)) {
+		for (TelegraphedMove move : java.util.stream.Stream.concat(MobMoves.CUSTODIO.stream(), MobMoves.ESCORIFICADOR.stream()).toList()) {
 			var t = move.timing();
 			assertTrue(t.impact() - t.warning() >= 6, move.id() + ": al menos 0,3 s entre aviso e impacto");
 			assertTrue(t.impact() >= 10, move.id() + ": el golpe no llega antes de 0,5 s");

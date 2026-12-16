@@ -5,6 +5,14 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### MOB-1 — Combate propio del Custodio (Claude, sin validar en partida)
+
+- Hecho: tres ataques avisados (`mob/CustodioRules`), dos clips nuevos, forma `MARK` y aviso continuo en el marco IA-1, opción
+  `custodioHealthBonus`. Diseño en `docs/MOB1_CUSTODIO.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, MOB-1); rediseño visual por ChatGPT con el encargo
+  `docs/PROMPT_CHATGPT_REDISENO_CUSTODIO.md` (entrega en `tools/models/blockbench/ref/custodio_v2/`, validada con
+  `tools/models/check_custodio_delivery.py`) e integración por Claude.
+
 ### Campamentos — Rediseño de estructuras V93
 - Cuatro plantas abiertas y siete escenas temáticas. El laboratorio genera planos, esquemas y
   capturas de Minecraft en llano y pendiente. La terraza de dos bancales

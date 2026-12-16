@@ -1,5 +1,6 @@
 package dev.aptitudes.mob.ai;
 
+import dev.aptitudes.mob.CustodioRules;
 import dev.aptitudes.mob.ai.TelegraphedMove.Area;
 import dev.aptitudes.mob.ai.TelegraphedMove.Hit;
 import dev.aptitudes.mob.ai.TelegraphedMove.Reach;
@@ -9,26 +10,17 @@ import java.util.List;
 
 /**
  * IA-1: repertorios de los mobs del marco y nombres de sus clips, en una clase pura para que la prueba de recursos los
- * compare con los {@code .animation.json} sin cargar Minecraft. Movimientos provisionales con los clips que ya existen;
- * los repertorios propios llegan con MOB-1 (Custodio) y MOB-3 (Escorificador).
+ * compare con los {@code .animation.json} sin cargar Minecraft. El Custodio tiene ya su repertorio (MOB-1, {@link CustodioRules});
+ * el del Escorificador es provisional hasta MOB-3.
  */
 public final class MobMoves {
 	private MobMoves() {}
 
-	// Custodio: el generador escribe las claves con prefijo (tools/models/gen_mob_models.py).
-	public static final String CUSTODIO_ANIMATIONS = "custodio_cuatro_llaves";
-	private static final String CUSTODIO_PREFIX = "animation.custodio_cuatro_llaves.";
-	public static final String CUSTODIO_IDLE = CUSTODIO_PREFIX + "idle";
-	public static final String CUSTODIO_WALK = CUSTODIO_PREFIX + "walk";
-
-	/** Giro de llaves: los brazos se abren hasta 0,7 s y cierran a 1,0 s; cono frontal de 70° y 3,5 bloques. */
-	public static final TelegraphedMove CUSTODIO_KEYS_TURN = new TelegraphedMove("keys_turn", CUSTODIO_PREFIX + "keys_turn",
-			new Timing(8, 20, 21, 16, 30, 0),
-			Area.cone(3.5, 35, 0, 2.4),
-			new Reach(0, 3.2, 2.2, 30, 1, 1),
-			new Hit(1.0, .5, 0));
-
-	public static final List<TelegraphedMove> CUSTODIO = List.of(CUSTODIO_KEYS_TURN);
+	// Custodio (MOB-1): sus datos viven en CustodioRules; aquí se exponen para la prueba de recursos.
+	public static final String CUSTODIO_ANIMATIONS = CustodioRules.ANIMATIONS;
+	public static final String CUSTODIO_IDLE = CustodioRules.IDLE;
+	public static final String CUSTODIO_WALK = CustodioRules.WALK;
+	public static final List<TelegraphedMove> CUSTODIO = CustodioRules.MOVES;
 
 	// Escorificador (hecho a mano en Blockbench): claves sin prefijo.
 	public static final String ESCORIFICADOR_ANIMATIONS = "escorificador_hierro";
