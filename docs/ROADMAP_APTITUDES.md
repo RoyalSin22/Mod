@@ -5,6 +5,13 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### MOB-1 — Combate propio del Custodio (Claude, sin validar en partida)
+
+- Hecho: tres ataques avisados (`mob/CustodioRules`), dos clips nuevos, forma `MARK` y aviso continuo en el marco IA-1, opción
+  `custodioHealthBonus`. Diseño en `docs/MOB1_CUSTODIO.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, MOB-1); modelo de Blockbench definitivo (autor o Codex) conservando las claves
+  de animación.
+
 ### IA-1 — Marco común de ataques avisados (Claude, sin validar en partida)
 
 - Hecho: `mob/ai` (`TelegraphedMove`, `MoveSelectorRules`, `TelegraphedGeometry`, `AttackClock`, `AttackTokenRules`, `MobMoves`,

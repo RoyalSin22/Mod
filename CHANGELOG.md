@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (MOB-1, combate propio del Custodio de las Cuatro Llaves)
+- **Tres ataques avisados** sobre el marco de IA-1, con cifras en `mob/CustodioRules` (puro, `CustodioRulesTest`):
+  *Barrido de placas* (cono de 70° y 3,5 bloques, de cerca), *Pulso del núcleo* (anillo de 2 a 5 bloques; pegarse a él lo
+  esquiva) y *Sello en el suelo* (círculo de 2 bloques bajo el objetivo con 1 s de aviso, a distancia). Avisos con partículas
+  y sonidos vanilla. Diseño en `docs/MOB1_CUSTODIO.md`.
+- **Dos animaciones nuevas** del Custodio (`core_pulse`, `ground_seal`) generadas con `tools/models/gen_mob_models.py`.
+- **Marco IA-1:** forma `MARK` (círculo fijado bajo el objetivo) y aviso continuo `telegraphHold`.
+- **Opción `custodioHealthBonus`** (0–200 %, por defecto 0): vida extra al aparecer. Textos en los cinco idiomas.
+- **Balance:** daño base sin cambios; el Custodio gana un ataque a distancia. **Sin probar en partida** (guion en `docs/TESTING.md`).
+
 ### Añadido (IA-1, marco común de ataques avisados para mobs normales)
 - **Ataques avisados para Custodio y Escorificador** (`mob/ai`). Sustituyen a `MeleeAttackGoal`: el mob se para, avisa con el clip de GeckoLib
   (`triggerAnim`, decisión del autor), partículas y sonido, y solo hace daño en la ventana de impacto, una vez por objetivo, con un área propia

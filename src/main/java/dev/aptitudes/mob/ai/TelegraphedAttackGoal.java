@@ -40,6 +40,7 @@ public final class TelegraphedAttackGoal<T extends MobEntity & TelegraphedMob> e
 	private final Map<String, Long> readyAt = new HashMap<>();
 	private AttackClock clock;
 	private LivingEntity lockedTarget;
+	private Vec3d anchor;
 	private UUID tokenTarget;
 	private long globalReadyAt, retryAt, repathAt, cancelAt = Long.MAX_VALUE;
 	private float attackYaw;
@@ -135,6 +136,7 @@ public final class TelegraphedAttackGoal<T extends MobEntity & TelegraphedMob> e
 			tokenTarget = target.getUuid();
 		}
 		lockedTarget = target;
+		anchor = move.area().anchoredAtTarget() ? target.getPos() : null;
 		clock = new AttackClock(move, now);
 		cancelAt = Long.MAX_VALUE;
 		attackYaw = yaw;
@@ -163,8 +165,9 @@ public final class TelegraphedAttackGoal<T extends MobEntity & TelegraphedMob> e
 		}
 		Vec3d forward = Vec3d.fromPolar(0, attackYaw);
 		if (age == timing.warning()) {
-			mob.telegraphWarning(world, move, mob.getPos().add(forward.multiply(.6 * mob.getScale())));
+			mob.telegraphWarning(world, move, anchor != null ? anchor : mob.getPos().add(forward.multiply(.6 * mob.getScale())));
 		}
+		if (strike.phase(now) == AttackClock.Phase.WARNING) mob.telegraphHold(world, move, center(move, forward), age);
 		if (age > timing.lastActive()) release(world);
 		if (strike.phase(now) == AttackClock.Phase.ACTIVE) {
 			if (age == timing.impact()) mob.telegraphImpact(world, move, center(move, forward));
@@ -173,10 +176,11 @@ public final class TelegraphedAttackGoal<T extends MobEntity & TelegraphedMob> e
 	}
 
 	private Vec3d center(TelegraphedMove move, Vec3d forward) {
+		if (anchor != null) return anchor;
 		var area = move.area();
 		double ahead = switch (area.shape()) {
 			case CIRCLE -> area.offset();
-			case RING -> 0;
+			case RING, MARK -> 0;
 			default -> area.radius() * .5;
 		};
 		return mob.getPos().add(forward.multiply(ahead * mob.getScale()));
@@ -185,16 +189,17 @@ public final class TelegraphedAttackGoal<T extends MobEntity & TelegraphedMob> e
 	private void sweep(ServerWorld world, AttackClock strike, Vec3d forward, long now) {
 		var area = strike.move().area();
 		double scale = mob.getScale(), reach = area.extent() * scale;
-		Vec3d feet = mob.getPos();
-		Box box = new Box(feet.x - reach, feet.y + area.minY() * scale, feet.z - reach,
-				feet.x + reach, feet.y + area.maxY() * scale, feet.z + reach).expand(1e-6);
+		// Origen del área: los pies del mob, o la marca fijada bajo el objetivo.
+		Vec3d origin = anchor != null ? anchor : mob.getPos();
+		Box box = new Box(origin.x - reach, origin.y + area.minY() * scale, origin.z - reach,
+				origin.x + reach, origin.y + area.maxY() * scale, origin.z + reach).expand(1e-6);
 		List<LivingEntity> targets = world.getEntitiesByClass(LivingEntity.class, box, this::valid);
 		for (LivingEntity target : targets) {
 			if (clock != strike || !mob.isAlive()) return;
-			var point = TelegraphedGeometry.contact(area, bounds(target.getBoundingBox(), feet), forward.x, forward.z, scale);
-			if (point == null || !visible(world, feet, point)) continue;
+			var point = TelegraphedGeometry.contact(area, bounds(target.getBoundingBox(), origin), forward.x, forward.z, scale);
+			if (point == null || !visible(world, origin, point)) continue;
 			if (!strike.firstAttempt(target.getUuid(), now)) continue;
-			Vec3d away = target.getPos().subtract(feet);
+			Vec3d away = target.getPos().subtract(origin);
 			hit(strike.move(), target, away.horizontalLengthSquared() <= 1e-6 ? forward : away.normalize());
 		}
 	}
@@ -258,6 +263,7 @@ public final class TelegraphedAttackGoal<T extends MobEntity & TelegraphedMob> e
 		release(world);
 		clock = null;
 		lockedTarget = null;
+		anchor = null;
 		cancelAt = Long.MAX_VALUE;
 	}
 

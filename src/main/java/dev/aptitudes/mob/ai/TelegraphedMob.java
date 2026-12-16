@@ -20,6 +20,13 @@ public interface TelegraphedMob {
 	default void telegraphWarning(ServerWorld world, TelegraphedMove move, Vec3d front) {
 	}
 
+	/**
+	 * Cada tick entre el aviso y el impacto (MOB-1), para avisos que deben verse durante toda la carga, como la marca
+	 * en el suelo; {@code center} es el centro del área y {@code age} los ticks desde el inicio.
+	 */
+	default void telegraphHold(ServerWorld world, TelegraphedMove move, Vec3d center, int age) {
+	}
+
 	/** Efecto del impacto en el tick {@code impact}; {@code center} es el centro del área en el suelo. */
 	default void telegraphImpact(ServerWorld world, TelegraphedMove move, Vec3d center) {
 	}

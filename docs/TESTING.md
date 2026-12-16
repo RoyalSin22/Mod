@@ -2132,3 +2132,24 @@ y `TelegraphedClipResourcesTest`. En supervivencia, dificultad Normal, con `/sum
 8. **Paredes:** el golpe no atraviesa un muro de un bloque entre el mob y el jugador.
 9. **Limpieza:** mata a un mob a mitad del aviso y descarga el chunk: los demás siguen atacando con normalidad (la ficha caduca o se libera).
 10. Revisa el registro del servidor: sin excepciones de GeckoLib por animaciones inexistentes.
+
+# MOB-1 — Combate propio del Custodio (verificación manual, pendiente)
+
+Diseño en `docs/MOB1_CUSTODIO.md`. Pruebas automáticas: `mob/CustodioRulesTest`, `config/CustodioConfigValidationTest` y
+`mob/ai/TelegraphedClipResourcesTest`. En supervivencia, dificultad Normal, con `/summon aptitudes:custodio_cuatro_llaves`
+en terreno llano y abierto.
+
+1. **Barrido de placas (cerca):** pégate a menos de 3 bloques delante. Abre los brazos con virutas de cobre y cierra a 1 s.
+   Ponerte detrás o a un lado durante el aviso lo esquiva; dos jugadores juntos delante reciben el golpe los dos.
+2. **Pulso del núcleo (media distancia):** quédate a 3–4 bloques. El pecho se enciende en ámbar y los bordes del anillo (2 y
+   5 bloques) se marcan en el suelo. Acercarte a menos de 2 bloques o alejarte a más de 5 lo esquiva; dentro del anillo
+   recibes daño, empuje y algo de elevación.
+3. **Sello en el suelo (lejos):** quédate a 6–8 bloques a la vista. Aparece un círculo ámbar de 2 bloques bajo tus pies durante
+   1 s. Salir de él lo esquiva; quedarte dentro te lanza hacia arriba.
+4. **Esperas:** tras un pulso no repite otro en ~5 s, ni un sello en ~8 s; entre dos ataques cualesquiera pasa al menos 1 s.
+5. **Fuera de alcance:** a más de 10 bloques o sin línea de visión, se acerca sin atacar.
+6. **Animaciones:** los tres clips se ven en el Custodio, sin quedarse congelado ni saltar a la pose de reposo a mitad.
+7. **Vida extra:** con `custodioHealthBonus` a 50, un Custodio nuevo tiene 120 de vida (80 + 50 %). Uno que ya existía no cambia.
+   Con 0 vuelve a 80. Un guardián de templo suma además su bono por anillo.
+8. **Paredes y aliados:** el sello y el pulso no atraviesan un muro de un bloque y no dañan a otros mobs cercanos.
+9. Revisa el registro del servidor: sin excepciones de GeckoLib por animaciones inexistentes.
