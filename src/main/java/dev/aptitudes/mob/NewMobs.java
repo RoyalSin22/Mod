@@ -29,11 +29,11 @@ public final class NewMobs {
 					.dimensions(1.15f, 2.35f).maxTrackingRange(12).makeFireImmune()
 					.build("custodio_cuatro_llaves"));
 
-	/** Escorificador de Hierro (v65): Nether natural y Lluvia de brasas. Inmune al fuego. */
+	/** Escorificador de Hierro (v65): Nether natural y Lluvia de brasas. Inmune al fuego. MOB-3: caja de 1,4 × 2,7. */
 	public static final EntityType<EscorificadorEntity> ESCORIFICADOR = Registry.register(Registries.ENTITY_TYPE,
 			Aptitudes.id("escorificador_hierro"),
 			EntityType.Builder.create(EscorificadorEntity::new, SpawnGroup.MONSTER)
-					.dimensions(1.0f, 1.8f).maxTrackingRange(10).makeFireImmune()
+					.dimensions(EscorificadorRules.WIDTH, EscorificadorRules.HEIGHT).maxTrackingRange(10).makeFireImmune()
 					.build("escorificador_hierro"));
 
 	public static final Item ESCORIFICADOR_EGG = Registry.register(Registries.ITEM, Aptitudes.id("escorificador_hierro_spawn_egg"),

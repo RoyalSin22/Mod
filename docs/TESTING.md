@@ -614,7 +614,7 @@ los jefes) no existen: dependen de Minecraft y se validan en partida.
    lectura de ojos, horno y puños desde varios ángulos.
 3. Revisar `idle`, `walk`, la entrada y salida de `slam`, el apoyo de los pies y el paso de los puños junto al
    suelo. Comparar el tick de daño con el contacto visual del puño, también cuando el daño se rechaza.
-4. Probar selección y alcance con la caja de 1,0 × 1,8 bloques, escalones, terreno irregular, obstáculos y pasos
+4. Probar selección y alcance con la caja de 1,4 × 2,7 bloques (MOB-3), escalones, terreno irregular, obstáculos y pasos
    bajos. Repetir con varias entidades en cliente y servidor separados.
 
 ## v63d — Correcciones: aldeano del gremio, modelos y esferas
@@ -2216,3 +2216,16 @@ en terreno llano y abierto.
    Con 0 vuelve a 80. Un guardián de templo suma además su bono por anillo.
 8. **Paredes y aliados:** el sello y el pulso no atraviesan un muro de un bloque y no dañan a otros mobs cercanos.
 9. Revisa el registro del servidor: sin excepciones de GeckoLib por animaciones inexistentes.
+
+# MOB-3 — Caja y sincronía del Escorificador (verificación manual, pendiente)
+
+Diseño en `docs/MOB3_ESCORIFICADOR.md`. Prueba automática: `mob/EscorificadorResourcesTest`. Con `/summon
+aptitudes:escorificador_hierro` y F3 + B para ver las cajas de colisión.
+
+1. **Caja:** la caja blanca llega a la coronilla (no a la chimenea) y abarca el torso. Antes acababa a la altura del pecho.
+2. **Golpes:** pégale en el pecho y en la cabeza con espada y con flechas: todos cuentan. Antes atravesaban el modelo.
+3. **Sincronía:** colócate delante y observa el `slam`. El puño toca el suelo en el mismo instante en que recibes el daño,
+   sin el pequeño retraso de antes. Repite el aviso del Custodio (`keys_turn`): el cierre de los brazos coincide con el daño.
+4. **Techos:** bajo un techo de 2 bloques no puede pasar; con 3 bloques sí. Ya no atraviesa visualmente el techo.
+5. **Nether:** sigue apareciendo de forma natural (menos en cuevas bajas). En la Lluvia de brasas aparece igual que antes.
+6. **Élite:** un Escorificador élite (más grande) tiene una caja proporcional y no se queda atascado al aparecer.

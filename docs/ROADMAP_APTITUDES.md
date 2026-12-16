@@ -5,6 +5,12 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### MOB-3 — Caja y sincronía del Escorificador (Claude, sin validar en partida)
+
+- Hecho: caja de colisión 1,4 × 2,7 ajustada al modelo y controlador de acciones sin transición (golpe visual en el mismo tick que
+  el daño, también en el Custodio). Prueba `EscorificadorResourcesTest`. Diseño en `docs/MOB3_ESCORIFICADOR.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, MOB-3).
+
 ### MOB-1 — Combate propio del Custodio (Claude, sin validar en partida)
 
 - Hecho: tres ataques avisados (`mob/CustodioRules`), dos clips nuevos, forma `MARK` y aviso continuo en el marco IA-1, opción
