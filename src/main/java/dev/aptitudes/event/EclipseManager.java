@@ -640,8 +640,8 @@ public final class EclipseManager {
 
 	/**
 	 * C3: inicia el Eclipse convocado por un jugador (Astrolabio o Damnorath). Hay que haber comprobado {@link #summonVerdict}.
-	 * {@code damnorathSacrifice}: D-13, solo el sacrificio del Damnorath anota la entrada del sacrificio en las Crónicas de
-	 * quienes están en el Overworld (V71); el Astrolabio no la desbloquea.
+	 * Quienes están en el Overworld anotan la crónica del Eclipse con las dos convocatorias; {@code damnorathSacrifice}
+	 * (D-13): solo el sacrificio del Damnorath anota además la entrada del sacrificio. Ver {@link dev.aptitudes.guide.LoreRules#unlocksOnEclipseStart}.
 	 */
 	public static void startBySummon(ServerPlayerEntity summoner, boolean damnorathSacrifice) {
 		ServerWorld overworld = summoner.getServer().getOverworld();

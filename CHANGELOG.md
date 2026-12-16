@@ -15,6 +15,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Opción `custodioHealthBonus`** (0–200 %, por defecto 0): vida extra al aparecer. Textos en los cinco idiomas.
 - **Balance:** daño base sin cambios; el Custodio gana un ataque a distancia. **Sin probar en partida** (guion en `docs/TESTING.md`).
 
+### Cambiado (crónica del Eclipse con el Astrolabio, 2026-12-09)
+- **La crónica del Eclipse** (`event.eclipse_chronicle`, EVENT-003) se anota ahora con las dos convocatorias: Damnorath y Astrolabio del Ocaso.
+  La entrada del sacrificio («La llama consumió la reliquia») sigue exigiendo el Damnorath. La crónica tiene fuente propia,
+  `LoreRules.LORE_ECLIPSE_WITNESSED` (`eclipse_witnessed_lore`); `unlocksOnEclipseStart` la concede en ambos casos. El comando y el
+  calendario siguen sin desbloquear nada al empezar.
+- **Migración al entrar** (`LoreRules.migrateOnJoin`, gancho en `LoreManager`): quien ya tenía la crónica por el sacrificio recibe el id nuevo
+  y no la pierde. Prueba `guide/EclipseChronicleRulesTest`; `LoreRulesTest` y `LoreFlowTest` ajustadas al nuevo comportamiento.
+
 ### Cambiado (V93, campamentos)
 - Los cuatro campamentos tienen perímetros abiertos y plantas distintas: plaza radial,
   fortín con vigía, camino entre carros y terraza escalonada con pabellón.
