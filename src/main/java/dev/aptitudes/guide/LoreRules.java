@@ -28,6 +28,12 @@ public final class LoreRules {
 	/** Lore desbloqueado al sacrificar el Damnorath en la Hoguera (T5). */
 	public static final String LORE_ECLIPSE_SACRIFICE = "eclipse_sacrifice_lore";
 
+	/**
+	 * Crónica objetiva del Eclipse (EVENT-003): la anota quien está en el Overworld cuando un jugador convoca el Eclipse,
+	 * con el Damnorath o con el Astrolabio del Ocaso (2026-12-09). Separada del sacrificio porque el Astrolabio no consume reliquia.
+	 */
+	public static final String LORE_ECLIPSE_WITNESSED = "eclipse_witnessed_lore";
+
 	/** Lore desbloqueado al sobrevivir o presenciar el final del Eclipse (T1, T5). */
 	public static final String LORE_ECLIPSE_AFTERMATH = "eclipse_aftermath_lore";
 
@@ -47,6 +53,7 @@ public final class LoreRules {
 			LORE_CUSTODIAN_DEFEATED,
 			LORE_ARTIFACT_FOUND,
 			LORE_ECLIPSE_SACRIFICE,
+			LORE_ECLIPSE_WITNESSED,
 			LORE_ECLIPSE_AFTERMATH,
 			LORE_CRYPT_CLEARED,
 			LORE_UNFINISHED_OATH,
@@ -93,11 +100,22 @@ public final class LoreRules {
 	}
 
 	/**
-	 * Desbloqueos al empezar un Eclipse (D-13, 2026-12-08). Solo el sacrificio del Damnorath anota la entrada del sacrificio
-	 * («La llama consumió la reliquia»); el Astrolabio del Ocaso, el comando y el calendario no desbloquean nada al empezar.
+	 * Desbloqueos al convocar un Eclipse (D-13, 2026-12-08; crónica con el Astrolabio, 2026-12-09). Las dos convocatorias anotan
+	 * la crónica objetiva ({@link #LORE_ECLIPSE_WITNESSED}); solo el sacrificio del Damnorath anota además la entrada del
+	 * sacrificio («La llama consumió la reliquia»). El comando y el calendario no llaman a este método.
 	 */
 	public static Set<String> unlocksOnEclipseStart(boolean damnorathSacrifice) {
-		return damnorathSacrifice ? unlocksOnDamnorathSacrifice() : Set.of();
+		return damnorathSacrifice ? Set.of(LORE_ECLIPSE_SACRIFICE, LORE_ECLIPSE_WITNESSED) : Set.of(LORE_ECLIPSE_WITNESSED);
+	}
+
+	/**
+	 * Migración al entrar (2026-12-09): antes la crónica del Eclipse dependía de {@link #LORE_ECLIPSE_SACRIFICE}. Quien ya la
+	 * tenía conserva la crónica recibiendo {@link #LORE_ECLIPSE_WITNESSED}. Vacío si no hace falta nada.
+	 *
+	 * @param has si el jugador ya tiene ese id de lore
+	 */
+	public static Set<String> migrateOnJoin(java.util.function.Predicate<String> has) {
+		return has.test(LORE_ECLIPSE_SACRIFICE) && !has.test(LORE_ECLIPSE_WITNESSED) ? Set.of(LORE_ECLIPSE_WITNESSED) : Set.of();
 	}
 
 	/** Desbloqueos al finalizar el Eclipse (evento global). */
