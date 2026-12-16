@@ -60,7 +60,15 @@ Solo partículas y sonidos de vanilla, sin efectos nuevos de cliente:
 - El guardián del templo suma después su propio bono por anillo (`Temples.spawnGuardian`).
 - Cambiarla no afecta a los Custodios que ya existen.
 
-## 6. Balance
+## 6. Rediseño visual (pendiente, ChatGPT)
+
+El modelo, las animaciones y la textura actuales son provisionales (9 cubos y 4 colores, generados con `gen_mob_models.py`).
+El autor decidió que el rediseño visual lo haga ChatGPT. El encargo y el contrato técnico están en
+`docs/PROMPT_CHATGPT_REDISENO_CUSTODIO.md`; la entrega va a `tools/models/blockbench/ref/custodio_v2/`. El validador
+`tools/models/check_custodio_delivery.py` comprueba nombres de clip, duraciones, huesos, tamaño y textura antes de integrarla.
+Los tiempos de §3 son fijos: el combate depende de ellos.
+
+## 7. Balance
 
 El daño base no cambia (8 por golpe). Respecto a IA-1, el Custodio ya no se queda sin respuesta lejos: el sello le da un
 ataque a distancia. Combinando los tres ataques, su presión sube algo, pero cada golpe se puede esquivar. Medirlo en
