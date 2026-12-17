@@ -162,7 +162,8 @@ public class CustodioEntity extends HostileEntity implements GeoEntity, Telegrap
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
 		controllers.add(new AnimationController<>(this, "move", 5,
 				state -> state.setAndContinue(state.isMoving() ? WALK : IDLE)));
-		AnimationController<CustodioEntity> actions = new AnimationController<>(this, "action", 2,
+		// Sin transición: en GeckoLib 4 retrasaría el clip respecto al daño del servidor (MOB-3).
+		AnimationController<CustodioEntity> actions = new AnimationController<>(this, "action", ACTION_TRANSITION_TICKS,
 				state -> PlayState.STOP);
 		for (TelegraphedMove move : CustodioRules.MOVES) actions.triggerableAnim(move.clip(), RawAnimation.begin().thenPlay(move.clip()));
 		controllers.add(actions);

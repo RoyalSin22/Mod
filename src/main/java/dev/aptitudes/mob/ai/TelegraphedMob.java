@@ -10,6 +10,13 @@ import java.util.List;
  * {@code triggerAnim} en {@link #playTelegraphedMove}.
  */
 public interface TelegraphedMob {
+	/**
+	 * Ticks de transición del controlador de acciones de GeckoLib (MOB-3). En GeckoLib 4 el clip disparado no empieza a
+	 * contar hasta que termina la transición, así que cualquier valor distinto de 0 retrasa el golpe visual respecto al
+	 * daño del servidor. Los clips de ataque empiezan en la pose de reposo, por lo que no hay salto visible.
+	 */
+	int ACTION_TRANSITION_TICKS = 0;
+
 	/** Repertorio; el orden decide los empates de peso. */
 	List<TelegraphedMove> telegraphedMoves();
 
