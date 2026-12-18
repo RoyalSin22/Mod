@@ -3789,7 +3789,7 @@
   "item.aptitudes.jiron_velo_espectral": "Lambeau de voile spectral",
   "item.aptitudes.nucleo_osario": "Noyau de l'ossuaire",
   "item.aptitudes.craneo_gran_osario": "Crâne du Grand Ossuaire",
-  "item.aptitudes.craneo_gran_osario.tooltip": "Une relique du plus grand ossuaire de la Brume des âmes. Elle ne sert encore à rien.",
+  "item.aptitudes.craneo_gran_osario.tooltip": "Une relique du plus grand ossuaire de la Brume des âmes. Elle sert à fabriquer la Clé du Voile.",
   "item.aptitudes.ancla_del_velo": "Ancre du voile",
   "item.aptitudes.ancla_del_velo.tooltip": "Forgée avec des restes du voile. Une porte scellée l'attend.",
   "item.aptitudes.llave_del_velo": "Clé du Voile",
