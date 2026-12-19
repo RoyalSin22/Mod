@@ -5,6 +5,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (texto del Cráneo del Gran Osario)
+- La descripción decía «Aún no tiene ningún uso», pero desde V69 es ingrediente de la **Llave del Velo**. Ahora lo dice en los
+  11 idiomas; las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py`.
+
 ### Corregido (MOB-3, Escorificador de Hierro)
 - **Caja de colisión de 1,4 × 2,7 bloques** (antes 1,0 × 1,8). El pecho, el horno y la cabeza quedaban fuera y no recibían golpes
   ni flechas. El tamaño visual (3,25 bloques con la chimenea) no cambia. Medidas en `mob/EscorificadorRules`.

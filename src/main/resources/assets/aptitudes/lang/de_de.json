@@ -3789,7 +3789,7 @@
   "item.aptitudes.jiron_velo_espectral": "Spektraler Schleierfetzen",
   "item.aptitudes.nucleo_osario": "Ossuariumskern",
   "item.aptitudes.craneo_gran_osario": "Schädel des Großen Beinhauses",
-  "item.aptitudes.craneo_gran_osario.tooltip": "Eine Reliquie des größten Beinhauses des Seelennebels. Sie hat noch keinen Nutzen.",
+  "item.aptitudes.craneo_gran_osario.tooltip": "Eine Reliquie des größten Beinhauses des Seelennebels. Daraus wird der Schlüssel des Schleiers hergestellt.",
   "item.aptitudes.ancla_del_velo": "Schleieranker",
   "item.aptitudes.ancla_del_velo.tooltip": "Aus Resten des Schleiers geschmiedet. Eine versiegelte Tür wartet darauf.",
   "item.aptitudes.llave_del_velo": "Schlüssel des Schleiers",
