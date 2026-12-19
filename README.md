@@ -222,7 +222,9 @@ Cada rango cuesta 1 punto del rol y exige 5 niveles más que el anterior. Puntos
 
 ### Elementalista
 
-Domina **hasta 3 de 9 elementos**: el 1.º al elegir el rol, el 2.º al nivel 10 y el 3.º al nivel 20. Se eligen en la pantalla de roles y la elección es permanente: solo se liberan reiniciando el árbol (`/roles respec elementalist`). Con `G` (o el Orbe) cambias el **elemento activo**, que determina el efecto de los nodos.
+Domina **hasta 3 de 14 elementos**: el 1.º al elegir el rol, el 2.º al nivel 10 y el 3.º al nivel 20. Se eligen en la pantalla de roles y la elección es permanente: solo se liberan reiniciando el árbol (`/roles respec elementalist`). Con `G` (o el Orbe) cambias el **elemento activo**, que determina el efecto de los nodos.
+
+La tabla recoge los 9 elementos originales; Luz, Vacío, Veneno, Cristal y Sonido (v14) están en `ability/ElementEffects` y faltan por documentar aquí.
 
 | Elemento | Proyectil | Estallido | Pasiva |
 |---|---|---|---|
@@ -798,7 +800,7 @@ src/main/java/dev/aptitudes/            (común: cliente + servidor)
 │   ├── Abilities.java                  las 16 activas
 │   ├── RolePassives.java               las 16 pasivas (atributos, tick, daño)
 │   ├── Ultimates.java                  las 13 habilidades definitivas
-│   ├── ElementEffects.java             proyectil, estallido y pasivas de los 9 elementos
+│   ├── ElementEffects.java             proyectil, estallido y pasivas de los 14 elementos
 │   ├── Minions.java, MinionBrain.java  creación y comportamiento de los esbirros
 │   ├── AbilityState.java, Targeting.java   invocaciones, soborno, contraataque y selección de objetivos
 ├── item/                               ModItems + bastón/pistola, saquito, llave

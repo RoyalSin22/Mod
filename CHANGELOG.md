@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (textos desactualizados del grimorio y del Chamán)
+- **Chamán:** la descripción decía «hasta 3 de 9 elementos»; la pantalla de roles ofrece los **14** (v14). Corregido en los
+  11 idiomas y en el `README.md`.
+- **Grimorio, página de eventos:** describía el calendario rotativo (cada 10 días desde el día 10, campana de aviso), retirado
+  en T5. Ahora explica cómo se empieza cada evento (Damnorath o Astrolabio en la Hoguera, contrato «Convocar la Niebla de
+  almas», encender un portal al Nether) con sus esperas por defecto, y las horas cuentan desde el inicio del evento.
+- **Grimorio, página de contratos:** listaba 8 tipos de los 13 que hay; se añaden Caza en el Nether, Criaturas nuevas,
+  Expedición, Convocar la Niebla de almas y Campamento.
+- Las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py` y `tools/lang/guide_catalog.py`.
+
 ### Corregido (texto del Cráneo del Gran Osario)
 - La descripción decía «Aún no tiene ningún uso», pero desde V69 es ingrediente de la **Llave del Velo**. Ahora lo dice en los
   11 idiomas; las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py`.
