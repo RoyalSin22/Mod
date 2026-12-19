@@ -11,7 +11,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Sincronía de los golpes avisados:** el controlador de acciones de GeckoLib tenía 2 ticks de transición que retrasaban el clip
   respecto al daño del servidor. Ahora es 0 en el Escorificador y en el Custodio (`TelegraphedMob.ACTION_TRANSITION_TICKS`).
 - Prueba `mob/EscorificadorResourcesTest` (caja frente al modelo y tick de impacto de `slam` frente a la animación). Diseño en
-  `docs/MOB3_ESCORIFICADOR.md`. En el Nether aparecerá algo menos en cuevas bajas (necesita 3 bloques de hueco). **Sin probar en partida.**
+  `docs/MOB3_ESCORIFICADOR.md`. En el Nether aparecerá algo menos en cuevas bajas (necesita 3 bloques de hueco). Probado en partida por el autor (2026-12-19).
 
 ### Añadido (MOB-1, combate propio del Custodio de las Cuatro Llaves)
 - **Tres ataques avisados** sobre el marco de IA-1, con cifras en `mob/CustodioRules` (puro, `CustodioRulesTest`):
@@ -21,7 +21,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Dos animaciones nuevas** del Custodio (`core_pulse`, `ground_seal`) generadas con `tools/models/gen_mob_models.py`.
 - **Marco IA-1:** forma `MARK` (círculo fijado bajo el objetivo) y aviso continuo `telegraphHold`.
 - **Opción `custodioHealthBonus`** (0–200 %, por defecto 0): vida extra al aparecer. Textos en los cinco idiomas.
-- **Balance:** daño base sin cambios; el Custodio gana un ataque a distancia. **Sin probar en partida** (guion en `docs/TESTING.md`).
+- **Balance:** daño base sin cambios; el Custodio gana un ataque a distancia. Probado en partida por el autor (2026-12-19).
 
 ### Cambiado (crónica del Eclipse con el Astrolabio, 2026-12-09)
 - **La crónica del Eclipse** (`event.eclipse_chronicle`, EVENT-003) se anota ahora con las dos convocatorias: Damnorath y Astrolabio del Ocaso.
@@ -69,7 +69,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   incluida la del contrato con los `.animation.json`. Diseño en `docs/IA_MOBS_DISENO.md`. El Osario no cambia.
 - **Corregido:** el Custodio no reproducía ninguna animación (pedía `idle` y su JSON tiene `animation.custodio_cuatro_llaves.idle`).
 - **Balance:** daño por golpe sin cambios (×1,0); el daño por segundo teórico baja ~50 % (Escorificador) y ~60 % (Custodio) porque ahora avisan y se
-  recuperan. **Sin probar en partida** (guion en `docs/TESTING.md`).
+  recuperan. Probado en partida por el autor (2026-12-19).
 
 ### Corregido (OPT-1, limpieza de memoria del servidor, 2026-12-08)
 - **Registro común `util/SessionCleanup`** (puro, `SessionCleanupTest`) y su enlace `SessionCleanupHooks` (desconexión, descarga y muerte de criaturas,

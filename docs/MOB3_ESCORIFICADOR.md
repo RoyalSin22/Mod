@@ -1,6 +1,6 @@
 # MOB-3 — Escala, colisión y sincronía del Escorificador de Hierro
 
-**Estado:** programado. **Sin probar en partida.**
+**Estado:** integrado en `main` (PR #16). Probado en partida por el autor el 2026-12-19.
 **Ficha:** `docs/PLAN_MAESTRO_PENDIENTES.md` (MOB-3, depende de IA-1).
 **Rama:** `claude/mob3-escorificador`.
 
