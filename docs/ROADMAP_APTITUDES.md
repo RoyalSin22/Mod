@@ -5,6 +5,13 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### MOB-5 — Gran Osario según su fase (Claude, sin validar en partida)
+
+- Hecho: fase sincronizada al cliente, núcleos y brazos de fase III ocultos hasta su fase, máscara emisiva, fisuras de la fase
+  III, clips `phase_three`, `spawn`, `hurt` y `death`. Prueba `GreatOssuaryVisualRulesTest`. Diseño en `docs/MOB5_GRAN_OSARIO.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, MOB-5); limitar la pasada emisiva a los cristales si el banco de rendimiento
+  lo pide.
+
 ### MOB-3 — Caja y sincronía del Escorificador (Claude, PR #16; probado en partida ✔)
 
 - Hecho: caja de colisión 1,4 × 2,7 ajustada al modelo y controlador de acciones sin transición (golpe visual en el mismo tick que

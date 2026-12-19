@@ -2229,3 +2229,19 @@ aptitudes:escorificador_hierro` y F3 + B para ver las cajas de colisión.
 4. **Techos:** bajo un techo de 2 bloques no puede pasar; con 3 bloques sí. Ya no atraviesa visualmente el techo.
 5. **Nether:** sigue apareciendo de forma natural (menos en cuevas bajas). En la Lluvia de brasas aparece igual que antes.
 6. **Élite:** un Escorificador élite (más grande) tiene una caja proporcional y no se queda atascado al aparecer.
+
+# MOB-5 — Gran Osario según su fase (verificación manual, pendiente)
+
+Diseño en `docs/MOB5_GRAN_OSARIO.md`. Prueba automática: `boss/GreatOssuaryVisualRulesTest`. Con
+`/summon aptitudes:gran_osario_quebrado` (de noche o en una cueva para ver el brillo).
+
+1. **Entrada:** al invocarlo sale de la tierra (la mano antes que el cráneo) y se queda quieto unos 3 s sin atacar.
+2. **Fase I:** solo brilla el cristal del pecho; los engastes izquierdo y derecho se ven apagados y no hay brazos extra.
+3. **Fase II** (bájale de 66 %, por ejemplo con `/damage`): el cristal izquierdo se enciende con un destello.
+4. **Fase III** (por debajo de 33 %): se enciende el derecho, brotan los dos brazos de las masas y aparecen las fisuras verdes.
+   Antes repetía la animación de la fase II.
+5. **Golpes:** cada golpe sacude el torso, también en mitad de un ataque, sin cortarlo.
+6. **Muerte:** se derrumba con su animación y no gira de lado.
+7. **Recarga:** sal y vuelve a entrar al mundo con un jefe en fase III: sigue en fase III, con brazos y fisuras, y no repite
+   la entrada.
+8. **Invisibilidad:** con Invisibilidad, las fisuras desaparecen con el jefe.
