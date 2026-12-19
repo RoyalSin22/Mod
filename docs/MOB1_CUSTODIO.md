@@ -1,6 +1,6 @@
 # MOB-1 — Combate propio del Custodio de las Cuatro Llaves
 
-**Estado:** programado sobre el marco de IA-1 (`docs/IA_MOBS_DISENO.md`). **Sin probar en partida.**
+**Estado:** programado sobre el marco de IA-1 (`docs/IA_MOBS_DISENO.md`), integrado en `main` (PR #14). Probado en partida por el autor el 2026-12-19.
 **Ficha:** `docs/PLAN_MAESTRO_PENDIENTES.md`, sección «MOB — Mobs que faltan o necesitan rediseño».
 **Rama:** `claude/mob1-custodio`.
 
