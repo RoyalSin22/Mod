@@ -224,7 +224,7 @@ Cada rango cuesta 1 punto del rol y exige 5 niveles más que el anterior. Puntos
 
 Domina **hasta 3 de 14 elementos**: el 1.º al elegir el rol, el 2.º al nivel 10 y el 3.º al nivel 20. Se eligen en la pantalla de roles y la elección es permanente: solo se liberan reiniciando el árbol (`/roles respec elementalist`). Con `G` (o el Orbe) cambias el **elemento activo**, que determina el efecto de los nodos.
 
-La tabla recoge los 9 elementos originales; Luz, Vacío, Veneno, Cristal y Sonido (v14) están en `ability/ElementEffects` y faltan por documentar aquí.
+`r` es el rango del nodo. Con el rango 3 de Afinidad, el Fuego evoluciona a Magma (`ElementRules.EVOLUTION_RANK`).
 
 | Elemento | Proyectil | Estallido | Pasiva |
 |---|---|---|---|
@@ -237,6 +237,11 @@ La tabla recoge los 9 elementos originales; Luz, Vacío, Veneno, Cristal y Sonid
 | Planta | Veneno | Raíces + veneno | Regeneración sobre tierra u hojas |
 | Magma | Daño alto + fuego + empuje | Daño de fuego alto | Inmune a bloques de magma, +1 de dureza/rango |
 | Sombra | Descomposición + ceguera | Ceguera y debilidad; te vuelves invisible | Visión nocturna en la oscuridad |
+| Luz | Doble daño a no muertos; el objetivo brilla | Cura 2+r a los aliados; doble daño a no muertos | Inmune a ceguera y oscuridad |
+| Vacío | +10 % de daño y atrae al objetivo | Atrae, daña y ralentiza en área | −8 % de gravedad/rango |
+| Veneno | 70 % del daño + veneno (II desde el rango 3) y náusea | Veneno II y debilidad en área | Inmune al veneno |
+| Cristal | +30 % de daño y ralentiza | +20 % de daño en área; te da absorción | +10 % de resistencia al empuje/rango |
+| Sonido | Empuje fuerte, náusea y lentitud | Daño, empuje y náusea en área | Ecolocalización: brillan los hostiles a 8+4·r bloques |
 
 ### Nigromante: esbirros
 

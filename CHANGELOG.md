@@ -7,7 +7,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ### Corregido (textos desactualizados del grimorio y del Chamán)
 - **Chamán:** la descripción decía «hasta 3 de 9 elementos»; la pantalla de roles ofrece los **14** (v14). Corregido en los
-  11 idiomas y en el `README.md`.
+  11 idiomas. La tabla de elementos del `README.md` añade Luz, Vacío, Veneno, Cristal y Sonido, leídos de
+  `ability/ElementEffects`, y la evolución del Fuego a Magma.
 - **Grimorio, página de eventos:** describía el calendario rotativo (cada 10 días desde el día 10, campana de aviso), retirado
   en T5. Ahora explica cómo se empieza cada evento (Damnorath o Astrolabio en la Hoguera, contrato «Convocar la Niebla de
   almas», encender un portal al Nether) con sus esperas por defecto, y las horas cuentan desde el inicio del evento.
