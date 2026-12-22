@@ -136,11 +136,12 @@ retematizaron (p. ej., «Talismán maldito»). **No cambies los ids de registro 
 Flujo práctico con la app de Codex y worktrees: `docs/FLUJO_GIT.md`.
 
 - Puedes inspeccionar el repositorio, crear ramas, consultar el historial y usar `git add`.
-- **Commit y push a la rama de trabajo `claude/v63d-correcciones` están permitidos sin pedir autorización
-  por cada commit** (decisión del autor). Antes de commitear, compila y ejecuta las pruebas; el mensaje
-  debe ser convencional (`feat:`, `fix:`, `docs:`, `build:`…) e incluir solo el trailer de sesión.
-- **Nunca** hagas `git push` a otra rama, merge a `main`, ni abras PR sin autorización explícita del autor
-  para esa acción concreta.
+- **Commit en la rama propia de la tarea** (`claude/<tema>` o `codex/<tema>`) **está permitido sin pedir
+  autorización** (decisión del autor, 2026-12-22, que sustituye a la antigua rama fija `claude/v63d-correcciones`).
+  Antes de commitear, compila y ejecuta las pruebas; el mensaje debe ser convencional (`feat:`, `fix:`, `docs:`,
+  `build:`…) y terminar con los trailers de «Atribución» (más abajo).
+- **`git push`, abrir una PR y el merge a `main` solo con autorización explícita del autor para esa tarea**
+  (por ejemplo, «Subir e integrar»). La PR se abre en borrador y se integra cuando el CI está en verde.
 - **Nunca** uses `reset`, `clean`, `checkout` ni `restore` para descartar cambios, ni sobrescribas
   trabajo existente sin autorización. No reinicies el proyecto ni borres trabajo válido.
 - Trabaja en una rama propia (p. ej., `codex/<tema>`), nunca directamente en `main`.
@@ -194,9 +195,10 @@ Flujo práctico con la app de Codex y worktrees: `docs/FLUJO_GIT.md`.
 
 ## 7. Pendientes conocidos (consulta antes de empezar algo grande)
 
-- v29 (grupos), v30 (contratos) y v31 (logros) ya están hechos. Siguiente: v42–v45 de `docs/PLAN_v40_v45.md`.
-- **Trabajo actual**: Codex sigue `docs/PLAN_CODEX_2.md` (K1–K6) y Claude `docs/PLAN_CLAUDE.md` (C1–C7); no
-  toquéis a la vez los mismos archivos (ver cada plan). Plan anterior, ya completado:
+- v29 (grupos), v30 (contratos), v31 (logros) y v42–v45 (`docs/PLAN_v40_v45.md`) ya están hechos.
+- **Pendientes vigentes**: la tabla maestra de `docs/PLAN_MAESTRO_PENDIENTES.md` (un punto por id, `MOB-1`, `DET-1`…; el
+  orden lo decide el autor). Claude y Codex no tocan a la vez los mismos archivos. Planes anteriores:
+  `docs/PLAN_CODEX_2.md` (K1–K6) y `docs/PLAN_CLAUDE.md` (C1–C7); y antes,
   `docs/PLAN_CODEX.md` (tareas T1–T8 en orden, una rama por tarea, con su
   prompt, la autorrevisión y cómo integrarlas en `main`).
 - Iconos de las Sendas (Codex, fases 1–3) integrados en `main` y usados en la vista de sendas (v46.2). El
@@ -207,7 +209,7 @@ Flujo práctico con la app de Codex y worktrees: `docs/FLUJO_GIT.md`.
   traducciones): `docs/PLAN_v40_v45.md`. Excepción a «sin dependencias»: Mod Menu como `modCompileOnly` (v40).
 - `attributeScaling`: **LINEAR por defecto** (decisión del autor, 2026-12-08; migración de configuración revisión 85). SOFTCAP y SATURATION siguen como opción.
 - Revisión de mixins (v67): `docs/REVISION_MIXINS.md`.
-- Pruebas en partida: v15–v19 y v29–v41 ✔ (autor, 2026-11-03); T4–T6 ✔ confirmadas por el autor el 2026-11-06. v41.1 corrige el solapamiento de `HudConfigScreen`.
+- Pruebas en partida: v15–v19 y v29–v41 ✔ (autor, 2026-11-03); T4–T6 de `docs/PLAN_CODEX.md` (no las tandas T1–T7 de la cadena narrativa) ✔ confirmadas por el autor el 2026-11-06. v41.1 corrige el solapamiento de `HudConfigScreen`.
 - Limitaciones abiertas: tabla «Limitaciones conocidas» del `README.md` (el filtro Brain actúa cada 5 ticks).
 
 ## 8. Al terminar una tarea
