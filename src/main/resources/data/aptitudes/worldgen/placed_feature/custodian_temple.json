@@ -4,7 +4,8 @@
     {
       "type": "aptitudes:region_grid",
       "kind": "custodian_temple",
-      "region_size": 32
+      "region_size": 32,
+      "biome_rule": "arid"
     },
     {
       "type": "minecraft:in_square"

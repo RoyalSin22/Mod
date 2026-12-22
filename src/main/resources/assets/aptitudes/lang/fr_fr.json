@@ -4524,6 +4524,7 @@
   "config.aptitudes.field.parryFinisherTicks": "Ticks pendant lesquels le coup de grâce reste ouvert après une parade.",
   "config.aptitudes.field.parryFinisherMultiplier": "Multiplicateur de dégâts du coup de grâce : votre prochain coup direct sur la créature parée.",
   "config.aptitudes.field.threeTowersEnabled": "Permet la génération des Trois Tours Seigneuriales (donjon de surface, plus fréquent que le Temple du Gardien). N’affecte que les chunks non générés.",
+  "config.aptitudes.field.custodianTempleAridOnly": "Le Temple du Gardien ne se génère que dans le désert et les badlands (savane en repli). Désactivé : n’importe quel biome. N’affecte que les nouveaux chunks.",
   "config.aptitudes.field.deathEchoesEnabled": "À sa mort, un écho avec la tête du joueur rejoue ses 5 dernières secondes tant que quelqu’un est proche. Désactivé par défaut : il fait apparaître des entités.",
   "config.aptitudes.field.deathEchoLifetimeSeconds": "Secondes avant qu’un écho ne disparaisse.",
   "config.aptitudes.field.deathEchoMaxActive": "Échos actifs en même temps sur le serveur ; au-delà, le plus ancien est retiré.",

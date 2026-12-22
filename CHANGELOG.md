@@ -5,6 +5,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido
+- **E2 · El Templo del Custodio solo se genera en desierto y badlands.** Nueva regla pura `world/AridPlacementRules` (con `AridPlacementRulesTest`):
+  en cada región de 32×32 chunks se sortean 16 candidatos y gana el primero en bioma árido (desierto, badlands, mesa erosionada o bosque de mesa);
+  sin ninguno, el primero en sabana (respaldo acordado con el autor) y, si tampoco, la región queda sin templo. Se mantiene como máximo un templo
+  por región (misma rareza base). El modificador `aptitudes:region_grid` admite `"biome_rule": "arid"` (solo lo usa `custodian_temple.json`), y
+  `StructureSearch` (`/aptitudes locate`) calcula el mismo chunk ganador sin generar regiones inútiles. Opción `custodianTempleAridOnly`
+  (por defecto `true`; `false` = regla anterior). Solo afecta a chunks sin generar. **Sin probar en un mundo:** conviene comprobar
+  `/aptitudes locate custodian_temple` en varias semillas. Plan en `docs/PLAN_ESTRUCTURAS.md`.
+
 ### Corregido
 - **Avance roto `aptitudes_achievements/summon_eclipse`.** Fallaba al cargar en cada arranque («No key id»: el icono
   usaba `item` en lugar de `id`), ningún código lo concedía y lo sustituye «Quien llama a la noche» (`eclipse_caller`).

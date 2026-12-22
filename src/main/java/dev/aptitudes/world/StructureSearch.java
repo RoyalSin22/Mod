@@ -81,8 +81,12 @@ public final class StructureSearch {
 					int[] d = job.cells[job.next++];
 					if (job.regionSize > 0) {
 						// Un solo chunk por región: el designado, donde se intenta colocar la estructura.
-						int[] chunk = StructureLocateRules.designatedChunk(job.world.getSeed(), job.kind, job.cx + d[0], job.cz + d[1], job.regionSize);
-						job.world.getChunk(chunk[0], chunk[1]);
+						int[] chunk = AridBiomeProbe.aridOnly(job.kind)
+								// E2: el chunk ganador depende del bioma; una región sin biomas áridos no tiene que generar nada.
+								? AridPlacementRules.winner(job.world.getSeed(), job.kind, job.cx + d[0], job.cz + d[1], job.regionSize,
+										AridBiomeProbe.of(job.world))
+								: StructureLocateRules.designatedChunk(job.world.getSeed(), job.kind, job.cx + d[0], job.cz + d[1], job.regionSize);
+						if (chunk != null) job.world.getChunk(chunk[0], chunk[1]);
 					} else {
 						job.world.getChunk(job.cx + d[0], job.cz + d[1]); // genera el chunk si no existía
 					}
