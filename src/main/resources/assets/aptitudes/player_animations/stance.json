@@ -1899,6 +1899,152 @@
         }
       }
     },
+    "stance_elementalist": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "right_arm": {
+          "rotation": {
+            "0.0": {
+              "vector": [
+                -62.0,
+                -24.0,
+                0.0
+              ],
+              "easing": "easeoutquad"
+            },
+            "1": {
+              "vector": [
+                -60.4,
+                -24.0,
+                0.0
+              ],
+              "easing": "easeinoutsine"
+            },
+            "2": {
+              "vector": [
+                -62.0,
+                -24.0,
+                0.0
+              ],
+              "easing": "easeinoutsine"
+            }
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": {
+              "vector": [
+                -62.0,
+                24.0,
+                0.0
+              ],
+              "easing": "easeoutquad"
+            },
+            "1": {
+              "vector": [
+                -63.6,
+                24.0,
+                0.0
+              ],
+              "easing": "easeinoutsine"
+            },
+            "2": {
+              "vector": [
+                -62.0,
+                24.0,
+                0.0
+              ],
+              "easing": "easeinoutsine"
+            }
+          }
+        },
+        "torso": {
+          "rotation": {
+            "0.0": {
+              "vector": [
+                -4.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeoutquad"
+            },
+            "1": {
+              "vector": [
+                -3.2,
+                0.0,
+                0.0
+              ],
+              "easing": "easeinoutsine"
+            },
+            "2": {
+              "vector": [
+                -4.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeinoutsine"
+            }
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": {
+              "vector": [
+                -8.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeoutquad"
+            },
+            "1": {
+              "vector": [
+                -8.8,
+                0.0,
+                0.0
+              ],
+              "easing": "easeinoutsine"
+            },
+            "2": {
+              "vector": [
+                -8.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeinoutsine"
+            }
+          }
+        },
+        "body": {
+          "position": {
+            "0.0": {
+              "vector": [
+                0.0,
+                0.3,
+                0.0
+              ],
+              "easing": "easeoutquad"
+            },
+            "1": {
+              "vector": [
+                0.0,
+                0.55,
+                0.0
+              ],
+              "easing": "easeinoutsine"
+            },
+            "2": {
+              "vector": [
+                0.0,
+                0.3,
+                0.0
+              ],
+              "easing": "easeinoutsine"
+            }
+          }
+        }
+      }
+    },
     "stance_weapon_summoner": {
       "loop": true,
       "animation_length": 2.0,

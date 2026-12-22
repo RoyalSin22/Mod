@@ -826,6 +826,8 @@ def build_stance():
     anims["stance_necromancer"] = stance([-50, -20, 0], [-60, 20, 0], [10, 0, 0], [18, 0, 0], -0.3, 1.2)
     anims["stance_druid"] = stance([-20, 0, 6], [-45, 0, -15], [0, 0, 0], [-4, 0, 0], -0.6, 1.0)
     anims["stance_warlock"] = stance([-70, 0, 10], [5, 0, -6], [12, 0, 0], [8, 0, 0], -0.5, 1.6)
+    # Chamán (tras V103): orbe alzado a la altura del pecho con las dos manos rodeándolo, como mezclando elementos.
+    anims["stance_elementalist"] = stance([-62, -24, 0], [-62, 24, 0], [-4, 0, 0], [-8, 0, 0], 0.3, 1.6)
     anims["stance_weapon_summoner"] = stance([-160, 0, 10], [-60, 0, -20], [-6, 0, 0], [-14, 0, 0], 0.2, 1.4)
     # E · Tirador: arma baja apuntando al suelo delante y la otra mano en la cadera.
     anims["stance_gunslinger"] = stance([-35, 0, 6], [10, 0, -24], [0, 30, 0], [0, -26, 6], -0.4, 1.0)

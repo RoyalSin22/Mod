@@ -3,7 +3,7 @@ package dev.aptitudes.logic;
 import java.util.List;
 
 /**
- * V98: reglas puras de las posturas de combate (piloto con Bersérker, Lancero, Monje y Mago; EST-1: los demás roles salvo el Chamán,
+ * V98: reglas puras de las posturas de combate (piloto con Bersérker, Lancero, Monje y Mago; EST-1: los demás roles,
  * con seis plantillas y mecánica propia, diseño en {@code docs/EST1_POSTURAS.md}). La postura se muestra mientras el jugador
  * sostiene el arma del rol y está «en combate» (acaba de golpear, de recibir daño o hay un enemigo cerca), y se mantiene {@link #HOLD_TICKS}
  * ticks tras el último motivo para que no parpadee. Nunca se muestra corriendo, nadando, planeando, montado, durmiendo, trepando,
@@ -21,7 +21,7 @@ public final class StanceRules {
 	public enum Template { LIGHT_BLADE, BLADE_GUARD, HEAVY, ARCANE_FOCUS, MARKSMAN, SUPPORT }
 
 	/**
-	 * Una postura por rol (V98: los cuatro pilotos; EST-1: los demás salvo el Chamán, que espera a su rediseño V103). El nombre es la
+	 * Una postura por rol (V98: los cuatro pilotos; EST-1: los demás; el Chamán, tras su rediseño V103). El nombre es la
 	 * clave del rol en mayúsculas ({@link #forRole}). Es un enum solo de juego, no se guarda: se pueden añadir valores al final.
 	 */
 	public enum Stance {
@@ -43,7 +43,9 @@ public final class StanceRules {
 		HERBALIST(PlayerAnimIds.STANCE_HERBALIST, Template.SUPPORT),
 		MERCHANT(PlayerAnimIds.STANCE_MERCHANT, Template.SUPPORT),
 		BARD(PlayerAnimIds.STANCE_BARD, Template.SUPPORT),
-		TAMER(PlayerAnimIds.STANCE_TAMER, Template.SUPPORT);
+		TAMER(PlayerAnimIds.STANCE_TAMER, Template.SUPPORT),
+		/** EST-1, tras el rediseño V103: el Chamán (clave {@code elementalist}) con su orbe. */
+		ELEMENTALIST(PlayerAnimIds.STANCE_ELEMENTALIST, Template.ARCANE_FOCUS);
 
 		private final String animation;
 		private final Template template;
@@ -62,7 +64,7 @@ public final class StanceRules {
 		}
 	}
 
-	/** Postura de un rol por su clave ({@code Role.key()}), o {@code null} si no tiene (el Chamán hasta V103). */
+	/** Postura de un rol por su clave ({@code Role.key()}), o {@code null} si no la tiene. */
 	public static Stance forRole(String roleKey) {
 		if (roleKey == null) return null;
 		for (Stance s : Stance.values()) if (s.name().equalsIgnoreCase(roleKey)) return s;

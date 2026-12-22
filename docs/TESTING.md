@@ -2171,7 +2171,7 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 
 Con dos jugadores (o F5 en tercera persona), cada rol con su arma base y luego con la de Maestro:
 1. Visual: junto a un zombi o tras golpear, el jugador adopta la postura de su plantilla y vuelve a la normal 3 s después; al correr, nadar o
-   usar un objeto desaparece. El Chamán no tiene postura (espera a V103). `combatStances = false` en el cliente las quita.
+   usar un objeto desaparece. El Chamán, con su orbe, adopta la de Foco arcano (desde V103). `combatStances = false` en el cliente las quita.
 2. Mecánica (F3 no muestra los atributos: usa `/attribute @s minecraft:generic.movement_speed get` y similares):
    - Asesino con su daga junto a un hostil: velocidad de ataque ×1,08 y armadura −2; lejos de combate, agachado anda un 20 % más rápido.
    - Lancero o Espadachín: alcance contra criaturas +0,5 (`player.entity_interaction_range`) y velocidad −5 % en combate; fuera, caer 5 bloques
