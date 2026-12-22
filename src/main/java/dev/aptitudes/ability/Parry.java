@@ -72,7 +72,10 @@ public final class Parry {
 		Vec3d toAttacker = new Vec3d(attacker.getX() - player.getX(), 0, attacker.getZ() - player.getZ());
 		toAttacker = toAttacker.lengthSquared() < 1e-6 ? player.getRotationVec(1.0f) : toAttacker.normalize();
 		boolean late = timing == ParryRules.Timing.LATE;
-		BOOK.open(attacker.getUuid(), player.getUuid(), ParryRules.expiresAt(now, cfg.parryFinisherTicks), late);
+		// INT-2 (fase C): el Monje mantiene abierto el golpe de gracia más tiempo.
+		int finisherTicks = ChainStyles.enabled() ? dev.aptitudes.logic.ChainRules.finisherTicks(cfg.parryFinisherTicks, ChainStyles.of(player))
+				: cfg.parryFinisherTicks;
+		BOOK.open(attacker.getUuid(), player.getUuid(), ParryRules.expiresAt(now, finisherTicks), late);
 		if (late) {
 			// INT-2: parada tardía. Ni aturde ni quita postura: solo deja un golpe de gracia reducido.
 			FxEvents.on(player, FxIds.PARRY, PARRY_COLOR, ParryRules.FX_LATE, toAttacker, player.getRandom().nextInt());
@@ -98,6 +101,11 @@ public final class Parry {
 				if (attacker instanceof MobEntity mob) mob.getNavigation().stop();
 			}
 		}
+		// INT-2 (fase C): una parada perfecta carga el recurso del rol principal (el doble para el Bersérker).
+		if (ChainStyles.enabled()) {
+			dev.aptitudes.role.Role primary = dev.aptitudes.role.RoleManager.get(player).primary();
+			if (primary != null) dev.aptitudes.role.RoleResources.gain(player, primary, dev.aptitudes.logic.ChainRules.parryResource(ChainStyles.of(player)));
+		}
 		// INT-2 (fase A): gesto del escudo, destello y sonido propios; el cliente los dibuja con su calidad (FxIds.PARRY).
 		FxEvents.on(player, FxIds.PARRY, PARRY_COLOR, ParryRules.fxPower(response), toAttacker, player.getRandom().nextInt());
 		world.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.PARRY_PERFECT, SoundCategory.PLAYERS, 1.0f,
@@ -120,6 +128,8 @@ public final class Parry {
 		FxEvents.onAt(attacker, at, FxIds.RIPOSTE, PARRY_COLOR, 0f, attacker.getRotationVec(1.0f), attacker.getRandom().nextInt());
 		world.playSound(null, at.x, at.y, at.z, ModSounds.PARRY_RIPOSTE, SoundCategory.PLAYERS, 1.0f, 0.95f + attacker.getRandom().nextFloat() * 0.1f);
 		attacker.sendMessage(Text.translatable("parry.aptitudes.finisher").formatted(Formatting.RED, Formatting.BOLD), true);
+		// INT-2 (fase C): el golpe de gracia cuenta doble en el combo.
+		if (ChainStyles.enabled()) Combos.addHits(attacker, target, dev.aptitudes.logic.ChainRules.RIPOSTE_EXTRA_HITS);
 		double configured = Aptitudes.config().parryFinisherMultiplier;
 		return timing == ParryRules.Timing.LATE ? ParryRules.lateFinisherMultiplier(configured) : ParryRules.finisherMultiplier(configured);
 	}

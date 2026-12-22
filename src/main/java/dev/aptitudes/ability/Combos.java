@@ -77,6 +77,26 @@ public final class Combos {
 		return (float) ComboCounter.bonus(c.count(now(player), window(cfg)), cfg.comboDamagePerHit, cfg.comboMaxBonus);
 	}
 
+	/** INT-2 (fase C): combo vigente del jugador (0 si no tiene o si los combos están desactivados). */
+	public static int current(ServerPlayerEntity player) {
+		AptitudesConfig cfg = Aptitudes.config();
+		ComboCounter c = COUNTERS.get(player.getUuid());
+		return !cfg.combosEnabled || c == null ? 0 : c.count(now(player), window(cfg));
+	}
+
+	/**
+	 * INT-2 (fase C): suma golpes de combo extra (el golpe de gracia cuenta doble). Solo contra criaturas, igual que el combo
+	 * normal; el golpe en sí lo cuenta {@code AFTER_DAMAGE} como siempre.
+	 */
+	public static void addHits(ServerPlayerEntity player, LivingEntity target, int extra) {
+		AptitudesConfig cfg = Aptitudes.config();
+		if (!cfg.combosEnabled || extra <= 0 || target instanceof PlayerEntity || AbilityState.isSummon(target)) return;
+		ComboCounter c = COUNTERS.computeIfAbsent(player.getUuid(), k -> new ComboCounter());
+		int count = 0;
+		for (int i = 0; i < extra; i++) count = c.hit(now(player), window(cfg));
+		send(player, count, false);
+	}
+
 	private static void onHit(ServerPlayerEntity player, LivingEntity target, AptitudesConfig cfg) {
 		ComboCounter c = COUNTERS.computeIfAbsent(player.getUuid(), k -> new ComboCounter());
 		long now = now(player);

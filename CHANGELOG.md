@@ -5,6 +5,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (INT-2, combate avanzado, fase C: encadenamiento, 2026-12-22)
+- **Parada → réplica → combo → golpe cargado** (opción `combatChains`, activada): el golpe de gracia cuenta como 2 golpes de combo (puede llevar al remate
+  de combo); con 3 o más de combo el golpe cargado se carga en la mitad de tiempo; cada parada perfecta carga 10 del recurso del rol principal (los 20 roles).
+- **Matiz de los cuatro roles con postura (V98):** Bersérker, el doble de Furia al parar; Lancero, su golpe cargado empuja; Monje, el golpe de gracia queda
+  abierto un 50 % más; Mago, el golpe se le carga un 25 % antes. Propuesta mía, pendiente de que el autor la valide (preguntas C1 y C2): todas las cifras
+  están en `logic/ChainRules` (puro, `ChainRulesTest`, 5 pruebas); el estilo sale del rol principal (`ability/ChainStyles`).
+- Sin gestos ni efectos nuevos: usa los de las fases A y B. **Sin probar en partida.**
+
 ### Añadido (INT-2, combate avanzado, fase B: golpe cargado, 2026-12-22; decisiones del autor)
 - **Golpe cargado sin tecla nueva.** Quieto (o agachado) `chargedStrikeTicks` (20) ticks con un arma cuerpo a cuerpo, una lanza o un arma de evolución
   cuerpo a cuerpo, el siguiente golpe con el ataque totalmente recargado hace +35 % de daño (`chargedStrikeBonus`, dentro del tope combinado), quita 15 de

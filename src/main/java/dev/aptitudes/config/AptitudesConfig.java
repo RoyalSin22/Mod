@@ -261,6 +261,11 @@ public class AptitudesConfig {
 	public int chargedStrikeTicks = 20;
 	/** Daño extra del golpe cargado (0,35 = +35 %), dentro del tope combinado {@code maxDamageMultiplier}. */
 	public double chargedStrikeBonus = 0.35;
+	/**
+	 * INT-2 (fase C): encadenamiento. El golpe de gracia cuenta doble en el combo, el combo alto carga antes el golpe, la parada carga el
+	 * recurso del rol y los cuatro roles con postura tienen un matiz propio (cifras en {@code ChainRules}).
+	 */
+	public boolean combatChains = true;
 	// ---------- Gran Osario Quebrado, jefe de la Niebla (V68) ----------
 	/** Activa la aparición del jefe al final de la Niebla de almas. */
 	public boolean osarioBossEnabled = true;

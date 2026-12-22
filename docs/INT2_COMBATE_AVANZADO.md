@@ -183,6 +183,10 @@ armas de evolución con reglas propias? (B3) ¿Rompe escudos de jugadores?
 
 ### Fase C — Encadenamiento con las posturas (estilos de pelea)
 
+> **Estado (2026-12-22): implementada** con una propuesta de identidad por rol que el autor debe validar (C1, C2): cifras en `logic/ChainRules`,
+> estilo por rol principal en `ability/ChainStyles`, opción `combatChains`. Cambios respecto al plan: el remate cargado con combo alto se hizo como
+> «carga en la mitad de tiempo» y el Bersérker conserva el aturdimiento al parar y gana el doble de Furia. Sin probar en partida.
+
 **Mecánica.** Unir combos, posturas, parada y golpe cargado en cadenas cortas legibles, sin teclas nuevas:
 - **Parada → réplica:** el golpe de gracia cuenta +2 en el combo (`ComboCounter`).
 - **Combo ≥ X → remate cargado:** si el combo está alto, el golpe cargado no necesita tiempo quieto completo (la mitad).

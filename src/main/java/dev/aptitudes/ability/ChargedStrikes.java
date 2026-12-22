@@ -90,13 +90,14 @@ public final class ChargedStrikes {
 			boolean holds = p.isAlive() && !p.isSpectator() && chargeable(p.getMainHandStack().getItem());
 			boolean still = !s.placed || ChargeRules.still(p.getX() - s.x, p.getZ() - s.z, p.isSneaking());
 			int before = s.charge;
-			s.charge = ChargeRules.next(s.charge, holds, still, s.hurt, cfg.chargedStrikeTicks);
+			int ticks = chargeTicks(p, cfg);
+			s.charge = ChargeRules.next(s.charge, holds, still, s.hurt, ticks);
 			s.hurt = false;
 			s.x = p.getX();
 			s.z = p.getZ();
 			s.placed = true;
 			s.swingReady = p.getAttackCooldownProgress(0.5f) >= ChargeRules.FULL_SWING;
-			if (ChargeRules.justReady(before, s.charge, cfg.chargedStrikeTicks)) {
+			if (ChargeRules.justReady(before, s.charge, ticks)) {
 				// Aviso de carga lista: un destello en el arma (todos lo ven) y un tintineo solo para quien carga.
 				FxEvents.on(p, FxIds.CHARGE_READY, COLOR, 0f, p.getRotationVec(1.0f), p.getRandom().nextInt());
 				p.playSoundToPlayer(ModSounds.CHARGE_READY, SoundCategory.PLAYERS, 0.6f, 1.0f);
@@ -115,7 +116,7 @@ public final class ChargedStrikes {
 		if (!cfg.chargedStrikeEnabled || source.getSource() != player || !(player.getWorld() instanceof ServerWorld world)) return 1f;
 		State s = STATES.get(player.getUuid());
 		if (s == null || !chargeable(player.getMainHandStack().getItem())
-				|| !ChargeRules.charged(s.charge, cfg.chargedStrikeTicks, s.swingReady ? 1f : 0f)) return 1f;
+				|| !ChargeRules.charged(s.charge, chargeTicks(player, cfg), s.swingReady ? 1f : 0f)) return 1f;
 		s.charge = 0;
 
 		if (target instanceof ServerPlayerEntity victim && victim.isBlocking() && canHurt(player, victim)) {
@@ -127,11 +128,20 @@ public final class ChargedStrikes {
 		if (target instanceof MobEntity mob && (Elites.isElite(mob) || Elites.isChampion(mob))) {
 			ElitePosture.drain(mob, world, ChargeRules.POSTURE_DAMAGE, AttackTags.of());
 		}
+		// INT-2 (fase C): el golpe cargado del Lancero empuja.
+		double push = ChainStyles.enabled() ? dev.aptitudes.logic.ChainRules.chargedKnockback(ChainStyles.of(player)) : 0.0;
+		if (push > 0) target.takeKnockback(push, player.getX() - target.getX(), player.getZ() - target.getZ());
 		Vec3d at = new Vec3d(target.getX(), target.getBodyY(0.55), target.getZ());
 		FxEvents.onAt(player, at, FxIds.CHARGED_STRIKE, COLOR, 0f, player.getRotationVec(1.0f), player.getRandom().nextInt());
 		world.playSound(null, at.x, at.y, at.z, ModSounds.CHARGED_STRIKE, SoundCategory.PLAYERS, 1.0f, 0.92f + player.getRandom().nextFloat() * 0.12f);
 		player.sendMessage(Text.translatable("charge.aptitudes.strike").formatted(Formatting.GOLD), true);
 		return ChargeRules.multiplier(cfg.chargedStrikeBonus);
+	}
+
+	/** Ticks de carga: los configurados; con la fase C, la mitad con combo alto y menos para el Mago ({@code ChainRules}). */
+	private static int chargeTicks(ServerPlayerEntity player, AptitudesConfig cfg) {
+		if (!ChainStyles.enabled()) return cfg.chargedStrikeTicks;
+		return dev.aptitudes.logic.ChainRules.chargeTicks(cfg.chargedStrikeTicks, Combos.current(player), ChainStyles.of(player));
 	}
 
 	/** El daño entre dos jugadores está permitido: PvP del servidor y fuego amigo del grupo (lo decide su líder). */

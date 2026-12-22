@@ -2057,7 +2057,16 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 5. Contra un élite: el golpe cargado le quita más postura (dos o tres seguidos la rompen).
 6. PvP: un jugador bloquea con escudo y le das un golpe cargado con el fuego amigo del grupo activado: su escudo queda en espera 5 s y el golpe entra. Con
    el fuego amigo desactivado no pasa nada (ni se rompe el escudo).
-7. `chargedStrikeEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
+7. `chargedStrikeEnabled = false`: nada de lo anterior ocurre.
+
+# INT-2 · Fase C — Encadenamiento (verificación manual, pendiente)
+
+1. Para a un zombi y remátalo con el golpe de gracia: el contador de combo sube 2 (no 1). Con el combo cerca del umbral, el golpe de gracia puede disparar
+   el remate de combo.
+2. Con 3 o más de combo, quédate quieto: el destello de golpe cargado llega en ~0,5 s en vez de 1 s. Si el combo caduca, vuelve a tardar 1 s.
+3. Parada perfecta con cada rol: el recurso del rol principal sube (Bersérker, el doble). La parada tardía no da recurso.
+4. Lancero: el golpe cargado empuja al objetivo. Monje: el golpe de gracia sigue abierto ~4,5 s (60 → 90 ticks). Mago: el golpe se carga en ~0,75 s.
+5. `combatChains = false`: el golpe de gracia cuenta 1, la carga siempre tarda `chargedStrikeTicks` y la parada no da recurso. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
 
 # C7 · S5 — Mensajes en el suelo (verificación manual, pendiente)
 
