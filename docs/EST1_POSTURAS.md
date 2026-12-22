@@ -1,6 +1,7 @@
 # EST-1 — Posturas de combate para los 20 roles (propuesta para el autor)
 
-**Estado (2026-12-22): propuesta, sin programar.** El plan maestro (§3, EST-1) pide no programar hasta que el autor apruebe la
+**Estado (2026-12-22): propuesta, sin programar.** Respuestas del autor: E1 posturas visuales **y** con mecánica; E2 plantillas
+aprobadas; E3 el arma de Maestro también saca la postura; E4 el Chamán espera a V103. Falta aprobar las cifras del §3. El plan maestro (§3, EST-1) pide no programar hasta que el autor apruebe la
 tabla. Nada de estamina ni esquiva: EST-2 sigue aplazado.
 
 ## 1. Qué hay hoy (V98, piloto)
@@ -41,19 +42,39 @@ ajustar viéndolas en partida. `PlayerAnimationResourcesTest` sigue cargando el 
 `RoleWeapons.get(role, Evolution.MASTER)`), en lugar de cuatro comparaciones fijas. Una prueba pura comprueba que cada rol tiene
 postura y que las 20 animaciones existen.
 
-## 3. ¿Solo visual o con modificador de juego?
+## 3. Mecánica de las posturas (decisión E1 del autor: visuales **y** con mecánica)
 
-El prompt del plan sugería darle a cada postura una ventaja y una contrapartida. **Recomiendo no hacerlo todavía:**
+El autor quiere que cada postura tenga **ventaja, contrapartida y un efecto fuera de combate**. Propuesta, pendiente de que apruebe
+las cifras:
 
-| Criterio | Solo visual (recomendado) | Con modificador |
-|---|---|---|
-| Coherencia con V98 y V99 | Igual que los pilotos. V99 fija «nada de mecánicas nuevas sin datos de partida ni telemetría» | Rompe esa regla sin datos |
-| Riesgo de balance | Ninguno | 20 modificadores nuevos que se suman a la parada, al golpe cargado, a las cadenas (C) y a la postura de los mobs (MEC-1), sin medir |
-| Coste | Cliente y generador | Además, servidor: detectar «en combate con el arma» y aplicar el modificador con `AttributeApplier.set` |
-| Reversibilidad | Total | Cambia el balance de los 20 roles |
+**Cuándo se aplica (servidor).** El servidor repite las reglas del cliente cada 5 ticks: lleva en la mano principal el arma base o
+la de Maestro de su **rol principal** (así no se cambia de arma para pescar ventajas de otro rol) y no está en ninguno de los estados
+bloqueados.
+- **En postura:** está en combate (golpeó, recibió daño o tiene un hostil a 10 bloques; se mantiene 3 s). Se aplican la ventaja y la
+  contrapartida.
+- **Fuera de combate:** lleva el arma pero no está en combate. Se aplica solo el efecto de fuera de combate.
+- Sin el arma en la mano, nada.
 
-Si más adelante quieres el modificador, propongo hacerlo **por plantilla y no por rol** (seis reglas en una clase pura), con cifras de
-±5 % como máximo y detrás de una opción del servidor desactivada por defecto. Solo después de medir con `/aptitudes telemetry`.
+Los efectos de atributo van con `AttributeApplier.set` (un id estable por plantilla, que se quita al salir). La curación se aplica en
+`CombatEvents.heal` y la energía en `AbilityManager.regenPerSecond`. El daño queda dentro del tope `maxDamageMultiplier`. Todas las
+cifras van en una clase pura (`logic/StanceRules`, con JUnit). Los cuatro pilotos entran en la plantilla que les corresponde, para que
+los 20 roles jueguen con las mismas reglas.
+
+| Plantilla | Roles | En postura: ventaja | En postura: contrapartida | Fuera de combate |
+|---|---|---|---|---|
+| A · Hoja ligera | Asesino, Cazador, Cambiaformas, **Monje** | +8 % velocidad de ataque | −2 de armadura | +20 % velocidad agachado (sigilo) |
+| B · Guardia de hoja | Espadachín, **Lancero** | +0,5 bloques de alcance contra criaturas | −5 % velocidad de movimiento | +2 bloques de caída sin daño |
+| C · Arma pesada | Paladín, Ingeniero, **Bersérker** | +20 % resistencia al empuje y +1 de armadura | −6 % velocidad de movimiento | +10 % velocidad de minado |
+| D · Foco arcano | Nigromante, Druida, Brujo, Invocador, **Mago** (Chamán tras V103) | +10 % regeneración de energía | −2 de armadura | +25 % regeneración de energía |
+| E · Tirador | Mago pistolero | +5 % velocidad de movimiento | −2 de armadura | +10 % regeneración de energía |
+| F · Apoyo | Herbolista, Mercader táctico, Bardo, Domador | +10 % a las curaciones que haces | −5 % daño cuerpo a cuerpo | +1 de suerte (mejor botín de los cofres y la pesca) |
+
+**Opción del servidor:** `stanceMechanics` (activada; desactivada, las posturas quedan solo visuales). Va con su fila en
+`docs/CONFIGURATION.md`, su texto en la configuración y su validación.
+
+**Riesgos.** La velocidad de ataque de A se suma a la de las cadenas de INT-2; el alcance de B ayuda a la parada y al golpe cargado del
+Lancero; la armadura negativa de A, D y E castiga quedarse quieto. Las cifras son pequeñas a propósito: se ajustan después con
+`/aptitudes telemetry`. Nada usa estamina ni esquiva (EST-2 sigue aplazado).
 
 ## 4. Casos especiales
 
@@ -65,10 +86,10 @@ Si más adelante quieres el modificador, propongo hacerlo **por plantilla y no p
 
 ## 5. Decisiones del autor
 
-| # | Pregunta | Recomendación |
+| # | Pregunta | Respuesta |
 |---|---|---|
-| E1 | ¿Las posturas son solo visuales (como el piloto) o llevan modificador de juego? | Solo visuales |
-| E2 | ¿Te valen las seis plantillas y el reparto de la tabla del §2? | Sí, ajustando ángulos en partida |
-| E3 | ¿El arma de evolución (Maestro) también saca la postura de su rol? | Sí |
-| E4 | ¿El Chamán espera a V103? | Sí |
-| E5 | ¿Programo ya o prefieres probar antes en partida las cuatro posturas piloto? | Programar ya: son solo visuales y se pueden desactivar (`combatStances`) |
+| E1 | ¿Solo visuales o con mecánica? | **Visuales y con mecánica nueva:** ventaja, contrapartida y efecto fuera de combate |
+| E2 | ¿Seis plantillas y reparto del §2? | **Sí** |
+| E3 | ¿El arma de Maestro también saca la postura? | **Sí** |
+| E4 | ¿El Chamán espera a V103? | **Sí** |
+| E6 | ¿Valen las cifras y las condiciones del §3 (rol principal, pilotos incluidos, `stanceMechanics` activada)? | Pendiente |
