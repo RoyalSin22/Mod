@@ -10,6 +10,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   entre las dos manos (`stance_elementalist`) y la mecánica de esa plantilla (+10 % de energía y −2 de armadura en combate; +25 % de energía fuera
   de combate). Con esto los 20 roles tienen postura. **Sin probar en partida.**
 
+### Añadido (CFG-1 fase 1, categorías de la configuración)
+- La pantalla de configuración tiene un botón **Categoría** (abajo a la izquierda; Mayús + clic, hacia atrás) que filtra las 222
+  opciones por Progresión, Combate, Roles, Eventos, Mundo, Jefes, Interfaz o Rendimiento, y se combina con la búsqueda.
+- Tabla explícita en `config/ConfigCategoryRules` (`ConfigCategoryRulesTest` falla si una opción nueva no tiene categoría o la
+  tabla nombra una que no existe). No cambia ningún valor ni ningún valor por defecto. Los perfiles (Casual / Normal / Souls) llegan
+  en la fase 2, cuando el autor apruebe sus cifras.
+
 ### Añadido (V103 fase 2: afinidad de los elementos del Chamán)
 - **Afinidad por uso:** cada lanzamiento que daña a un enemigo o cura a un aliado da 1 punto a su elemento (0,5 a cada base en una
   fusión). Con 150 llega al nivel 2 y con 600 al 3. Repetir el mismo objetivo rinde menos a partir de 10 lanzamientos. Se conserva al
@@ -60,6 +67,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   bloque cuestan 3. Se aplica en `FxClient.spawn`, `chunk` y `n`, así que cubre a todos los efectos sin tocarlos. Regla pura
   `logic/ParticleBudgetRules` (`ParticleBudgetRulesTest`); `/aptfx budget` muestra el gasto. No toca las partículas de vanilla ni las del servidor.
   **Sin medir en partida.**
+
+### Añadido (MEC-1, el punto débil en el bestiario)
+- La carta del **Custodio, el Escorificador, el Osario y el Errante** dice dónde está su punto débil: zona y lado, sin
+  cifras («Punto débil: chimenea, por la espalda»). Es la primera línea de Consejos, en dorado, y se revela con ellos a las
+  5 muertes; el consejo ocupa una línea menos. Desaparece con `mobPosture` en `false`. Textos en los 5 idiomas.
+- Regla pura `MobPostureRules.byEntityId` y `weakPointKey` (`WeakPointBestiaryTest`). **Sin probar en partida.**
 
 ### Añadido (EST-1, posturas de combate para los 20 roles, 2026-12-22; cifras aprobadas por el autor)
 - **15 posturas nuevas** (todos los roles salvo el Chamán, que espera a su rediseño V103), en seis plantillas: Hoja ligera, Guardia de hoja, Arma

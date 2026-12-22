@@ -65,4 +65,5 @@ atrás, en la chimenea, para que obligue a rodearlo y no se parezca al del Custo
   débil hace +25 % de daño. Todo es más fácil de lo que era.
 - **Estado en memoria:** la postura no se guarda al recargar el mundo, igual que la de los élites.
 - **Visibilidad:** no hay barra de postura para estos mobs. Solo se ven las chispas al acertar el punto débil y las
-  partículas y el golpe metálico al romperse. El bestiario todavía no explica los puntos débiles.
+  partículas y el golpe metálico al romperse. La carta del bestiario dice dónde está el punto débil (zona y lado, sin
+  cifras) en la primera línea de Consejos, que se revela a las 5 muertes (`MobPostureRules.byEntityId` y `weakPointKey`).
