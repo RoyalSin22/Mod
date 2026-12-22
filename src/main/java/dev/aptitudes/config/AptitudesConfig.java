@@ -388,6 +388,8 @@ public class AptitudesConfig {
 	public boolean mobPosture = true;
 	/** MEC-2: debilidades y resistencias de las criaturas del mod a los elementos. */
 	public boolean elementAffinities = true;
+	/** GEN-2: escala (0–200 %) de las apariciones de los mobs del mod en la naturaleza, la Niebla, la Lluvia y la Cripta. */
+	public int modSpawnScale = dev.aptitudes.mob.SpawnTableRules.SCALE_DEFAULT;
 	/** Bonificación de los atributos afines del rol principal / secundario (0.5 = +50 %). */
 	public double primaryAffinityBonus = 0.5;
 	public double secondaryAffinityBonus = 0.25;
@@ -549,6 +551,7 @@ public class AptitudesConfig {
 		c.flaskUpgradeMaxRank = dev.aptitudes.souls.FlaskRules.rank(c.flaskUpgradeMaxRank);
 		c.lifeVesselMax = dev.aptitudes.temple.VesselRules.limit(c.lifeVesselMax);
 		c.custodioHealthBonus = dev.aptitudes.mob.CustodioRules.healthBonus(c.custodioHealthBonus);
+		c.modSpawnScale = dev.aptitudes.mob.SpawnTableRules.clampScale(c.modSpawnScale);
 		if (dev.aptitudes.logic.AttributeScaling.Mode.parse(c.attributeScaling) == null) {
 			Aptitudes.LOGGER.warn("[Aptitudes] Config 'attributeScaling' inválido ({}); válidos: LINEAR, SOFTCAP, SATURATION. Se usa LINEAR",
 					c.attributeScaling);

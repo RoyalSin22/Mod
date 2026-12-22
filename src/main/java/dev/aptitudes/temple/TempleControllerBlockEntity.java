@@ -589,7 +589,8 @@ public class TempleControllerBlockEntity extends BlockEntity {
 	private boolean spawnWaveMob(ServerWorld world, List<ServerPlayerEntity> inside) {
 		if (cryptSpawns.isEmpty()) return false;
 		net.minecraft.entity.mob.MobEntity mob = CryptWaves.spawn(world, spawnSpot(world),
-				CryptRules.choose(world.random.nextInt(100)), inside.get(world.random.nextInt(inside.size())));
+				CryptRules.choose(world.random.nextInt(100), dev.aptitudes.Aptitudes.config().modSpawnScale), // GEN-2
+				inside.get(world.random.nextInt(inside.size())));
 		if (mob == null) return false;
 		cryptMobs.add(mob.getUuid());
 		return true;

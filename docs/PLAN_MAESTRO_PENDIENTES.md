@@ -96,7 +96,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | STR-2 | Estructuras | Mazmorra de las Cuatro Llaves «como tal» | Sin hacer | Claude | Sí (concepto) | P3 | STR-1 |
 | STR-3 | Estructuras | Cripta en templos antiguos y regeneración de templos | Decisión | Claude | No | P3 | Autor |
 | GEN-1 | Generación | Medir frecuencia y coste de generación en varias semillas | Sin hacer | Codex (herramienta) + autor | No | P1 | INT-3 |
-| GEN-2 | Generación | Tablas de aparición de mobs del mod por bioma, evento y estructura | Parcial | Claude | No | P2 | MOB-* |
+| GEN-2 | Generación | Tablas de aparición de mobs del mod por bioma, evento y estructura | **En rama** `claude/gen2-apariciones`: tabla única `mob/SpawnTableRules`, Osario y Errante naturales raros, reglas de aparición y opción `modSpawnScale`; falta prueba en partida | Claude | No | P2 | MOB-* |
 | OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | **En `main`** (2026-12-09, PR #11 y #13): `util/SessionCleanup`, severidad alta, media y baja; falta prueba en partida (`docs/TESTING.md`) | Claude | No | **P1** | — |
 | OPT-2 | Optimización | Medir con spark (R4): 5–10 jugadores y eventos activos | Sin hacer | Autor + Claude | No | P1 | — |
 | OPT-3 | Optimización | Presupuesto de partículas y efectos en cliente | Sin hacer | Claude | No | P2 | INT-1 |

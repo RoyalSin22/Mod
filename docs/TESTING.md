@@ -2424,3 +2424,18 @@ domine Rayo, Fuego y Agua.
 5. **Bestiario:** tras 3 muertes de Custodio, su carta muestra «Débil a: Rayo, Agua» y «Resiste: Tierra, Fuego». En un jefe,
    desde la primera muerte. Comprueba que la línea «Inmune al fuego» sigue visible.
 6. **Opción:** con `elementAffinities` en `false`, el daño vuelve a ser igual y las líneas desaparecen de la carta.
+
+# GEN-2 — Tabla única de apariciones (verificación manual, pendiente)
+
+Diseño en `docs/GEN2_APARICIONES.md`. Prueba automática: `mob/SpawnTableRulesTest`. En un mundo nuevo, en superviviente.
+
+1. **Osario natural:** pasa unas noches en la Superficie, en llano y en bosque. De vez en cuando sale algún Osario (más raro
+   que una bruja). Al matarlo da experiencia pero no suelta el Núcleo del Osario.
+2. **Errante natural:** de noche, en un bosque oscuro o un pantano, aparece algún Errante. No suelta Jirón del velo.
+3. **De día:** ninguno de los dos aparece con luz (a cielo abierto y de día).
+4. **Nether:** el Escorificador sigue apareciendo en el Nether, siempre sobre el suelo.
+5. **Eventos iguales:** la Niebla, la Lluvia de brasas y la Cripta se ven como antes (con `modSpawnScale` en 100).
+6. **Escala:** con `modSpawnScale` en 0 y tras reiniciar, no hay Osarios ni Errantes naturales, ni Osarios, Errantes o
+   Escorificadores en los eventos y la Cripta. El Custodio del templo, el Osario campeón de la Cripta y los Errantes del
+   Gran Osario siguen apareciendo.
+7. **Escala alta:** con 200 se ven claramente más en la Niebla y en la Lluvia, y los eventos no superan sus topes.

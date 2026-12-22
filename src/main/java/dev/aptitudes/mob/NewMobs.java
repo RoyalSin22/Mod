@@ -1,8 +1,6 @@
 package dev.aptitudes.mob;
 
 import dev.aptitudes.Aptitudes;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
@@ -19,7 +17,11 @@ import net.minecraft.registry.Registry;
 public final class NewMobs {
 	public static final EntityType<ErranteEntity> ERRANTE = Registry.register(Registries.ENTITY_TYPE,
 			Aptitudes.id("errante_velado"),
-			EntityType.Builder.create(ErranteEntity::new, SpawnGroup.MONSTER)
+			// GEN-2: en el suelo y en la oscuridad, como los monstruos vanilla (ahora aparece también de forma natural).
+			net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(ErranteEntity::new, SpawnGroup.MONSTER,
+							mob -> mob.spawnRestriction(net.minecraft.entity.SpawnLocationTypes.ON_GROUND,
+									net.minecraft.world.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+									net.minecraft.entity.mob.HostileEntity::canSpawnInDark))
 					.dimensions(0.75f, 1.85f).maxTrackingRange(8)
 					.build("errante_velado"));
 
@@ -32,7 +34,11 @@ public final class NewMobs {
 	/** Escorificador de Hierro (v65): Nether natural y Lluvia de brasas. Inmune al fuego. MOB-3: caja de 1,4 × 2,7. */
 	public static final EntityType<EscorificadorEntity> ESCORIFICADOR = Registry.register(Registries.ENTITY_TYPE,
 			Aptitudes.id("escorificador_hierro"),
-			EntityType.Builder.create(EscorificadorEntity::new, SpawnGroup.MONSTER)
+			// GEN-2: en el suelo; sin regla podía aparecer en cualquier sitio (aire, lava). Ignora la luz, como los del Nether.
+			net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType.Builder.createMob(EscorificadorEntity::new, SpawnGroup.MONSTER,
+							mob -> mob.spawnRestriction(net.minecraft.entity.SpawnLocationTypes.ON_GROUND,
+									net.minecraft.world.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+									net.minecraft.entity.mob.HostileEntity::canSpawnIgnoreLightLevel))
 					.dimensions(EscorificadorRules.WIDTH, EscorificadorRules.HEIGHT).maxTrackingRange(10).makeFireImmune()
 					.build("escorificador_hierro"));
 
@@ -48,8 +54,8 @@ public final class NewMobs {
 		FabricDefaultAttributeRegistry.register(ERRANTE, ErranteEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(CUSTODIO, CustodioEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ESCORIFICADOR, EscorificadorEntity.createAttributes());
-		// Aparece de forma natural en el Nether (cualquier bioma de Nether).
-		BiomeModifications.addSpawn(BiomeSelectors.foundInTheNether(), SpawnGroup.MONSTER, ESCORIFICADOR, 6, 1, 2);
+		// GEN-2: las apariciones naturales (Escorificador en el Nether, Osario y Errante en la Superficie) salen de la tabla única.
+		ModSpawns.register();
 		ItemGroupEvents.modifyEntriesEvent(RegistryKey.of(RegistryKeys.ITEM_GROUP, Aptitudes.id("items")))
 				.register(entries -> {
 					entries.add(ERRANTE_EGG); // huevos en la pestaña creativa
