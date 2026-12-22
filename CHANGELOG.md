@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (MOB-5, el Gran Osario según su fase)
+- **Núcleos y brazos por fase:** en la fase I solo late el cristal del pecho; la II enciende el izquierdo y la III el derecho,
+  los dos brazos que brotan de las masas y las **fisuras verdes**. Antes se veía todo desde el principio. Regla pura en
+  `boss/GreatOssuaryVisualRules` (`GreatOssuaryVisualRulesTest`, que recalcula los 297/298/315 cubos de V85 contra el modelo).
+- **Brillo:** los cristales usan por fin la máscara emisiva (`gran_osario_quebrado_glowmask.png`).
+- **Clips que faltaban:** la fase III lanza `phase_three` (antes repetía `phase_two`); el jefe entra en escena con `spawn`
+  (3 s quieto), se sacude con `hurt` sin cortar sus ataques y cae con `death` en vez de girar 90°.
+- La fase se sincroniza al cliente con el `DataTracker`. `AnimatedBossEntity.phaseClip` permite a cada jefe elegir su clip de
+  transición; los demás jefes no cambian. Diseño en `docs/MOB5_GRAN_OSARIO.md`. Sin cambios de balance. **Sin probar en partida.**
+
 ### Añadido (INT-2, parada tardía y parada en PvP, 2026-12-09; decisiones del autor)
 - **Parada tardía:** un bloqueo hasta `parryLateTicks` (4) ticks después de la ventana perfecta no aturde ni quita postura, pero abre un golpe de
   gracia con la mitad del extra (×1,25 con el valor por defecto). Aviso «¡Parada tardía!», chispas plateadas más pequeñas y sonido más grave.
