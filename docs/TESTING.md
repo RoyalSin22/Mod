@@ -1,5 +1,21 @@
 # Pruebas de Aptitudes
 
+## Ejecutar las pruebas en local: usar `--no-daemon`
+
+Con el demonio de Gradle activo, el ejecutor de JUnit puede fallar con
+`java.lang.NoSuchMethodError: ... TestDescriptor.getAncestors()`. La causa es que el worker de pruebas carga el
+`junit-platform-engine` 1.8.2 que trae la propia distribución de Gradle 8.14.3 en lugar del 1.10.2 del proyecto. No es un error del mod ni de `build.gradle`, y se reproduce también en `origin/main`.
+
+Solución: ejecutar Gradle sin demonio.
+
+```
+./gradlew test --no-daemon          # Linux / macOS
+.\gradlew.bat test --no-daemon      # Windows
+./gradlew build --no-daemon         # lo mismo que hace el CI (build.yml)
+```
+
+Si el error ya aparece con el demonio, para el demonio con `./gradlew --stop` y vuelve a ejecutar. Comprobación del 2026-12-16 en esta máquina: `./gradlew test --no-daemon` terminó con **BUILD SUCCESSFUL**, 186 clases y 1120 pruebas, sin fallos.
+
 ## V91 — Revisión visual de Tres Torres
 
 `FortressPaletteTest` comprueba estados deterministas por anillo y bioma, propiedades de escaleras
