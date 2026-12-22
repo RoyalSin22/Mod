@@ -94,6 +94,11 @@ public abstract class AnimatedBossEntity extends HostileEntity implements GeoEnt
 		return 0;
 	}
 
+	/** Clip que se dispara al entrar en {@code newPhase} (2 o 3). Debe estar registrado en el controlador de acciones. */
+	protected String phaseClip(int newPhase) {
+		return "phase_two";
+	}
+
 	protected int attackRecoveryTicks(Move move) {
 		return 0;
 	}
@@ -151,7 +156,7 @@ public abstract class AnimatedBossEntity extends HostileEntity implements GeoEnt
 					getNavigation().stop();
 					recoveringUntil = world.getTime() + transition;
 				}
-				triggerAnim(ACTION_CONTROLLER, "phase_two");
+				triggerAnim(ACTION_CONTROLLER, phaseClip(next));
 			}
 			world.playSound(null, getBlockPos(), SoundEvents.ENTITY_WITHER_SPAWN, SoundCategory.HOSTILE, 1f, 0.6f + 0.1f * phase);
 			for (ServerPlayerEntity p : bossBar.getPlayers()) {

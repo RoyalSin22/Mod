@@ -13,6 +13,96 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   del redactor que el autor debe revisar; los metadatos están en `tools/lore/lore_entries.json`.
 - **Coherencia:** el Mariscal es un eco atado a la armadura (D-07, D-38, D-39); no se presenta a la Conciencia controlando nada.
 
+### Añadido (INT-2, combate avanzado, fase B: golpe cargado, 2026-12-22; decisiones del autor)
+- **Golpe cargado sin tecla nueva.** Quieto (o agachado) `chargedStrikeTicks` (20) ticks con un arma cuerpo a cuerpo, una lanza o un arma de evolución
+  cuerpo a cuerpo, el siguiente golpe con el ataque totalmente recargado hace +35 % de daño (`chargedStrikeBonus`, dentro del tope combinado), quita 15 de
+  postura extra a élites y campeones y **rompe 5 s el escudo** de un jugador que bloquea (solo si el fuego amigo del grupo o el PvP del servidor permiten
+  el daño). Moverse, soltar el arma o recibir daño descarga el golpe. Lo calcula todo el servidor (`ability/ChargedStrikes`, `logic/ChargeRules`, puro):
+  no hay tecla ni paquete del cliente.
+- **Señales:** destello ámbar en la mano y tintineo (solo para quien carga) al estar listo (`FxIds.CHARGE_READY`, 73); gesto PAL `charged_strike`
+  (en `combat.json`), onda de polvo, chispas y sacudida al golpear (`FxIds.CHARGED_STRIKE`, 74, cliente `fx/ChargeClientFx`); sonidos `charge_ready` y
+  `charged_strike` con subtítulos en los 10 idiomas; aviso «¡Golpe cargado!».
+- Pruebas: `logic/ChargeRulesTest` (6) y `config/ChargedStrikeConfigValidationTest` (3). **Sin probar en partida.**
+
+### Añadido (MOB-5, el Gran Osario según su fase)
+- **Núcleos y brazos por fase:** en la fase I solo late el cristal del pecho; la II enciende el izquierdo y la III el derecho,
+  los dos brazos que brotan de las masas y las **fisuras verdes**. Antes se veía todo desde el principio. Regla pura en
+  `boss/GreatOssuaryVisualRules` (`GreatOssuaryVisualRulesTest`, que recalcula los 297/298/315 cubos de V85 contra el modelo).
+- **Brillo:** los cristales usan por fin la máscara emisiva (`gran_osario_quebrado_glowmask.png`).
+- **Clips que faltaban:** la fase III lanza `phase_three` (antes repetía `phase_two`); el jefe entra en escena con `spawn`
+  (3 s quieto), se sacude con `hurt` sin cortar sus ataques y cae con `death` en vez de girar 90°.
+- La fase se sincroniza al cliente con el `DataTracker`. `AnimatedBossEntity.phaseClip` permite a cada jefe elegir su clip de
+  transición; los demás jefes no cambian. Diseño en `docs/MOB5_GRAN_OSARIO.md`. Sin cambios de balance. **Sin probar en partida.**
+
+### Añadido (INT-2, parada tardía y parada en PvP, 2026-12-09; decisiones del autor)
+- **Parada tardía:** un bloqueo hasta `parryLateTicks` (4) ticks después de la ventana perfecta no aturde ni quita postura, pero abre un golpe de
+  gracia con la mitad del extra (×1,25 con el valor por defecto). Aviso «¡Parada tardía!», chispas plateadas más pequeñas y sonido más grave.
+- **Parada en PvP** (`parryPvp`, activada): funciona contra jugadores cuando el daño entre ellos está permitido (el líder del grupo decide el fuego
+  amigo con el interruptor que ya existía; fuera de grupo manda el PvP del servidor). Contra un jugador: aturdimiento de 1 s como mucho, sin
+  Debilidad, su golpe cuerpo a cuerpo no llega mientras dure y el golpe de gracia funciona igual (dentro del tope combinado).
+- `ParryRules`: `Timing` (PERFECT/LATE/NONE), `timing`, `stunTicks`, `lateFinisherMultiplier`, `Book.consumeTiming`; `canParry` recibe la
+  opción de PvP. 7 pruebas nuevas en `ParryRulesTest` y 1 en `ParryConfigValidationTest`. **Sin probar en partida.**
+
+### Añadido (INT-2, combate avanzado, fase A: parada legible, 2026-12-09)
+- **Gestos de parada y golpe de gracia** (Player Animation Library, comunes a los 20 roles): `parry_deflect` (el escudo barre hacia fuera,
+  impacto en el tick 2) y `parry_riposte` (estocada de remate, tick 1), en el nuevo `player_animations/combat.json` (generado con
+  `tools/models/gen_player_animations.py`). Siguen la opción de cliente `playerAnimations`.
+- **Efectos propios** `FxIds.PARRY` (71) y `FxIds.RIPOSTE` (72), dibujados por `client/fx/ParryClientFx`: abanico de chispas doradas hacia el
+  atacante (rojizas y con brasas si es un élite o campeón que pierde postura), destello, sacudida corta para quien para; tajo diagonal y chispas
+  en el golpe de gracia. Sustituyen a las partículas vanilla que mandaba el servidor. Siguen `impactFeedback` y `fxIntensity`.
+- **Sonidos propios** `parry_perfect` y `parry_riposte` (síntesis original con `tools/audio/gen_sounds.py`), con subtítulos en los 10 idiomas.
+- **Una criatura aturdida por una parada ya no golpea cuerpo a cuerpo** mientras dura el aturdimiento (antes solo la Debilidad le rebajaba el
+  daño, pero el golpe y sus efectos llegaban). `ParryRules.Book.isStunned`, gancho en `RolePassives.allowIncomingDamage` vía
+  `Parry.allowIncoming`. Sus proyectiles y explosiones sí llegan. 2 pruebas nuevas en `ParryRulesTest`.
+- Fuera de esta fase: el clip GeckoLib `stagger` de los mobs del mod (se coordinará con el marco `mob/ai` de IA-1, fase D) y la parada tardía
+  (`LATE`, pendiente de decisión). **Sin probar en partida.**
+
+### Corregido (INT-2, parada, 2026-12-08)
+- **Parada sin aturdimientos encadenados.** Tras aturdir a una criatura con una parada, esa criatura no puede volver a aturdirse hasta 3 s después de
+  que acabe el aturdimiento (`ParryRules.STUN_IMMUNITY_TICKS` = 60, idea portada de la rama `claude/c7-combate-avanzado`). Antes, uno o varios jugadores
+  podían dejarla inmóvil sin fin. Durante la inmunidad la parada sigue anulando el golpe y abriendo el golpe de gracia; solo se omite el aturdimiento.
+  Se conserva la implementación de `main` (decisión del autor; análisis en `docs/INT2_COMBATE_AVANZADO.md`). 4 pruebas nuevas en `ParryRulesTest`.
+  Sin opción nueva de configuración. **Sin probar en partida.**
+- **Parada contra élites y campeones con postura** (decisión del autor). Ya no se aturden ni quedan excluidos: la parada les quita 25 de postura
+  (`GuardRules.PARRY_POSTURE_DAMAGE`, el mismo daño que el parry contra los jefes) mediante `ElitePosture.drain`, ahora público; al romperse la postura
+  se pausa su IA como siempre. Siguen abriendo golpe de gracia. Los campeones pasan de excluidos a parables. `ParryRules.canParry` ya no recibe el
+  campeón y `ParryRules.response` decide aturdir o quitar postura.
+- **El golpe de gracia entra en el tope combinado** (decisión del autor). Antes multiplicaba el daño fuera de `maxDamageMultiplier`; ahora es un factor
+  más del multiplicador combinado de `RolePassives.modifyOutgoingDamage` (`Parry.finisherMultiplier`). Puede bajar remates que ya estaban cerca del tope.
+
+### Corregido (textos desactualizados del grimorio y del Chamán)
+- **Chamán:** la descripción decía «hasta 3 de 9 elementos»; la pantalla de roles ofrece los **14** (v14). Corregido en los
+  11 idiomas. La tabla de elementos del `README.md` añade Luz, Vacío, Veneno, Cristal y Sonido, leídos de
+  `ability/ElementEffects`, y la evolución del Fuego a Magma.
+- **Grimorio, página de eventos:** describía el calendario rotativo (cada 10 días desde el día 10, campana de aviso), retirado
+  en T5. Ahora explica cómo se empieza cada evento (Damnorath o Astrolabio en la Hoguera, contrato «Convocar la Niebla de
+  almas», encender un portal al Nether) con sus esperas por defecto, y las horas cuentan desde el inicio del evento.
+- **Grimorio, página de contratos:** listaba 8 tipos de los 13 que hay; se añaden Caza en el Nether, Criaturas nuevas,
+  Expedición, Convocar la Niebla de almas y Campamento.
+- Las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py` y `tools/lang/guide_catalog.py`.
+
+### Corregido (texto del Cráneo del Gran Osario)
+- La descripción decía «Aún no tiene ningún uso», pero desde V69 es ingrediente de la **Llave del Velo**. Ahora lo dice en los
+  11 idiomas; las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py`.
+
+### Corregido (MOB-3, Escorificador de Hierro)
+- **Caja de colisión de 1,4 × 2,7 bloques** (antes 1,0 × 1,8). El pecho, el horno y la cabeza quedaban fuera y no recibían golpes
+  ni flechas. El tamaño visual (3,25 bloques con la chimenea) no cambia. Medidas en `mob/EscorificadorRules`.
+- **Sincronía de los golpes avisados:** el controlador de acciones de GeckoLib tenía 2 ticks de transición que retrasaban el clip
+  respecto al daño del servidor. Ahora es 0 en el Escorificador y en el Custodio (`TelegraphedMob.ACTION_TRANSITION_TICKS`).
+- Prueba `mob/EscorificadorResourcesTest` (caja frente al modelo y tick de impacto de `slam` frente a la animación). Diseño en
+  `docs/MOB3_ESCORIFICADOR.md`. En el Nether aparecerá algo menos en cuevas bajas (necesita 3 bloques de hueco). Probado en partida por el autor (2026-12-19).
+
+### Añadido (MOB-1, combate propio del Custodio de las Cuatro Llaves)
+- **Tres ataques avisados** sobre el marco de IA-1, con cifras en `mob/CustodioRules` (puro, `CustodioRulesTest`):
+  *Barrido de placas* (cono de 70° y 3,5 bloques, de cerca), *Pulso del núcleo* (anillo de 2 a 5 bloques; pegarse a él lo
+  esquiva) y *Sello en el suelo* (círculo de 2 bloques bajo el objetivo con 1 s de aviso, a distancia). Avisos con partículas
+  y sonidos vanilla. Diseño en `docs/MOB1_CUSTODIO.md`.
+- **Dos animaciones nuevas** del Custodio (`core_pulse`, `ground_seal`) generadas con `tools/models/gen_mob_models.py`.
+- **Marco IA-1:** forma `MARK` (círculo fijado bajo el objetivo) y aviso continuo `telegraphHold`.
+- **Opción `custodioHealthBonus`** (0–200 %, por defecto 0): vida extra al aparecer. Textos en los cinco idiomas.
+- **Balance:** daño base sin cambios; el Custodio gana un ataque a distancia. Probado en partida por el autor (2026-12-19).
+
 ### Cambiado (crónica del Eclipse con el Astrolabio, 2026-12-09)
 - **La crónica del Eclipse** (`event.eclipse_chronicle`, EVENT-003) se anota ahora con las dos convocatorias: Damnorath y Astrolabio del Ocaso.
   La entrada del sacrificio («La llama consumió la reliquia») sigue exigiendo el Damnorath. La crónica tiene fuente propia,
@@ -59,7 +149,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   incluida la del contrato con los `.animation.json`. Diseño en `docs/IA_MOBS_DISENO.md`. El Osario no cambia.
 - **Corregido:** el Custodio no reproducía ninguna animación (pedía `idle` y su JSON tiene `animation.custodio_cuatro_llaves.idle`).
 - **Balance:** daño por golpe sin cambios (×1,0); el daño por segundo teórico baja ~50 % (Escorificador) y ~60 % (Custodio) porque ahora avisan y se
-  recuperan. **Sin probar en partida** (guion en `docs/TESTING.md`).
+  recuperan. Probado en partida por el autor (2026-12-19).
 
 ### Corregido (OPT-1, limpieza de memoria del servidor, 2026-12-08)
 - **Registro común `util/SessionCleanup`** (puro, `SessionCleanupTest`) y su enlace `SessionCleanupHooks` (desconexión, descarga y muerte de criaturas,

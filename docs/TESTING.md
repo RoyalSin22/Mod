@@ -614,7 +614,7 @@ los jefes) no existen: dependen de Minecraft y se validan en partida.
    lectura de ojos, horno y puños desde varios ángulos.
 3. Revisar `idle`, `walk`, la entrada y salida de `slam`, el apoyo de los pies y el paso de los puños junto al
    suelo. Comparar el tick de daño con el contacto visual del puño, también cuando el daño se rechaza.
-4. Probar selección y alcance con la caja de 1,0 × 1,8 bloques, escalones, terreno irregular, obstáculos y pasos
+4. Probar selección y alcance con la caja de 1,4 × 2,7 bloques (MOB-3), escalones, terreno irregular, obstáculos y pasos
    bajos. Repetir con varias entidades en cliente y servidor separados.
 
 ## v63d — Correcciones: aldeano del gremio, modelos y esferas
@@ -2088,9 +2088,39 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 2. Golpéalo cuerpo a cuerpo en el plazo (3 s): aviso «¡Golpe de gracia!» y el daño es ×1,5. Un segundo golpe ya no multiplica.
 3. Espera más de 3 s tras la parada: el golpe es normal. Cambia a un arco: la flecha no gasta el golpe de gracia.
 4. Un esqueleto o una flecha (a distancia) bloqueados con el escudo **no** abren parada.
-5. Un campeón, el Wither, el Dragón, el Warden y los jefes del mod no se aturden ni abren golpe de gracia.
+5. El Wither, el Dragón, el Warden y los jefes del mod no se aturden ni abren golpe de gracia.
+   Un élite o un campeón parado **no** queda inmóvil: pierde postura (25 de 60) y abre golpe de gracia; la tercera parada seguida (o una
+   parada tras varios golpes) rompe su postura y lo deja quieto unos segundos, como al romperla a golpes (INT-2).
+   Golpe de gracia y tope (INT-2): con muchos bonos apilados (combo alto, set, Marca de muerte) el golpe de gracia no supera
+   `maxDamageMultiplier` × daño base.
 6. Otro jugador con escudo golpeado por ti: sin parada (sin PvP).
-7. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
+7. Inmunidad (INT-2): para al mismo zombi dos veces seguidas. La segunda parada, mientras sigue inmóvil o en los 3 s siguientes, anula el golpe y da
+   «¡Parada!», pero **no** lo vuelve a inmovilizar; pasados esos 3 s, una nueva parada sí lo aturde. Repite con dos jugadores turnándose: el zombi
+   no queda bloqueado de forma permanente.
+8. Fase A (INT-2): en tercera persona (F5), al parar el brazo del escudo barre hacia fuera y salen chispas doradas hacia el zombi con un sonido
+   metálico agudo; contra un élite o campeón las chispas son rojizas con brasas. El golpe de gracia hace una estocada de remate, un tajo dorado y un
+   sonido grave. Con `playerAnimations` desactivado no hay gesto; con `impactFeedback` desactivado no hay partículas (el sonido sigue).
+9. Fase A: mientras el zombi está aturdido (unos 2 s) no te hace daño aunque te alcance; al acabar el aturdimiento vuelve a golpear.
+   Un esqueleto aturdido a corta distancia sigue pudiendo disparar flechas ya tensadas.
+10. Comprueba que el sonido de bloqueo común (V96) y el de parada no saturan al sonar juntos.
+11. Parada tardía: alza el escudo un poco antes de lo ideal (unos 5–8 ticks antes del golpe). Aviso gris «¡Parada tardía!», chispas plateadas
+    pequeñas, el zombi **no** queda inmóvil y el siguiente golpe hace ×1,25. Con `parryLateTicks = 0` ese bloqueo es un bloqueo normal.
+12. PvP: dos jugadores en el mismo grupo con fuego amigo desactivado no pueden pararse (el golpe ni llega). El líder activa el fuego amigo: al parar
+    el golpe del otro, este queda frenado 1 s, sin poder golpear cuerpo a cuerpo, y el golpe de gracia multiplica. Con `parryPvp = false`, nada.
+13. `parryEnabled = false`: nada de lo anterior ocurre.
+
+# INT-2 · Fase B — Golpe cargado (verificación manual, pendiente)
+
+1. Con una espada, quédate quieto 1 s: destello ámbar en la mano y un tintineo que solo oyes tú. Golpea con el ataque recargado: aviso «¡Golpe cargado!»,
+   gesto pesado (F5), onda de polvo, chispas y sacudida; el daño es ×1,35 (dentro del tope `maxDamageMultiplier`).
+2. Muévete o recibe daño antes de golpear: la carga se pierde (sin aviso al golpear). Agachado y andando, la carga no se pierde.
+3. Golpea sin esperar a que se recargue el ataque (clics rápidos): no es golpe cargado aunque estuvieras cargado; la carga sigue hasta el primer golpe pleno.
+4. Repite con un hacha, una lanza, un tridente, una maza, las vendas del monje y un arma de evolución cuerpo a cuerpo: todas cargan. Un foco de evolución,
+   un arco o la mano vacía no cargan.
+5. Contra un élite: el golpe cargado le quita más postura (dos o tres seguidos la rompen).
+6. PvP: un jugador bloquea con escudo y le das un golpe cargado con el fuego amigo del grupo activado: su escudo queda en espera 5 s y el golpe entra. Con
+   el fuego amigo desactivado no pasa nada (ni se rompe el escudo).
+7. `chargedStrikeEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
 
 # C7 · S5 — Mensajes en el suelo (verificación manual, pendiente)
 
@@ -2195,3 +2225,53 @@ y `TelegraphedClipResourcesTest`. En supervivencia, dificultad Normal, con `/sum
 8. **Paredes:** el golpe no atraviesa un muro de un bloque entre el mob y el jugador.
 9. **Limpieza:** mata a un mob a mitad del aviso y descarga el chunk: los demás siguen atacando con normalidad (la ficha caduca o se libera).
 10. Revisa el registro del servidor: sin excepciones de GeckoLib por animaciones inexistentes.
+
+# MOB-1 — Combate propio del Custodio (verificación manual, pendiente)
+
+Diseño en `docs/MOB1_CUSTODIO.md`. Pruebas automáticas: `mob/CustodioRulesTest`, `config/CustodioConfigValidationTest` y
+`mob/ai/TelegraphedClipResourcesTest`. En supervivencia, dificultad Normal, con `/summon aptitudes:custodio_cuatro_llaves`
+en terreno llano y abierto.
+
+1. **Barrido de placas (cerca):** pégate a menos de 3 bloques delante. Abre los brazos con virutas de cobre y cierra a 1 s.
+   Ponerte detrás o a un lado durante el aviso lo esquiva; dos jugadores juntos delante reciben el golpe los dos.
+2. **Pulso del núcleo (media distancia):** quédate a 3–4 bloques. El pecho se enciende en ámbar y los bordes del anillo (2 y
+   5 bloques) se marcan en el suelo. Acercarte a menos de 2 bloques o alejarte a más de 5 lo esquiva; dentro del anillo
+   recibes daño, empuje y algo de elevación.
+3. **Sello en el suelo (lejos):** quédate a 6–8 bloques a la vista. Aparece un círculo ámbar de 2 bloques bajo tus pies durante
+   1 s. Salir de él lo esquiva; quedarte dentro te lanza hacia arriba.
+4. **Esperas:** tras un pulso no repite otro en ~5 s, ni un sello en ~8 s; entre dos ataques cualesquiera pasa al menos 1 s.
+5. **Fuera de alcance:** a más de 10 bloques o sin línea de visión, se acerca sin atacar.
+6. **Animaciones:** los tres clips se ven en el Custodio, sin quedarse congelado ni saltar a la pose de reposo a mitad.
+7. **Vida extra:** con `custodioHealthBonus` a 50, un Custodio nuevo tiene 120 de vida (80 + 50 %). Uno que ya existía no cambia.
+   Con 0 vuelve a 80. Un guardián de templo suma además su bono por anillo.
+8. **Paredes y aliados:** el sello y el pulso no atraviesan un muro de un bloque y no dañan a otros mobs cercanos.
+9. Revisa el registro del servidor: sin excepciones de GeckoLib por animaciones inexistentes.
+
+# MOB-3 — Caja y sincronía del Escorificador (verificación manual, pendiente)
+
+Diseño en `docs/MOB3_ESCORIFICADOR.md`. Prueba automática: `mob/EscorificadorResourcesTest`. Con `/summon
+aptitudes:escorificador_hierro` y F3 + B para ver las cajas de colisión.
+
+1. **Caja:** la caja blanca llega a la coronilla (no a la chimenea) y abarca el torso. Antes acababa a la altura del pecho.
+2. **Golpes:** pégale en el pecho y en la cabeza con espada y con flechas: todos cuentan. Antes atravesaban el modelo.
+3. **Sincronía:** colócate delante y observa el `slam`. El puño toca el suelo en el mismo instante en que recibes el daño,
+   sin el pequeño retraso de antes. Repite el aviso del Custodio (`keys_turn`): el cierre de los brazos coincide con el daño.
+4. **Techos:** bajo un techo de 2 bloques no puede pasar; con 3 bloques sí. Ya no atraviesa visualmente el techo.
+5. **Nether:** sigue apareciendo de forma natural (menos en cuevas bajas). En la Lluvia de brasas aparece igual que antes.
+6. **Élite:** un Escorificador élite (más grande) tiene una caja proporcional y no se queda atascado al aparecer.
+
+# MOB-5 — Gran Osario según su fase (verificación manual, pendiente)
+
+Diseño en `docs/MOB5_GRAN_OSARIO.md`. Prueba automática: `boss/GreatOssuaryVisualRulesTest`. Con
+`/summon aptitudes:gran_osario_quebrado` (de noche o en una cueva para ver el brillo).
+
+1. **Entrada:** al invocarlo sale de la tierra (la mano antes que el cráneo) y se queda quieto unos 3 s sin atacar.
+2. **Fase I:** solo brilla el cristal del pecho; los engastes izquierdo y derecho se ven apagados y no hay brazos extra.
+3. **Fase II** (bájale de 66 %, por ejemplo con `/damage`): el cristal izquierdo se enciende con un destello.
+4. **Fase III** (por debajo de 33 %): se enciende el derecho, brotan los dos brazos de las masas y aparecen las fisuras verdes.
+   Antes repetía la animación de la fase II.
+5. **Golpes:** cada golpe sacude el torso, también en mitad de un ataque, sin cortarlo.
+6. **Muerte:** se derrumba con su animación y no gira de lado.
+7. **Recarga:** sal y vuelve a entrar al mundo con un jefe en fase III: sigue en fase III, con brazos y fisuras, y no repite
+   la entrada.
+8. **Invisibilidad:** con Invisibilidad, las fisuras desaparecen con el jefe.

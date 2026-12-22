@@ -36,7 +36,11 @@ public record TelegraphedMove(String id, String clip, Timing timing, Area area, 
 		}
 	}
 
-	public enum Shape { CONE, RING, CIRCLE, LINE }
+	/**
+	 * CONE, RING y LINE parten de los pies del mob; CIRCLE va {@code offset} bloques delante; MARK (MOB-1) es un círculo
+	 * en el suelo bajo el objetivo, fijado al empezar el ataque.
+	 */
+	public enum Shape { CONE, RING, CIRCLE, LINE, MARK }
 
 	/**
 	 * Volumen relativo a los pies del mob, en unidades de escala 1.
@@ -74,7 +78,17 @@ public record TelegraphedMove(String id, String clip, Timing timing, Area area, 
 			return new Area(Shape.LINE, length, 0, 0, 0, width, minY, maxY);
 		}
 
-		/** Distancia horizontal máxima desde los pies que puede tocar el área (para la caja de búsqueda). */
+		/** Círculo en el suelo bajo el objetivo (alturas relativas a sus pies al empezar). */
+		public static Area mark(double radius, double minY, double maxY) {
+			return new Area(Shape.MARK, radius, 0, 0, 0, 0, minY, maxY);
+		}
+
+		/** El área se mide desde el punto fijado bajo el objetivo, no desde el mob. */
+		public boolean anchoredAtTarget() {
+			return shape == Shape.MARK;
+		}
+
+		/** Distancia horizontal máxima desde su origen (pies del mob o marca) que puede tocar el área. */
 		public double extent() {
 			return switch (shape) {
 				case CIRCLE -> offset + radius;

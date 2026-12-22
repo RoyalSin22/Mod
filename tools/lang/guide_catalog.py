@@ -595,52 +595,52 @@ Das Reliquiar eines Tempels mit seinem Schlüssel öffnen; ein Lebensgefäß ben
 Beim Beitritt prüft der Server Fortschritte anhand gespeicherter Daten: Rolle, Entwicklung, Seelenstufe, Fertigkeiten und Aufträge. Alte Welten können sie ohne erneutes Fortschreiten vergeben. Aktionsfortschritte erfordern die Aktion; bereits vergebene werden nicht verdoppelt."""))
 
 chapter('eclipse', ('Eventos do mundo', 'Événements du monde', 'Weltereignisse'), (
-    """Por padrão, a cada 10 dias a partir do dia 10, o Mundo Superior escolhe um evento aleatório: Eclipse, Névoa das Almas ou Chuva de Brasas. Nunca repete o anterior. O sino na véspera anuncia qual virá; /aptitudes event mostra o próximo.
+    """Os eventos não seguem mais um calendário: os jogadores os iniciam no Mundo Superior e só pode haver um por vez. O Eclipse é convocado usando Damnorath ou o Astrolábio do Crepúsculo numa Fogueira (o Astrolábio, só operadores ou o líder do grupo); depois, por padrão, é preciso esperar 3 dias de jogo por outro. A Névoa das Almas começa ao aceitar o contrato “Convocar a Névoa das Almas” no Quadro de Contratos (10 dias de espera). A Chuva de Brasas começa ao acender um portal para o Nether (5 dias de espera). As horas abaixo contam a partir do início do evento.
 
 ECLIPSE:
-Penumbra, 6:00–9:00: céu vermelho e primeiras ondas.
-Totalidade, 9:00–15:00: anel carmesim, cinzas, mais elites e campeões. Às 12:00, o Arauto chega perto de cada grupo de jogadores.
-Recuo, 15:00–18:00: as ondas param.
+Penumbra, horas 0–3: céu vermelho e primeiras ondas.
+Totalidade, horas 3–9: anel carmesim, cinzas, mais elites e campeões. Na hora 6, o Arauto chega perto de cada grupo de jogadores.
+Recuo, horas 9–12: as ondas param.
 
 As criaturas têm mais vida, dano e, por padrão, +4 de armadura. Podem vestir cota de malha na Penumbra, ferro na Totalidade e diamante se forem campeões. A Totalidade acrescenta mais 25%% de vida e dano, e esqueletos wither entram nas ondas. As criaturas se dissolvem ao fim do evento.
 
 Elites, campeões e o Arauto deixam Fragmentos do Eclipse. O Arauto deixa o Núcleo do Eclipse, que melhora armas de evolução na Mesa da Guilda. A Runa do Eclipse concede, por padrão, +15%% de dano contra elites e chefes. Chegar ao fim sem morrer concede XP de classe e Combate.
 
-NÉVOA DAS ALMAS (18:00–6:00): neblina cinza e só mortos-vivos: zumbis, esqueletos e variantes. Conforme o bioma, afogados e esqueletos pantanosos perto da água, zumbis-múmia em climas quentes ou errantes nos frios. Deixam Fragmentos de Alma; não aparecem phantoms.
+NÉVOA DAS ALMAS (um dia inteiro por padrão): neblina cinza e só mortos-vivos: zumbis, esqueletos e variantes. Conforme o bioma, afogados e esqueletos pantanosos perto da água, zumbis-múmia em climas quentes ou errantes nos frios. Deixam Fragmentos de Alma; não aparecem phantoms.
 
-CHUVA DE BRASAS (6:00–18:00): meteoros pequenos, grandes e enormes, visíveis antes do impacto. Os maiores têm explosões mais fortes e mais saque. Não quebram blocos, mas podem causar dano. Deixam minerais e, às vezes, diamantes ou fragmentos de netherita; grandes e enormes também deixam magma por 30 s. Podem trazer cubos de magma, blazes, piglins brutos, hoglins e esqueletos wither.
+CHUVA DE BRASAS (meio dia): meteoros pequenos, grandes e enormes, visíveis antes do impacto. Os maiores têm explosões mais fortes e mais saque. Não quebram blocos, mas podem causar dano. Deixam minerais e, às vezes, diamantes ou fragmentos de netherita; grandes e enormes também deixam magma por 30 s. Podem trazer cubos de magma, blazes, piglins brutos, hoglins e esqueletos wither.
 
 Os valores dependem da configuração do servidor. Desative o céu vermelho nos ajustes do HUD (Shift + O).""",
-    """Par défaut, tous les 10 jours à partir du jour 10, la Surface choisit un événement aléatoire : Éclipse, Brume des âmes ou Pluie de braises. Jamais le même que le précédent. La cloche de la veille annonce lequel arrive ; /aptitudes event affiche le prochain.
+    """Les événements ne suivent plus de calendrier : les joueurs les déclenchent à la Surface et un seul peut avoir lieu à la fois. L'Éclipse s'invoque en utilisant Damnorath ou l'Astrolabe du Crépuscule sur un Feu de camp (l'Astrolabe : opérateurs ou chef de groupe uniquement) ; ensuite, par défaut, il faut attendre 3 jours de jeu pour une autre. La Brume des âmes commence quand on accepte le contrat « Convoquer la Brume des âmes » au Tableau de contrats (10 jours d'attente). La Pluie de braises commence quand on allume un portail du Nether (5 jours d'attente). Les heures ci-dessous comptent depuis le début de l'événement.
 
 ÉCLIPSE :
-Pénombre, 6:00–9:00 : ciel rouge et premières vagues.
-Totalité, 9:00–15:00 : anneau carmin, cendres, plus d'élites et de champions. À 12:00, le Héraut arrive près de chaque groupe de joueurs.
-Retrait, 15:00–18:00 : les vagues s'arrêtent.
+Pénombre, heures 0–3 : ciel rouge et premières vagues.
+Totalité, heures 3–9 : anneau carmin, cendres, plus d'élites et de champions. À l'heure 6, le Héraut arrive près de chaque groupe de joueurs.
+Retrait, heures 9–12 : les vagues s'arrêtent.
 
 Les créatures ont plus de santé, de dégâts et, par défaut, +4 d'armure. Elles peuvent porter des mailles en Pénombre, du fer en Totalité et du diamant pour les champions. La Totalité ajoute encore 25%% de santé et de dégâts ; des wither squelettes rejoignent les vagues. Les créatures se dissolvent à la fin.
 
 Élites, champions et Héraut lâchent des Fragments d'éclipse. Le Héraut donne le Noyau d'éclipse, qui améliore les armes d'évolution à la Table de guilde. La Rune d'éclipse donne par défaut +15%% de dégâts contre élites et boss. Atteindre la fin sans mourir accorde de l'XP de rôle et de Combat.
 
-BRUME DES ÂMES (18:00–6:00) : brouillard gris et seulement des morts-vivants : zombies, squelettes et variantes. Selon le biome, noyés et embourbés près de l'eau, zombies momifiés en climat chaud ou vagabonds en climat froid. Ils lâchent des Fragments d'âme ; aucun phantom n'apparaît.
+BRUME DES ÂMES (une journée entière par défaut) : brouillard gris et seulement des morts-vivants : zombies, squelettes et variantes. Selon le biome, noyés et embourbés près de l'eau, zombies momifiés en climat chaud ou vagabonds en climat froid. Ils lâchent des Fragments d'âme ; aucun phantom n'apparaît.
 
-PLUIE DE BRAISES (6:00–18:00) : météores petits, grands et énormes, visibles avant l'impact. Les plus gros ont des explosions plus puissantes et plus de butin. Ils ne cassent pas les blocs mais peuvent blesser. Ils laissent des minerais, parfois des diamants ou fragments de netherite ; les grands et énormes laissent aussi du magma pendant 30 s. Ils peuvent amener cubes de magma, blazes, piglins barbares, hoglins et wither squelettes.
+PLUIE DE BRAISES (une demi-journée) : météores petits, grands et énormes, visibles avant l'impact. Les plus gros ont des explosions plus puissantes et plus de butin. Ils ne cassent pas les blocs mais peuvent blesser. Ils laissent des minerais, parfois des diamants ou fragments de netherite ; les grands et énormes laissent aussi du magma pendant 30 s. Ils peuvent amener cubes de magma, blazes, piglins barbares, hoglins et wither squelettes.
 
 Les valeurs dépendent de la configuration du serveur. Désactivez le ciel rouge dans les réglages de l'ATH (Maj + O).""",
-    """Standardmäßig wählt die Oberwelt ab Tag 10 alle 10 Tage ein zufälliges Ereignis: Finsternis, Seelennebel oder Glutregen. Das vorherige wird nie wiederholt. Die Glocke am Vorabend kündigt das Ereignis an; /aptitudes event zeigt das nächste.
+    """Ereignisse folgen keinem Kalender mehr: Spieler lösen sie in der Oberwelt aus, und es kann immer nur eines laufen. Die Finsternis wird mit Damnorath oder dem Astrolabium der Abenddämmerung an einem Leuchtfeuer beschworen (das Astrolabium nur von Operatoren oder der Gruppenleitung); danach gilt standardmäßig eine Wartezeit von 3 Spieltagen. Der Seelennebel beginnt, wenn man an der Auftragstafel den Auftrag „Seelennebel herbeirufen“ annimmt (10 Tage Wartezeit). Der Glutregen beginnt, wenn jemand ein Netherportal entzündet (5 Tage Wartezeit). Die Stunden unten zählen ab Beginn des Ereignisses.
 
 FINSTERNIS:
-Halbschatten, 6:00–9:00: Roter Himmel und erste Wellen.
-Totalität, 9:00–15:00: Purpurring, Asche, mehr Elitegegner und Champions. Um 12:00 erscheint der Herold nahe jeder Spielergruppe.
-Rückzug, 15:00–18:00: Die Wellen enden.
+Halbschatten, Stunde 0–3: Roter Himmel und erste Wellen.
+Totalität, Stunde 3–9: Purpurring, Asche, mehr Elitegegner und Champions. In Stunde 6 erscheint der Herold nahe jeder Spielergruppe.
+Rückzug, Stunde 9–12: Die Wellen enden.
 
 Kreaturen haben mehr Leben, Schaden und standardmäßig +4 Rüstung. Im Halbschatten können sie Kettenrüstung tragen, in der Totalität Eisen und als Champions Diamant. Die Totalität fügt weitere 25%% Leben und Schaden hinzu; Witherskelette verstärken die Wellen. Am Ende lösen sich die Kreaturen auf.
 
 Elitegegner, Champions und Herold lassen Finsternissplitter fallen. Der Herold gibt den Finsterniskern, der Entwicklungswaffen am Gildentisch verbessert. Die Finsternisrune gibt standardmäßig +15%% Schaden gegen Elitegegner und Bosse. Wer das Ende ohne Tod erreicht, erhält Rollen- und Nahkampf-EP.
 
-SEELENNEBEL (18:00–6:00): Grauer Nebel und nur Untote: Zombies, Skelette und Varianten. Je nach Biom Ertrunkene und Sumpfskelette am Wasser, Wüstenzombies in warmem oder Eiswanderer in kaltem Klima. Sie lassen Seelensplitter fallen; keine Phantome erscheinen.
+SEELENNEBEL (standardmäßig ein ganzer Tag): Grauer Nebel und nur Untote: Zombies, Skelette und Varianten. Je nach Biom Ertrunkene und Sumpfskelette am Wasser, Wüstenzombies in warmem oder Eiswanderer in kaltem Klima. Sie lassen Seelensplitter fallen; keine Phantome erscheinen.
 
-GLUTREGEN (6:00–18:00): Kleine, große und riesige Meteore, vor dem Einschlag sichtbar. Größere Meteore haben stärkere Explosionen und mehr Beute. Sie zerstören keine Blöcke, können aber Schaden zufügen. Sie hinterlassen Erze, teils Diamanten oder Netheritplatten; große und riesige auch Magma für 30 s. Magmawürfel, Lohen, Piglin-Barbaren, Hoglins und Witherskelette können erscheinen.
+GLUTREGEN (ein halber Tag): Kleine, große und riesige Meteore, vor dem Einschlag sichtbar. Größere Meteore haben stärkere Explosionen und mehr Beute. Sie zerstören keine Blöcke, können aber Schaden zufügen. Sie hinterlassen Erze, teils Diamanten oder Netheritplatten; große und riesige auch Magma für 30 s. Magmawürfel, Lohen, Piglin-Barbaren, Hoglins und Witherskelette können erscheinen.
 
 Die Werte hängen von der Serverkonfiguration ab. Den roten Himmel kannst du in den HUD-Einstellungen ausschalten (Umschalt + O)."""))
 
@@ -649,7 +649,7 @@ chapter('contracts', ('Contratos da guilda', 'Contrats de guilde', 'Gildenauftr�
 
 Você pode manter 2 contratos de uma vez (3 a partir de Veterano). Cada oferta só pode ser aceita uma vez por dia. Contratos em andamento não expiram.
 
-TIPOS: Caça (abates do grupo também contam), Entrega (tudo de uma vez, do inventário), Pesca, Encantamento, Ofício (XP de habilidade), Forja (na Mesa da Guilda), Evento (sobreviver a Eclipse, Névoa das Almas ou Chuva de Brasas) e Chefe (só Lendário; o grupo também conta).
+TIPOS: Caça (abates do grupo também contam), Entrega (tudo de uma vez, do inventário), Pesca, Encantamento, Ofício (XP de habilidade), Forja (na Mesa da Guilda), Evento (sobreviver a Eclipse, Névoa das Almas ou Chuva de Brasas), Chefe (só Lendário; o grupo também conta), Caça no Nether e Criaturas novas (criaturas do mod; as duas contam para o grupo), Expedição (complete uma expedição de Ameaça), Convocar a Névoa das Almas (aceitá-lo inicia a Névoa; sobreviver a ela o cumpre) e Acampamento (derrote o capitão; o grupo também conta).
 
 DIFICULDADE: aumenta com a reputação (Aprendiz → Oficial 100 → Veterano 300 → Mestre 700). Com a classe principal em Mestre, aparecem contratos Elite; em Definitivo, Lendários.
 
@@ -658,7 +658,7 @@ RECOMPENSAS: esmeraldas, XP de classe principal, reputação e, nos mais difíce
 
 Vous pouvez garder 2 contrats simultanés (3 dès Vétéran). Chaque offre ne s'accepte qu'une fois par jour. Les contrats en cours n'expirent pas.
 
-TYPES : Chasse (les éliminations du groupe comptent aussi), Livraison (tout à la fois, depuis l'inventaire), Pêche, Enchantement, Métier (XP de compétence), Forge (à la Table de guilde), Événement (survivre à Éclipse, Brume des âmes ou Pluie de braises) et Boss (Légendaire uniquement ; le groupe compte aussi).
+TYPES : Chasse (les éliminations du groupe comptent aussi), Livraison (tout à la fois, depuis l'inventaire), Pêche, Enchantement, Métier (XP de compétence), Forge (à la Table de guilde), Événement (survivre à Éclipse, Brume des âmes ou Pluie de braises), Boss (Légendaire uniquement ; le groupe compte aussi), Chasse au Nether et Créatures nouvelles (créatures du mod ; les deux comptent pour le groupe), Expédition (terminer une expédition de Menace), Convoquer la Brume des âmes (l'accepter lance la Brume ; y survivre le remplit) et Camp (vaincre son capitaine ; le groupe compte aussi).
 
 DIFFICULTÉ : augmente avec la réputation (Apprenti → Compagnon 100 → Vétéran 300 → Maître 700). Avec le rôle principal au stade Maître, les contrats Élite apparaissent ; au stade Ultime, les Légendaires.
 
@@ -667,7 +667,7 @@ RÉCOMPENSES : émeraudes, XP du rôle principal, réputation et, pour les plus 
 
 Du kannst gleichzeitig 2 Aufträge haben (3 ab Veteran). Jedes Angebot darf nur einmal pro Tag angenommen werden. Laufende Aufträge verfallen nicht.
 
-ARTEN: Jagd (Gruppentötungen zählen mit), Lieferung (alles auf einmal aus dem Inventar), Angeln, Verzaubern, Beruf (Fertigkeits-EP), Schmieden (am Gildentisch), Ereignis (Finsternis, Seelennebel oder Glutregen überleben) und Boss (nur Legendär; Gruppe zählt mit).
+ARTEN: Jagd (Gruppentötungen zählen mit), Lieferung (alles auf einmal aus dem Inventar), Angeln, Verzaubern, Beruf (Fertigkeits-EP), Schmieden (am Gildentisch), Ereignis (Finsternis, Seelennebel oder Glutregen überleben), Boss (nur Legendär; Gruppe zählt mit), Jagd im Nether und Neue Kreaturen (Kreaturen der Mod; beide zählen für die Gruppe), Expedition (eine Bedrohungsexpedition abschließen), Seelennebel herbeirufen (Annehmen startet den Nebel; Überleben erfüllt ihn) und Lager (seinen Hauptmann besiegen; Gruppe zählt mit).
 
 SCHWIERIGKEIT: Steigt mit dem Ruf (Lehrling → Geselle 100 → Veteran 300 → Meister 700). Mit der Hauptrolle als Meister erscheinen Eliteaufträge; als Ultimativ legendäre Aufträge.
 
