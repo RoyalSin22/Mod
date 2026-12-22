@@ -52,7 +52,8 @@ import java.util.UUID;
  */
 public final class SkillMilestones {
 	public static final int[] THRESHOLDS = {10, 20, 30, 40, 50};
-	private static final Map<UUID, Integer> SECOND_CHANCE_READY = new HashMap<>();
+	private static final Map<UUID, Integer> SECOND_CHANCE_READY =
+			dev.aptitudes.util.SessionCleanup.global().readyAtMap("skill_milestones.second_chance_ready", new HashMap<>());
 	private static final Map<UUID, Integer> LAST_ABSORPTION = new HashMap<>();
 
 	private SkillMilestones() {

@@ -5,6 +5,40 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### MOB-3 — Caja y sincronía del Escorificador (Claude, PR #16; probado en partida ✔)
+
+- Hecho: caja de colisión 1,4 × 2,7 ajustada al modelo y controlador de acciones sin transición (golpe visual en el mismo tick que
+  el daño, también en el Custodio). Prueba `EscorificadorResourcesTest`. Diseño en `docs/MOB3_ESCORIFICADOR.md`.
+- Probado en partida por el autor el 2026-12-19.
+
+### MOB-1 — Combate propio del Custodio (Claude, PR #14; probado en partida ✔)
+
+- Hecho: tres ataques avisados (`mob/CustodioRules`), dos clips nuevos, forma `MARK` y aviso continuo en el marco IA-1, opción
+  `custodioHealthBonus`. Diseño en `docs/MOB1_CUSTODIO.md`.
+- Probado en partida por el autor el 2026-12-19. Pendiente: rediseño visual por ChatGPT con el encargo
+  `docs/PROMPT_CHATGPT_REDISENO_CUSTODIO.md` (entrega en `tools/models/blockbench/ref/custodio_v2/`, validada con
+  `tools/models/check_custodio_delivery.py`) e integración por Claude.
+
+### Campamentos — Rediseño de estructuras V93
+- Cuatro plantas abiertas y siete escenas temáticas. El laboratorio genera planos, esquemas y
+  capturas de Minecraft en llano y pendiente. La terraza de dos bancales
+  tiene un patio bajo, dos accesos laterales y un mirador con faroles.
+- La prioridad 8 integra el cofre oculto en cada puesto mediante una cubierta temática.
+  La prioridad 9 completa los siete puestos con escenas secundarias de oficio o deterioro.
+  La [auditoría de campamentos](estructuras/11_CAMPAMENTOS.md) registra el diseño y las pruebas.
+- La prioridad 10 corrige el guardado de los ocupantes en chunks nuevos. Se verificaron
+  seis sitios naturales de dos semillas. En ambos sitios de llanura se comprobó la alarma,
+  la descarga y recarga, y el progreso de dos contratos por jugador con una segunda conexión
+  simulada. El balance de la Plantilla de ascensión queda documentado sin cambiar el botín.
+  Los textos narrativos siguen como propuestas. Queda la validación con dos clientes humanos.
+
+### IA-1 — Marco común de ataques avisados (Claude, sin validar en partida)
+
+- Hecho: `mob/ai` (`TelegraphedMove`, `MoveSelectorRules`, `TelegraphedGeometry`, `AttackClock`, `AttackTokenRules`, `MobMoves`,
+  `TelegraphedMob`, `TelegraphedAttackGoal`); Custodio y Escorificador migrados con un ataque provisional cada uno; animaciones del Custodio corregidas.
+- Probado en partida por el autor el 2026-12-19; repertorios propios hechos en MOB-1 (Custodio) y MOB-3 (Escorificador). Pendiente: decidir si el daño
+  sube para compensar el aviso; turnos configurables (`mobAttackTokens`) si hace falta; migrar el Osario solo si sus pruebas quedan idénticas.
+
 ### V92–V99 — Efectos de batalla de los 20 roles e identidad de roles (rama integrada)
 - **Integrado el 2026-12-08** desde `claude/aptitudes-lore-audit-htenjq`, que usaba V83–V98; renumerado como V92–V99
   (equivalencias en [`RELEVO_ROLES.md`](RELEVO_ROLES.md)). Efectos y gestos de los 19 roles restantes (V92–V93), bus de combate

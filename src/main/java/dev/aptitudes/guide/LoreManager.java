@@ -19,8 +19,13 @@ public final class LoreManager {
 
 	/** Registra los hooks de sincronización de lore. */
 	public static void register() {
-		// Al conectarse, sincronizar el estado de lore del jugador.
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> sync(handler.getPlayer()));
+		// Al conectarse, migrar lo que haga falta y sincronizar el estado de lore del jugador.
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			ServerPlayerEntity player = handler.getPlayer();
+			Set<String> migrated = LoreRules.migrateOnJoin(id -> isUnlocked(player, id));
+			if (!migrated.isEmpty()) unlockAll(player, migrated); // unlockAll ya sincroniza; sync de nuevo es inofensivo
+			sync(player);
+		});
 	}
 
 	/**
@@ -75,6 +80,11 @@ public final class LoreManager {
 	/** Desbloquea lore al sacrificar el Damnorath en la Hoguera. */
 	public static void unlocksOnDamnorathSacrifice(ServerPlayerEntity player) {
 		unlockAll(player, LoreRules.unlocksOnDamnorathSacrifice());
+	}
+
+	/** D-13: al empezar un Eclipse; solo el sacrificio del Damnorath desbloquea la entrada del sacrificio. */
+	public static void unlocksOnEclipseStart(ServerPlayerEntity player, boolean damnorathSacrifice) {
+		unlockAll(player, LoreRules.unlocksOnEclipseStart(damnorathSacrifice));
 	}
 
 	/** Desbloquea lore al finalizar el Eclipse (evento global). */

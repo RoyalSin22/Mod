@@ -55,7 +55,7 @@ public class BonfireBlock extends Block {
 					return net.minecraft.util.ItemActionResult.FAIL;
 				}
 				stack.decrementUnlessCreative(1, serverPlayer);
-				EclipseManager.startBySummon(serverPlayer);
+				EclipseManager.startBySummon(serverPlayer, false);
 			}
 			return net.minecraft.util.ItemActionResult.SUCCESS;
 		}

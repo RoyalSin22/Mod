@@ -18,6 +18,19 @@ contratos de limpieza exigen un capitán del tipo correspondiente y usan la fór
 del gremio, sin nuevos valores de configuración ni objetos de poder. Falta medir frecuencia y dificultad
 real en partida antes de ajustar cualquier cifra por defecto.
 
+### Revisión de campamentos (V93)
+
+Cada puesto tiene un cofre visible y uno oculto. Los dos usan la misma tabla del tipo de
+campamento. En cazadores, brujos y bandidos el grupo de la Plantilla de ascensión hace cero
+o una tirada, con una única entrada. El peso de esa entrada se divide por el peso total del
+grupo y siempre da uno. La probabilidad es del 50 % por cofre y del 75 % de obtener al menos
+una entre los dos si las tiradas son independientes. Las otras cuatro tablas carecen de ese
+grupo. Las nuevas pistas pueden hacer más fácil encontrar el segundo cofre.
+
+El filtro hace una tirada de 1/200 por chunk. Los controles de terreno pueden descartar esa
+tirada. La prueba natural selecciona candidatos y sirve para validar la colocación. Medir la
+densidad exige contar también todos los chunks sin campamento de una zona predeterminada.
+
 ## Templo desértico (V89)
 
 No cambian la vida ni daño del Autómata y Custodio, las dos oleadas, el Vaso de vida ni las cuatro llaves. Antes el recorrido principal ocupaba 31×31 bloques y tres niveles; ahora ocupa 112×112 y una espiral de tres niveles. La región sigue siendo 32×32 chunks, pero el sitio requiere desierto/badlands, desnivel ≤4 y subsuelo seco, de modo que la frecuencia real baja; falta medirla en semillas reales. Se añaden dos campeones husk opcionales, sin poder nuevo, y cofres modestos/ocultos. El botín principal conserva sus tablas y condición de derrota del Custodio.

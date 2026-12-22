@@ -32,7 +32,7 @@ public class DamnorathItem extends Item {
 					return ActionResult.FAIL;
 				}
 				context.getStack().decrementUnlessCreative(1, serverPlayer);
-				EclipseManager.startBySummon(serverPlayer);
+				EclipseManager.startBySummon(serverPlayer, true);
 				return ActionResult.SUCCESS;
 			}
 		}
