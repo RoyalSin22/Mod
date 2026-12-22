@@ -1,5 +1,7 @@
 # Plan de estructuras (E1–E8): rediseño con ChatGPT, implementación después
 
+> **Corrección (2026-12-22):** este plan y la auditoría parten de una base anterior a **V90**, que ya rediseñó la **torre** (21×21, cinco pisos, sótano, dos formas, daño 0–2) y el **campamento** (radio 14, cuatro formas, siete tipos, materiales por nueve biomas), y ya existen sus entradas de lore en el grimorio. Por tanto **E1 queda reducido al santuario de Hoguera** y los prompts A y D pasan a pedir solo la capa narrativa (ver `PROMPT_CHATGPT_ESTRUCTURAS.md`). Los datos antiguos de torre y campamento en `AUDITORIA_ESTRUCTURAS.md` están desfasados.
+
 Estado: **PLAN aprobado en sus decisiones (autor, 2026-12-15); sin implementar.** Parte de
 [`AUDITORIA_ESTRUCTURAS.md`](AUDITORIA_ESTRUCTURAS.md) (hallazgos, ideas y decisiones). Los prompts para ChatGPT están en
 [`PROMPT_CHATGPT_ESTRUCTURAS.md`](PROMPT_CHATGPT_ESTRUCTURAS.md).

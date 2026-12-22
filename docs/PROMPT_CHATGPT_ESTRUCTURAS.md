@@ -75,26 +75,26 @@ Confirmación esperada de ChatGPT tras §0: un resumen de 5 líneas con las regl
 
 ---
 
-## Prompt A · Campamento (E1) — 5 pieles por bioma
+## Prompt A · Campamento (E1, corregido sobre V90) — capa narrativa y objetivo
+
+Corrección (2026-12-22): la auditoría se hizo sobre una base anterior a V90. El campamento **ya está rediseñado** (plano `dungeon/CampLayout`, radio 14, cuatro formas, siete tipos, materiales por bioma). Este encargo ya no pide pieles ni planos: pide la **capa narrativa** y un objetivo.
 
 ```
-ENCARGO A: rediseña el CAMPAMENTO de Aptitudes con cinco pieles por bioma.
+ENCARGO A: añade la capa NARRATIVA y un OBJETIVO al CAMPAMENTO de Aptitudes, sin cambiar su plano.
 
-DATOS ACTUALES:
-- Planta de 11×11 (radio 5 en círculo), suelo de tierra apisonada y camino. Dos tiendas en A de 5 de largo (lana por colores), una hoguera de campamento central,
-  2 cofres y 1 barril o fardos, 1 campeón (pillager / bruja / vindicador) + 1–2 criaturas de guardia.
-- Tres variantes actuales de OCUPANTES: cazadores (lana verde y marrón, fardos de heno, diana), brujos (lana negra y morada, hoguera de almas, obsidiana llorosa,
-  soporte de pociones) y bandidos (lana roja y gris, barriles).
-- Frecuencia: la más común del mod.
+DATOS ACTUALES (ya implementados; no los rediseñes):
+- Planta hasta 29×29 (radio 14). La semilla elige una de cuatro FORMAS: círculo de tiendas, fortín de empalizada con puesto de vigía accesible, línea de camino con carros y barricadas, terraza con rampa.
+- Siete TIPOS de ocupantes, cada uno con tela, utilería, enemigos y botín propios: cazadores, brujos, bandidos, mercaderes asaltados, desertores, cultistas del Velo y buscadores de reliquias.
+- Materiales por bioma ya hechos: llanura, abedul, taiga, nieve, sabana, jungla, pantano, desierto y badlands (cambian madera, piedra y suelo).
+- Grupo de 4, 6 u 8 miembros más un capitán según el anillo de Amenaza; centinelas que dan la alarma; un cofre oculto bajo una baldosa de lana amarilla; hoguera de campamento como luz principal.
+- Lore que ya existe en el grimorio: «tras la caída de la Primera Era, quienes sobrevivieron al Olvido…» (campamentos de camino). No lo repitas; complétalo.
 
-PIELES DE BIOMA (mismo plano, otra piel): TEMPLADA (llanura/bosque), DESIERTO, NIEVE, PANTANO y MESA (badlands).
 TAREA:
-1. Mantén 11×11 y la distribución de las tres ocupaciones; mezcla y combina: 3 ocupaciones × 5 pieles = 15 combinaciones, pero define solo cómo cambian materiales, vegetación y accesorios.
-2. Alinéalo con la Vigilia: son «los que llegaron después del Primer Eclipse» y no volvieron. Cada campamento tiene un diario de 3 frases y un detalle que lo relacione con una atalaya de la Vigilia (estandarte roto, escudo con tres almenas…).
-3. Propón 2 detalles memorables por piel (p. ej. nieve: tienda cubierta, antorchas de hielo; desierto: toldos de arena, odres; pantano: pasarela de madera; mesa: terracota y cactus).
-4. Propón UN «objetivo» que convierta el combate en tarea (p. ej. el cofre cerrado con una llave que lleva el campeón), sin esmeraldas.
-5. Iluminación: una hoguera como luz principal y una luz secundaria; que de noche se vea de lejos.
-Entrega según la plantilla §0.3, con la tabla de pieles en el punto 6 y los textos en el punto 10.
+1. Alinéalo con la Vigilia de las Tres Almenas: son «los que llegaron después del Primer Eclipse». Para CADA uno de los 7 tipos: un diario o cartel de 3 frases máximo (clave propuesta `structure.aptitudes.camp.<tipo>.<nombre>`) y un detalle visual que lo relacione con una atalaya de la Vigilia (estandarte roto, escudo con tres almenas, un mapa del paso…). Indica DÓNDE va dentro del plano (zona, no coordenadas).
+2. Propón UN «objetivo» por tipo que convierta el combate en tarea (p. ej. el cofre del capitán se abre con una llave que lleva él mismo), sin esmeraldas y sin objetos de poder nuevos.
+3. Propón 1 detalle memorable por cada bioma de la lista que NO exista aún en el campamento, o confirma que no hace falta.
+4. Indica qué decoración narrativa es puramente visual y cuál necesita lógica del mod (para que Claude la implemente después).
+Entrega según la plantilla §0.3; en MEDIDAS y PLANOS di «sin cambios» salvo que propongas una pieza concreta nueva; los textos van en el punto 10.
 ```
 
 ## Prompt B · Santuario de Hoguera (E1) — 5 pieles por bioma
@@ -139,25 +139,31 @@ TAREA (solo diseño de apoyo):
 No cambies dimensiones, jefes ni flujo. Entrega según la plantilla §0.3 (las secciones 3 y 4 pueden resumirse a «sin cambios» donde corresponda).
 ```
 
-## Prompt D · Torre en ruinas v2 (E3) — lore de la Vigilia
+## Prompt D · Torre en ruinas v2 (E3, corregido sobre V90) — lore de la Vigilia
+
+Corrección (2026-12-22): la auditoría se hizo sobre una base anterior a V90. La torre **ya está rediseñada** (plano `dungeon/TowerCompoundLayout`, 21×21). Este encargo pide la **ambientación de la Vigilia** y el **estado de ruina narrativo**, no un plano nuevo.
 
 ```
-ENCARGO D: rediseña la TORRE EN RUINAS y alinéala con la Vigilia de las Tres Almenas.
+ENCARGO D: alinea la TORRE EN RUINAS de Aptitudes con la Vigilia de las Tres Almenas y dale narrativa ambiental, sin cambiar su plano.
 
-DATOS ACTUALES:
-- Torre octogonal de 7×7, 4 pisos de 5 de alto, escalera de mano en una esquina. Cofre por piso (botín creciente), 2 generadores de monstruos (zombi/esqueleto y araña/esqueleto),
-  telarañas, azotea entre almenas con el mejor cofre y un jefe, el «Centinela» (esqueleto wither, 3 fases). Frecuencia media-baja.
-- Botín actual: armas y objetos de rol directamente; hay que repensarlo para no competir con los de las Tres Torres y el Custodio.
+DATOS ACTUALES (ya implementados; no los rediseñes):
+- Recinto de 21×21 (radio 10): patio con muralla quebrada, torre de 9×9 al oeste (cuadrada con contrafuertes o redonda, por semilla), caseta de guardia con cofre, pozo, establo, sótano, cinco pisos de 5 de alto y azotea con almenas. Entrada por el sur; la puerta de la torre mira al este.
+- Sótano: celdas con barrotes, cofre ordinario y un cofre oculto bajo una baldosa de lana azul.
+- Pisos: P0 sala de guardia; P1 armería; P2 dormitorio (generador zombi/esqueleto); P3 taller y estudio con galería (generador araña/esqueleto); P4 mirador con galería. Azotea: el «Centinela» (esqueleto wither de tres fases).
+- Estado de daño 0–2 por semilla (intacta, gastada, muy dañada): abre huecos altos en murallas y muros sin quitar escalera, puerta ni suelo.
+- Enemigos: élites con armadura visible por piso (más y mejores según el anillo de Amenaza); campeón adicional en el patio desde el anillo II.
+- Materiales por anillo y bioma ya hechos. Botín: tablas `tower_floor`, `tower_upper` y `tower_top`; no se tocan.
+- Lore que ya existe en el grimorio: «El Mariscal de las Tres Almenas» y «Los Vasallos Sin Rostro». No lo repitas; enlázalo.
+
 TAREA:
-1. Rediseña los 4 pisos como puestos de la Vigilia: P1 recibidor y almacén; P2 barracones; P3 biblioteca con diario; P4 observatorio y señal de fuego. Azotea: faro apagado y Centinela.
-2. Estado de ruina en 3 niveles por semilla (intacta, dañada, colapsada): cómo cambia el recorrido (muro caído = atajo, escalera rota = otro camino).
-3. Dos accesos: puerta principal y una brecha lateral escalable.
-4. Narrativa: un cadáver con diario en el P3, estandartes con tres almenas, una palanca de señal de fuego que se enciende sola durante el Eclipse (solo ambiental).
-5. Enemigos por piso (ids permitidos) y el número para 1 jugador y para 2–4.
-6. Botín temático: P1 provisiones, P2 armas/armaduras de combate básico, P3 libros, P4 mapa/brújula, azotea: lo mejor (sin esmeraldas y sin armas de evolución).
-7. Una cuerda exterior para descenso rápido desde la azotea.
-8. Pieles por bioma: NO obligatorias para la torre; si sugieres alguna, márcala opcional.
-Entrega según la plantilla §0.3.
+1. Reinterpreta cada nivel como parte de la Vigilia: patio y caseta (puesto de control), sótano (calabozo y bodega), P0 a P4 y azotea (faro de señales apagado). Para cada uno, 2 detalles narrativos (objetos, marcas, cadáveres, estandartes con tres almenas) y dónde van dentro del plano existente.
+2. Textos (clave propuesta `structure.aptitudes.tower.<nombre>`, máximo 3 frases cada uno, sin spoilers del Centinela): un diario en P3 de un cadáver, un cartel en el portón, una inscripción en la azotea y una nota escondida junto al cofre oculto del sótano.
+3. Cómo cambia la narrativa según el daño 0–2 (qué se ve en una torre intacta frente a una muy dañada: marcas de asalto, partes quemadas, ausencia de objetos).
+4. Una señal de fuego en el P4 que se enciende sola durante el Eclipse (solo ambiental): propón cómo y con qué bloques vanilla.
+5. Una cuerda exterior para descenso rápido desde la azotea: indica el lugar y si interfiere con el plano.
+6. Indica qué es puramente decorativo (bloques) y qué necesitaría lógica del mod (para que Claude lo implemente después).
+7. Pieles por bioma: NO obligatorias; si sugieres alguna, márcala opcional.
+Entrega según la plantilla §0.3; en MEDIDAS y PLANOS di «sin cambios» salvo piezas nuevas concretas; los textos van en el punto 10.
 ```
 
 ## Prompt E · Narrativa ambiental y secretos (E4) — Custodio y Tres Torres
