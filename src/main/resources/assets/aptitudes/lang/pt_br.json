@@ -4490,6 +4490,7 @@
   "config.aptitudes.field.lifeVesselMax": "Vasos de vida que contam por jogador (+1 coração cada). 0 desativa o uso.",
   "config.aptitudes.field.custodioHealthBonus": "Vida extra do Custódio das Quatro Chaves, em porcentagem da vida base (0–200). Vale para os que surgirem a partir de então.",
   "config.aptitudes.field.mobTactics": "O Custódio e o Escorificador rodeiam você ao esperar a vez, flanqueiam e o Custódio mantém distância quando o Selo está pronto.",
+  "config.aptitudes.field.mobPosture": "Ossuário, Andarilho, Custódio e Escorificador têm postura: quebre-a e ficam atordoados 2 s com golpe de graça. O ponto fraco tira o dobro.",
   "config.aptitudes.field.primaryAffinityBonus": "Bônus quando um atributo coincide com a sua classe principal.",
   "config.aptitudes.field.secondaryAffinityBonus": "Bônus quando um atributo coincide com uma classe secundária.",
   "config.aptitudes.field.soulsBloodstain": "Ao morrer, sua XP fica em uma mancha recuperável onde você caiu.",

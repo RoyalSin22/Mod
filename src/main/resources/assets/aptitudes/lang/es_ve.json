@@ -4490,6 +4490,7 @@
   "config.aptitudes.field.lifeVesselMax": "Vasos de vida que cuentan por jugador (+1 corazón cada uno). 0 desactiva su uso.",
   "config.aptitudes.field.custodioHealthBonus": "Vida extra del Custodio de las Cuatro Llaves, en porcentaje de su vida base (0–200). Se aplica a los que aparezcan desde ese momento.",
   "config.aptitudes.field.mobTactics": "El Custodio y el Escorificador te rodean al esperar turno, te flanquean y el Custodio guarda la distancia cuando tiene listo el Sello.",
+  "config.aptitudes.field.mobPosture": "Osario, Errante, Custodio y Escorificador tienen postura: rómpela y quedan aturdidos 2 s con golpe de gracia. Su punto débil quita el doble.",
   "config.aptitudes.field.primaryAffinityBonus": "Bonificación cuando un atributo coincide con tu rol principal.",
   "config.aptitudes.field.secondaryAffinityBonus": "Bonificación cuando un atributo coincide con un rol secundario.",
   "config.aptitudes.field.soulsBloodstain": "Al morir, tu XP queda en una mancha recuperable donde caíste.",
