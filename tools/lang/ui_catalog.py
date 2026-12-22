@@ -258,6 +258,16 @@ config.readonly¦Servidor · somente leitura¦Serveur · lecture seule¦Server �
 config.none¦Nenhuma opção encontrada.¦Aucune option correspondante.¦Keine passende Option.
 config.hint¦✔ ou Enter aplica o valor. Passe o mouse sobre uma opção para ver o que ela faz.¦✔ ou Entrée applique la valeur. Survolez une option pour voir ce qu’elle fait.¦✔ oder Enter übernimmt den Wert. Fahre über eine Option, um zu sehen, was sie bewirkt.
 config.default¦Padrão: %s¦Par défaut : %s¦Standard: %s
+config.category¦Categoria: %s¦Catégorie : %s¦Kategorie: %s
+config.category.all¦Todas¦Toutes¦Alle
+config.category.progression¦Progressão¦Progression¦Fortschritt
+config.category.combat¦Combate¦Combat¦Kampf
+config.category.roles¦Classes¦Rôles¦Klassen
+config.category.events¦Eventos¦Événements¦Ereignisse
+config.category.world¦Mundo¦Monde¦Welt
+config.category.bosses¦Chefes¦Boss¦Bosse
+config.category.interface¦Interface¦Interface¦Oberfläche
+config.category.performance¦Desempenho¦Performances¦Leistung
 hud.tutorial¦Tutorial¦Tutoriel¦Tutorial
 """)
 
@@ -1628,6 +1638,10 @@ bestiary.aptitudes.champion.lore¦A mais forte das marcadas; as outras se curvam
 bestiary.aptitudes.weak.smite¦Vulnerável a Julgamento¦Vulnérable à Châtiment¦Anfällig für Bann
 bestiary.aptitudes.affinity.weak¦Fraco contra: %s¦Faible face à : %s¦Schwach gegen: %s
 bestiary.aptitudes.affinity.resist¦Resiste a: %s¦Résiste à : %s¦Widersteht: %s
+bestiary.aptitudes.weak_point.custodio¦Ponto fraco: núcleo do peito, de frente¦Point faible : noyau du torse, de face¦Schwachpunkt: Brustkern, von vorn
+bestiary.aptitudes.weak_point.escorificador¦Ponto fraco: chaminé, pelas costas¦Point faible : cheminée, par derrière¦Schwachpunkt: Schlot, von hinten
+bestiary.aptitudes.weak_point.osario¦Ponto fraco: núcleo do tórax, de frente¦Point faible : noyau de la cage thoracique, de face¦Schwachpunkt: Kern im Brustkorb, von vorn
+bestiary.aptitudes.weak_point.errante¦Ponto fraco: a cabeça, de qualquer lado¦Point faible : la tête, de n’importe quel côté¦Schwachpunkt: der Kopf, von jeder Seite
 bestiary.aptitudes.weak.bane¦Vulnerável a Ruína dos Artrópodes¦Vulnérable à Fléau des arthropodes¦Anfällig für Nemesis der Gliederfüßer
 bestiary.aptitudes.weak.impaling¦Vulnerável a Penetração¦Vulnérable à Empalement¦Anfällig für Harpune
 bestiary.aptitudes.fire_immune¦Imune ao fogo¦Insensible au feu¦Immun gegen Feuer
