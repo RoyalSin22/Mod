@@ -177,6 +177,11 @@ elements.locked¦Sem espaço livre¦Aucun emplacement libre¦Kein freier Platz
 elements.swaps¦Trocas de elemento: %s (uma a cada 5 níveis)¦Échanges d'élément : %s (un tous les 5 niveaux)¦Elementwechsel: %s (einer alle 5 Stufen)
 elements.swap_title¦Trocar elemento?¦Échanger l'élément ?¦Element tauschen?
 elements.swap_confirm¦%s será trocado por %s. Gasta 1 das suas %s trocas.¦%s sera remplacé par %s. Cela utilise 1 de vos %s échanges.¦%s wird durch %s ersetzt. Das verbraucht 1 deiner %s Wechsel.
+elements.level¦%s · %s¦%s · %s¦%s · %s
+elements.affinity¦Afinidade: %s/%s (cresce com o uso)¦Affinité : %s/%s (augmente à l'usage)¦Affinität: %s/%s (steigt durch Nutzung)
+elements.affinity_max¦Afinidade no máximo¦Affinité au maximum¦Affinität auf dem Höchstwert
+elements.combat¦%s, enquanto ativo: %s¦%s, s'il est actif : %s¦%s, solange aktiv: %s
+elements.utility¦%s, sempre: %s¦%s, toujours : %s¦%s, immer: %s
 soul_level¦Nível de alma¦Niveau d'âme¦Seelenstufe
 xp_cost¦Custo (níveis de XP)¦Coût (niveaux d'XP)¦Kosten (EP-Stufen)
 need_bonfire¦Suba de nível em uma Fogueira¦Montez de niveau à un feu de camp¦Steige an einem Leuchtfeuer auf
@@ -266,6 +271,7 @@ role_same¦Essa classe já ocupa esse espaço.¦Ce rôle occupe déjà cet empla
 learned¦%s melhorado para o grau %s.¦%s amélioré au rang %s.¦%s auf Rang %s verbessert.
 cooldown_cleared¦Recarga de troca de classe removida para %s.¦Délai de changement de rôle effacé pour %s.¦Rollenwechsel-Abklingzeit für %s aufgehoben.
 settier¦%s de %s definido como %s.¦%s de %s défini à %s.¦%s von %s auf %s gesetzt.
+affinity¦Afinidade de %s de %s definida como %s.¦Affinité %s de %s définie à %s.¦%s-Affinität von %s auf %s gesetzt.
 unknown_unique¦Habilidade única desconhecida: %s¦Capacité unique inconnue : %s¦Unbekannte einzigartige Fähigkeit: %s
 unique_header¦— Habilidades únicas —¦— Capacités uniques —¦— Einzigartige Fähigkeiten —
 unique_line¦%s: %s¦%s : %s¦%s: %s
@@ -342,7 +348,7 @@ elemental_orb¦Orbe Elemental¦Orbe élémentaire¦Elementarkugel
 oak_staff.tooltip¦Clique direito em um bloco: fertiliza uma área de 3×3 (%s de mana).¦Clic droit sur un bloc : fertilise une zone de 3×3 (%s de mana).¦Rechtsklick auf einen Block: Düngt einen Bereich von 3×3 (%s Mana).
 guild_seal.tooltip¦Clique direito em um aldeão: reabastece as trocas (somente Mercador, recarga de 5 min).¦Clic droit sur un villageois : réapprovisionne ses échanges (Marchand uniquement, recharge de 5 min).¦Rechtsklick auf einen Dorfbewohner: Füllt seine Angebote auf (nur Händler, 5 Min. Abklingzeit).
 guild_seal.not_merchant¦Somente um Mercador ativo pode usar o selo.¦Seul un Marchand actif peut utiliser le sceau.¦Nur ein aktiver Händler kann das Siegel nutzen.
-elemental_orb.tooltip¦Clique direito: alterna para o próximo elemento dominado (como G).¦Clic droit : passe à l'élément maîtrisé suivant (comme G).¦Rechtsklick: Wechselt zum nächsten gemeisterten Element (wie G).
+elemental_orb.tooltip¦Clique direito: alterna para o próximo elemento dominado (como G). Agachado, com Relâmpago ativo no nível 3: chama a chuva.¦Clic droit : passe à l'élément maîtrisé suivant (comme G). Accroupi, avec Foudre active au niveau 3 : appelle la pluie.¦Rechtsklick: Wechselt zum nächsten gemeisterten Element (wie G). Schleichend, bei aktivem Blitz auf Stufe 3: ruft den Regen.
 mastery_emblem¦Emblema de Maestria¦Emblème de maîtrise¦Meisterschaftsemblem
 ultimate_core¦Núcleo Definitivo¦Noyau ultime¦Ultimativer Kern
 mimic_mask¦Máscara de Mil Faces¦Masque aux mille visages¦Maske der tausend Gesichter
@@ -506,6 +512,31 @@ shadow¦Sombra¦Ombre¦Schatten
 shadow.desc¦Decomposição, cegueira e invisibilidade. Passiva: visão noturna no escuro.¦Wither, cécité et invisibilité. Passif : vision nocturne dans l'obscurité.¦Ausdörrung, Blindheit und Unsichtbarkeit. Passiv: Nachtsicht im Dunkeln.
 light¦Luz¦Lumière¦Licht
 light.desc¦Dano dobrado contra mortos-vivos e marca inimigos; a explosão cura aliados. Passiva: imunidade a Cegueira e Escuridão.¦Double les dégâts aux morts-vivants et marque les ennemis ; l'explosion soigne les alliés. Passif : immunité à Cécité et Ténèbres.¦Doppelter Schaden gegen Untote und markiert Feinde; der Ausbruch heilt Verbündete. Passiv: immun gegen Blindheit und Dunkelheit.
+fire.1¦Brasas¦Braises¦Glut
+fire.2¦Labareda¦Flambée¦Lohe
+fire.3¦Supernova¦Supernova¦Supernova
+fire.combat¦seus golpes causam 10%% a mais de dano a inimigos em chamas.¦vos coups infligent 10 %% de dégâts en plus aux ennemis en feu.¦deine Treffer verursachen 10 %% mehr Schaden an brennenden Gegnern.
+fire.utility¦20%% de chance de o minério de ferro, cobre ou ouro cair já fundido; blocos de magma e fogueiras não ferem você.¦20 %% de chances que le minerai de fer, de cuivre ou d'or tombe déjà fondu ; les blocs de magma et les feux de camp ne vous blessent pas.¦20 %% Chance, dass Eisen-, Kupfer- oder Golderz bereits geschmolzen fällt; Magmablöcke und Lagerfeuer verletzen dich nicht.
+water.1¦Maré¦Marée¦Flut
+water.2¦Maremoto¦Raz-de-marée¦Flutwelle
+water.3¦Oceano¦Océan¦Ozean
+water.combat¦acertar quando você ou o inimigo está molhado cura 1 de vida (recarga de 4 s).¦frapper quand vous ou l'ennemi êtes mouillé vous rend 1 point de vie (recharge de 4 s).¦triffst du, während du oder der Gegner nass ist, heilst du 1 Leben (4 s Abklingzeit).
+water.utility¦você respira debaixo d'água e recupera 1 de vida a cada 5 s na chuva.¦vous respirez sous l'eau et récupérez 1 point de vie toutes les 5 s sous la pluie.¦du atmest unter Wasser und erhältst im Regen alle 5 s 1 Leben zurück.
+wind.1¦Vendaval¦Bourrasque¦Sturmwind
+wind.2¦Tornado¦Tornade¦Tornado
+wind.3¦Furacão¦Ouragan¦Hurrikan
+wind.combat¦+10%% de velocidade por 3 s após lançar uma habilidade.¦+10 %% de vitesse pendant 3 s après avoir lancé une capacité.¦+10 %% Tempo für 3 s nach dem Wirken einer Fähigkeit.
+wind.utility¦+10%% de velocidade fora de combate; agache ao cair para descer devagar e sofrer metade do dano de queda.¦+10 %% de vitesse hors combat ; accroupissez-vous en tombant pour descendre lentement et subir la moitié des dégâts de chute.¦+10 %% Tempo außerhalb des Kampfes; schleiche im Fallen, um langsam zu sinken und nur halben Fallschaden zu nehmen.
+lightning.1¦Clarão¦Éclair¦Blitzschlag
+lightning.2¦Trovão¦Tonnerre¦Donner
+lightning.3¦Tempestade¦Orage¦Gewitter
+lightning.combat¦seus golpes têm 15%% de chance de saltar para outro inimigo a até 4 blocos com metade do dano.¦vos coups ont 15 %% de chances de sauter vers un autre ennemi à 4 blocs pour la moitié des dégâts.¦deine Treffer springen mit 15 %% Chance auf einen weiteren Gegner im Umkreis von 4 Blöcken über und verursachen halben Schaden.
+lightning.utility¦uma vez por dia, chame a chuva: com Relâmpago ativo, agache e use o Orbe Elemental.¦une fois par jour, appelez la pluie : avec Foudre active, accroupissez-vous et utilisez l'Orbe élémentaire.¦einmal pro Tag rufst du den Regen: Schleiche bei aktivem Blitz und benutze die Elementarkugel.
+earth.1¦Tremor¦Secousse¦Beben
+earth.2¦Terremoto¦Séisme¦Erdbeben
+earth.3¦Gaia¦Gaïa¦Gaia
+earth.combat¦+2 de armadura enquanto pisa em solo natural.¦+2 d'armure tant que vous marchez sur un sol naturel.¦+2 Rüstung, solange du auf natürlichem Boden stehst.
+earth.utility¦você minera 15%% mais rápido com a picareta, e as plantações próximas crescem um pouco antes.¦vous minez 15 %% plus vite à la pioche et les cultures proches poussent un peu plus tôt.¦du baust mit der Spitzhacke 15 %% schneller ab, und Pflanzen in der Nähe wachsen etwas früher.
 """)
 
 add('', """
@@ -730,6 +761,10 @@ no_slot¦Você ainda não pode dominar outro elemento (níveis 1, 10 e 20).¦Vou
 unavailable¦Você não pode escolher esse elemento.¦Vous ne pouvez pas choisir cet élément.¦Dieses Element kannst du nicht wählen.
 no_swaps¦Você não tem mais trocas de elemento. Ganha uma a cada 5 níveis.¦Il ne vous reste aucun échange d'élément. Vous en gagnez un tous les 5 niveaux.¦Du hast keine Elementwechsel mehr. Du erhältst alle 5 Stufen einen.
 swapped¦%s trocado por %s. Trocas restantes: %s¦%s remplacé par %s. Échanges restants : %s¦%s durch %s ersetzt. Verbleibende Wechsel: %s
+evolved¦%s evolui para %s!¦%s évolue en %s !¦%s entwickelt sich zu %s!
+rain_called¦O céu responde: começa a chover.¦Le ciel répond : il se met à pleuvoir.¦Der Himmel antwortet: Es beginnt zu regnen.
+rain_used¦Você já chamou a chuva hoje.¦Vous avez déjà appelé la pluie aujourd'hui.¦Du hast den Regen heute schon gerufen.
+rain_unavailable¦Você não pode chamar a chuva aqui agora.¦Vous ne pouvez pas appeler la pluie ici pour l'instant.¦Du kannst den Regen hier gerade nicht rufen.
 """)
 
 add('aptitudes.evolve.', """
@@ -1125,6 +1160,7 @@ reaction_ready¦Troque de elemento¦Changez d'élément¦Element wechseln
 
 add('fusion.aptitudes.', """
 magma¦Magma¦Magma¦Magma
+magma.3¦Vulcão¦Volcan¦Vulkan
 magma.desc¦Fogo + Terra: queima e deixa uma poça de lava que causa dano por 3 s.¦Feu + Terre : brûle et laisse une flaque de lave qui blesse pendant 3 s.¦Feuer + Erde: verbrennt und hinterlässt 3 s lang eine Lavapfütze, die Schaden verursacht.
 caldera¦Caldeira¦Caldeira¦Caldera
 caldera.desc¦Fogo + Água: uma nuvem de vapor cega e desacelera quem estiver dentro.¦Feu + Eau : un nuage de vapeur aveugle et ralentit ceux qui s'y trouvent.¦Feuer + Wasser: Eine Dampfwolke blendet und verlangsamt alle darin.

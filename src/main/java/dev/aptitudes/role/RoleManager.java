@@ -416,7 +416,7 @@ public final class RoleManager {
 		return ElementResult.OK;
 	}
 
-	private static ElementProgress elementProgress(ServerPlayerEntity player) {
+	public static ElementProgress elementProgress(ServerPlayerEntity player) {
 		return player.getAttachedOrElse(ModAttachments.ELEMENT_PROGRESS, ElementProgress.EMPTY);
 	}
 
@@ -443,8 +443,10 @@ public final class RoleManager {
 		dev.aptitudes.ability.RoleMechanics.onElementSwitch(player);
 		Element active = data.activeElement();
 		if (active != null) {
-			player.sendMessage(Text.translatable("aptitudes.element.switched",
-					Text.translatable(active.translationKey())).withColor(active.color()), true);
+			int level = dev.aptitudes.ability.ElementAffinity.level(player, active);
+			Text name = Text.translatable(active.translationKey());
+			if (level > 1) name = Text.translatable("screen.aptitudes.elements.level", name, Text.translatable(active.levelKey(level)));
+			player.sendMessage(Text.translatable("aptitudes.element.switched", name).withColor(active.color(level)), true);
 		}
 		refresh(player); // los atributos pasivos dependen del elemento activo
 	}
@@ -551,8 +553,10 @@ public final class RoleManager {
 		dev.aptitudes.logic.MasteryManager.sync(player);
 		if (!ServerPlayNetworking.canSend(player, RoleSyncPayload.ID)) return;
 		RoleData data = get(player);
+		ElementProgress progress = elementProgress(player);
+		int[] affinity = java.util.Arrays.stream(Element.values()).mapToInt(e -> (int) progress.points(e.key())).toArray();
 		ServerPlayNetworking.send(player, RoleSyncPayload.of(data, rules(),
-				AbilityManager.slotCooldowns(player), data.rebirths(), elementSwaps(player)));
+				AbilityManager.slotCooldowns(player), data.rebirths(), elementSwaps(player), affinity));
 	}
 
 	@Nullable

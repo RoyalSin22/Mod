@@ -2330,6 +2330,24 @@ sueltas en el inventario y en un cofre, y un arma con Fuerza y otra runa engarza
 7. **Sinergias:** `/aptitudes synergy` muestra cuatro (Y1, Y2, Y4 e Y5) y «Sinergista» se consigue con ellas.
 8. **Registro:** sin errores por ids `aptitudes:rune_*`. El libro de recetas puede avisar una vez de recetas desconocidas.
 
+# V103 fase 2: afinidad del Chamán (verificación manual, pendiente)
+
+Pruebas automáticas: `role/AffinityRulesTest` y `role/ElementProgressTest`. Para no lanzar 600 veces:
+`/roles admin affinity <jugador> <elemento> <puntos>`.
+
+1. **Ganar afinidad:** lanza Proyectil a un zombi varias veces: J → Elementos sube (la pantalla se actualiza cada 5 puntos). Sin objetivo no sube.
+   Con una fusión sube la mitad en cada base.
+2. **Subir de nivel:** fija 149 y golpea: sale «¡Fuego evoluciona a Llamarada!». Repite con 599.
+3. **Persistencia:** muere, sal y entra, y cambia el elemento por otro y de vuelta: los puntos siguen ahí.
+4. **Aspecto:** compara Proyectil y Estallido a nivel 1, 2 y 3: cambian color, partículas y sonido. Magma con Fuego y Tierra a nivel 3 se llama Volcán.
+5. **Pasivas (nivel 2, elemento activo):** Fuego contra un enemigo ardiendo; Agua golpeando mojado; Viento acelera 3 s tras lanzar; Rayo salta a
+   veces a otro enemigo; Tierra da 2 de armadura sobre hierba o piedra y la quita sobre tablones. Al cambiar de elemento desaparecen.
+6. **Utilidad (nivel 3, aunque no esté activo):** pisa magma con Fuego (sin la resistencia de Afinidad, con otro elemento activo) y mina hierro; bucea y
+   espera bajo la lluvia con Agua; corre y cae agachado con Viento; mina y espera junto a cultivos con Tierra.
+7. **Lluvia:** Rayo activo a nivel 3, agáchate y usa el Orbe elemental: llueve. Repítelo el mismo día: avisa y no hace nada. Sin agacharte cambia de
+   elemento, como siempre.
+8. **Entorno:** compara el daño del Proyectil de Agua con lluvia y sin ella (+10 %).
+
 # V103 fase 1: elementos y mezclas del Chamán (verificación manual, pendiente)
 
 Pruebas automáticas: `role/ElementTableTest`, `role/ElementSlotsRulesTest`, `role/MixRulesTest`, `ability/FusionRulesTest` y

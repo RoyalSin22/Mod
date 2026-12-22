@@ -203,6 +203,7 @@ public final class ElementalistKit {
 		if (element == null) return;
 		long now = KitSupport.now(p);
 		Fusion fusion = ElementMix.commit(p, element, key); // V103: gasta o renueva la carga de la mezcla
+		ElementAffinity.onCast(p, element, fusion);
 		if (MixRules.charges(key)) AbilityState.schedule(p.getServer(), 1, () -> RoleMechanics.sync(p)); // indicador del HUD
 		int harmony = RoleManager.activeRank(p, N + "9");
 		if (harmony > 0) {
@@ -229,6 +230,7 @@ public final class ElementalistKit {
 	public static void tick(MinecraftServer server) {
 		long now = server.getTicks();
 		if (now % 4 != 0) return;
+		ElementAffinity.tick(server);
 		for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
 			if (RoleManager.activeRank(p, N + "1") <= 0 && !STATES.containsKey(p.getUuid())) continue;
 			RoleData data = RoleManager.get(p);
@@ -279,7 +281,7 @@ public final class ElementalistKit {
 				if (undead) dealt = damage * 2f;
 			}
 		}
-		if (dealt > 0) e.damage(magic, dealt * ElementAdvantage.of(element, e));
+		if (dealt > 0) e.damage(magic, dealt * ElementAdvantage.of(p, element, e));
 		Targeting.burst(p.getServerWorld(), element.particle(), e, 6, 0.3);
 	}
 

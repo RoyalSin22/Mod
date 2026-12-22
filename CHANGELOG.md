@@ -5,6 +5,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (V103 fase 2: afinidad de los elementos del Chamán)
+- **Afinidad por uso:** cada lanzamiento que daña a un enemigo o cura a un aliado da 1 punto a su elemento (0,5 a cada base en una
+  fusión). Con 150 llega al nivel 2 y con 600 al 3. Repetir el mismo objetivo rinde menos a partir de 10 lanzamientos. Se conserva al
+  morir y al cambiar de elemento.
+- **Pasiva de combate (nivel 2, solo el elemento activo)** y **utilidad (nivel 3, cualquier elemento colocado)** para los 5 elementos base.
+  Con Rayo a nivel 3, agacharse y usar el Orbe elemental llama a la lluvia una vez por día de juego.
+- **Entorno (+10 %):** Agua bajo la lluvia, Fuego en el Nether y Tierra bajo tierra.
+- **Aspecto por nivel:** nombre, color, cantidad de partículas y sonido. El Magma a nivel 3 se llama Volcán.
+- **Comando** `/roles admin affinity <jugador> <elemento> <0-600>` para probarlo.
+- Las curas de los Estallidos de Agua y Luz pasan por `CombatEvents.heal`: ahora cuentan en la telemetría y dan la señal de curación.
+- Sin probar en partida.
+
 ### Cambiado (V103 fase 1: elementos y mezclas del Chamán)
 - **Elementos:** de 14 a **5 base** (Fuego, Agua, Viento, Rayo, Tierra), con casillas a nivel 1, 10 y 20. Cada 5 niveles se gana un
   cambio para sustituir uno por otro; antes la elección era permanente.

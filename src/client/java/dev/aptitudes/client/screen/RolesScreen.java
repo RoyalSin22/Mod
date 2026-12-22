@@ -13,6 +13,7 @@ import dev.aptitudes.morph.MorphForm;
 import dev.aptitudes.network.FormSyncPayload;
 import dev.aptitudes.network.RoleActionPayload;
 import dev.aptitudes.network.RoleSyncPayload;
+import dev.aptitudes.role.AffinityRules;
 import dev.aptitudes.role.Element;
 import dev.aptitudes.role.ElementSlotsRules;
 import dev.aptitudes.role.Fusion;
@@ -1506,16 +1507,30 @@ public class RolesScreen extends Screen {
 			boolean own = mastered.contains(e);
 			ctx.fill(x, y, x + stride - 4, y + 30, own ? 0x70000000 | (e.color() & 0xFFFFFF) : 0x50202433);
 			ctx.drawBorder(x, y, cardW, 30, e == active ? 0xFFFFFFFF : own ? 0xFF000000 | e.color() : UiStyle.BORDER);
-			UiStyle.label(ctx, textRenderer, Text.translatable(e.translationKey()), x + 6, y + 6, cardW - 12, 0xFF000000 | e.color());
+			int elementLevel = data.elementLevel(e);
+			int points = data.affinity(e);
+			int threshold = AffinityRules.nextThreshold(points);
+			Text title = Text.translatable(e.translationKey());
+			if (e.selectable()) title = Text.translatable("screen.aptitudes.elements.level", title, Text.translatable(e.levelKey(elementLevel)));
+			UiStyle.label(ctx, textRenderer, title, x + 6, y + 6, cardW - 12, 0xFF000000 | e.color(elementLevel));
 			Text state = Text.translatable(e == active ? "screen.aptitudes.elements.active"
 					: own ? "screen.aptitudes.elements.mastered"
 					: base < allowed ? "screen.aptitudes.elements.available"
 					: data.elementSwaps() > 0 && old != null ? "screen.aptitudes.elements.swap" : "screen.aptitudes.elements.locked");
+			if (own && e.selectable() && threshold > 0) state = Text.empty().append(state).append(" · " + points + "/" + threshold);
 			UiStyle.label(ctx, textRenderer, state, x + 6, y + 18, cardW - 12, UiStyle.MUTED);
 			if (mouseX >= x && mouseX < x + stride - 4 && mouseY >= y && mouseY < y + 30) {
 				List<Text> lines = new ArrayList<>();
 				lines.add(Text.translatable(e.translationKey()).withColor(e.color()));
 				lines.add(Text.translatable(e.descriptionKey()).formatted(Formatting.GRAY));
+				if (e.selectable()) {
+					lines.add((threshold > 0 ? Text.translatable("screen.aptitudes.elements.affinity", points, threshold)
+							: Text.translatable("screen.aptitudes.elements.affinity_max")).formatted(Formatting.GOLD));
+					lines.add(Text.translatable("screen.aptitudes.elements.combat", Text.translatable(e.levelKey(2)),
+							Text.translatable(e.translationKey() + ".combat")).formatted(elementLevel >= 2 ? Formatting.GREEN : Formatting.DARK_GRAY));
+					lines.add(Text.translatable("screen.aptitudes.elements.utility", Text.translatable(e.levelKey(3)),
+							Text.translatable(e.translationKey() + ".utility")).formatted(elementLevel >= 3 ? Formatting.GREEN : Formatting.DARK_GRAY));
+				}
 				// Fusiones en las que participa este elemento
 				for (Fusion f : Fusion.values()) {
 					if (!f.involves(e.key())) continue;

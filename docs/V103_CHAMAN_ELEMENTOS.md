@@ -137,7 +137,7 @@ dentro de esa lista: se recalcula después de convertir.
 | Fase | Contenido | Se puede jugar |
 |---|---|---|
 | 1 ✔ | Tabla, casillas, conversión, mezcla al vuelo, 10 fusiones físicas, ventajas, rueda | Sí |
-| 2 | Afinidad, tres niveles, pasivas, utilidad, entorno, aspecto por nivel | Sí |
+| 2 ✔ | Afinidad, tres niveles, pasivas, utilidad, entorno, aspecto por nivel | Sí |
 | 3 | Luz y Sombra con sus cuatro fusiones | Sí |
 | 4 | Técnica elemental, Tótem y Forma por elemento, reacciones, supremas | Sí |
 
@@ -150,6 +150,21 @@ dentro de esa lista: se recalcula después de convertir.
   (creeper, bruja), Tierra (lepisma, araña de cueva, zombi momificado, devastador, Warden).
 - **Reiniciar el árbol** sigue liberando los elementos, como antes; no devuelve los cambios gastados.
 - **Luz y Sombra** se conservan sin fusiones hasta la fase 3.
+
+### Decisiones tomadas al programar la fase 2
+
+- **Pasiva de combate:** solo la del elemento activo, para no sumar tres a la vez. **Utilidad:** la de cualquier elemento colocado.
+- **Afinidad:** un punto por lanzamiento, no por golpe, aunque el daño llegue ticks después. El Estallido de Agua solo da afinidad si cura a
+  otro jugador herido, y el de Viento no da ninguna, porque no hace daño. No cuentan el daño derivado, las invocaciones ni los jugadores.
+- **Objetivo repetido:** 10 lanzamientos completos por criatura; después `10 / lanzamientos`, con suelo del 10 %.
+- **«Golpear mojado»:** vale si lo estás tú o si lo está el enemigo.
+- **Fundir la mena:** solo hierro, cobre y oro en bruto. Con Toque de seda no cambia nada; las menas de otros mods tampoco.
+- **Caída de Viento:** agachado bajas más despacio y recibes la mitad del daño por caída, sin anularlo.
+- **Lluvia:** agachado con el Orbe elemental, Rayo activo y a nivel 3; dura 5 minutos. Solo en el mundo normal, si no llueve ya y con
+  `doWeatherCycle` activado. **Afecta a todo el servidor.**
+- **Tierra, minar más rápido:** funciona con un pico en la mano, sea cual sea el bloque.
+- **Entorno:** el diseño no fija ninguno para Viento ni Rayo.
+- **Luz y Sombra:** sin afinidad, niveles ni pasivas nuevas hasta la fase 3.
 
 ## 10. Riesgos
 

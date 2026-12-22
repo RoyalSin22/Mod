@@ -1,6 +1,7 @@
 package dev.aptitudes.network;
 
 import dev.aptitudes.Aptitudes;
+import dev.aptitudes.role.AffinityRules;
 import dev.aptitudes.role.Element;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleData;
@@ -22,12 +23,13 @@ import java.util.Map;
  * @param slotCooldowns ticks restantes de enfriamiento de cada ranura (0-3)
  * @param rebirths cambios de rol concedidos por el ritual de la Hoguera y aún no usados
  * @param elementSwaps cambios de elemento disponibles del Chamán (V103)
+ * @param affinity puntos de afinidad por ordinal de {@link Element} (V103)
  */
 public record RoleSyncPayload(int primary, int secondary, int[] levels, int[] xp, Map<String, Integer> ranks,
 							  RoleRules rules, int[] slotCooldowns, int rebirths,
 							  int[] elements, int activeElement,
 							  int[] tiers, int[] trials, int bossMask, int[] loadout,
-							  int elementSwaps) implements CustomPayload {
+							  int elementSwaps, int[] affinity) implements CustomPayload {
 
 	public static final Id<RoleSyncPayload> ID = new Id<>(Aptitudes.id("role_sync"));
 	public static final PacketCodec<PacketByteBuf, RoleSyncPayload> CODEC =
@@ -35,7 +37,7 @@ public record RoleSyncPayload(int primary, int secondary, int[] levels, int[] xp
 	private static final int MAX_ENTRIES = 512;
 
 	public static RoleSyncPayload of(RoleData data, RoleRules rules, int[] slotCooldowns, int rebirths,
-									 int elementSwaps) {
+									 int elementSwaps, int[] affinity) {
 		Role[] roles = Role.values();
 		int[] levels = new int[roles.length];
 		int[] xp = new int[roles.length];
@@ -49,7 +51,7 @@ public record RoleSyncPayload(int primary, int secondary, int[] levels, int[] xp
 				levels, xp, new HashMap<>(data.ranks()), rules, slotCooldowns, rebirths,
 				data.elements().stream().mapToInt(Element::ordinal).toArray(), data.activeElementIndex(),
 				perRole(data::tier), perRole(data::trialProgress), bossMask(data),
-				perRole(r -> dev.aptitudes.role.LoadoutCodec.encode(data.equipped(r, 0), data.equipped(r, 1))), elementSwaps);
+				perRole(r -> dev.aptitudes.role.LoadoutCodec.encode(data.equipped(r, 0), data.equipped(r, 1))), elementSwaps, affinity);
 	}
 
 	private static int[] perRole(java.util.function.ToIntFunction<Role> f) {
@@ -77,6 +79,10 @@ public record RoleSyncPayload(int primary, int secondary, int[] levels, int[] xp
 		}
 		return out;
 	}
+
+	public int affinity(Element e) { return e.ordinal() < affinity.length ? affinity[e.ordinal()] : 0; }
+	/** Nivel de afinidad (1–3). */
+	public int elementLevel(Element e) { return AffinityRules.level(affinity(e)); }
 
 	@Nullable
 	public Element activeElementValue() {
@@ -121,6 +127,7 @@ public record RoleSyncPayload(int primary, int secondary, int[] levels, int[] xp
 		buf.writeVarInt(bossMask);
 		writeArray(buf, loadout);
 		buf.writeVarInt(elementSwaps);
+		writeArray(buf, affinity);
 	}
 
 	private static RoleSyncPayload read(PacketByteBuf buf) {
@@ -143,8 +150,9 @@ public record RoleSyncPayload(int primary, int secondary, int[] levels, int[] xp
 		int bossMask = buf.readVarInt();
 		int[] loadout = readArray(buf);
 		int elementSwaps = buf.readVarInt();
+		int[] affinity = readArray(buf);
 		return new RoleSyncPayload(primary, secondary, levels, xp, ranks, rules, cooldowns, roleChange,
-				elements, activeElement, tiers, trials, bossMask, loadout, elementSwaps);
+				elements, activeElement, tiers, trials, bossMask, loadout, elementSwaps, affinity);
 	}
 
 	private static void writeArray(PacketByteBuf buf, int[] values) {

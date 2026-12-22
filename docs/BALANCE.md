@@ -809,6 +809,20 @@ ascensión garantizada, accesibles tras vencerlo. Los cofres distribuidos usan `
 hierro, libros, experiencia o fragmentos de alma); no conceden equipo de evolución ni poder nuevo. El monasterio activa un
 campeón opcional con las reglas habituales de élites. El botín y la dificultad requieren revisión en partida.
 
+## V103 fase 2: afinidad del Chamán (cifras aprobadas con el diseño, sin medir en partida)
+
+| Fuente | Cifra | Freno |
+|---|---|---|
+| Fuego, nivel 2 | +10 % contra objetivos ardiendo, con cualquier golpe | Solo con Fuego activo; dentro de `maxDamageMultiplier` |
+| Rayo, nivel 2 | 15 % de repetir la mitad del daño en otro enemigo | El salto es daño derivado: no encadena |
+| Agua, nivel 2 | 1 de salud | Espera de 4 s |
+| Tierra, nivel 2 | +2 de armadura | Solo en suelo natural |
+| Viento, nivel 2 y 3 | +10 % de velocidad | Las dos no se suman |
+| Entorno | +10 % | Se multiplica con la ventaja: hasta ×1,32 |
+
+- El nivel no aumenta el daño base: solo da la pasiva, la utilidad y el aspecto.
+- 600 puntos son al menos 600 lanzamientos con un elemento. Si resulta lento, los umbrales están en `role/AffinityRules`.
+
 ## V103 fase 1: Chamán (cifras aprobadas con el diseño, sin medir en partida)
 
 | Regla | Valor | Dónde |

@@ -224,6 +224,9 @@ Cada rango cuesta 1 punto del rol y exige 5 niveles más que el anterior. Puntos
 
 Domina **hasta 3 de los 5 elementos base** (al nivel 1, 10 y 20). Se eligen en J → Elementos; cada 5 niveles del rol se gana **un cambio** para sustituir uno por otro. Un toque de `G` (o el Orbe) pasa al siguiente elemento; **mantener `G`** abre la rueda para elegirlo.
 
+**Afinidad (V103):** los elementos evolucionan con el uso. Con 150 puntos ganan una pasiva de combate (solo el elemento activo) y con 600 una
+utilidad que funciona siempre: por ejemplo, Fuego funde a veces la mena y Rayo llama a la lluvia una vez al día (agachado, con el Orbe elemental).
+
 **Mezcla al vuelo (V103):** una activa elemental deja su elemento cargado 4 s (más con «Cambio de marea»). Si cambias de elemento y lanzas Proyectil, Estallido, Ráfaga o Lanza dentro de esa ventana, sale como la fusión de los dos y gasta la carga. Aura, Muro y Tótem solo cargan.
 
 `r` es el rango del nodo.
@@ -775,6 +778,7 @@ y tooltip). Al subir de nivel: título en pantalla, círculo rúnico de partícu
 | `/roles admin setlevel\|addxp <jugador> <rol> <n>` | OP | Nivel / XP de rol |
 | `/roles evolve <rol>` | Todos | Evolucionar a Maestro o Definitivo |
 | `/roles admin settier <jugador> <rol> <0-2>` | OP | Fijar el nivel de evolución (útil para probar) |
+| `/roles admin affinity <jugador> <elemento> <0-600>` | OP | Fijar la afinidad de un elemento del Chamán (útil para probar) |
 | `/roles admin reset\|clearcooldown <jugador>` | OP | Borrar todos los roles / quitar el enfriamiento de cambio |
 
 Las claves de habilidad y atributo van en inglés y en minúsculas (`mining`, `strength`…); el comando las autocompleta.

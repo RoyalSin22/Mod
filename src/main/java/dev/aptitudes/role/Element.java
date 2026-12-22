@@ -49,12 +49,22 @@ public enum Element {
 		return color;
 	}
 
+	/** Color según el nivel de afinidad (V103). */
+	public int color(int level) {
+		return ElementTable.color(key, level, color);
+	}
+
 	public ParticleEffect particle() {
 		return particle;
 	}
 
 	public String translationKey() {
 		return "element." + Aptitudes.MOD_ID + "." + key;
+	}
+
+	/** Nombre de su evolución (Ascuas, Llamarada, Supernova…); solo existe para los elementos base. */
+	public String levelKey(int level) {
+		return translationKey() + "." + level;
 	}
 
 	public String descriptionKey() {

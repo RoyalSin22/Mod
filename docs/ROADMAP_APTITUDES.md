@@ -740,5 +740,6 @@ Pendiente: comprobarlo en el juego (ver `docs/TESTING.md`, v39).
 ## V103: Chamán (elementos, evolución y mezclas)
 
 - ✔ Fase 1 en código: 5 elementos base, cambios por nivel, mezcla al vuelo con 10 fusiones, ventaja y rueda. Falta la prueba en partida.
-- Pendiente: fase 2 (afinidad, tres niveles, utilidad y entorno), fase 3 (Luz y Sombra) y fase 4 (Técnica, Tótem y Forma por elemento,
+- ✔ Fase 2 en código: afinidad por uso, tres niveles, pasivas, utilidad, entorno y aspecto. Falta la prueba en partida.
+- Pendiente: fase 3 (Luz y Sombra) y fase 4 (Técnica, Tótem y Forma por elemento,
   reacciones y supremas). Diseño en `docs/V103_CHAMAN_ELEMENTOS.md`.

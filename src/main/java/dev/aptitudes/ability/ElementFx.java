@@ -19,6 +19,8 @@ import java.util.Set;
 public final class ElementFx {
 	private static final Set<String> HANDLED = Set.of("elemental_bolt", "elemental_burst", "elemental_barrage", "elemental_aura");
 
+	public static final int LEVEL_STRIDE = 32;
+
 	private ElementFx() {
 	}
 
@@ -48,16 +50,24 @@ public final class ElementFx {
 		};
 	}
 
-	private static void play(ServerPlayerEntity p, Element e, Vec3d at, float volume, float pitch) {
+	/** El cliente saca de {@code power} el elemento y su nivel (1–3). */
+	private static int power(Element e, int level) {
+		return e.ordinal() + LEVEL_STRIDE * (level - 1);
+	}
+
+	/** A más nivel, más fuerte y más grave. */
+	private static void play(ServerPlayerEntity p, Element e, int level, Vec3d at, float volume, float pitch) {
+		volume += 0.2f * (level - 1);
+		pitch -= 0.1f * (level - 1);
 		float jitter = (p.getRandom().nextFloat() - 0.5f) * 0.08f;
 		p.getWorld().playSound(null, at.x, at.y, at.z, soundOf(e), SoundCategory.PLAYERS, volume, pitch * pitchOf(e) + jitter);
 	}
 
 	/** Proyectil elemental hasta {@code end}; suena en el tick 3. */
-	public static void bolt(ServerPlayerEntity p, Element element, Vec3d end) {
-		FxEvents.on(p, FxIds.ELEMENT_BOLT, element.color(), element.ordinal(), end.subtract(p.getEyePos()), p.getRandom().nextInt());
+	public static void bolt(ServerPlayerEntity p, Element element, int level, Vec3d end) {
+		FxEvents.on(p, FxIds.ELEMENT_BOLT, element.color(level), power(element, level), end.subtract(p.getEyePos()), p.getRandom().nextInt());
 		AbilityState.schedule(p.getServer(), PlayerAnimIds.IMPACT_TICKS.get(PlayerAnimIds.ELEMENT_BOLT), () -> {
-			if (p.isAlive()) play(p, element, p.getPos(), 0.9f, 1.0f);
+			if (p.isAlive()) play(p, element, level, p.getPos(), 0.9f, 1.0f);
 		});
 	}
 
@@ -67,10 +77,10 @@ public final class ElementFx {
 	}
 
 	/** Estallido elemental de radio {@code radius}; suena en el tick 4. */
-	public static void burst(ServerPlayerEntity p, Element element, double radius) {
-		FxEvents.on(p, FxIds.ELEMENT_BURST, element.color(), element.ordinal(), new Vec3d(radius, 0, 0), p.getRandom().nextInt());
+	public static void burst(ServerPlayerEntity p, Element element, int level, double radius) {
+		FxEvents.on(p, FxIds.ELEMENT_BURST, element.color(level), power(element, level), new Vec3d(radius, 0, 0), p.getRandom().nextInt());
 		AbilityState.schedule(p.getServer(), PlayerAnimIds.IMPACT_TICKS.get(PlayerAnimIds.ELEMENT_BURST), () -> {
-			if (p.isAlive()) play(p, element, p.getPos(), 1.2f, 0.8f);
+			if (p.isAlive()) play(p, element, level, p.getPos(), 1.2f, 0.8f);
 		});
 	}
 }

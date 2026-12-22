@@ -55,7 +55,7 @@ public final class ElementMix {
 		Charge charge = CHARGES.get(p.getUuid());
 		if (charge == null || KitSupport.now(p) > charge.until()) return null;
 		Fusion ready = Fusion.of(charge.element().key(), active.key());
-		return ready != null ? ready.translationKey() : charge.element().translationKey();
+		return ready != null ? ready.translationKey(ElementAffinity.level(p, ready)) : charge.element().translationKey();
 	}
 
 	public static void clear(ServerPlayerEntity p) {

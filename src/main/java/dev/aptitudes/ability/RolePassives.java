@@ -225,6 +225,7 @@ public final class RolePassives {
 			amount = RoleArmorSets.modifyIncoming(victim, source, amount);
 			amount = RoleMechanics.incoming(victim, source, amount);
 			amount = ExtraKits.incoming(victim, source, amount); // v67: habilidades nuevas por rol
+			amount = ElementAffinity.incoming(victim, source, amount); // V103: caída suave de Viento
 		}
 
 		// Nigromante – Drenaje vital también funciona con el daño de sus esbirros.
@@ -274,6 +275,7 @@ public final class RolePassives {
 		float synergyDamage = AbilityManager.synergyContext(player).damageBonus();
 		if (synergyDamage > 1.0f) SynergyTracker.mark(player, 0);
 		multiplier *= synergyDamage;
+		multiplier *= ElementAffinity.outgoing(player, target); // V103: pasiva de Fuego
 		multiplier *= Signatures.markMultiplier(target, player); // Asesino: Marca de muerte
 		if (direct) multiplier *= Parry.finisherMultiplier(player, target, source); // C7 · S3 / INT-2: golpe de gracia, dentro del tope
 		if (direct) multiplier *= ChargedStrikes.multiplier(player, target, source); // INT-2 fase B: golpe cargado, dentro del tope
@@ -317,6 +319,9 @@ public final class RolePassives {
 				&& !source.isIn(net.minecraft.registry.tag.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
 			return false;
 		}
+
+		// Chamán – utilidad de Fuego (V103): inmune a los bloques calientes.
+		if (ElementAffinity.ignores(player, source)) return false;
 
 		// Las invocaciones nunca dañan a jugadores (p. ej. flechas perdidas de esqueletos esbirros).
 		if (source.getAttacker() != null && AbilityState.isSummon(source.getAttacker())) return false;

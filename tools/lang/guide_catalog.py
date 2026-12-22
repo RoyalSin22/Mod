@@ -273,6 +273,10 @@ Fogo+Terra: Magma · Fogo+Água: Caldeira · Fogo+Vento: Incêndio · Fogo+Relâ
 
 VANTAGEM: Fogo > Vento > Relâmpago > Terra > Água > Fogo. Você causa 20%% mais dano às criaturas do elemento fraco e 15%% menos às do forte.
 
+EVOLUÇÃO: causar dano a inimigos com um elemento (ou curar um aliado) aumenta a afinidade dele. Com 150 chega ao nível 2 e ganha uma passiva de combate que funciona com o elemento ativo; com 600, o nível 3 acrescenta uma utilidade que funciona sempre. Uma fusão dá metade a cada base, e repetir o mesmo alvo rende cada vez menos. Veja em J → Elementos.
+
+AMBIENTE: +10%% de dano para Água na chuva, Fogo no Nether e Terra no subterrâneo.
+
 Luz e Sombra ainda não podem ser escolhidos; se você já os tinha, mantém-nos a partir dos níveis 40 e 50.""",
     """Le Chaman maîtrise jusqu'à 3 des 5 éléments de base (aux niveaux 1, 10 et 20) : Feu, Eau, Vent, Foudre et Terre. Tous les 5 niveaux, vous gagnez un échange pour remplacer un élément par un autre (J → Éléments).
 
@@ -283,6 +287,10 @@ Feu+Terre : Magma · Feu+Eau : Caldeira · Feu+Vent : Incendie · Feu+Foudre : P
 
 AVANTAGE : Feu > Vent > Foudre > Terre > Eau > Feu. Vous infligez 20%% de dégâts en plus aux créatures de l'élément faible et 15%% de moins à celles du fort.
 
+ÉVOLUTION : blesser des ennemis avec un élément (ou soigner un allié) augmente son affinité. À 150, il atteint le niveau 2 et gagne un passif de combat qui agit quand l'élément est actif ; à 600, le niveau 3 ajoute une utilité permanente. Une fusion donne la moitié à chaque base, et répéter la même cible rapporte de moins en moins. Tout est visible dans J → Éléments.
+
+ENVIRONNEMENT : +10%% de dégâts pour l'Eau sous la pluie, le Feu dans le Nether et la Terre sous terre.
+
 Lumière et Ombre ne peuvent pas encore être choisis ; si vous les aviez déjà, vous les gardez dès les niveaux 40 et 50.""",
     """Der Schamane meistert bis zu 3 der 5 Grundelemente (auf Stufe 1, 10 und 20): Feuer, Wasser, Wind, Blitz und Erde. Alle 5 Stufen erhältst du einen Wechsel, um ein Element durch ein anderes zu ersetzen (J → Elemente).
 
@@ -292,6 +300,10 @@ MISCHEN: Wirkst du eine Elementarfähigkeit, bleibt ihr Element 4 s lang geladen
 Feuer+Erde: Magma · Feuer+Wasser: Caldera · Feuer+Wind: Lauffeuer · Feuer+Blitz: Plasma · Wasser+Wind: Eis · Wasser+Erde: Holz · Wasser+Blitz: Entladung · Wind+Erde: Lawine · Wind+Blitz: Unwetter · Erde+Blitz: Magnet.
 
 VORTEIL: Feuer > Wind > Blitz > Erde > Wasser > Feuer. Du verursachst 20%% mehr Schaden an Kreaturen des schwächeren Elements und 15%% weniger an denen des stärkeren.
+
+ENTWICKLUNG: Verletzt du Gegner mit einem Element (oder heilst einen Verbündeten), steigt seine Affinität. Bei 150 erreicht es Stufe 2 und erhält eine Kampfpassive, die bei aktivem Element wirkt; bei 600 bringt Stufe 3 einen Nutzen, der immer wirkt. Eine Fusion gibt jeder Basis die Hälfte, und dasselbe Ziel bringt immer weniger. Du siehst es unter J → Elemente.
+
+UMGEBUNG: +10%% Schaden für Wasser im Regen, Feuer im Nether und Erde unter Tage.
 
 Licht und Schatten sind noch nicht wählbar; hattest du sie schon, behältst du sie ab Stufe 40 und 50."""))
 

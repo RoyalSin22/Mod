@@ -1,5 +1,6 @@
 package dev.aptitudes.item;
 
+import dev.aptitudes.ability.ElementAffinity;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
@@ -14,7 +15,7 @@ import net.minecraft.world.World;
 
 import java.util.List;
 
-/** Orbe elemental (Elementalista): clic derecho cambia al siguiente elemento dominado (igual que la tecla G). */
+/** Orbe elemental (Elementalista): clic derecho cambia al siguiente elemento dominado (igual que la tecla G). Agachado, llama a la lluvia con Rayo a nivel 3 (V103). */
 public class ElementalOrbItem extends Item {
 	public ElementalOrbItem(Settings settings) {
 		super(settings);
@@ -24,7 +25,7 @@ public class ElementalOrbItem extends Item {
 	public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
 		ItemStack stack = user.getStackInHand(hand);
 		if (!world.isClient() && user instanceof ServerPlayerEntity player) {
-			RoleManager.cycleElement(player);
+			if (!player.isSneaking() || !ElementAffinity.callRain(player)) RoleManager.cycleElement(player);
 			player.getItemCooldownManager().set(this, 10);
 		}
 		return TypedActionResult.success(stack, world.isClient());

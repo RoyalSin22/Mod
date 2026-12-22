@@ -8,6 +8,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.tag.TagKey;
+import net.minecraft.server.network.ServerPlayerEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.LinkedHashMap;
@@ -37,11 +38,13 @@ public final class ElementAdvantage {
 		return null;
 	}
 
-	public static float of(Element element, LivingEntity target) {
-		return (float) ElementTable.multiplier(element.key(), elementOf(target));
+	/** Ventaja contra {@code target} y entorno de {@code p}. */
+	public static float of(ServerPlayerEntity p, Element element, LivingEntity target) {
+		return (float) (ElementTable.multiplier(element.key(), elementOf(target)) * ElementAffinity.environment(p, element.key()));
 	}
 
-	public static float of(Fusion fusion, LivingEntity target) {
-		return (float) ElementTable.multiplier(fusion, elementOf(target));
+	public static float of(ServerPlayerEntity p, Fusion fusion, LivingEntity target) {
+		double environment = (ElementAffinity.environment(p, fusion.first()) + ElementAffinity.environment(p, fusion.second())) / 2;
+		return (float) (ElementTable.multiplier(fusion, elementOf(target)) * environment);
 	}
 }

@@ -61,6 +61,11 @@ public enum Fusion {
 		return null;
 	}
 
+	/** Nombre a ese nivel: el Magma a nivel 3 es un Volcán. */
+	public String translationKey(int level) {
+		return this == MAGMA && level >= AffinityRules.MAX_LEVEL ? translationKey() + ".3" : translationKey();
+	}
+
 	public String translationKey() {
 		return "fusion.aptitudes." + name().toLowerCase(Locale.ROOT);
 	}

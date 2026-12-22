@@ -4,6 +4,7 @@ import dev.aptitudes.client.ClientRoleState;
 import dev.aptitudes.logic.ElementWheelRules;
 import dev.aptitudes.network.RoleActionPayload;
 import dev.aptitudes.network.RoleSyncPayload;
+import dev.aptitudes.role.AffinityRules;
 import dev.aptitudes.role.Element;
 import dev.aptitudes.role.Fusion;
 import dev.aptitudes.role.Role;
@@ -69,8 +70,13 @@ public final class ElementWheelScreen extends Screen {
 		Element target = hover < 0 ? null : elements.get(hover);
 		Fusion fusion = target == null || active == null ? null : Fusion.of(active.key(), target.key());
 		if (fusion != null) {
-			ctx.drawCenteredTextWithShadow(textRenderer, Text.translatable(fusion.translationKey()), cx, cy - 4,
+			ctx.drawCenteredTextWithShadow(textRenderer, Text.translatable(fusion.translationKey(
+							AffinityRules.fusionLevel(data.elementLevel(active), data.elementLevel(target)))), cx, cy - 4,
 					0xFF000000 | fusion.color());
+		} else if (target != null && target.selectable()) {
+			int level = data.elementLevel(target);
+			ctx.drawCenteredTextWithShadow(textRenderer, Text.translatable(target.levelKey(level)), cx, cy - 4,
+					0xFF000000 | target.color(level));
 		}
 	}
 

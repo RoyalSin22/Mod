@@ -53,13 +53,13 @@ public final class ElementEffects {
 		Vec3d end = target.getPos().add(0, target.getHeight() / 2, 0);
 		float damage = 5 + r;
 		if (fusion != null) {
-			ElementFx.bolt(p, ElementFusions.style(fusion), end);
+			ElementFx.bolt(p, ElementFusions.style(fusion), ElementAffinity.level(p, fusion), end);
 			ElementFusions.strike(p, fusion, List.of(target), target.getPos(), damage, r, full);
 			return true;
 		}
-		ElementFx.bolt(p, element, end); // V93
+		ElementFx.bolt(p, element, ElementAffinity.level(p, element), end); // V93
 		float base = damage;
-		damage *= ElementAdvantage.of(element, target);
+		damage *= ElementAdvantage.of(p, element, target);
 		DamageSource source = p.getDamageSources().indirectMagic(p, p);
 
 		switch (element) {
@@ -77,7 +77,7 @@ public final class ElementEffects {
 				for (LivingEntity next : chain) {
 					Vec3d to = next.getPos().add(0, next.getHeight() / 2, 0);
 					ElementFx.arc(p, element, from, to); // V93
-					next.damage(source, base * 0.6f * ElementAdvantage.of(element, next));
+					next.damage(source, base * 0.6f * ElementAdvantage.of(p, element, next));
 					from = to;
 				}
 			}
@@ -122,17 +122,17 @@ public final class ElementEffects {
 		DamageSource source = p.getDamageSources().indirectMagic(p, p);
 		List<LivingEntity> hostiles = Targeting.hostilesAround(p, radius);
 		if (fusion != null) {
-			ElementFx.burst(p, ElementFusions.style(fusion), radius);
+			ElementFx.burst(p, ElementFusions.style(fusion), ElementAffinity.level(p, fusion), radius);
 			// El Imán reúne a los enemigos delante de ti; el resto de zonas quedan donde estás.
 			Vec3d at = fusion == Fusion.MAGNET ? p.getPos().add(Targeting.horizontalFacing(p).multiply(3)) : p.getPos();
 			ElementFusions.strike(p, fusion, hostiles.stream()
 					.sorted(Comparator.comparingDouble(p::squaredDistanceTo)).toList(), at, damage, r, true);
 			return true;
 		}
-		ElementFx.burst(p, element, radius); // V93
+		ElementFx.burst(p, element, ElementAffinity.level(p, element), radius); // V93
 
 		switch (element) {
-			case FIRE -> hostiles.forEach(e -> { e.damage(source, damage * ElementAdvantage.of(element, e)); e.setOnFireFor(4); });
+			case FIRE -> hostiles.forEach(e -> { e.damage(source, damage * ElementAdvantage.of(p, element, e)); e.setOnFireFor(4); });
 			case LIGHTNING -> {
 				// Rayos solo visuales (no prenden fuego); el daño lo aplicamos nosotros.
 				hostiles.stream().sorted(Comparator.comparingDouble(p::squaredDistanceTo)).limit(1 + r).forEach(e -> {
@@ -142,11 +142,11 @@ public final class ElementEffects {
 						bolt.setCosmetic(true);
 						world.spawnEntity(bolt);
 					}
-					e.damage(source, damage * 1.5f * ElementAdvantage.of(element, e));
+					e.damage(source, damage * 1.5f * ElementAdvantage.of(p, element, e));
 				});
 			}
 			case EARTH -> hostiles.forEach(e -> {
-				e.damage(source, damage * ElementAdvantage.of(element, e));
+				e.damage(source, damage * ElementAdvantage.of(p, element, e));
 				launch(e, 0.7 + 0.1 * r);
 				effect(e, StatusEffects.SLOWNESS, 60, 1);
 			});
@@ -159,7 +159,7 @@ public final class ElementEffects {
 			}
 			case WATER -> {
 				for (PlayerEntity ally : Targeting.playersAround(p, radius)) {
-					ally.heal(2 + r);
+					CombatEvents.heal(p, ally, 2 + r);
 					ally.extinguish();
 				}
 				hostiles.forEach(e -> {
@@ -176,7 +176,7 @@ public final class ElementEffects {
 				effect(p, StatusEffects.INVISIBILITY, 60, 0);
 			}
 			case LIGHT -> {
-				for (PlayerEntity ally : Targeting.playersAround(p, radius)) ally.heal(2 + r);
+				for (PlayerEntity ally : Targeting.playersAround(p, radius)) CombatEvents.heal(p, ally, 2 + r);
 				hostiles.forEach(e -> {
 					e.damage(source, e.getType().isIn(EntityTypeTags.UNDEAD) ? damage * 2 : damage);
 					effect(e, StatusEffects.GLOWING, 100, 0);
