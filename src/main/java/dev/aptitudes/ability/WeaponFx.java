@@ -12,7 +12,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V89: efectos de batalla de la Andanada de espadas, Lluvia de espadas, Espadón espectral y Prisión de espadas del Invocador de armas.
+ * V93: efectos de batalla de la Andanada de espadas, Lluvia de espadas, Espadón espectral y Prisión de espadas del Invocador de armas.
  * Dibujados por {@code client/fx/WeaponClientFx}. {@code power}: bit 4 (16) = inicia la animación.
  */
 public final class WeaponFx {

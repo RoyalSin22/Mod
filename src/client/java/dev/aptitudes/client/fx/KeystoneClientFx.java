@@ -12,7 +12,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V96: guion visual de las diez plantillas de piedra angular (el escalón S7). Una piedra angular se dispara muchas veces por
+ * V97: guion visual de las diez plantillas de piedra angular (el escalón S7). Una piedra angular se dispara muchas veces por
  * partida, así que cada guion es breve y barato: un destello propio de la plantilla con el color del rol, sin cámara salvo en las
  * defensivas (Baluarte) y en la explosión (Detonación) de quien las dispara. {@code power} = ordinal de la plantilla; {@code dx,dy,dz} =
  * dirección hacia el segundo objetivo (Tempestad, Contagio) o radio en {@code dx} (Detonación, Santuario).

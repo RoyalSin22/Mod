@@ -17,7 +17,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V86: coreografía visual del Ingeniero. El garfio dispara un cable de chispas que se tensa y se clava con un estallido de metal; la
+ * V92: coreografía visual del Ingeniero. El garfio dispara un cable de chispas que se tensa y se clava con un estallido de metal; la
  * granada de pulso describe un arco con una luz que parpadea cada vez más rápido y estalla en un anillo eléctrico con esquirlas de hierro.
  */
 final class EngineerClientFx {

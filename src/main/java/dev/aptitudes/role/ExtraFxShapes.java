@@ -5,7 +5,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * V96 (5.ª tanda): a qué guion visual de batalla pertenece cada una de las 100 activas de los nodos extra (N3, N4, N6, N8 y N10 de los
+ * V97 (5.ª tanda): a qué guion visual de batalla pertenece cada una de las 100 activas de los nodos extra (N3, N4, N6, N8 y N10 de los
  * 20 roles). Cada una se reduce a una de las diez formas de las activas de evolución ({@link Shape}, mismos nombres que
  * {@code EvolvedTree.Template}), que ya tienen gesto, sonido y capa de partículas. Puro (sin Minecraft), con pruebas.
  */

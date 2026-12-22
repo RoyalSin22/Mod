@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V95: lenguaje común de feedback de combate, el mismo para los 20 roles: un golpe de habilidad deja unas chispas con el color del rol,
+ * V96: lenguaje común de feedback de combate, el mismo para los 20 roles: un golpe de habilidad deja unas chispas con el color del rol,
  * el golpe pesado una ráfaga y un anillo, el crítico un destello con estrella, el bloqueo chispas metálicas y la curación efectiva un
  * ascenso de luz verde. Se escala con {@code fxIntensity} y se apaga con la opción de cliente {@code impactFeedback}.
  */
@@ -24,7 +24,8 @@ final class FeedbackClientFx {
 	private FeedbackClientFx() {
 	}
 
-	private static boolean enabled() {
+	/** Opción de cliente {@code impactFeedback}; también la respeta la parada ({@link ParryClientFx}). */
+	static boolean enabled() {
 		Boolean on = ClientConfig.get().impactFeedback;
 		return on == null || on;
 	}

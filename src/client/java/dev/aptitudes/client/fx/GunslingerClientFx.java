@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V89: coreografía visual del Mago pistolero. Cada disparo es un rayo cian con chispas y fogonazo en la boca del arma; los rebotes
+ * V93: coreografía visual del Mago pistolero. Cada disparo es un rayo cian con chispas y fogonazo en la boca del arma; los rebotes
  * dibujan un rayo dorado que salta de objetivo en objetivo; el Ojo de halcón fija una mira que se cierra y dispara certeros.
  */
 final class GunslingerClientFx {

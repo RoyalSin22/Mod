@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * V94: reglas puras del presupuesto de invocaciones por jugador. Cada invocación activa cuesta puntos según su tipo (un lobo pesa más
+ * V95: reglas puras del presupuesto de invocaciones por jugador. Cada invocación activa cuesta puntos según su tipo (un lobo pesa más
  * que un diablillo) y la suma de todas las de un jugador, sea cual sea el rol que las lanzó, no puede pasar del presupuesto. Si una
  * invocación nueva no cabe, se retiran las más antiguas hasta que quepa; la nueva nunca se rechaza.
  */

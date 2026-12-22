@@ -9,7 +9,7 @@ public final class StructureLocateRules {
 	}
 
 	/** Tipos de estructura del mod, con el id que usan los comandos y el índice. */
-	public static final List<String> KINDS = List.of("custodian_temple", "temple", "tower", "bonfire_shrine", "camp",
+	public static final List<String> KINDS = List.of("custodian_temple", "tower", "bonfire_shrine", "camp",
 			"three_towers");
 
 	/**
@@ -27,7 +27,27 @@ public final class StructureLocateRules {
 	public static int[] designatedChunk(long seed, String kind, int rx, int rz, int size) {
 		int s = Math.max(1, size);
 		java.util.SplittableRandom random = new java.util.SplittableRandom(seed * 341873128712L + rx * 132897987541L + rz * 42317861L + kind.hashCode() * 31L);
+		// Las estructuras grandes reservan margen para que ninguna columna alcance la región vecina.
+		if ("three_towers".equals(kind) && s >= 12) return new int[] {rx * s + 4 + random.nextInt(s - 8), rz * s + 4 + random.nextInt(s - 8)};
+		if ("custodian_temple".equals(kind) && s >= 10) return new int[] {rx * s + 3 + random.nextInt(s - 6), rz * s + 3 + random.nextInt(s - 6)};
 		return new int[] {rx * s + random.nextInt(s), rz * s + random.nextInt(s)};
+	}
+
+	/** Origen en bloques de la fortaleza que cubre el chunk, o null si no pertenece a su cuadrícula. */
+	public static int[] fortressOrigin(long seed, int chunkX, int chunkZ) {
+		int size = regionSize("three_towers");
+		int[] designated = designatedChunk(seed, "three_towers", regionOf(chunkX, size), regionOf(chunkZ, size), size);
+		if (chunkX < designated[0] - 4 || chunkX > designated[0] + 3
+				|| chunkZ < designated[1] - 4 || chunkZ > designated[1] + 3) return null;
+		return new int[] {designated[0] << 4, designated[1] << 4};
+	}
+
+	/** Origen del templo de 7×7 chunks que cubre este chunk. */
+	public static int[] templeOrigin(long seed, int chunkX, int chunkZ) {
+		int size = regionSize("custodian_temple");
+		int[] designated = designatedChunk(seed, "custodian_temple", regionOf(chunkX, size), regionOf(chunkZ, size), size);
+		if (Math.abs(chunkX - designated[0]) > 3 || Math.abs(chunkZ - designated[1]) > 3) return null;
+		return new int[] {designated[0] << 4, designated[1] << 4};
 	}
 
 	/** Región (índice) a la que pertenece un chunk. */
@@ -41,9 +61,9 @@ public final class StructureLocateRules {
 		return d[0] == chunkX && d[1] == chunkZ;
 	}
 
-	/** El templo sellado antiguo ya no se genera en chunks nuevos (lo sustituye el del Custodio): no tiene sentido buscarlo explorando. */
+	/** Todas las estructuras del mod se pueden buscar explorando. */
 	public static boolean searchable(String kind) {
-		return isKind(kind) && !kind.equals("temple");
+		return isKind(kind);
 	}
 
 	public static boolean isKind(String kind) {

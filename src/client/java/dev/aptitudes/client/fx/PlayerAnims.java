@@ -24,7 +24,7 @@ public final class PlayerAnims {
 	/** Prioridad de «animaciones importantes de jugabilidad» según la documentación de la librería (1500 o más). */
 	private static final int PRIORITY = 1500;
 	private static final Identifier LAYER = Aptitudes.id("body");
-	/** V97: capa de posturas de combate, por debajo de los gestos de habilidad (1500), que la tapan mientras suenan. */
+	/** V98: capa de posturas de combate, por debajo de los gestos de habilidad (1500), que la tapan mientras suenan. */
 	private static final int STANCE_PRIORITY = 1100;
 	private static final Identifier STANCE_LAYER = Aptitudes.id("stance");
 	private static int failures;
@@ -45,7 +45,7 @@ public final class PlayerAnims {
 	}
 
 	/**
-	 * V97: registra la capa de las posturas. En primera persona no hace nada (la cámara y las manos siguen siendo las de vanilla): las
+	 * V98: registra la capa de las posturas. En primera persona no hace nada (la cámara y las manos siguen siendo las de vanilla): las
 	 * posturas se ven en tercera persona y en los demás jugadores.
 	 */
 	static void registerStance() {

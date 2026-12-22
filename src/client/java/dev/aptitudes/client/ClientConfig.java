@@ -24,9 +24,9 @@ public final class ClientConfig {
 	public float fxIntensity = 1.0f;
 	/** V78: animaciones del cuerpo del jugador en los efectos de batalla (Player Animation Library). Boolean permite recuperar un null escrito a mano. */
 	public Boolean playerAnimations = true;
-	/** V97: posturas de combate (piloto: Bersérker, Lancero, Monje y Mago) mientras se sostiene su arma y hay combate. Requiere {@link #playerAnimations}. */
+	/** V98: posturas de combate (piloto: Bersérker, Lancero, Monje y Mago) mientras se sostiene su arma y hay combate. Requiere {@link #playerAnimations}. */
 	public Boolean combatStances = true;
-	/** V95: señales comunes de combate (golpe pesado, crítico, bloqueo, curación efectiva). Boolean permite recuperar un null escrito a mano. */
+	/** V96: señales comunes de combate (golpe pesado, crítico, bloqueo, curación efectiva). Boolean permite recuperar un null escrito a mano. */
 	public Boolean impactFeedback = true;
 	/** Remates geométricos de las habilidades en el mundo. */
 	public Boolean castAnimations = true;

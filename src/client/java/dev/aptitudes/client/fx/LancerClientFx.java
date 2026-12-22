@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V87: coreografía visual del Lancero. El salto del dragón arranca con una ráfaga de aire y deja una estela de aliento de dragón; el
+ * V93: coreografía visual del Lancero. El salto del dragón arranca con una ráfaga de aire y deja una estela de aliento de dragón; el
  * aterrizaje levanta escombros con física real y una onda violeta; la estocada traza una línea recta de viento y chispas.
  */
 final class LancerClientFx {

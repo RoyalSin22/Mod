@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V90: efectos de batalla de la Maldición de agonía, el Rayo abismal, los Diablillos y la Perdición del Brujo abisal. Dibujados por
+ * V93: efectos de batalla de la Maldición de agonía, el Rayo abismal, los Diablillos y la Perdición del Brujo abisal. Dibujados por
  * {@code client/fx/WarlockClientFx}.
  */
 public final class WarlockFx {

@@ -41,15 +41,14 @@ public final class RegionGridPlacement extends AbstractConditionalPlacementModif
 
 	@Override
 	protected boolean shouldPlace(FeaturePlacementContext context, Random random, BlockPos pos) {
-		long seed = context.getWorld().getSeed();
-		int chunkX = pos.getX() >> 4, chunkZ = pos.getZ() >> 4;
-		if (RULE_ARID.equals(biomeRule) && AridBiomeProbe.aridOnly(kind) && !AridBiomeProbe.fixedBiome(context.getChunkGenerator().getBiomeSource())) {
-			// E2: solo el chunk ganador de la región (primer candidato en desierto/badlands; respaldo en sabana).
-			var world = context.getWorld().toServerWorld();
-			return AridPlacementRules.isWinner(seed, kind, chunkX, chunkZ, size, AridBiomeProbe.of(
-					context.getChunkGenerator().getBiomeSource(), world.getChunkManager().getNoiseConfig().getMultiNoiseSampler()));
+		if ("three_towers".equals(kind)) return StructureLocateRules.fortressOrigin(context.getWorld().getSeed(), pos.getX() >> 4, pos.getZ() >> 4) != null;
+		if ("custodian_temple".equals(kind)) {
+			// E2: el origen del templo lo decide el bioma (primer candidato árido de la región); sin la regla, el chunk designado de siempre.
+			var source = context.getChunkGenerator().getBiomeSource();
+			var sampler = context.getWorld().toServerWorld().getChunkManager().getNoiseConfig().getMultiNoiseSampler();
+			return AridBiomeProbe.templeOrigin(context.getWorld().getSeed(), pos.getX() >> 4, pos.getZ() >> 4, source, sampler) != null;
 		}
-		return StructureLocateRules.isDesignated(seed, kind, chunkX, chunkZ, size);
+		return StructureLocateRules.isDesignated(context.getWorld().getSeed(), kind, pos.getX() >> 4, pos.getZ() >> 4, size);
 	}
 
 	@Override

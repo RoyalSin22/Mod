@@ -13,7 +13,7 @@ import java.util.TreeMap;
 import java.util.UUID;
 
 /**
- * V93: telemetría de combate en memoria (se pierde al reiniciar). Acumula por jugador, etiqueta de escenario y rol principal el daño por
+ * V94: telemetría de combate en memoria (se pierde al reiniciar). Acumula por jugador, etiqueta de escenario y rol principal el daño por
  * origen, el gasto de energía, las bajas y el tiempo medio hasta derrotar. Los jugadores <b>sin rol principal</b> forman el grupo
  * {@code VANILLA}: es la línea base del combate normal contra la que comparar a cada rol. No toca ningún valor de juego.
  */
@@ -37,6 +37,8 @@ public final class CombatTelemetry implements CombatEvents.Listener {
 
 	public static void register() {
 		CombatEvents.addListener(INSTANCE);
+		// OPT-1 (M2): se conserva tras desconectar para el informe, pero no sobrevive al servidor (decisión del autor: sin tope).
+		dev.aptitudes.util.SessionCleanup.global().onServerStopped("combat_telemetry", INSTANCE::reset);
 	}
 
 	public static CombatTelemetry get() {

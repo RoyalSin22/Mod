@@ -218,7 +218,7 @@ public class AptitudesConfig {
 	public int fogDurationTicks = 24_000;
 	/** Días de espera entre dos Lluvias de brasas provocadas por un portal. */
 	public int emberRainCooldownDays = 5;
-	/** V94: presupuesto de invocaciones por jugador (puntos: esbirro 2, diablillo 1, lobo 3, golem 4). 0 = sin límite. */
+	/** V95: presupuesto de invocaciones por jugador (puntos: esbirro 2, diablillo 1, lobo 3, golem 4). 0 = sin límite. */
 	public int summonBudget = 16;
 	/** Días de juego de espera, por mundo y desde el fin del último Eclipse, para volver a convocarlo (Astrolabio o Damnorath). 0 = sin espera. */
 	public int eclipseSummonCooldownDays = 3;
@@ -226,7 +226,7 @@ public class AptitudesConfig {
 	/** Permite que se generen las Tres Torres Señoriales en mundos nuevos o en chunks sin generar. */
 	public boolean threeTowersEnabled = true;
 	// ---------- Templo del Custodio (E2) ----------
-	/** El Templo del Custodio solo se genera en desierto y badlands (con respaldo en sabana). false: en cualquier bioma, como antes. */
+	/** El Templo del Custodio solo se genera en desierto y badlands. false: en cualquier bioma, como antes. */
 	public boolean custodianTempleAridOnly = true;
 	// ---------- Ecos de muerte (C7 · S6) ----------
 	/** Al morir, un eco con la cabeza del jugador repite sus últimos 5 s mientras haya alguien cerca. Desactivado por defecto: genera entidades. */
@@ -253,6 +253,22 @@ public class AptitudesConfig {
 	public int parryFinisherTicks = 60;
 	/** Multiplicador de daño del golpe de gracia. */
 	public double parryFinisherMultiplier = 1.5;
+	/** INT-2: ticks de parada tardía tras la ventana perfecta (solo golpe de gracia reducido); 0 = sin parada tardía. */
+	public int parryLateTicks = 4;
+	/** INT-2: la parada también funciona contra jugadores cuando el daño entre ellos está permitido (fuego amigo del grupo o PvP). */
+	public boolean parryPvp = true;
+	// ---------- Golpe cargado (INT-2, fase B) ----------
+	/** Quieto o agachado con un arma cuerpo a cuerpo, lanza o arma de evolución, el siguiente golpe a plena carga es un golpe cargado. */
+	public boolean chargedStrikeEnabled = true;
+	/** Ticks quieto que tarda en cargarse. */
+	public int chargedStrikeTicks = 20;
+	/** Daño extra del golpe cargado (0,35 = +35 %), dentro del tope combinado {@code maxDamageMultiplier}. */
+	public double chargedStrikeBonus = 0.35;
+	/**
+	 * INT-2 (fase C): encadenamiento. El golpe de gracia cuenta doble en el combo, el combo alto carga antes el golpe, la parada carga el
+	 * recurso del rol y los cuatro roles con postura tienen un matiz propio (cifras en {@code ChainRules}).
+	 */
+	public boolean combatChains = true;
 	// ---------- Gran Osario Quebrado, jefe de la Niebla (V68) ----------
 	/** Activa la aparición del jefe al final de la Niebla de almas. */
 	public boolean osarioBossEnabled = true;
@@ -353,11 +369,11 @@ public class AptitudesConfig {
 	/** Obsoleto: ya no se usa (el cambio de rol se hace con el ritual de la Hoguera). */
 	public int roleChangeCooldownMinutes = 0;
 	/**
-	 * Escalado de los puntos de atributo: LINEAR (por defecto, comportamiento original), SOFTCAP (lineal hasta
+	 * Escalado de los puntos de atributo: LINEAR (por defecto, comportamiento original; revisión 85), SOFTCAP (lineal hasta
 	 * {@link #attributeSoftCapFirst}, 50 % hasta {@link #attributeSoftCapSecond}, 20 % después) o SATURATION
 	 * (L·(1 − e^(−p/L)) con L = {@link #attributeSaturationPoints}). Ver docs/BALANCE.md.
 	 */
-	public String attributeScaling = "SOFTCAP";
+	public String attributeScaling = "LINEAR";
 	/** Tope del multiplicador de daño combinado de las fuentes del mod (×). 0 desactiva el tope. */
 	public double maxDamageMultiplier = 6.0;
 	public int attributeSoftCapFirst = 40;
@@ -393,6 +409,12 @@ public class AptitudesConfig {
 	public int flaskUpgradeMaxRank = dev.aptitudes.souls.FlaskRules.DEFAULT_RANK_LIMIT;
 	/** v64: Vasos de vida que cuentan por jugador (+1 corazón cada uno). 0 los desactiva. */
 	public int lifeVesselMax = dev.aptitudes.temple.VesselRules.DEFAULT_MAX;
+	/** MOB-1: vida extra del Custodio de las Cuatro Llaves, en porcentaje de su vida base (0–200). */
+	public int custodioHealthBonus = dev.aptitudes.mob.CustodioRules.HEALTH_BONUS_DEFAULT;
+	/** IA-2: los mobs del marco de ataques avisados rodean al esperar turno, flanquean y guardan su distancia preferida. */
+	public boolean mobTactics = true;
+	/** MEC-1: postura y punto débil del Osario, el Errante, el Custodio y el Escorificador. */
+	public boolean mobPosture = true;
 	/** Bonificación de los atributos afines del rol principal / secundario (0.5 = +50 %). */
 	public double primaryAffinityBonus = 0.5;
 	public double secondaryAffinityBonus = 0.25;
@@ -469,6 +491,7 @@ public class AptitudesConfig {
 					cfg.threatDamagePerRing = ConfigMigration.threatDamagePerRing(from, cfg.threatDamagePerRing);
 					cfg.worldEventWeightSoulFog = ConfigMigration.eventSwitch(from, cfg.worldEventWeightSoulFog);
 					cfg.worldEventWeightEmberRain = ConfigMigration.eventSwitch(from, cfg.worldEventWeightEmberRain);
+					cfg.attributeScaling = ConfigMigration.attributeScaling(from, cfg.attributeScaling);
 					cfg.configRevision = ConfigMigration.CURRENT;
 				}
 			} catch (IOException | JsonParseException e) {
@@ -552,6 +575,7 @@ public class AptitudesConfig {
 		c.soulLevelsPerPoint = clamp(c.soulLevelsPerPoint, 1, 100);
 		c.flaskUpgradeMaxRank = dev.aptitudes.souls.FlaskRules.rank(c.flaskUpgradeMaxRank);
 		c.lifeVesselMax = dev.aptitudes.temple.VesselRules.limit(c.lifeVesselMax);
+		c.custodioHealthBonus = dev.aptitudes.mob.CustodioRules.healthBonus(c.custodioHealthBonus);
 		if (dev.aptitudes.logic.AttributeScaling.Mode.parse(c.attributeScaling) == null) {
 			Aptitudes.LOGGER.warn("[Aptitudes] Config 'attributeScaling' inválido ({}); válidos: LINEAR, SOFTCAP, SATURATION. Se usa LINEAR",
 					c.attributeScaling);
@@ -674,6 +698,9 @@ public class AptitudesConfig {
 		c.parryFinisherTicks = clamp(c.parryFinisherTicks, dev.aptitudes.logic.ParryRules.MIN_FINISHER_TICKS, dev.aptitudes.logic.ParryRules.MAX_FINISHER_TICKS);
 		c.parryFinisherMultiplier = Double.isNaN(c.parryFinisherMultiplier) ? 1.5
 				: Math.max(dev.aptitudes.logic.ParryRules.MIN_MULTIPLIER, Math.min(dev.aptitudes.logic.ParryRules.MAX_MULTIPLIER, c.parryFinisherMultiplier));
+		c.parryLateTicks = clamp(c.parryLateTicks, 0, dev.aptitudes.logic.ParryRules.MAX_LATE_TICKS);
+		c.chargedStrikeTicks = clamp(c.chargedStrikeTicks, dev.aptitudes.logic.ChargeRules.MIN_CHARGE_TICKS, dev.aptitudes.logic.ChargeRules.MAX_CHARGE_TICKS);
+		c.chargedStrikeBonus = Double.isNaN(c.chargedStrikeBonus) ? 0.35 : Math.max(0.0, Math.min(dev.aptitudes.logic.ChargeRules.MAX_BONUS, c.chargedStrikeBonus));
 		c.osarioBossFogPercent = clamp(c.osarioBossFogPercent, 10, 100);
 		c.osarioBossLingerTicks = clamp(c.osarioBossLingerTicks, 0, 72_000);
 		c.osarioBossMinDamagePercent = clamp(c.osarioBossMinDamagePercent, 1, 100);

@@ -117,22 +117,33 @@ public final class FxIds {
 	public static final int ELEMENT_ARC = 62;
 	/** Estallido elemental en quien lo lanza; {@code power} = ordinal del elemento y {@code dx} = radio. */
 	public static final int ELEMENT_BURST = 63;
-	/** Feedback común (V95) de un golpe en el punto del evento; {@code power} = ordinal de {@code ImpactFeedbackRules.Kind} y {@code dx} = peso 0–1. */
+	/** Feedback común (V96) de un golpe en el punto del evento; {@code power} = ordinal de {@code ImpactFeedbackRules.Kind} y {@code dx} = peso 0–1. */
 	public static final int FEEDBACK_IMPACT = 64;
 	/** Feedback común de un golpe bloqueado con escudo, en el punto del evento. */
 	public static final int FEEDBACK_BLOCK = 65;
 	/** Feedback común de una curación efectiva en el punto del evento; {@code power} = vida recuperada. */
 	public static final int FEEDBACK_HEAL = 66;
-	/** Firma de un rol piloto (V96) en quien la usa; {@code power} = ordinal del rol y {@code dx} = variante (elemento del Elementalista, 0/1 de la Baliza). */
+	/** Firma de un rol piloto (V97) en quien la usa; {@code power} = ordinal del rol y {@code dx} = variante (elemento del Elementalista, 0/1 de la Baliza). */
 	public static final int GRAND_SIGNATURE = 67;
-	/** Definitiva de un rol piloto (V96) en quien la usa; {@code power} = ordinal del rol y {@code dx} = variante. */
+	/** Definitiva de un rol piloto (V97) en quien la usa; {@code power} = ordinal del rol y {@code dx} = variante. */
 	public static final int GRAND_ULTIMATE = 68;
-	/** Disparo de una piedra angular (V96); {@code power} = ordinal de la plantilla, {@code dx,dy,dz} = dirección al segundo objetivo o radio en {@code dx}. */
+	/** Disparo de una piedra angular (V97); {@code power} = ordinal de la plantilla, {@code dx,dy,dz} = dirección al segundo objetivo o radio en {@code dx}. */
 	public static final int KEYSTONE = 69;
-	/** Activa de Maestro o Definitivo (V96); {@code power} = ordinal de la plantilla, {@code dx} = nivel (0 Maestro, 1 Definitivo), {@code dy} = rango. */
+	/** Activa de Maestro o Definitivo (V97); {@code power} = ordinal de la plantilla, {@code dx} = nivel (0 Maestro, 1 Definitivo), {@code dy} = rango. */
 	public static final int EVOLVED = 70;
+	/**
+	 * Parada con escudo (INT-2, fase A) en quien para; {@code power} = 0 si la criatura queda aturdida, 1 si pierde postura (élite o
+	 * campeón); {@code dx,dy,dz} = dirección horizontal del que para hacia el atacante.
+	 */
+	public static final int PARRY = 71;
+	/** Golpe de gracia tras una parada (INT-2, fase A) en el punto de impacto, ligado a quien lo asesta; {@code dx,dy,dz} = su mirada. */
+	public static final int RIPOSTE = 72;
+	/** Golpe cargado listo (INT-2, fase B) en quien carga; {@code dx,dy,dz} = su mirada. */
+	public static final int CHARGE_READY = 73;
+	/** Golpe cargado (INT-2, fase B) en el punto de impacto, ligado a quien lo da; {@code dx,dy,dz} = su mirada. */
+	public static final int CHARGED_STRIKE = 74;
 	/** Mayor id válido; el cliente descarta lo desconocido. */
-	public static final int MAX = 70;
+	public static final int MAX = 74;
 
 	private FxIds() {
 	}

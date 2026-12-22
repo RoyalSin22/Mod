@@ -14,7 +14,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V96: encuadre visual de las firmas y definitivas de los roles piloto. Cada rol tiene su gesto de partículas (rabia que sube,
+ * V97: encuadre visual de las firmas y definitivas de los roles piloto. Cada rol tiene su gesto de partículas (rabia que sube,
  * lluvia de elementos, mutación, halo sagrado, descarga mecánica); la definitiva añade un pilar, un anillo mayor y más cámara.
  * Las partículas dependen solo de la semilla, así que todos ven lo mismo.
  */

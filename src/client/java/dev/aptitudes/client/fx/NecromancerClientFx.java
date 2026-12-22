@@ -16,7 +16,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V88: coreografía visual del Nigromante. La lanza de hueso es una línea de polvo óseo con astillas de hueso que caen y un lamento de
+ * V93: coreografía visual del Nigromante. La lanza de hueso es una línea de polvo óseo con astillas de hueso que caen y un lamento de
  * almas al clavarse; el sifón abre un pulso verde-violeta y tira de hilos de alma de cada enemigo hacia el nigromante.
  */
 final class NecromancerClientFx {

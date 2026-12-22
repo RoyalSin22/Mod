@@ -12,7 +12,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V91: efectos de batalla del Elementalista. El guion visual depende del elemento (14); el servidor manda el ordinal y el cliente
+ * V93: efectos de batalla del Elementalista. El guion visual depende del elemento (14); el servidor manda el ordinal y el cliente
  * ({@code client/fx/ElementClientFx}) dibuja con el estilo de ese elemento. Los sonidos se agrupan por familia (fuego, hielo, rayo, tierra,
  * viento, agua, luz y cristal, sombra y vacío) y caen en el fotograma de impacto de la animación.
  */

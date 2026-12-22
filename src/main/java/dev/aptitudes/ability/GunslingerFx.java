@@ -12,7 +12,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V89: efectos de batalla del Disparo arcano, Disparo en abanico, Rebote y Ojo de halcón del Mago pistolero. Un evento por disparo,
+ * V93: efectos de batalla del Disparo arcano, Disparo en abanico, Rebote y Ojo de halcón del Mago pistolero. Un evento por disparo,
  * dibujado por {@code client/fx/GunslingerClientFx}. {@code power} de los eventos: bits 0-1 = variante; bit 4 (16) = inicia la animación.
  */
 public final class GunslingerFx {

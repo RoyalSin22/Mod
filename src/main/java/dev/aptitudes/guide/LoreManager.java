@@ -19,8 +19,13 @@ public final class LoreManager {
 
 	/** Registra los hooks de sincronización de lore. */
 	public static void register() {
-		// Al conectarse, sincronizar el estado de lore del jugador.
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> sync(handler.getPlayer()));
+		// Al conectarse, migrar lo que haga falta y sincronizar el estado de lore del jugador.
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			ServerPlayerEntity player = handler.getPlayer();
+			Set<String> migrated = LoreRules.migrateOnJoin(id -> isUnlocked(player, id));
+			if (!migrated.isEmpty()) unlockAll(player, migrated); // unlockAll ya sincroniza; sync de nuevo es inofensivo
+			sync(player);
+		});
 	}
 
 	/**
@@ -77,6 +82,11 @@ public final class LoreManager {
 		unlockAll(player, LoreRules.unlocksOnDamnorathSacrifice());
 	}
 
+	/** D-13: al empezar un Eclipse; solo el sacrificio del Damnorath desbloquea la entrada del sacrificio. */
+	public static void unlocksOnEclipseStart(ServerPlayerEntity player, boolean damnorathSacrifice) {
+		unlockAll(player, LoreRules.unlocksOnEclipseStart(damnorathSacrifice));
+	}
+
 	/** Desbloquea lore al finalizar el Eclipse (evento global). */
 	public static void unlocksOnEclipseEnd(ServerPlayerEntity player) {
 		unlockAll(player, LoreRules.unlocksOnEclipseEnd());
@@ -90,6 +100,21 @@ public final class LoreManager {
 	/** V72: sobrevivir a un Eclipse; el segundo revela el lore del segundo arco. */
 	public static void unlocksOnEclipseSurvived(ServerPlayerEntity player) {
 		unlockAll(player, LoreRules.unlocksOnEclipseSurvived(id -> isUnlocked(player, id)));
+	}
+
+	/** LOR-2: vencer al Coloso de las Tres Torres. */
+	public static void unlocksOnColossusFallen(ServerPlayerEntity player) {
+		unlockAll(player, LoreRules.unlocksOnColossusFallen());
+	}
+
+	/** LOR-2: caer un Guardián Desmontado de las Tres Torres. */
+	public static void unlocksOnVassalFallen(ServerPlayerEntity player) {
+		unlockAll(player, LoreRules.unlocksOnVassalFallen());
+	}
+
+	/** LOR-2: vencer al campeón de un campamento. */
+	public static void unlocksOnCampChampionDefeated(ServerPlayerEntity player) {
+		unlockAll(player, LoreRules.unlocksOnCampChampionDefeated());
 	}
 
 	/** Retorna True si un lore está desbloqueado para el jugador. */

@@ -5,16 +5,409 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
-### Añadido
+### Añadido (E2, Templo del Custodio solo en desierto y badlands)
 - **E2 · El Templo del Custodio solo se genera en desierto y badlands.** Nueva regla pura `world/AridPlacementRules` (con `AridPlacementRulesTest`):
-  en cada región de 32×32 chunks se sortean 16 candidatos y gana el primero en bioma árido (desierto, badlands, mesa erosionada o bosque de mesa);
-  sin ninguno, el primero en sabana (respaldo acordado con el autor) y, si tampoco, la región queda sin templo. Se mantiene como máximo un templo
-  por región (misma rareza base). El modificador `aptitudes:region_grid` admite `"biome_rule": "arid"` (solo lo usa `custodian_temple.json`), y
-  `StructureSearch` (`/aptitudes locate`) calcula el mismo chunk ganador sin generar regiones inútiles. Los biomas de otros mods también cuentan: se
-  reconocen por las etiquetas `c:is_desert`, `c:is_badlands`, `minecraft:is_badlands` (árido) y `c:is_savanna`, `minecraft:is_savanna` (respaldo), además del id de
-  vanilla. En mundos de bioma único (superplano) se usa la regla antigua. Opción `custodianTempleAridOnly`
-  (por defecto `true`; `false` = regla anterior). Solo afecta a chunks sin generar. **Sin probar en un mundo:** conviene comprobar
-  `/aptitudes locate custodian_temple` en varias semillas. Plan en `docs/PLAN_ESTRUCTURAS.md`.
+  en cada región de 32×32 chunks se sortean 16 candidatos (el 0 es el chunk designado de siempre, así que un mundo empezado no cambia donde ya había
+  desierto; todos respetan el margen de 3 chunks del templo de 7×7) y gana el primero cuyo centro y esquinas de la huella son bioma árido. Sin ninguno,
+  la región queda sin templo. Los biomas se reconocen por id de vanilla y por las etiquetas `c:is_desert`, `c:is_badlands` y `minecraft:is_badlands`,
+  también en `DesertTempleFeature` (V89), así que los de otros mods cuentan en ambos sitios. `StructureSearch` (`/aptitudes locate`) calcula el mismo
+  chunk sin generar regiones inútiles. En mundos de bioma único (superplano) se usa la regla antigua. Opción `custodianTempleAridOnly` (por defecto `true`;
+  `false` = regla anterior). Solo afecta a chunks sin generar. **Sin probar en un mundo:** conviene `/aptitudes locate custodian_temple` en varias
+  semillas. Plan en `docs/PLAN_ESTRUCTURAS.md`.
+
+### Añadido (MEC-1, postura y puntos débiles de los mobs del mod)
+- **Postura** en el Osario Quebrado, el Errante Velado, el Custodio y el Escorificador: cada golpe le quita tanta postura
+  como daño hace. Al vaciarse se queda aturdido 2 s y el jugador que la rompió tiene el golpe de gracia de la parada;
+  después tiene 8 s de inmunidad. El Custodio y el Escorificador se tambalean y cortan su ataque; el Osario y el
+  Errante se quedan quietos.
+- **Un punto débil por mob** (doble de postura y +25 % de daño, dentro del tope): el núcleo del Custodio y del Osario,
+  de frente; la chimenea del Escorificador, por detrás; la cabeza del Errante. Vale para golpes y flechas, y saltan chispas
+  al acertar.
+- Opción `mobPosture` (activada). Reglas puras en `mob/MobPostureRules` (`MobPostureRulesTest`, que compara las zonas
+  con los modelos); `PostureRules.drain` con tiempos propios; `Parry.openPostureBreak`. Diseño en `docs/MEC1_POSTURA.md`.
+  Los élites y campeones conservan su postura. **Sin probar en partida.**
+
+### Añadido (IA-2, tácticas del Custodio y del Escorificador)
+- **Rodear:** si ya hay 2 atacantes sobre el jugador, el resto le da vueltas a unos 4 bloques (cada uno hacia su lado,
+  cambiando cada 4 s) en vez de quedarse plantado a un paso.
+- **Flanquear:** el segundo atacante se coloca a un costado del primero (70°) en lugar de detrás de él.
+- **Distancia preferida:** con el Sello listo, el Custodio se queda entre 4,5 y 7,5 bloques; si te acercas, retrocede
+  mirándote.
+- Opción `mobTactics` (activada); desactivada, vuelven al comportamiento de IA-1. Reglas puras en `mob/ai/TacticsRules`
+  (`TacticsRulesTest`); `AttackTokenRules.holders`. Diseño en `docs/IA2_TACTICA.md`. Sin cambios de daño, vida ni esperas.
+  **Sin probar en partida.**
+
+### Añadido (INT-2, combate avanzado, fase D: respuesta de los mobs avisados, 2026-12-22; decisiones del autor)
+- **Etiquetas en los ataques avisados de IA-1** (`TelegraphedMove.tags`, con `AttackTags`; sin etiquetas = `NORMAL`, regla de siempre). La parada
+  consulta la etiqueta del golpe (`ParryRules.parryableStrike`): solo un ataque `PARRYABLE` se para. Custodio: barrido de placas `PARRYABLE`, pulso del
+  núcleo `GROUND` (el escudo lo bloquea, pero no se para) y sello en el suelo `UNBLOCKABLE`. Escorificador: golpe aplastante `PARRYABLE` y `HEAVY`.
+- **Imbloqueable:** un ataque `UNBLOCKABLE` atraviesa el escudo con el tipo de daño nuevo `aptitudes:unblockable_strike` (etiqueta
+  `minecraft:bypasses_shield`, mensajes de muerte en los 12 idiomas). Hay que esquivarlo.
+- **Avisos de color (D2):** durante el aviso, chispas doradas alrededor del mob si se puede parar y círculo rojo en el área si atraviesa el escudo.
+- **Al ser parado**, el mob del marco corta el ataque (espera completa), se queda quieto lo que dure el aturdimiento y reproduce su clip `stagger`. El
+  clip lo hace ChatGPT (`docs/PROMPT_CHATGPT_TAMBALEO.md`, validador `tools/models/check_stagger_clip.py`; el del Custodio va en su rediseño). Hasta
+  entonces `*_STAGGER_READY = false` y no se dispara. Nueva prueba `mob/ai/StrikeTagsTest`; `ParryRulesTest` +3. **Sin probar en partida.**
+
+### Cambiado (crónica del Eclipse con el comando, 2026-12-22)
+- `/aptitudes eclipse start` anota ahora la crónica del Eclipse (`eclipse_witnessed_lore`) a quienes están en el Overworld, igual que el
+  Astrolabio del Ocaso. No desbloquea «La llama consumió la reliquia», que sigue exigiendo el sacrificio del Damnorath. El calendario
+  rotativo retirado no lo hace (D-13).
+
+### Añadido (INT-2, combate avanzado, fase C: encadenamiento, 2026-12-22)
+- **Parada → réplica → combo → golpe cargado** (opción `combatChains`, activada): el golpe de gracia cuenta como 2 golpes de combo (puede llevar al remate
+  de combo); con 3 o más de combo el golpe cargado se carga en la mitad de tiempo; cada parada perfecta carga 10 del recurso del rol principal (los 20 roles).
+- **Matiz de los cuatro roles con postura (V98):** Bersérker, el doble de Furia al parar; Lancero, su golpe cargado empuja; Monje, el golpe de gracia queda
+  abierto un 50 % más; Mago, el golpe se le carga un 25 % antes. Aprobado por el autor («Valen así», preguntas C1 y C2): todas las cifras
+  están en `logic/ChainRules` (puro, `ChainRulesTest`, 5 pruebas); el estilo sale del rol principal (`ability/ChainStyles`).
+- Sin gestos ni efectos nuevos: usa los de las fases A y B. **Sin probar en partida.**
+
+### Añadido (LOR-2, lore de las Tres Torres y los campamentos, 2026-12-16)
+- **Tres entradas nuevas en las Crónicas del Grimorio** (ahora 21): «El Mariscal de las Tres Almenas» (al vencer al Coloso),
+  «Los Vasallos sin Rostro» (al caer el primer Guardián Desmontado) y «Los Campamentos del Camino» (al vencer al campeón de un
+  campamento). Cada una tiene su id de desbloqueo en `LoreRules` (`marshal_fallen_lore`, `vassal_fallen_lore`, `camp_champion_lore`).
+- **Textos en doce idiomas** (`tools/lang/lore_catalog.py` y `lore_i18n_pt/fr/de.py`, generados con `gen_lore_lang.py`). Son borradores
+  del redactor que el autor debe revisar; los metadatos están en `tools/lore/lore_entries.json`.
+- **Coherencia:** el Mariscal es un eco atado a la armadura (D-07, D-38, D-39); no se presenta a la Conciencia controlando nada.
+
+### Añadido (INT-2, combate avanzado, fase B: golpe cargado, 2026-12-22; decisiones del autor)
+- **Golpe cargado sin tecla nueva.** Quieto (o agachado) `chargedStrikeTicks` (20) ticks con un arma cuerpo a cuerpo, una lanza o un arma de evolución
+  cuerpo a cuerpo, el siguiente golpe con el ataque totalmente recargado hace +35 % de daño (`chargedStrikeBonus`, dentro del tope combinado), quita 15 de
+  postura extra a élites y campeones y **rompe 5 s el escudo** de un jugador que bloquea (solo si el fuego amigo del grupo o el PvP del servidor permiten
+  el daño). Moverse, soltar el arma o recibir daño descarga el golpe. Lo calcula todo el servidor (`ability/ChargedStrikes`, `logic/ChargeRules`, puro):
+  no hay tecla ni paquete del cliente.
+- **Señales:** destello ámbar en la mano y tintineo (solo para quien carga) al estar listo (`FxIds.CHARGE_READY`, 73); gesto PAL `charged_strike`
+  (en `combat.json`), onda de polvo, chispas y sacudida al golpear (`FxIds.CHARGED_STRIKE`, 74, cliente `fx/ChargeClientFx`); sonidos `charge_ready` y
+  `charged_strike` con subtítulos en los 10 idiomas; aviso «¡Golpe cargado!».
+- Pruebas: `logic/ChargeRulesTest` (6) y `config/ChargedStrikeConfigValidationTest` (3). **Sin probar en partida.**
+
+### Añadido (MOB-5, el Gran Osario según su fase)
+- **Núcleos y brazos por fase:** en la fase I solo late el cristal del pecho; la II enciende el izquierdo y la III el derecho,
+  los dos brazos que brotan de las masas y las **fisuras verdes**. Antes se veía todo desde el principio. Regla pura en
+  `boss/GreatOssuaryVisualRules` (`GreatOssuaryVisualRulesTest`, que recalcula los 297/298/315 cubos de V85 contra el modelo).
+- **Brillo:** los cristales usan por fin la máscara emisiva (`gran_osario_quebrado_glowmask.png`).
+- **Clips que faltaban:** la fase III lanza `phase_three` (antes repetía `phase_two`); el jefe entra en escena con `spawn`
+  (3 s quieto), se sacude con `hurt` sin cortar sus ataques y cae con `death` en vez de girar 90°.
+- La fase se sincroniza al cliente con el `DataTracker`. `AnimatedBossEntity.phaseClip` permite a cada jefe elegir su clip de
+  transición; los demás jefes no cambian. Diseño en `docs/MOB5_GRAN_OSARIO.md`. Sin cambios de balance. **Sin probar en partida.**
+
+### Añadido (INT-2, parada tardía y parada en PvP, 2026-12-09; decisiones del autor)
+- **Parada tardía:** un bloqueo hasta `parryLateTicks` (4) ticks después de la ventana perfecta no aturde ni quita postura, pero abre un golpe de
+  gracia con la mitad del extra (×1,25 con el valor por defecto). Aviso «¡Parada tardía!», chispas plateadas más pequeñas y sonido más grave.
+- **Parada en PvP** (`parryPvp`, activada): funciona contra jugadores cuando el daño entre ellos está permitido (el líder del grupo decide el fuego
+  amigo con el interruptor que ya existía; fuera de grupo manda el PvP del servidor). Contra un jugador: aturdimiento de 1 s como mucho, sin
+  Debilidad, su golpe cuerpo a cuerpo no llega mientras dure y el golpe de gracia funciona igual (dentro del tope combinado).
+- `ParryRules`: `Timing` (PERFECT/LATE/NONE), `timing`, `stunTicks`, `lateFinisherMultiplier`, `Book.consumeTiming`; `canParry` recibe la
+  opción de PvP. 7 pruebas nuevas en `ParryRulesTest` y 1 en `ParryConfigValidationTest`. **Sin probar en partida.**
+
+### Añadido (INT-2, combate avanzado, fase A: parada legible, 2026-12-09)
+- **Gestos de parada y golpe de gracia** (Player Animation Library, comunes a los 20 roles): `parry_deflect` (el escudo barre hacia fuera,
+  impacto en el tick 2) y `parry_riposte` (estocada de remate, tick 1), en el nuevo `player_animations/combat.json` (generado con
+  `tools/models/gen_player_animations.py`). Siguen la opción de cliente `playerAnimations`.
+- **Efectos propios** `FxIds.PARRY` (71) y `FxIds.RIPOSTE` (72), dibujados por `client/fx/ParryClientFx`: abanico de chispas doradas hacia el
+  atacante (rojizas y con brasas si es un élite o campeón que pierde postura), destello, sacudida corta para quien para; tajo diagonal y chispas
+  en el golpe de gracia. Sustituyen a las partículas vanilla que mandaba el servidor. Siguen `impactFeedback` y `fxIntensity`.
+- **Sonidos propios** `parry_perfect` y `parry_riposte` (síntesis original con `tools/audio/gen_sounds.py`), con subtítulos en los 10 idiomas.
+- **Una criatura aturdida por una parada ya no golpea cuerpo a cuerpo** mientras dura el aturdimiento (antes solo la Debilidad le rebajaba el
+  daño, pero el golpe y sus efectos llegaban). `ParryRules.Book.isStunned`, gancho en `RolePassives.allowIncomingDamage` vía
+  `Parry.allowIncoming`. Sus proyectiles y explosiones sí llegan. 2 pruebas nuevas en `ParryRulesTest`.
+- Fuera de esta fase: el clip GeckoLib `stagger` de los mobs del mod (se coordinará con el marco `mob/ai` de IA-1, fase D) y la parada tardía
+  (`LATE`, pendiente de decisión). **Sin probar en partida.**
+
+### Corregido (INT-2, parada, 2026-12-08)
+- **Parada sin aturdimientos encadenados.** Tras aturdir a una criatura con una parada, esa criatura no puede volver a aturdirse hasta 3 s después de
+  que acabe el aturdimiento (`ParryRules.STUN_IMMUNITY_TICKS` = 60, idea portada de la rama `claude/c7-combate-avanzado`). Antes, uno o varios jugadores
+  podían dejarla inmóvil sin fin. Durante la inmunidad la parada sigue anulando el golpe y abriendo el golpe de gracia; solo se omite el aturdimiento.
+  Se conserva la implementación de `main` (decisión del autor; análisis en `docs/INT2_COMBATE_AVANZADO.md`). 4 pruebas nuevas en `ParryRulesTest`.
+  Sin opción nueva de configuración. **Sin probar en partida.**
+- **Parada contra élites y campeones con postura** (decisión del autor). Ya no se aturden ni quedan excluidos: la parada les quita 25 de postura
+  (`GuardRules.PARRY_POSTURE_DAMAGE`, el mismo daño que el parry contra los jefes) mediante `ElitePosture.drain`, ahora público; al romperse la postura
+  se pausa su IA como siempre. Siguen abriendo golpe de gracia. Los campeones pasan de excluidos a parables. `ParryRules.canParry` ya no recibe el
+  campeón y `ParryRules.response` decide aturdir o quitar postura.
+- **El golpe de gracia entra en el tope combinado** (decisión del autor). Antes multiplicaba el daño fuera de `maxDamageMultiplier`; ahora es un factor
+  más del multiplicador combinado de `RolePassives.modifyOutgoingDamage` (`Parry.finisherMultiplier`). Puede bajar remates que ya estaban cerca del tope.
+
+### Corregido (textos desactualizados del grimorio y del Chamán)
+- **Chamán:** la descripción decía «hasta 3 de 9 elementos»; la pantalla de roles ofrece los **14** (v14). Corregido en los
+  11 idiomas. La tabla de elementos del `README.md` añade Luz, Vacío, Veneno, Cristal y Sonido, leídos de
+  `ability/ElementEffects`, y la evolución del Fuego a Magma.
+- **Grimorio, página de eventos:** describía el calendario rotativo (cada 10 días desde el día 10, campana de aviso), retirado
+  en T5. Ahora explica cómo se empieza cada evento (Damnorath o Astrolabio en la Hoguera, contrato «Convocar la Niebla de
+  almas», encender un portal al Nether) con sus esperas por defecto, y las horas cuentan desde el inicio del evento.
+- **Grimorio, página de contratos:** listaba 8 tipos de los 13 que hay; se añaden Caza en el Nether, Criaturas nuevas,
+  Expedición, Convocar la Niebla de almas y Campamento.
+- Las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py` y `tools/lang/guide_catalog.py`.
+
+### Corregido (texto del Cráneo del Gran Osario)
+- La descripción decía «Aún no tiene ningún uso», pero desde V69 es ingrediente de la **Llave del Velo**. Ahora lo dice en los
+  11 idiomas; las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py`.
+
+### Corregido (MOB-3, Escorificador de Hierro)
+- **Caja de colisión de 1,4 × 2,7 bloques** (antes 1,0 × 1,8). El pecho, el horno y la cabeza quedaban fuera y no recibían golpes
+  ni flechas. El tamaño visual (3,25 bloques con la chimenea) no cambia. Medidas en `mob/EscorificadorRules`.
+- **Sincronía de los golpes avisados:** el controlador de acciones de GeckoLib tenía 2 ticks de transición que retrasaban el clip
+  respecto al daño del servidor. Ahora es 0 en el Escorificador y en el Custodio (`TelegraphedMob.ACTION_TRANSITION_TICKS`).
+- Prueba `mob/EscorificadorResourcesTest` (caja frente al modelo y tick de impacto de `slam` frente a la animación). Diseño en
+  `docs/MOB3_ESCORIFICADOR.md`. En el Nether aparecerá algo menos en cuevas bajas (necesita 3 bloques de hueco). Probado en partida por el autor (2026-12-19).
+
+### Añadido (MOB-1, combate propio del Custodio de las Cuatro Llaves)
+- **Tres ataques avisados** sobre el marco de IA-1, con cifras en `mob/CustodioRules` (puro, `CustodioRulesTest`):
+  *Barrido de placas* (cono de 70° y 3,5 bloques, de cerca), *Pulso del núcleo* (anillo de 2 a 5 bloques; pegarse a él lo
+  esquiva) y *Sello en el suelo* (círculo de 2 bloques bajo el objetivo con 1 s de aviso, a distancia). Avisos con partículas
+  y sonidos vanilla. Diseño en `docs/MOB1_CUSTODIO.md`.
+- **Dos animaciones nuevas** del Custodio (`core_pulse`, `ground_seal`) generadas con `tools/models/gen_mob_models.py`.
+- **Marco IA-1:** forma `MARK` (círculo fijado bajo el objetivo) y aviso continuo `telegraphHold`.
+- **Opción `custodioHealthBonus`** (0–200 %, por defecto 0): vida extra al aparecer. Textos en los cinco idiomas.
+- **Balance:** daño base sin cambios; el Custodio gana un ataque a distancia. Probado en partida por el autor (2026-12-19).
+
+### Cambiado (crónica del Eclipse con el Astrolabio, 2026-12-09)
+- **La crónica del Eclipse** (`event.eclipse_chronicle`, EVENT-003) se anota ahora con las dos convocatorias: Damnorath y Astrolabio del Ocaso.
+  La entrada del sacrificio («La llama consumió la reliquia») sigue exigiendo el Damnorath. La crónica tiene fuente propia,
+  `LoreRules.LORE_ECLIPSE_WITNESSED` (`eclipse_witnessed_lore`); `unlocksOnEclipseStart` la concede en ambos casos. El comando y el
+  calendario siguen sin desbloquear nada al empezar.
+- **Migración al entrar** (`LoreRules.migrateOnJoin`, gancho en `LoreManager`): quien ya tenía la crónica por el sacrificio recibe el id nuevo
+  y no la pierde. Prueba `guide/EclipseChronicleRulesTest`; `LoreRulesTest` y `LoreFlowTest` ajustadas al nuevo comportamiento.
+
+### Cambiado (V93, campamentos)
+- Los cuatro campamentos tienen perímetros abiertos y plantas distintas: plaza radial,
+  fortín con vigía, camino entre carros y terraza escalonada con pabellón.
+- Cada tipo de campamento incorpora un puesto propio, desde el secadero de los cazadores
+  hasta la excavación con fósil de los buscadores.
+- Los caminos mezclan materiales locales y dejan parches de terreno natural. Las tiendas
+  ganan altura, remiendos de lona, umbrales de losa y bases de piedra para los postes.
+- Los faroles marcan accesos, giros y puestos. Los bancos y los suministros se agrupan
+  según la actividad de cada escena.
+- La alarma avisa al grupo con una campana y alcanza a miembros que se cargan después.
+  El centinela del círculo vigila desde un punto con visión al acceso sur.
+- El exportador genera los 28 esquemas y láminas para revisar las plantas, las escenas y la luz.
+  Cada variante incluye un plano por altura, cuatro fachadas y un corte por el capitán.
+  El laboratorio de Minecraft guarda las capturas de día y de noche y las mediciones
+  de colocación en llano y pendiente.
+- La terraza tiene dos bancales, subidas laterales, un patio con fogata y un mirador
+  abierto con cubierta de lona y faroles colgados.
+- El cofre oculto se integra en el puesto de cada campamento. Cada temática tiene una
+  cubierta que sirve de pista para encontrar el alijo.
+- Los siete puestos ganan una escena secundaria de trabajo, descanso o deterioro,
+  como una cocina apagada entre la mercancía y una mesa de clasificación junto a la cata.
+
+### Corregido (V93, campamentos)
+- Los enemigos de campamentos nuevos reciben su grupo, oficio y equipo antes de que Minecraft
+  guarde sus datos en el chunk. Así se conserva la información que usan la alarma y los
+  contratos de limpieza al cargar la zona.
+- Las nuevas colocaciones conservan los troncos en los márgenes libres. Si un árbol
+  ocupa un paso o un edificio, se descarta el sitio antes de colocar el campamento.
+
+### Añadido (IA-1, marco común de ataques avisados para mobs normales)
+- **Ataques avisados para Custodio y Escorificador** (`mob/ai`). Sustituyen a `MeleeAttackGoal`: el mob se para, avisa con el clip de GeckoLib
+  (`triggerAnim`, decisión del autor), partículas y sonido, y solo hace daño en la ventana de impacto, una vez por objetivo, con un área propia
+  (cono del Custodio, círculo frontal del Escorificador) que respeta paredes y `AbilityState.shouldBlockTarget` y no golpea a otros mobs.
+- **Turnos de grupo** (`AttackTokenRules`): como mucho dos atacantes a la vez por jugador entre todos los mobs del marco; fichas con caducidad, limpiadas con `SessionCleanup` (OPT-1).
+- Reglas puras `TelegraphedMove`, `MoveSelectorRules`, `TelegraphedGeometry`, `AttackClock` y `MobMoves`, con cuatro clases de pruebas JUnit,
+  incluida la del contrato con los `.animation.json`. Diseño en `docs/IA_MOBS_DISENO.md`. El Osario no cambia.
+- **Corregido:** el Custodio no reproducía ninguna animación (pedía `idle` y su JSON tiene `animation.custodio_cuatro_llaves.idle`).
+- **Balance:** daño por golpe sin cambios (×1,0); el daño por segundo teórico baja ~50 % (Escorificador) y ~60 % (Custodio) porque ahora avisan y se
+  recuperan. Probado en partida por el autor (2026-12-19).
+
+### Corregido (OPT-1, limpieza de memoria del servidor, 2026-12-08)
+- **Registro común `util/SessionCleanup`** (puro, `SessionCleanupTest`) y su enlace `SessionCleanupHooks` (desconexión, descarga y muerte de criaturas,
+  poda cada minuto y parada del servidor). Un gancho que falla no impide los demás y se registra en el log. Auditoría y diseño en `docs/AUDITORIA_MEMORIA.md`.
+- **Fugas de severidad alta corregidas** (A1–A4): las marcas por víctima del Asesino (`Signatures.DEATH_MARKS`) y del Cazador (`NewRoles.MARKS`) se olvidan
+  cuando la criatura muere o se descarga; las tareas diferidas de habilidades (`AbilityState.SCHEDULED`) se vacían al parar el servidor (antes, en un mundo
+  de un jugador, se ejecutaban en el siguiente mundo); las esperas en memoria del Amuleto del fénix, Segunda oportunidad, Renacer del bosque y la piedra
+  angular por combo se vacían al parar y se podan al cumplirse. Siguen sin borrarse al desconectar (reconectar no reinicia la espera). Antes, al cambiar de
+  mundo en la misma partida, podían quedar bloqueadas horas porque el tick del servidor vuelve a 0.
+- **Severidad media (M1–M4, M6):** la retroalimentación de impactos se olvida al desconectar; la telemetría de combate se vacía al parar el servidor
+  (sin tope); el índice de estructuras hace un último volcado al parar y vacía su cola; la espera de la provocación se poda al cumplirse; la inmunidad
+  del Herbolista se olvida también al desconectarse el aliado. La baliza de retorno (M5) no cambia, por decisión del autor.
+- **Severidad baja:** criaturas apaciguadas, golpes de artilugio del Ingeniero, sangrados del Bersérker y entidades pendientes de retirar se vacían al
+  parar el servidor (`SessionCleanup.sessionMap`, nuevo).
+- Sin cambios de balance. Única diferencia observable: una marca de 10–15 s se pierde si su criatura se descarga (o el jugador marcado se desconecta) antes de
+  caducar. **Sin probar en partida.**
+
+### Corregido y cambiado (decisiones de lore LOR-1, 2026-12-08)
+- **Crónicas del Eclipse:** la entrada del sacrificio («La llama consumió la reliquia») solo se desbloquea al sacrificar un Damnorath en la
+  Hoguera. Antes se desbloqueaba al empezar cualquier Eclipse (Astrolabio del Ocaso, `/aptitudes eclipse start` o calendario). Regla pura
+  `LoreRules.unlocksOnEclipseStart`, con prueba; `EclipseManager.startBySummon` recibe si hubo sacrificio (D-13).
+- **Bestiario:** el consejo y el lore del Custodio ya no nombran el «sello» retirado en V87 (D-10); el lore del Coloso Sin Rostro lo presenta
+  como la armadura del Mariscal movida por un Eco (D-07). Cinco idiomas.
+- **Decisiones de lore cerradas** en `docs/lore/DECISIONES_PENDIENTES.md`: D-07, D-08, D-09, D-10, D-11, D-13, D-15, D-16, D-23, D-24, D-27,
+  D-29 y D-30.
+
+### Cambiado (limpieza y escalado de atributos, 2026-12-08)
+- **`attributeScaling` vuelve a `LINEAR` por defecto** (decisión del autor). El commit `8f12150` lo había dejado en `SOFTCAP` sin querer, aunque
+  la documentación siempre decía LINEAR. Migración de configuración **revisión 85**: un `SOFTCAP` guardado antes de esa revisión pasa a `LINEAR`
+  (`ConfigMigration.attributeScaling`, con prueba). SOFTCAP y SATURATION siguen disponibles.
+- **Código sin uso borrado** (auditoría `docs/AUDITORIA_CODIGO_SIN_USAR.md` §1.1): `NodeIconRenderer.drawRoleLarge/drawManaOrb/drawKeystone`,
+  `TowersLayout.sealedCells`, `RoleTree.deeperNodes`, `BossArenas.raiseRuins` y `StructureSearch.running`.
+- **Texturas `_hd` de las 20 armas Maestro borradas**: desde v81 esas armas van como lámina plana y nadie cargaba las `*_weapon_master_hd.png`.
+  `gen_items.py` solo escribe `<arma>_hd.png` si existe un `<arma>_3d.json` hecho en Blockbench y borra la textura sobrante en otro caso.
+
+### Añadido (V92–V99, efectos de batalla de los 20 roles e identidad de roles; rama integrada y renumerada)
+- **Renumeración.** Estas entradas venían de una rama paralela que usaba V83–V98; al integrarla se renumeran como V92–V99
+  (equivalencias en `docs/RELEVO_ROLES.md`). Nada de V92–V99 se ha probado en partida salvo el Bersérker (V77–V78).
+- **V99 (1.ª entrega) — Identidad mecánica de los cinco pilotos: inventario y visibilidad.** Auditoría de los recursos de Bersérker, Elementalista,
+  Cambiaformas, Paladín e Ingeniero (`docs/V99_IDENTIDAD_MECANICA.md`). Los recursos de sus nodos que no se veían en ningún sitio se muestran ahora
+  junto a la mecánica del rol, mientras valen algo: cicatrices (Bersérker), Armonía elemental (Elementalista), Presa fácil y Tercer cambio
+  (Cambiaformas), Ira justa (Paladín) y minas de proximidad (Ingeniero). Solo visibilidad: `ExtraKits.hud` + `RoleMechanics.sync`, mismo paquete y mismo
+  dibujo del HUD, sin textos nuevos. Sin cambios de balance ni mecánicas nuevas. **Sin probar en partida.**
+- **V98 — Posturas de combate (piloto).** Bersérker, Lancero, Monje y Mago adoptan una postura en bucle mientras sostienen su arma y hay combate (golpean,
+  reciben daño o hay un hostil a menos de 10 bloques); se mantiene 3 s tras el último motivo para no parpadear. Nunca se muestra corriendo, nadando,
+  planeando, montado, durmiendo, trepando, usando un objeto ni muerto: ahí manda la locomoción vanilla. Capa propia de Player Animation Library de
+  prioridad 1100 (por debajo de los gestos de habilidad, 1500) que solo mueve brazos, torso, cabeza y cuerpo (las piernas siguen siendo vanilla). Se ve en
+  tercera persona y en los demás jugadores; en primera persona no cambia nada. Se basa en el arma, no en el rol, así que no sincroniza datos nuevos. Opción de
+  cliente `combatStances` (activada). `logic/StanceRules` (puro, `StanceRulesTest`), `client/fx/StanceClient` y `stance.json` (generado). Sin cambios de
+  balance. **Sin probar en partida**: las poses son de primera intención y hay que verlas.
+- **V97 (5.ª tanda) — Activas de los nodos extra (N1–N10).** Las 100 activas nuevas (N3, N4, N6, N8 y N10 de los 20 roles) usan ya el guion de
+  batalla: cada una se asigna a una de las diez formas de V97·4 (rayo, cono, zona, vórtice, aura, escudo, curación, embestida, nova,
+  invocación) en `role/ExtraFxShapes` (puro, con `ExtraFxShapesTest`), con su gesto, su sonido y su capa de partículas con el color del rol;
+  N8 y N10 (Ascenso) suben la intensidad. Se engancha en `CastFx.onCast`. Las pasivas (100) no tienen guion propio. Sin cambios de balance y
+  sin nuevos recursos (se reutilizan gestos y sonidos). La forma de cada nodo se eligió por su nombre: **conviene revisarla en partida**.
+- **V97 (4.ª tanda) — Activas de Maestro y Definitivo.** Las 80 activas de las filas de evolución comparten diez plantillas (Nova, Rayo, Cono,
+  Embestida, Zona, Vórtice, Aura, Curación, Escudo e Invocación) y ahora cada plantilla tiene su guion: gesto de cuerpo breve
+  (`evolved_cast`), sonido propio (`evolved_<plantilla>`, 10 nuevos), capa de partículas con el color del rol y cámara; el Definitivo multiplica
+  la cantidad y el movimiento de cámara. Un evento por lanzamiento (`FxIds.EVOLVED`, 70) desde `EvolvedAbilities`, dibujado por
+  `client/fx/EvolvedClientFx`. El área real sigue dibujándola el servidor y los sonidos de vanilla quedan más bajos como cuerpo del golpe. Sin
+  cambios de balance. **Sin probar en partida.** Quedan los 10 nodos extra de cada rol.
+- **V97 (3.ª tanda) — Firmas y definitivas de los otros 15 roles.** `GrandFx` cubre ya los 20 roles: cada uno tiene motivo de partículas
+  propio (humo para Asesino y Brujo, notas para el Bardo, hojas para Herbolista y Druida, llama de almas para el Nigromante, etc.) y un
+  sonido propio (`grand_<rol>`, 15 nuevos, sintetizados con un timbre por rol: campana, soplo, golpe, filo, bordón, madera, monedas,
+  gong, disparo, halcón, laúd, cuerno). Mismos gestos de cuerpo y cámara que los pilotos. Sin cambios de balance. **Sin probar en partida**
+  (sonidos solo medidos, no oídos).
+- **V97 (2.ª tanda) — Piedras angulares.** Las diez plantillas del escalón S7 (Matanza, Baluarte, Sobrecarga, Detonación, Contagio, Legión,
+  Espectro, Fortuna, Tempestad y Santuario) tienen guion visual propio con el color del rol, un evento por disparo (`FxIds.KEYSTONE`, 69) desde
+  `Keystones` y dibujo en `client/fx/KeystoneClientFx`. Cada guion es breve y barato porque se dispara a menudo; solo Baluarte y Detonación mueven la
+  cámara de quien los dispara. Los sonidos por plantilla ya existían. Legión no tiene disparo (es pasiva). Sin cambios de balance. **Sin probar en partida.**
+- **V97 (1.ª tanda) — Firmas y definitivas de los cinco roles piloto.** Bersérker, Elementalista, Cambiaformas, Paladín e Ingeniero tienen guion
+  propio para la firma (Z) y la definitiva (R): gesto de cuerpo nuevo (`grand_signature`, `grand_ultimate`), carga de energía, anillos de choque,
+  motivo de partículas por rol, pilar en la definitiva, cámara/FOV/viñeteado y sonido propio (`grand_*` más un retumbo común). Un único evento
+  (`FxIds.GRAND_SIGNATURE`/`GRAND_ULTIMATE`) desde `ability/GrandFx`, enganchado en `CastFx.onCast`; dibuja `client/fx/GrandClientFx`. Las partículas del
+  mundo que ya hacían las firmas y definitivas se conservan. Sin cambios de balance. **Sin probar en partida** (sonidos solo medidos, no oídos).
+  Quedan: piedras angulares, los otros 15 roles, evoluciones y nodos extra; la Baliza del Ingeniero aún no distingue colocar/teletransportar.
+- **V96 — Feedback compartido de combate.** Un lenguaje común de señales, igual para los 20 roles, en `ability/ImpactFeedback`: golpe de
+  habilidad (chispas del color del rol), **golpe pesado** (≥ 20 % de la vida de la víctima o ≥ 8 de daño: ráfaga, anillo y golpe grave),
+  **crítico** vanilla (destello y estrella con acento agudo), **bloqueo con escudo** (chispas metálicas y choque), **curación efectiva**
+  (ascenso de luz verde y nota cálida) y **recurso insuficiente** (golpecito discreto solo para quien lo intenta). Los golpes vanilla
+  normales y el daño de invocaciones no dan señal, para no saturar. La curación pasa por `CombatEvents.heal`, que distingue **curación
+  efectiva** de **sobrecuración** y las suma a la telemetría (`curación X (Y % sobra)` en `/aptitudes telemetry`); la usan Bálsamo, Lluvia
+  sanadora, Consagración y Sifón de almas. Opción de cliente `impactFeedback` (activada) para apagarlo; se escala con `fxIntensity`.
+  Cinco sonidos sintetizados con subtítulos en los 11 idiomas. **Sin ver en partida.**
+- **V95 — Presupuesto de invocaciones y daño autónomo atribuido.** Cada jugador tiene un presupuesto de puntos de invocación (opción
+  `summonBudget`, 16 por defecto, 0 = sin límite): esbirro y esqueleto 2, diablillo 1, lobo 3, golem y torreta 4. La suma de las activas
+  de **cualquier rol** no puede pasar del presupuesto: al lanzar una nueva se retiran las más antiguas hasta que quepa, y la nueva
+  nunca se rechaza. Esto limita los ejércitos que sumaban varios roles (Nigromante + Druida + Ingeniero…) sin tocar el tope propio de
+  cada rol (`Minions.MAX_MINIONS`). Política nueva: las invocaciones se retiran al morir su dueño y, al cambiar de dimensión, las que
+  quedaron en la anterior. La telemetría de V94 atribuye ahora al dueño el **daño autónomo** de invocaciones y mascotas domesticadas
+  (columna «autónomo» de `/aptitudes telemetry`). **Cambio de balance:** el presupuesto solo recorta las combinaciones que superan 16
+  puntos; ajustable o desactivable en la configuración.
+- **V94 — Bus de eventos de combate y telemetría (primera entrega).** Un único punto del servidor (`ability/CombatEvents`) detecta los
+  lanzamientos aceptados, el daño que causan los jugadores y sus bajas, y los reparte a oyentes. Cada activa se ejecuta en un «alcance»
+  que sobrevive a las tareas diferidas (`AbilityState.schedule`), de modo que el daño se atribuye a la habilidad que lo causó; el daño que
+  provocan los oyentes llega marcado como **derivado** y con su profundidad (tope `MAX_DEPTH` = 3) para cortar cadenas de pasivas.
+  `CombatTelemetry` acumula en memoria el daño por origen (habilidad, derivado, vanilla), el gasto de energía, las bajas y el tiempo medio
+  hasta derrotar, por jugador, escenario y rol principal; los jugadores sin rol forman el grupo `VANILLA`, la **línea base** del combate
+  normal. Comando `/aptitudes telemetry` (`me` para todos; `roles`, `label <escenario>` y `reset` para operadores, con MSPT). No cambia
+  ningún valor de juego. Pendiente: curación efectiva, esmeraldas consumidas y migrar los `*Kit` al bus.
+- **V93 — Efectos de batalla, fase 10 (Elementalista).** El Proyectil, el Estallido, la Ráfaga y el Aura elementales dibujan ahora con un
+  estilo propio por cada uno de los 14 elementos (llamas y lava, copos y esquirlas de hielo, rayos en zigzag con cadena, escombros de
+  tierra, espirales de viento, burbujas, hojas, sombras, vacío, destellos de luz, baba, cristales de amatista y notas). Dos animaciones del
+  cuerpo (`elementalist.json`) y ocho sonidos sintetizados por familia de elemento con subtítulos en los 11 idiomas. El Proyectil elemental
+  ya no dibuja nada si no hay objetivo. La Firma y la Definitiva del Elementalista reutilizan el mismo Estallido. Con esto quedan
+  cubiertos los 20 roles. **Sin ver en partida.**
+- **V93 — Efectos de batalla, fase 9 (Cazador, Bardo, Brujo abisal y Domador).** Cazador: Marca (sello que se cierra), Trampa de oso
+  (dientes que saltan al cerrarse), Lluvia de flechas y Golpe de halcón (picado con plumas). Bardo: Canción de valor, Balada de escudo y
+  Réquiem (espirales de notas de color distinto) y Disonancia (onda de notas rotas que sacude la cámara). Brujo abisal: Maldición de
+  agonía (hilo carmesí que late), Rayo abismal, Diablillos (anillo de azufre) y Perdición (sello de almas y sentencia). Domador: Azuzar,
+  Vínculo vital y Rugido del alfa (anillos de color, aureola en cada mascota) y Estampida (arrasa en línea con polvo y pezuñas). Doce
+  animaciones del cuerpo (`hunter.json`, `bard.json`, `warlock.json`, `tamer.json`), once sonidos sintetizados con subtítulos en los 11
+  idiomas. Con esto quedan cubiertos todos los roles salvo el Elementalista. **Sin ver en partida.**
+- **V93 — Efectos de batalla, fase 8 (Mago pistolero, Invocador de armas y Cambiaformas).** Mago pistolero: Disparo arcano, Disparo en
+  abanico, Rebote (rayo dorado de objetivo en objetivo) y Ojo de halcón (mira que se cierra sobre cada marca y disparos certeros).
+  Invocador de armas: Andanada y Lluvia de espadas (espadas espectrales con estela y esquirlas), Espadón espectral (arco enorme de luz) y
+  Prisión de espadas (filos que se cierran sobre el objetivo). Cambiaformas: Abalanzarse (estela violeta y tres zarpazos) y Aullido de
+  la bestia (tres anillos sónicos). Seis animaciones del cuerpo (`gunslinger.json`, `weaponsummoner.json`, `shapeshifter.json`), seis
+  sonidos sintetizados con subtítulos en los 11 idiomas. El Disparo arcano, el Espadón y la Prisión ya no dibujan nada si fallan.
+  El Elementalista no se toca: sus efectos dependen del elemento activo y ya los dibuja `ElementEffects`. **Sin ver en partida.**
+- **V93 — Efectos de batalla, fase 7 (Nigromante, Druida, Mercader táctico y Monje).** Nigromante: Lanza de hueso (línea de polvo óseo
+  con astillas) y Sifón de almas (pulso que respira e hilos de alma de cada enemigo hacia el nigromante). Druida: Manada (ola de hojas y
+  anillo de luz bajo cada lobo al aparecer) y Tormenta de espinas (zarzas en espiral). Mercader táctico: Lanzamiento de moneda (estela
+  dorada y monedas que saltan) y Guardia dorada (domo de motas y monedas que giran). Monje: Patada voladora (estela de ki y onda de choque)
+  y Cien puños (un destello y un anillo de choque por golpe, el último más fuerte). Ocho animaciones del cuerpo en primera persona
+  (`necromancer.json`, `druid.json`, `merchant.json`, `monk.json`), ocho sonidos sintetizados con subtítulos en los 11 idiomas. La Lanza de
+  hueso, el Sifón, la Tormenta de espinas y la Moneda ya no dibujan nada si fallan. **Sin ver en partida.**
+- **V93 — Efectos de batalla, fase 6 (Lancero, Espadachín y Paladín).** Lancero: Salto del dragón (ráfaga de aire, estela de aliento
+  de dragón y aterrizaje con escombros físicos y onda violeta) y Estocada perforante (línea recta de viento y chispas). Espadachín:
+  Iaido (estela de acero con tajos) y Mil cortes (un tajo diagonal con chispas y tono distinto por golpe). Paladín: Consagración
+  (círculo dorado que se abre, pilares de luz y un pulso por segundo) y Martillo de la justicia (rayo dorado, columna de luz y anillo).
+  Siete animaciones del cuerpo en primera persona (`lancer.json`, `swordsman.json`, `paladin.json`), siete sonidos sintetizados con
+  subtítulos en los 11 idiomas. El Martillo de la justicia y la Estocada ya no dibujan nada si fallan. Embestida del Lancero no cambia.
+  **Sin ver en partida.**
+- **V92 — Efectos de batalla, fase 5 (Ingeniero).** El Garfio dispara un cable de chispas que se tensa y se clava con un estallido de
+  metal (con tirón de cámara para quien lo lanza), y la Granada de pulso describe un arco, parpadea cada vez más rápido y estalla en un
+  anillo eléctrico con esquirlas de hierro justo cuando el servidor aplica el daño. Dos animaciones del cuerpo en primera persona
+  (`engineer.json`), tres sonidos sintetizados con subtítulos en los 11 idiomas. Propulsores y Torreta conservan su efecto genérico.
+  **Sin ver en partida.**
+- **V92 — Efectos de batalla, fase 4 (Herbolista).** Bálsamo, Lluvia sanadora y Nube de esporas tienen coreografía propia: ondas de hojas y
+  remolinos de curación sobre cada aliado, una nube con gotas y un círculo luminoso mientras llueve, y una vaina que describe un arco y
+  estalla en una niebla verde y violeta. Tres animaciones del cuerpo en primera persona (`herbalist.json`), tres sonidos sintetizados con
+  subtítulos en los 11 idiomas y los efectos sincronizados con el golpe de cada animación. Espinas venenosas conserva su efecto genérico.
+  **Sin ver en partida.**
+- **V92 — Efectos de batalla, fase 3 (Asesino).** Desaparecer, Paso de sombra, Abanico de cuchillas y Shuriken tienen coreografía propia:
+  bomba de humo con jirones que suben mientras dura la invisibilidad y túnel oscuro en la cámara, estela de posimágenes y estocada al
+  reaparecer, abanico de tajos con esquirlas de hierro que caen, y cuchillas y shuriken que giran con su estela y se clavan. Cuatro
+  animaciones del cuerpo en primera persona (`assassin.json`), cinco sonidos sintetizados con subtítulos en los 11 idiomas y los efectos
+  sincronizados con el golpe de cada animación. Desaparecer, Paso de sombra, Abanico y Shuriken ya no dibujan nada si fallan (antes la
+  línea y el sonido salían aunque no hubiera objetivo). **Sin ver en partida.**
+- **V92 — Efectos de batalla, fase 2 (Mago).** Proyectil arcano, Salto arcano, Distorsión temporal y Misiles arcanos tienen coreografía propia:
+  carga en la mano y rayo helicoidal con fragmentos de amatista que caen, estela y estallido en el salto, relojes que giran y motas congeladas
+  al frenar el tiempo, y misiles con arco. Cinco animaciones del cuerpo en primera persona (`mage.json`), seis sonidos sintetizados con
+  subtítulos y los efectos sincronizados con el golpe de cada animación. El proyectil arcano ya no dibuja nada si no hay objetivo.
+  **Sin ver en partida.**
+
+### Cambiado (V91, pulido de fachadas y torres)
+- Las alas tienen aleros salientes y repisas; las torres refuerzan su base, muestran contrafuertes
+  altos, aspilleras y estandartes. El estudio y los dormitorios reciben revestimientos y muebles
+  propios, y los caminos mezclan parches irregulares de tierra y piedra. El muro usa un degradado
+  vertical dentro de la paleta de cada anillo. La sala del Coloso y las rutas conservan sus cotas.
+- La lista fija de alas deja de crearse en cada consulta de celda. La vista previa exporta las
+  cuatro elevaciones de fachada además de plantas e isométrica. Sin prueba en partida todavía.
+
+### Cambiado (V91, Fases 1 a 3)
+- Las Tres Torres reciben contrafuertes, cubiertas inclinadas, atalayas, ventanas, cornisas,
+  barbacana y brechas con escombros, además de mobiliario y cofres ocultos señalados en las salas.
+  La entrada del Mariscal queda libre; el controlador habilita al Coloso al caer los dos Guardianes.
+  La reja antigua se conserva para estructuras ya generadas y para el templo.
+- Paleta pura por anillo y bioma, compartida por generación y vista previa. El exportador Gradle
+  genera un `.schem` y plantas/isométrica para revisión visual. No se ha probado V91 en partida;
+  el autor enviará capturas antes de aprobar el aspecto.
+- Fase 3: arcada rota y figuras sin rostro con bloques vanilla en el patio. El generador evita
+  escribir las celdas de despeje que ya contienen aire; la mejora de TPS queda pendiente de medir.
+
+### Cambiado (V90)
+- Torre menor de 21×21 con patio amurallado roto, dos contornos (cuadrado y redondo), tres grados de ruina, sótano,
+  cinco pisos y Centinela en la azotea. Conserva los generadores de los pisos 2 y 3, los botines `tower_*` y la
+  tirada de 1/240 chunks. Los élites visibles y la paleta siguen el anillo de Amenaza y el bioma.
+- Campamentos de hasta 29×29 con cuatro formas y siete temáticas. Cada capitán conserva `CAMP_CHAMPION`; centinelas,
+  patrullas, durmientes y guardias participan en una alarma local. Los cuatro tipos nuevos tienen botín modesto y
+  cada temática tiene un contrato propio. La tirada sigue siendo 1/200 chunks. Véase
+  `docs/V90_REDISENO_TORRE_CAMPAMENTOS.md`.
+
+### Cambiado (V89)
+- El Templo del Custodio nuevo es una ruina subterránea desértica de 112×112, con cisterna central, tres niveles, cripta opcional, recorrido en espiral y salida posterior al jefe. Solo intenta generarse en desierto y badlands, sin solaparse con candidatos de pirámide vanilla. Conserva Autómata, prueba, Custodio, Relicario, cámaras, llaves y cripta. Plano y comprobaciones manuales en `docs/V89_REDISENO_TEMPLO.md`.
+
+### Cambiado (V88)
+- **Las Tres Torres Señoriales son ahora una fortaleza gótica en ruinas de 128×128 bloques.** Un plano puro por columna
+  (`FortressLayout`) construye 64 chunks desde el origen de cada región. Conserva los dos Guardianes, el Coloso, el logro y la
+  Plantilla de ascensión; añade barbacana, anillo de murallas rotas, monasterio con campeón opcional, estudio, dormitorios,
+  ala de alquimia y encantamientos, cofres de suministros ocultos y cámara del tesoro tras el Coloso. El controlador conserva
+  el estado de los diseños antiguos y funciona con jugadores lejos de su chunk. Plano y pruebas manuales pendientes en
+  `docs/V88_REDISENO_ESTRUCTURAS.md`.
+
+### Eliminado (V87)
+- **Piedra sellada, Sello del templo y Llave del templo se retiran del mod** (decisión del autor). La Piedra sellada pasa a ser la **Reja de la
+  Vigilia** (`vigil_gate`, interina; el rediseño de la torre y del templo lo encarga `docs/PROMPT_CODEX_REDISENO_ESTRUCTURAS.md`). El Sello es ahora un
+  **controlador oculto** (`temple_controller`, sin interacción ni objeto; `TempleControllerBlockEntity`) y el Relicario **se abre solo cuando cae el
+  guardián**, sin llave. Se borra el templo antiguo de puzle (`world/TempleFeature` y su configuración) y su tipo `temple` de `/aptitudes locate`.
+  Los avances, el bestiario (el Custodio suelta las cuatro llaves de cámara) y los 11 idiomas se actualizan. Se rompen los mundos de prueba que ya
+  tuvieran esos bloques. Detalle en `docs/V87_RETIRADA_SELLOS.md`.
 
 ### Corregido
 - **Avance roto `aptitudes_achievements/summon_eclipse`.** Fallaba al cargar en cada arranque («No key id»: el icono
@@ -44,60 +437,6 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   PNG a mano tras ejecutar `gen_items.py`. Los mundos antiguos conservan, inofensivo, el archivo de datos de `SummonState`. Sin cambios de balance.
 
 ### Añadido
-- **V98 (1.ª entrega) — Identidad mecánica de los cinco pilotos: inventario y visibilidad.** Auditoría de los recursos de Bersérker, Elementalista,
-  Cambiaformas, Paladín e Ingeniero (`docs/V98_IDENTIDAD_MECANICA.md`). Los recursos de sus nodos que no se veían en ningún sitio se muestran ahora
-  junto a la mecánica del rol, mientras valen algo: cicatrices (Bersérker), Armonía elemental (Elementalista), Presa fácil y Tercer cambio
-  (Cambiaformas), Ira justa (Paladín) y minas de proximidad (Ingeniero). Solo visibilidad: `ExtraKits.hud` + `RoleMechanics.sync`, mismo paquete y mismo
-  dibujo del HUD, sin textos nuevos. Sin cambios de balance ni mecánicas nuevas. **Sin probar en partida.**
-- **V97 — Posturas de combate (piloto).** Bersérker, Lancero, Monje y Mago adoptan una postura en bucle mientras sostienen su arma y hay combate (golpean,
-  reciben daño o hay un hostil a menos de 10 bloques); se mantiene 3 s tras el último motivo para no parpadear. Nunca se muestra corriendo, nadando,
-  planeando, montado, durmiendo, trepando, usando un objeto ni muerto: ahí manda la locomoción vanilla. Capa propia de Player Animation Library de
-  prioridad 1100 (por debajo de los gestos de habilidad, 1500) que solo mueve brazos, torso, cabeza y cuerpo (las piernas siguen siendo vanilla). Se ve en
-  tercera persona y en los demás jugadores; en primera persona no cambia nada. Se basa en el arma, no en el rol, así que no sincroniza datos nuevos. Opción de
-  cliente `combatStances` (activada). `logic/StanceRules` (puro, `StanceRulesTest`), `client/fx/StanceClient` y `stance.json` (generado). Sin cambios de
-  balance. **Sin probar en partida**: las poses son de primera intención y hay que verlas.
-- **V96 (5.ª tanda) — Activas de los nodos extra (N1–N10).** Las 100 activas nuevas (N3, N4, N6, N8 y N10 de los 20 roles) usan ya el guion de
-  batalla: cada una se asigna a una de las diez formas de V96·4 (rayo, cono, zona, vórtice, aura, escudo, curación, embestida, nova,
-  invocación) en `role/ExtraFxShapes` (puro, con `ExtraFxShapesTest`), con su gesto, su sonido y su capa de partículas con el color del rol;
-  N8 y N10 (Ascenso) suben la intensidad. Se engancha en `CastFx.onCast`. Las pasivas (100) no tienen guion propio. Sin cambios de balance y
-  sin nuevos recursos (se reutilizan gestos y sonidos). La forma de cada nodo se eligió por su nombre: **conviene revisarla en partida**.
-- **V96 (4.ª tanda) — Activas de Maestro y Definitivo.** Las 80 activas de las filas de evolución comparten diez plantillas (Nova, Rayo, Cono,
-  Embestida, Zona, Vórtice, Aura, Curación, Escudo e Invocación) y ahora cada plantilla tiene su guion: gesto de cuerpo breve
-  (`evolved_cast`), sonido propio (`evolved_<plantilla>`, 10 nuevos), capa de partículas con el color del rol y cámara; el Definitivo multiplica
-  la cantidad y el movimiento de cámara. Un evento por lanzamiento (`FxIds.EVOLVED`, 70) desde `EvolvedAbilities`, dibujado por
-  `client/fx/EvolvedClientFx`. El área real sigue dibujándola el servidor y los sonidos de vanilla quedan más bajos como cuerpo del golpe. Sin
-  cambios de balance. **Sin probar en partida.** Quedan los 10 nodos extra de cada rol.
-- **V96 (3.ª tanda) — Firmas y definitivas de los otros 15 roles.** `GrandFx` cubre ya los 20 roles: cada uno tiene motivo de partículas
-  propio (humo para Asesino y Brujo, notas para el Bardo, hojas para Herbolista y Druida, llama de almas para el Nigromante, etc.) y un
-  sonido propio (`grand_<rol>`, 15 nuevos, sintetizados con un timbre por rol: campana, soplo, golpe, filo, bordón, madera, monedas,
-  gong, disparo, halcón, laúd, cuerno). Mismos gestos de cuerpo y cámara que los pilotos. Sin cambios de balance. **Sin probar en partida**
-  (sonidos solo medidos, no oídos).
-- **V96 (2.ª tanda) — Piedras angulares.** Las diez plantillas del escalón S7 (Matanza, Baluarte, Sobrecarga, Detonación, Contagio, Legión,
-  Espectro, Fortuna, Tempestad y Santuario) tienen guion visual propio con el color del rol, un evento por disparo (`FxIds.KEYSTONE`, 69) desde
-  `Keystones` y dibujo en `client/fx/KeystoneClientFx`. Cada guion es breve y barato porque se dispara a menudo; solo Baluarte y Detonación mueven la
-  cámara de quien los dispara. Los sonidos por plantilla ya existían. Legión no tiene disparo (es pasiva). Sin cambios de balance. **Sin probar en partida.**
-- **V96 (1.ª tanda) — Firmas y definitivas de los cinco roles piloto.** Bersérker, Elementalista, Cambiaformas, Paladín e Ingeniero tienen guion
-  propio para la firma (Z) y la definitiva (R): gesto de cuerpo nuevo (`grand_signature`, `grand_ultimate`), carga de energía, anillos de choque,
-  motivo de partículas por rol, pilar en la definitiva, cámara/FOV/viñeteado y sonido propio (`grand_*` más un retumbo común). Un único evento
-  (`FxIds.GRAND_SIGNATURE`/`GRAND_ULTIMATE`) desde `ability/GrandFx`, enganchado en `CastFx.onCast`; dibuja `client/fx/GrandClientFx`. Las partículas del
-  mundo que ya hacían las firmas y definitivas se conservan. Sin cambios de balance. **Sin probar en partida** (sonidos solo medidos, no oídos).
-  Quedan: piedras angulares, los otros 15 roles, evoluciones y nodos extra; la Baliza del Ingeniero aún no distingue colocar/teletransportar.
-- **V95 — Feedback compartido de combate.** Un lenguaje común de señales, igual para los 20 roles, en `ability/ImpactFeedback`: golpe de
-  habilidad (chispas del color del rol), **golpe pesado** (≥ 20 % de la vida de la víctima o ≥ 8 de daño: ráfaga, anillo y golpe grave),
-  **crítico** vanilla (destello y estrella con acento agudo), **bloqueo con escudo** (chispas metálicas y choque), **curación efectiva**
-  (ascenso de luz verde y nota cálida) y **recurso insuficiente** (golpecito discreto solo para quien lo intenta). Los golpes vanilla
-  normales y el daño de invocaciones no dan señal, para no saturar. La curación pasa por `CombatEvents.heal`, que distingue **curación
-  efectiva** de **sobrecuración** y las suma a la telemetría (`curación X (Y % sobra)` en `/aptitudes telemetry`); la usan Bálsamo, Lluvia
-  sanadora, Consagración y Sifón de almas. Opción de cliente `impactFeedback` (activada) para apagarlo; se escala con `fxIntensity`.
-  Cinco sonidos sintetizados con subtítulos en los 11 idiomas. **Sin ver en partida.**
-- **V94 — Presupuesto de invocaciones y daño autónomo atribuido.** Cada jugador tiene un presupuesto de puntos de invocación (opción
-  `summonBudget`, 16 por defecto, 0 = sin límite): esbirro y esqueleto 2, diablillo 1, lobo 3, golem y torreta 4. La suma de las activas
-  de **cualquier rol** no puede pasar del presupuesto: al lanzar una nueva se retiran las más antiguas hasta que quepa, y la nueva
-  nunca se rechaza. Esto limita los ejércitos que sumaban varios roles (Nigromante + Druida + Ingeniero…) sin tocar el tope propio de
-  cada rol (`Minions.MAX_MINIONS`). Política nueva: las invocaciones se retiran al morir su dueño y, al cambiar de dimensión, las que
-  quedaron en la anterior. La telemetría de V93 atribuye ahora al dueño el **daño autónomo** de invocaciones y mascotas domesticadas
-  (columna «autónomo» de `/aptitudes telemetry`). **Cambio de balance:** el presupuesto solo recorta las combinaciones que superan 16
-  puntos; ajustable o desactivable en la configuración.
 - **Astrolabio del Ocaso y espera común del Eclipse (C3).** El Astrolabio (clic derecho en la Hoguera) solo lo usan
   los operadores o el líder del grupo (decisión E1) y ya no se consume si se rechaza. Comparte con el Embrión del
   Umbral (Behelit) la espera de `eclipseSummonCooldownDays` (3 por defecto, 0 = sin espera) días de juego por mundo,
@@ -230,69 +569,6 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   «Rango 1 / 2 / 3» con todas las cifras que cambian. Fuente: `tools/lang/base_desc.py` (`--apply`).
 
 ### Añadido
-- **V93 — Bus de eventos de combate y telemetría (primera entrega).** Un único punto del servidor (`ability/CombatEvents`) detecta los
-  lanzamientos aceptados, el daño que causan los jugadores y sus bajas, y los reparte a oyentes. Cada activa se ejecuta en un «alcance»
-  que sobrevive a las tareas diferidas (`AbilityState.schedule`), de modo que el daño se atribuye a la habilidad que lo causó; el daño que
-  provocan los oyentes llega marcado como **derivado** y con su profundidad (tope `MAX_DEPTH` = 3) para cortar cadenas de pasivas.
-  `CombatTelemetry` acumula en memoria el daño por origen (habilidad, derivado, vanilla), el gasto de energía, las bajas y el tiempo medio
-  hasta derrotar, por jugador, escenario y rol principal; los jugadores sin rol forman el grupo `VANILLA`, la **línea base** del combate
-  normal. Comando `/aptitudes telemetry` (`me` para todos; `roles`, `label <escenario>` y `reset` para operadores, con MSPT). No cambia
-  ningún valor de juego. Pendiente: curación efectiva, esmeraldas consumidas y migrar los `*Kit` al bus.
-- **V91 — Efectos de batalla, fase 10 (Elementalista).** El Proyectil, el Estallido, la Ráfaga y el Aura elementales dibujan ahora con un
-  estilo propio por cada uno de los 14 elementos (llamas y lava, copos y esquirlas de hielo, rayos en zigzag con cadena, escombros de
-  tierra, espirales de viento, burbujas, hojas, sombras, vacío, destellos de luz, baba, cristales de amatista y notas). Dos animaciones del
-  cuerpo (`elementalist.json`) y ocho sonidos sintetizados por familia de elemento con subtítulos en los 11 idiomas. El Proyectil elemental
-  ya no dibuja nada si no hay objetivo. La Firma y la Definitiva del Elementalista reutilizan el mismo Estallido. Con esto quedan
-  cubiertos los 20 roles. **Sin ver en partida.**
-- **V90 — Efectos de batalla, fase 9 (Cazador, Bardo, Brujo abisal y Domador).** Cazador: Marca (sello que se cierra), Trampa de oso
-  (dientes que saltan al cerrarse), Lluvia de flechas y Golpe de halcón (picado con plumas). Bardo: Canción de valor, Balada de escudo y
-  Réquiem (espirales de notas de color distinto) y Disonancia (onda de notas rotas que sacude la cámara). Brujo abisal: Maldición de
-  agonía (hilo carmesí que late), Rayo abismal, Diablillos (anillo de azufre) y Perdición (sello de almas y sentencia). Domador: Azuzar,
-  Vínculo vital y Rugido del alfa (anillos de color, aureola en cada mascota) y Estampida (arrasa en línea con polvo y pezuñas). Doce
-  animaciones del cuerpo (`hunter.json`, `bard.json`, `warlock.json`, `tamer.json`), once sonidos sintetizados con subtítulos en los 11
-  idiomas. Con esto quedan cubiertos todos los roles salvo el Elementalista. **Sin ver en partida.**
-- **V89 — Efectos de batalla, fase 8 (Mago pistolero, Invocador de armas y Cambiaformas).** Mago pistolero: Disparo arcano, Disparo en
-  abanico, Rebote (rayo dorado de objetivo en objetivo) y Ojo de halcón (mira que se cierra sobre cada marca y disparos certeros).
-  Invocador de armas: Andanada y Lluvia de espadas (espadas espectrales con estela y esquirlas), Espadón espectral (arco enorme de luz) y
-  Prisión de espadas (filos que se cierran sobre el objetivo). Cambiaformas: Abalanzarse (estela violeta y tres zarpazos) y Aullido de
-  la bestia (tres anillos sónicos). Seis animaciones del cuerpo (`gunslinger.json`, `weaponsummoner.json`, `shapeshifter.json`), seis
-  sonidos sintetizados con subtítulos en los 11 idiomas. El Disparo arcano, el Espadón y la Prisión ya no dibujan nada si fallan.
-  El Elementalista no se toca: sus efectos dependen del elemento activo y ya los dibuja `ElementEffects`. **Sin ver en partida.**
-- **V88 — Efectos de batalla, fase 7 (Nigromante, Druida, Mercader táctico y Monje).** Nigromante: Lanza de hueso (línea de polvo óseo
-  con astillas) y Sifón de almas (pulso que respira e hilos de alma de cada enemigo hacia el nigromante). Druida: Manada (ola de hojas y
-  anillo de luz bajo cada lobo al aparecer) y Tormenta de espinas (zarzas en espiral). Mercader táctico: Lanzamiento de moneda (estela
-  dorada y monedas que saltan) y Guardia dorada (domo de motas y monedas que giran). Monje: Patada voladora (estela de ki y onda de choque)
-  y Cien puños (un destello y un anillo de choque por golpe, el último más fuerte). Ocho animaciones del cuerpo en primera persona
-  (`necromancer.json`, `druid.json`, `merchant.json`, `monk.json`), ocho sonidos sintetizados con subtítulos en los 11 idiomas. La Lanza de
-  hueso, el Sifón, la Tormenta de espinas y la Moneda ya no dibujan nada si fallan. **Sin ver en partida.**
-- **V87 — Efectos de batalla, fase 6 (Lancero, Espadachín y Paladín).** Lancero: Salto del dragón (ráfaga de aire, estela de aliento
-  de dragón y aterrizaje con escombros físicos y onda violeta) y Estocada perforante (línea recta de viento y chispas). Espadachín:
-  Iaido (estela de acero con tajos) y Mil cortes (un tajo diagonal con chispas y tono distinto por golpe). Paladín: Consagración
-  (círculo dorado que se abre, pilares de luz y un pulso por segundo) y Martillo de la justicia (rayo dorado, columna de luz y anillo).
-  Siete animaciones del cuerpo en primera persona (`lancer.json`, `swordsman.json`, `paladin.json`), siete sonidos sintetizados con
-  subtítulos en los 11 idiomas. El Martillo de la justicia y la Estocada ya no dibujan nada si fallan. Embestida del Lancero no cambia.
-  **Sin ver en partida.**
-- **V86 — Efectos de batalla, fase 5 (Ingeniero).** El Garfio dispara un cable de chispas que se tensa y se clava con un estallido de
-  metal (con tirón de cámara para quien lo lanza), y la Granada de pulso describe un arco, parpadea cada vez más rápido y estalla en un
-  anillo eléctrico con esquirlas de hierro justo cuando el servidor aplica el daño. Dos animaciones del cuerpo en primera persona
-  (`engineer.json`), tres sonidos sintetizados con subtítulos en los 11 idiomas. Propulsores y Torreta conservan su efecto genérico.
-  **Sin ver en partida.**
-- **V85 — Efectos de batalla, fase 4 (Herbolista).** Bálsamo, Lluvia sanadora y Nube de esporas tienen coreografía propia: ondas de hojas y
-  remolinos de curación sobre cada aliado, una nube con gotas y un círculo luminoso mientras llueve, y una vaina que describe un arco y
-  estalla en una niebla verde y violeta. Tres animaciones del cuerpo en primera persona (`herbalist.json`), tres sonidos sintetizados con
-  subtítulos en los 11 idiomas y los efectos sincronizados con el golpe de cada animación. Espinas venenosas conserva su efecto genérico.
-  **Sin ver en partida.**
-- **V84 — Efectos de batalla, fase 3 (Asesino).** Desaparecer, Paso de sombra, Abanico de cuchillas y Shuriken tienen coreografía propia:
-  bomba de humo con jirones que suben mientras dura la invisibilidad y túnel oscuro en la cámara, estela de posimágenes y estocada al
-  reaparecer, abanico de tajos con esquirlas de hierro que caen, y cuchillas y shuriken que giran con su estela y se clavan. Cuatro
-  animaciones del cuerpo en primera persona (`assassin.json`), cinco sonidos sintetizados con subtítulos en los 11 idiomas y los efectos
-  sincronizados con el golpe de cada animación. Desaparecer, Paso de sombra, Abanico y Shuriken ya no dibujan nada si fallan (antes la
-  línea y el sonido salían aunque no hubiera objetivo). **Sin ver en partida.**
-- **V83 — Efectos de batalla, fase 2 (Mago).** Proyectil arcano, Salto arcano, Distorsión temporal y Misiles arcanos tienen coreografía propia:
-  carga en la mano y rayo helicoidal con fragmentos de amatista que caen, estela y estallido en el salto, relojes que giran y motas congeladas
-  al frenar el tiempo, y misiles con arco. Cinco animaciones del cuerpo en primera persona (`mage.json`), seis sonidos sintetizados con
-  subtítulos y los efectos sincronizados con el golpe de cada animación. El proyectil arcano ya no dibuja nada si no hay objetivo.
-  **Sin ver en partida.**
 - **V78.1 — Animaciones visibles en primera persona y más dinámicas.** Las animaciones no se veían porque PAL las deja transparentes en
   primera persona por defecto; ahora se activa el modo `THIRD_PERSON_MODEL` mientras suenan. Las cinco animaciones del Bersérker se
   rehacen con preparación, sobrepaso, congelado en el impacto, rebote y brazos desfasados, son más cortas (Furia 1,0 s, Grito 0,8 s,

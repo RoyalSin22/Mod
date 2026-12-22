@@ -5,6 +5,91 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### MEC-1 — Postura y puntos débiles de los mobs del mod (Claude, sin validar en partida)
+
+- Hecho: postura en Osario, Errante, Custodio y Escorificador (2 s de aturdimiento y golpe de gracia), un punto débil por
+  mob y la opción `mobPosture`. Prueba `MobPostureRulesTest`. Diseño en `docs/MEC1_POSTURA.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, MEC-1); explicar los puntos débiles en el bestiario.
+
+### IA-2 — Tácticas del Custodio y del Escorificador (Claude, sin validar en partida)
+
+- Hecho: rodear al esperar turno, flanquear y distancia preferida del Custodio con el Sello listo; opción `mobTactics`.
+  Prueba `TacticsRulesTest`. Diseño en `docs/IA2_TACTICA.md`. La retirada con poca vida se descartó (decisión del autor).
+- Pendiente: prueba en partida (`docs/TESTING.md`, IA-2).
+
+### MOB-5 — Gran Osario según su fase (Claude, sin validar en partida)
+
+- Hecho: fase sincronizada al cliente, núcleos y brazos de fase III ocultos hasta su fase, máscara emisiva, fisuras de la fase
+  III, clips `phase_three`, `spawn`, `hurt` y `death`. Prueba `GreatOssuaryVisualRulesTest`. Diseño en `docs/MOB5_GRAN_OSARIO.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, MOB-5); limitar la pasada emisiva a los cristales si el banco de rendimiento
+  lo pide.
+
+### MOB-3 — Caja y sincronía del Escorificador (Claude, PR #16; probado en partida ✔)
+
+- Hecho: caja de colisión 1,4 × 2,7 ajustada al modelo y controlador de acciones sin transición (golpe visual en el mismo tick que
+  el daño, también en el Custodio). Prueba `EscorificadorResourcesTest`. Diseño en `docs/MOB3_ESCORIFICADOR.md`.
+- Probado en partida por el autor el 2026-12-19.
+
+### MOB-1 — Combate propio del Custodio (Claude, PR #14; probado en partida ✔)
+
+- Hecho: tres ataques avisados (`mob/CustodioRules`), dos clips nuevos, forma `MARK` y aviso continuo en el marco IA-1, opción
+  `custodioHealthBonus`. Diseño en `docs/MOB1_CUSTODIO.md`.
+- Probado en partida por el autor el 2026-12-19. Pendiente: rediseño visual por ChatGPT con el encargo
+  `docs/PROMPT_CHATGPT_REDISENO_CUSTODIO.md` (entrega en `tools/models/blockbench/ref/custodio_v2/`, validada con
+  `tools/models/check_custodio_delivery.py`) e integración por Claude.
+
+### Campamentos — Rediseño de estructuras V93
+- Cuatro plantas abiertas y siete escenas temáticas. El laboratorio genera planos, esquemas y
+  capturas de Minecraft en llano y pendiente. La terraza de dos bancales
+  tiene un patio bajo, dos accesos laterales y un mirador con faroles.
+- La prioridad 8 integra el cofre oculto en cada puesto mediante una cubierta temática.
+  La prioridad 9 completa los siete puestos con escenas secundarias de oficio o deterioro.
+  La [auditoría de campamentos](estructuras/11_CAMPAMENTOS.md) registra el diseño y las pruebas.
+- La prioridad 10 corrige el guardado de los ocupantes en chunks nuevos. Se verificaron
+  seis sitios naturales de dos semillas. En ambos sitios de llanura se comprobó la alarma,
+  la descarga y recarga, y el progreso de dos contratos por jugador con una segunda conexión
+  simulada. El balance de la Plantilla de ascensión queda documentado sin cambiar el botín.
+  Los textos narrativos siguen como propuestas. Queda la validación con dos clientes humanos.
+
+### IA-1 — Marco común de ataques avisados (Claude, sin validar en partida)
+
+- Hecho: `mob/ai` (`TelegraphedMove`, `MoveSelectorRules`, `TelegraphedGeometry`, `AttackClock`, `AttackTokenRules`, `MobMoves`,
+  `TelegraphedMob`, `TelegraphedAttackGoal`); Custodio y Escorificador migrados con un ataque provisional cada uno; animaciones del Custodio corregidas.
+- Probado en partida por el autor el 2026-12-19; repertorios propios hechos en MOB-1 (Custodio) y MOB-3 (Escorificador). Pendiente: decidir si el daño
+  sube para compensar el aviso; turnos configurables (`mobAttackTokens`) si hace falta; migrar el Osario solo si sus pruebas quedan idénticas.
+
+### V92–V99 — Efectos de batalla de los 20 roles e identidad de roles (rama integrada)
+- **Integrado el 2026-12-08** desde `claude/aptitudes-lore-audit-htenjq`, que usaba V83–V98; renumerado como V92–V99
+  (equivalencias en [`RELEVO_ROLES.md`](RELEVO_ROLES.md)). Efectos y gestos de los 19 roles restantes (V92–V93), bus de combate
+  y telemetría (V94), presupuesto de invocaciones (V95), feedback de golpe (V96), firmas, definitivas, piedras angulares y
+  evoluciones con guion propio (V97), posturas piloto (V98) e identidad mecánica de los pilotos (V99).
+- **Sin probar en partida** salvo el Bersérker. Planificados: V100 validación y accesibilidad, V101 equilibrio, V102 activas en PvP.
+
+### V91 — Fortaleza visual, Fases 1 a 3
+- Herramientas de revisión y geometría implementadas: `FortressPalette`, exportación `.schem`,
+  vistas Pillow, fachadas con profundidad, cubiertas inclinadas, ruinas, salas amuebladas y cofres
+  ocultos. La Fase 3 añade una arcada rota y dos figuras sin rostro, y evita escribir aire donde
+  el mundo ya tiene aire. La entrada del Mariscal no tiene reja nueva; el controlador conserva la progresión.
+  [Plano y comprobaciones](V91_FORTALEZA_REVISION.md). Falta aprobar las capturas reales del autor,
+  recorrerla y medir la generación en partida.
+- **Pulido posterior en rama:** aleros, repisas, bases y contrafuertes de torres, aspilleras,
+  revestimientos y muebles por sala, pavimento irregular y cuatro fachadas exportadas para revisión.
+  Sigue pendiente de prueba en partida e integración.
+
+### V90 — Torre menor y campamentos
+- **Forma implementada, pendiente de prueba en partida:** planos puros `TowerCompoundLayout` y `CampLayout`,
+  traducción de bloques en las `Feature` existentes, siete contratos de limpieza y alarma local.
+  Las pruebas puras comprueban variantes y rutas; falta revisar generación, encuentros y botín en un mundo real.
+  [Plano y lista de comprobación](V90_REDISENO_TORRE_CAMPAMENTOS.md).
+
+### V89 — Templo del Custodio desértico
+- **Implementado, pendiente de prueba en partida:** templo nuevo de 112×112 por columnas y 49 chunks, solo desierto/badlands. Atrio, cisterna, alas, prueba, santuario, cuatro cámaras y cripta opcional; salida rápida tras el Custodio. Los layouts antiguos se conservan. [Plano y lista de comprobación](V89_REDISENO_TEMPLO.md). Pendiente: medir generación, frecuencia en varias semillas y recorrido real.
+
+### V88 — Fortaleza de las Tres Torres
+- **Forma implementada, pendiente de prueba en partida:** fortaleza 128×128 en anillo de murallas rotas, generada por columna
+  y por chunk. Dos torres de vigilancia, Torre del Mariscal, salas y cofres repartidos; el tesoro principal sigue tras el Coloso.
+  Ver [plano y recorrido](V88_REDISENO_ESTRUCTURAS.md).
+
 > **Pendientes consolidados:** `docs/PENDIENTES.md` (revisión del 2026-11-24). Estado de C5 en `docs/C5_PENDIENTES.md`; de la
 > cadena narrativa T1–T7, en `docs/lore/10_PLAN_DE_IMPLEMENTACION.md` («Estado real»); de C1–C7, en `docs/PLAN_CLAUDE.md`.
 
@@ -451,7 +536,7 @@ registro en memoria con tope de 100 000 posiciones por mundo (FIFO).
 - Prueba pura: `rune/RuneRulesTest`. Build y pruebas pendientes.
 
 ### v33 — Jefes propios (implementado en rama local)
-- Tres arquetipos de jefe aparecen en las estructuras existentes: Centinela de la Torre (torre), Oráculo del Santuario (santuario) y Campeón del Campamento (variantes de cacería, brujos y bandidos).
+- Tres arquetipos de jefe aparecen en las estructuras existentes: Centinela de la Torre (torre), Oráculo del Santuario (santuario) y Campeón del Campamento (siete variantes temáticas desde V90).
 - Cada uno usa tres fases persistentes por umbrales de salud, avisos de transición y ataques de área en fase final. Reutiliza la entidad base y barra de campeón vanilla/élite; no registra entidades nuevas.
 - Cada jefe suelta un núcleo distinto. En la Mesa del gremio, cada material se aplica una vez a un arma de evolución y suma +0,5 daño; máximo +1,5 con los tres.
 

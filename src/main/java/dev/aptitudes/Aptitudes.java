@@ -68,6 +68,8 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.mob.NewMobs.register();
 		dev.aptitudes.boss.GuardTracker.register();
 		dev.aptitudes.ability.Parry.register(); // C7 · S3
+		dev.aptitudes.mob.MobPosture.register(); // MEC-1: postura y puntos débiles de los mobs del mod
+		dev.aptitudes.ability.ChargedStrikes.register(); // INT-2 fase B
 		dev.aptitudes.message.GroundMessages.register(); // C7 · S5
 		dev.aptitudes.echo.DeathEchoes.register(); // C7 · S6
 		dev.aptitudes.ability.Taunts.register();
@@ -95,9 +97,9 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.achievement.Achievements.register();
 		dev.aptitudes.ability.Keystones.register();
 		dev.aptitudes.ability.SynergyTracker.register(); // v65 C5
-		dev.aptitudes.ability.CombatEvents.register(); // V93
-		dev.aptitudes.ability.CombatTelemetry.register(); // V93
-		dev.aptitudes.ability.ImpactFeedback.register(); // V95
+		dev.aptitudes.ability.CombatEvents.register(); // V94
+		dev.aptitudes.ability.CombatTelemetry.register(); // V94
+		dev.aptitudes.ability.ImpactFeedback.register(); // V96
 		dev.aptitudes.config.ConfigSync.register();
 		dev.aptitudes.tutorial.TutorialManager.register();
 		dev.aptitudes.guide.GrimoireManager.register();
@@ -105,6 +107,7 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.temple.Temples.register(); // v64
 		dev.aptitudes.boss.BossEntities.register(); // v63: jefes animados (GeckoLib)
 		dev.aptitudes.logic.ThreatManager.register();
+		dev.aptitudes.util.SessionCleanupHooks.register(); // OPT-1: limpieza común del estado en memoria
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 			AptitudesCommand.register(dispatcher);
 			RoleCommand.register(dispatcher);

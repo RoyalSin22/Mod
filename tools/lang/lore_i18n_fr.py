@@ -408,3 +408,39 @@ C'est une manifestation temporaire de sa volonté.
 
 Et, tandis que les aventuriers luttent pour survivre, quelque chose demeure caché derrière les frontières du Voile.
 """)
+
+entry('lore.tower.marshal', 'Le Maréchal des Trois Créneaux', """
+La Veille des Trois Créneaux fut fondée pour garder une frontière que peu comprenaient.
+
+Son chef portait le titre de Maréchal. Les registres ne conservent pas son nom, seulement sa charge.
+
+Lorsque la Première Éclipse s'abattit sur le monde, le Maréchal ordonna de fermer les portes de la tour. Personne n'en sortit plus.
+
+Son âme ne s'éteignit pas. Elle resta liée au métal de son armure, et demeure là, sans volonté pour la guider.
+
+Ce qui attend dans la salle du trône n'est ni un homme ni un commandement. C'est l'écho d'un ordre que personne n'osa révoquer.
+
+Celui qui parvient jusqu'à lui et le vainc ne libère rien. Il met seulement fin à la dernière garde de la Veille.
+""")
+entry('lore.tower.faceless_vassals', 'Les Vassaux sans Visage', """
+Dans les tours de la Veille, il y avait des gardiens qui n'eurent jamais de visage.
+
+C'étaient des armures. Dans chacune resta quelque chose qui ne put partir quand l'Éclipse tomba.
+
+Les scribes les appelaient vassaux. Ils continuaient d'exécuter l'ordre de leur Maréchal bien après que plus personne ne vivait pour le donner.
+
+Chaque pièce démontée garde cette habitude : d'abord le heaume, puis le bouclier, et enfin les gantelets.
+
+Celui qui en a vu tomber un sait qu'il n'y a dans ses restes aucun geste à lire. Seulement du métal, qui se démonte comme il s'est monté.
+""")
+entry('lore.camp.raiders', 'Les Campements de la Route', """
+Après la chute de la Première Ère, ceux qui survécurent à l'Oubli se rassemblèrent en campements le long des routes.
+
+Il y avait des chasseurs, des déserteurs, des marchands qui avaient perdu leur caravane et des chercheurs de reliques.
+
+Certains cherchaient refuge. D'autres profitaient de la peur que l'Éclipse avait laissée derrière elle.
+
+Parmi eux s'installaient les cultistes du Voile, qui parlaient de voix au-delà du brouillard. Peu les croyaient, et moins encore les suivaient.
+
+Chaque campement avait un chef. Celui qui le vainquait trouvait les provisions que les autres avaient laissées derrière eux, et parfois quelque chose de plus.
+""")

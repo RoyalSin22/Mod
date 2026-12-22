@@ -221,7 +221,7 @@ public final class ShapeshifterKit {
 		if (speed != null) speed.removeModifier(FURY_ID);
 	}
 
-	/** V98: avisos de «listo» de Presa fácil (N7) y Tercer cambio (N9). */
+	/** V99: avisos de «listo» de Presa fácil (N7) y Tercer cambio (N9). */
 	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
 		State s = STATES.get(p.getUuid());
 		if (s == null) return;

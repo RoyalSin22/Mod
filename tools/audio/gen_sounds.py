@@ -413,7 +413,7 @@ def berserker_leap(rng):
     return fade_out(normalize(body * amp * 0.9 + normalize(air) * np.sin(np.pi * np.clip(t / 0.42, 0, 1)) * 0.45, 0.82))
 
 
-# ---------------------------------------------------------------- Mago (V83)
+# ---------------------------------------------------------------- Mago (V92)
 
 def _highpass(x, cutoff):
     return x - lowpass(x, cutoff)
@@ -498,7 +498,7 @@ def mage_impact(rng):
     return fade_out(normalize(burst + glass + thump, 0.85))
 
 
-# ---------------------------------------------------------------- Asesino (V84)
+# ---------------------------------------------------------------- Asesino (V92)
 
 def assassin_vanish(rng):
     """Bomba de humo: un soplido grave que se abre y se apaga, con un susurro de tela."""
@@ -544,7 +544,7 @@ def assassin_impact(rng):
     return fade_out(normalize(thunk + tick + metal, 0.85), 0.05)
 
 
-# ---------------------------------------------------------------- Herbolista (V85)
+# ---------------------------------------------------------------- Herbolista (V92)
 
 def herbalist_balm(rng):
     """Bálsamo: un acorde cálido y suave que florece, con un roce de hojas."""
@@ -579,7 +579,7 @@ def herbalist_spore(rng):
     return fade_out(normalize(pop + hiss + wet, 0.78), 0.15)
 
 
-# ---------------------------------------------------------------- Ingeniero (V86)
+# ---------------------------------------------------------------- Ingeniero (V92)
 
 def engineer_grapple(rng):
     """Garfio: un disparo de muelle, un zumbido de cable que se tensa y un golpe metálico al clavarse."""
@@ -616,7 +616,7 @@ def engineer_blast(rng):
     return fade_out(normalize(boom + crack + sparks * 0.5 + hum, 0.85), 0.15)
 
 
-# ---------------------------------------------------------------- Lancero, Espadachín y Paladín (V87)
+# ---------------------------------------------------------------- Lancero, Espadachín y Paladín (V93)
 
 def lancer_leap(rng):
     """Salto del dragón: un aleteo grave y un siseo de aire que sube."""
@@ -682,7 +682,7 @@ def paladin_hammer(rng):
     return fade_out(normalize(anvil + thud + crack + holy, 0.85), 0.15)
 
 
-# ---------------------------------------------------------------- Nigromante, Druida, Mercader y Monje (V88)
+# ---------------------------------------------------------------- Nigromante, Druida, Mercader y Monje (V93)
 
 def necromancer_spear(rng):
     """Lanza de hueso: un siseo grave, un chasquido de hueso y un susurro."""
@@ -766,7 +766,7 @@ def monk_fist(rng):
     return fade_out(normalize(thud + slap, 0.82), 0.03)
 
 
-# ---------------------------------------------------------------- Pistolero, Invocador de armas y Cambiaformas (V89)
+# ---------------------------------------------------------------- Pistolero, Invocador de armas y Cambiaformas (V93)
 
 def gunslinger_shot(rng):
     """Disparo arcano: un chasquido agudo con cola eléctrica."""
@@ -833,7 +833,7 @@ def shapeshifter_howl(rng):
     return fade_out(normalize(saw * 0.6 + boom + air, 0.82), 0.2)
 
 
-# ---------------------------------------------------------------- Cazador, Bardo, Brujo y Domador (V90)
+# ---------------------------------------------------------------- Cazador, Bardo, Brujo y Domador (V93)
 
 def hunter_shot(rng):
     """Disparo de arco: cuerda que vibra, flecha que silba y un golpe seco."""
@@ -951,7 +951,7 @@ def tamer_stampede(rng):
     return fade_out(normalize(hooves + dust, 0.84), 0.15)
 
 
-# ---------------------------------------------------------------- Elementalista (V91)
+# ---------------------------------------------------------------- Elementalista (V93)
 
 def element_fire(rng):
     """Fuego: un rugido de llama que crepita."""
@@ -1099,7 +1099,7 @@ def osario_step(rng):
     return ossuary_sound(rng, .26, [(.005, .63, 146), (.071, .39, 197)], .72)
 
 
-# ---------------------------------------------------------------- Feedback compartido de combate (V95)
+# ---------------------------------------------------------------- Feedback compartido de combate (V96)
 
 def feedback_heavy(rng):
     """Impacto pesado: golpe grave con crujido corto."""
@@ -1138,6 +1138,43 @@ def feedback_heal(rng):
     return fade_out(normalize(out, 0.7), 0.12)
 
 
+def parry_perfect(rng):
+    """Parada (INT-2): choque metálico brillante con un timbre ascendente que dice «a tiempo»."""
+    t = t_axis(0.6)
+    clang = _bell(t, 880, [(1.0, 0.8), (2.7, 0.5), (4.6, 0.3)], 0.20) * 0.7
+    shine = np.sin(2 * np.pi * (1320 + 900 * np.minimum(t / 0.12, 1.0)) * t) * env(t, 0.004, 0.10) * 0.35
+    spark = _soft_air(rng, len(t), 3000, 9000) * env(t, 0.0004, 0.025) * 0.6
+    thump = np.sin(2 * np.pi * (160 * np.exp(-t * 30) + 70) * t) * env(t, 0.001, 0.05) * 0.5
+    return fade_out(normalize(clang + shine + spark + thump, 0.84), 0.08)
+
+
+def parry_riposte(rng):
+    """Golpe de gracia (INT-2): tajo de aire y golpe seco con resonancia grave."""
+    t = t_axis(0.55)
+    whoosh = _soft_air(rng, len(t), 900, 5000) * env(t, 0.03, 0.07) * 0.7
+    tt = np.maximum(t - 0.06, 0)
+    hit = np.sin(2 * np.pi * (130 * np.exp(-tt * 20) + 55) * tt) * env(tt, 0.001, 0.12) * (t >= 0.06) * 1.0
+    crack = _soft_air(rng, len(t), 2500, 7500) * env(tt, 0.0005, 0.03) * (t >= 0.06) * 0.6
+    return fade_out(normalize(whoosh + hit + crack, 0.86), 0.08)
+
+
+def charge_ready(rng):
+    """Golpe cargado listo (INT-2): un tintineo metálico breve que sube, como un filo que se tensa."""
+    t = t_axis(0.35)
+    ring = _bell(t, 1180, [(1.0, 0.7), (2.1, 0.35)], 0.12) * 0.6
+    rise = np.sin(2 * np.pi * (520 + 700 * np.minimum(t / 0.15, 1.0)) * t) * env(t, 0.01, 0.08) * 0.3
+    return fade_out(normalize(ring + rise, 0.6), 0.06)
+
+
+def charged_strike(rng):
+    """Golpe cargado (INT-2): impacto grave y pesado con un crujido y una cola de aire."""
+    t = t_axis(0.6)
+    boom = np.sin(2 * np.pi * (95 * np.exp(-t * 16) + 40) * t) * env(t, 0.001, 0.16) * 1.0
+    crunch = _soft_air(rng, len(t), 400, 3000) * env(t, 0.0008, 0.07) * 0.7
+    air = _soft_air(rng, len(t), 1500, 6000) * env(t, 0.02, 0.18) * 0.25
+    return fade_out(normalize(boom + crunch + air, 0.88), 0.1)
+
+
 def feedback_denied(rng):
     """Recurso insuficiente: dos golpecitos sordos y discretos."""
     t = t_axis(0.25)
@@ -1148,7 +1185,7 @@ def feedback_denied(rng):
     return fade_out(normalize(out, 0.55), 0.04)
 
 
-# ---------------------------------------------------------------- Firmas y definitivas de los roles piloto (V96)
+# ---------------------------------------------------------------- Firmas y definitivas de los roles piloto (V97)
 
 def grand_berserker(rng):
     """Bersérker: rugido grave que se rompe, con golpe de tambor."""
@@ -1210,7 +1247,7 @@ def grand_rumble(rng):
     return fade_out(normalize(sub + air, 0.8), 0.4)
 
 
-# ---------------------------------------------------------------- Firmas y definitivas de los otros 15 roles (V96, 2.ª parte)
+# ---------------------------------------------------------------- Firmas y definitivas de los otros 15 roles (V97, 2.ª parte)
 
 def _grand_voice(kind, f0):
     """Motivo de un rol según su timbre: campana, soplo, golpe, filo, bordón, madera, monedas, gong, disparo, cuernos."""
@@ -1257,7 +1294,7 @@ for _name, (_kind, _f0) in _GRAND_VOICES.items():
     globals()['grand_' + _name] = _grand_voice(_kind, _f0)
 
 
-# ---------------------------------------------------------------- Activas de Maestro y Definitivo (V96, 4.ª parte)
+# ---------------------------------------------------------------- Activas de Maestro y Definitivo (V97, 4.ª parte)
 
 def _evolved_voice(kind):
     def make(rng):
@@ -1398,6 +1435,10 @@ SOUNDS = {
     'feedback_block': feedback_block,
     'feedback_heal': feedback_heal,
     'feedback_denied': feedback_denied,
+    'parry_perfect': parry_perfect,
+    'parry_riposte': parry_riposte,
+    'charge_ready': charge_ready,
+    'charged_strike': charged_strike,
     'grand_berserker': grand_berserker,
     'grand_elementalist': grand_elementalist,
     'grand_shapeshifter': grand_shapeshifter,

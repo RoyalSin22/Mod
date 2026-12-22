@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V88: efectos de batalla de la Patada voladora y los Cien puños del Monje. Dibujados por {@code client/fx/MonkClientFx}.
+ * V93: efectos de batalla de la Patada voladora y los Cien puños del Monje. Dibujados por {@code client/fx/MonkClientFx}.
  */
 public final class MonkFx {
 	private static final Set<String> HANDLED = Set.of("flying_kick", "hundred_fists");

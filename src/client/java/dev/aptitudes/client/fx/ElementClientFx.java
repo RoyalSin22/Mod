@@ -18,7 +18,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V91: coreografía visual del Elementalista, con un estilo propio por elemento (14). Cada elemento define su estela, su impacto y su
+ * V93: coreografía visual del Elementalista, con un estilo propio por elemento (14). Cada elemento define su estela, su impacto y su
  * firma de estallido; el color sale del propio elemento. Los proyectiles dibujan la línea tras el gesto, el rayo en cadena traza zigzags
  * y el estallido abre un anillo con la firma del elemento y un golpe de cámara.
  */

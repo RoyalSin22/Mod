@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V90: efectos de batalla de las canciones del Bardo (Valor, Escudo y Réquiem) y su Disonancia. Dibujados por
+ * V93: efectos de batalla de las canciones del Bardo (Valor, Escudo y Réquiem) y su Disonancia. Dibujados por
  * {@code client/fx/BardClientFx}.
  */
 public final class BardFx {

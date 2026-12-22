@@ -48,14 +48,14 @@ public final class CastFx {
 	public static void onCast(ServerPlayerEntity player, Role role, Kind kind, String abilityId) {
 		dev.aptitudes.role.ExtraFxShapes.Shape extra = kind == Kind.ACTIVE ? dev.aptitudes.role.ExtraFxShapes.shapeOf(abilityId) : null;
 		if (extra != null) {
-			// V96 (5.ª tanda): las activas de los nodos extra usan la forma de su guion (gesto, sonido y partículas de V96·4).
+			// V97 (5.ª tanda): las activas de los nodos extra usan la forma de su guion (gesto, sonido y partículas de V97·4).
 			player.swingHand(net.minecraft.util.Hand.MAIN_HAND, true);
 			EvolvedAbilities.play(player, 1, dev.aptitudes.role.EvolvedTree.Template.valueOf(extra.name()),
 					dev.aptitudes.role.ExtraFxShapes.big(abilityId), colorOf(player, role));
 			return;
 		}
 		if (kind == Kind.ACTIVE && abilityId != null && dev.aptitudes.role.EvolvedTree.actives().containsKey(abilityId)) {
-			player.swingHand(net.minecraft.util.Hand.MAIN_HAND, true); // V96: la activa evolucionada trae su propio guion (EvolvedAbilities)
+			player.swingHand(net.minecraft.util.Hand.MAIN_HAND, true); // V97: la activa evolucionada trae su propio guion (EvolvedAbilities)
 			return;
 		}
 		if (kind == Kind.ACTIVE && (BerserkerFx.handles(abilityId) || MageFx.handles(abilityId) || AssassinFx.handles(abilityId) || HerbalistFx.handles(abilityId) || EngineerFx.handles(abilityId)
@@ -71,7 +71,7 @@ public final class CastFx {
 	}
 
 	public static void onCast(ServerPlayerEntity player, Role role, Kind kind) {
-		// V96: firma y definitiva de los roles piloto con guion propio (sustituye al efecto genérico).
+		// V97: firma y definitiva de los roles piloto con guion propio (sustituye al efecto genérico).
 		if ((kind == Kind.SIGNATURE || kind == Kind.ULTIMATE) && GrandFx.handles(role, kind == Kind.ULTIMATE)) {
 			player.swingHand(net.minecraft.util.Hand.MAIN_HAND, true);
 			if (kind == Kind.ULTIMATE) GrandFx.ultimate(player, role);

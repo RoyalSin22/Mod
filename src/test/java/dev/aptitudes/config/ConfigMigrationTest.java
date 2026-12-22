@@ -54,6 +54,16 @@ public class ConfigMigrationTest {
 		assertEquals(0, ConfigMigration.eventSwitch(ConfigMigration.CURRENT, 0));
 	}
 
+	/** Revisión 85: el SOFTCAP heredado del valor por defecto de 8f12150 vuelve a LINEAR; uno posterior se respeta. */
+	@Test public void attributeScalingSoftCapFromTheOldDefaultReturnsToLinear() {
+		assertEquals("LINEAR", ConfigMigration.attributeScaling(84, "SOFTCAP"));
+		assertEquals("LINEAR", ConfigMigration.attributeScaling(0, " softcap "));
+		assertEquals("SATURATION", ConfigMigration.attributeScaling(84, "SATURATION"));
+		assertEquals("LINEAR", ConfigMigration.attributeScaling(84, "LINEAR"));
+		assertEquals(null, ConfigMigration.attributeScaling(84, null));
+		assertEquals("SOFTCAP", ConfigMigration.attributeScaling(ConfigMigration.CURRENT, "SOFTCAP"));
+	}
+
 	@Test public void currentRevisionIsAtLeastTheEventSwitchMigration() {
 		assertEquals(true, ConfigMigration.CURRENT >= 84);
 	}

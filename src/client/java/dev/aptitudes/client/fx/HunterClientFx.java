@@ -18,7 +18,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V90: coreografía visual del Cazador. La marca fija un sello verde sobre la presa; la trampa deja un disco de dientes que se cierra
+ * V93: coreografía visual del Cazador. La marca fija un sello verde sobre la presa; la trampa deja un disco de dientes que se cierra
  * con astillas de hierro; la lluvia dibuja flechas que caen en diagonal y se clavan; el halcón pica en ráfagas de plumas.
  */
 final class HunterClientFx {

@@ -18,7 +18,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V89: coreografía visual del Invocador de armas. Las espadas espectrales atraviesan el aire con estela azul y se clavan soltando
+ * V93: coreografía visual del Invocador de armas. Las espadas espectrales atraviesan el aire con estela azul y se clavan soltando
  * esquirlas de acero; el espadón traza un arco grande de luz; la prisión cierra un anillo de filos sobre el objetivo.
  */
 final class WeaponClientFx {

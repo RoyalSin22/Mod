@@ -51,12 +51,12 @@ public final class EvolvedAbilities {
 		return base + 1.5f * rank;
 	}
 
-	/** V96: guion de batalla común (animación, sonido de la plantilla y encuadre del cliente). */
+	/** V97: guion de batalla común (animación, sonido de la plantilla y encuadre del cliente). */
 	private static void fx(ServerPlayerEntity p, int rank, Active spec) {
 		play(p, rank, spec.template(), spec.tier() >= dev.aptitudes.role.Evolution.ULTIMATE, spec.color());
 	}
 
-	/** Guion de una plantilla con un color dado: lo usan también las activas de los nodos extra (V96, 5.ª tanda). */
+	/** Guion de una plantilla con un color dado: lo usan también las activas de los nodos extra (V97, 5.ª tanda). */
 	static void play(ServerPlayerEntity p, int rank, EvolvedTree.Template template, boolean ultimate, int color) {
 		Vec3d at = switch (template) {
 			case ZONE -> Targeting.lookEnd(p, 30);
@@ -346,7 +346,7 @@ public final class EvolvedAbilities {
 	}
 
 	private static void sound(ServerPlayerEntity p, SoundEvent sound, float volume, float pitch) {
-		// V96: el sonido propio de la plantilla ya suena (fx); el de vanilla queda como cuerpo del golpe, más bajo.
+		// V97: el sonido propio de la plantilla ya suena (fx); el de vanilla queda como cuerpo del golpe, más bajo.
 		p.getWorld().playSound(null, p.getX(), p.getY(), p.getZ(), sound, SoundCategory.PLAYERS, volume * 0.4f, pitch);
 	}
 }

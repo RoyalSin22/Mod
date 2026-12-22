@@ -304,7 +304,7 @@ public final class ElementalistKit {
 		Targeting.burst(p.getServerWorld(), element.particle(), e, 6, 0.3);
 	}
 
-	/** V98: Armonía elemental (N9): elementos distintos usados en la ventana (0–3) o, si ya se alcanzó, la ventana abierta. */
+	/** V99: Armonía elemental (N9): elementos distintos usados en la ventana (0–3) o, si ya se alcanzó, la ventana abierta. */
 	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
 		if (RoleManager.activeRank(p, N + "9") <= 0) return;
 		State s = STATES.get(p.getUuid());

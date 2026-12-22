@@ -174,7 +174,7 @@ public final class AbilityManager {
 			// Nigromante Maestro+: la magia de sangre cubre la energía que falta con vida.
 			if (!canUseBloodMagic(data, role)) {
 				fail(player, Text.translatable("aptitudes.ability.no_energy", (int) Math.ceil(payableEnergy)));
-				ImpactFeedback.denied(player); // V95
+				ImpactFeedback.denied(player); // V96
 				return;
 			}
 			bloodCost = (float) Math.ceil(missingEnergy / ENERGY_PER_HEALTH);
@@ -188,7 +188,7 @@ public final class AbilityManager {
 
 		// v65: Establecer contexto de sinergia ANTES de invocar la habilidad.
 		setSynergyContext(player, synergy);
-		CombatEvents.Scope combatScope = CombatEvents.enter(player, cooldownKey); // V93
+		CombatEvents.Scope combatScope = CombatEvents.enter(player, cooldownKey); // V94
 		try {
 			if (action == null || !action.test(player, empowered ? 1 : 0)) {
 				fail(player, Text.translatable("aptitudes.ability.no_effect"));
@@ -209,7 +209,7 @@ public final class AbilityManager {
 						player.getX(), player.getBodyY(0.5), player.getZ(), 20, 0.3, 0.5, 0.3, 0);
 			}
 		}
-		CombatEvents.castAccepted(player, cooldownKey, free ? 0 : payableEnergy - missingEnergy); // V93
+		CombatEvents.castAccepted(player, cooldownKey, free ? 0 : payableEnergy - missingEnergy); // V94
 		CastFx.onCast(player, role, slot == ULTIMATE_SLOT ? Kind.ULTIMATE
 				: slot == SIGNATURE_SLOT ? Kind.SIGNATURE : Kind.ACTIVE, cooldownKey);
 		if (empowered) RoleResources.consumeEmpower(player, role);

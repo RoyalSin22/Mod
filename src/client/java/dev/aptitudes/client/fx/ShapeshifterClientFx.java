@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V89: coreografía visual del Cambiaformas. Abalanzarse deja una estela de violeta con zarpazos; el aullido abre una onda sónica en
+ * V93: coreografía visual del Cambiaformas. Abalanzarse deja una estela de violeta con zarpazos; el aullido abre una onda sónica en
  * anillos con motas violeta y un temblor de cámara.
  */
 final class ShapeshifterClientFx {

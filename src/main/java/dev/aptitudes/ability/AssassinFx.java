@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * V84: efectos de batalla de las cuatro activas base del Asesino (sonido, partículas, cámara y pantalla). El servidor decide cuándo y
+ * V92: efectos de batalla de las cuatro activas base del Asesino (sonido, partículas, cámara y pantalla). El servidor decide cuándo y
  * dónde y manda un evento por efecto; cada cliente lo dibuja ({@code client/fx/AssassinClientFx}). Los sonidos caen en el fotograma de
  * impacto de la animación del cuerpo ({@link PlayerAnimIds#IMPACT_TICKS}).
  */

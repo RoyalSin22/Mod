@@ -14,7 +14,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V88: coreografía visual del Druida. La manada llega con una ola de hojas y motas de luz alrededor de cada lobo al aparecer; la
+ * V93: coreografía visual del Druida. La manada llega con una ola de hojas y motas de luz alrededor de cada lobo al aparecer; la
  * tormenta de espinas hace brotar zarzas en espiral, con astillas verdes y un viñeteado musgo.
  */
 final class DruidClientFx {

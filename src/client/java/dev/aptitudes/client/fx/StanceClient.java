@@ -17,7 +17,7 @@ import java.util.Iterator;
 import java.util.Map;
 
 /**
- * V97: posturas de combate del piloto (Bersérker, Lancero, Monje y Mago). Cada tick recorre a los jugadores cercanos que sostienen el
+ * V98: posturas de combate del piloto (Bersérker, Lancero, Monje y Mago). Cada tick recorre a los jugadores cercanos que sostienen el
  * arma de uno de esos roles y decide con {@link StanceRules} si muestran la postura; la capa de {@link PlayerAnims} la reproduce en
  * bucle por debajo de los gestos de habilidad. Se basa en el arma y no en el rol, así que también la ven en los demás jugadores sin
  * sincronizar nada nuevo. Solo cliente: no afecta al juego.

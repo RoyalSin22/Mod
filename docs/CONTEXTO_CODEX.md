@@ -148,7 +148,7 @@ de armaduras, colisión de las transformaciones, Mesa del gremio, atributos −3
    `CooldownBook`, `PlacedBlockLog` o `TemporaryBlockSchedule`, para poder probarlas con JUnit.
 8. **Configuración**: cada campo nuevo de `AptitudesConfig` necesita un valor por defecto seguro, un
    límite en `validated(...)` y una fila en `docs/CONFIGURATION.md`. **No cambies valores por defecto de
-   balance sin preguntar** (p. ej., activar `attributeScaling = SOFTCAP` es decisión del autor).
+   balance sin preguntar** (p. ej., `attributeScaling` es LINEAR por decisión del autor).
 9. **Idiomas**: cada texto visible es una clave traducible. Añádela en `en_us.json` y `es_es.json` y
    después **copia `es_es.json`** tal cual a `es_mx`, `es_ar`, `es_cl`, `es_ec`, `es_uy` y `es_ve` (son
    idénticos). Un `%` literal en un texto con argumentos se escribe `%%`. Valida que el JSON sea correcto.
@@ -200,7 +200,7 @@ de armaduras, colisión de las transformaciones, Mesa del gremio, atributos −3
 
 | Pendiente | Estado |
 |---|---|
-| `attributeScaling = SOFTCAP` por defecto | Decisión del autor tras probar en partida |
+| `attributeScaling` por defecto | Decidido: LINEAR (autor, 2026-12-08; revisión 85) |
 | Pruebas en partida | v15–v19 y v29–v41 ✔ (autor, 2026-11-03); v41.1 corrige el solapamiento de `HudConfigScreen` |
 | Filtro de mobs con IA Brain | Actúa cada 5 ticks (limitación documentada) |
 | Diseño de cualquier contenido grande nuevo | Proponer primero al autor (como se hizo en `docs/V23_DISENO_ARBOL.md`) |

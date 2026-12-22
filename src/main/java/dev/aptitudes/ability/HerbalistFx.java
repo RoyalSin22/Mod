@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * V85: efectos de batalla de las tres activas base del Herbolista que tienen efecto visible (Bálsamo, Lluvia sanadora y Nube de esporas).
+ * V92: efectos de batalla de las tres activas base del Herbolista que tienen efecto visible (Bálsamo, Lluvia sanadora y Nube de esporas).
  * Misma estructura que {@link MageFx}: el servidor manda un evento por efecto y el cliente lo dibuja
  * ({@code client/fx/HerbalistClientFx}), con los sonidos en el fotograma de impacto de la animación.
  */

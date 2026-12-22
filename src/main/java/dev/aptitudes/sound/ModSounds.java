@@ -51,7 +51,7 @@ public final class ModSounds {
 	public static final SoundEvent BERSERKER_WHOOSH = register("berserker_whoosh");
 	public static final SoundEvent BERSERKER_HEARTBEAT = register("berserker_heartbeat");
 	public static final SoundEvent BERSERKER_LEAP = register("berserker_leap");
-	// V83: efectos de batalla del Mago.
+	// V92: efectos de batalla del Mago.
 	public static final SoundEvent MAGE_CHARGE = register("mage_charge");
 	public static final SoundEvent MAGE_BOLT = register("mage_bolt");
 	public static final SoundEvent MAGE_BLINK = register("mage_blink");
@@ -114,15 +114,21 @@ public final class ModSounds {
 	public static final SoundEvent FEEDBACK_BLOCK = register("feedback_block");
 	public static final SoundEvent FEEDBACK_HEAL = register("feedback_heal");
 	public static final SoundEvent FEEDBACK_DENIED = register("feedback_denied");
+	/** INT-2 (fase A): parada perfecta y golpe de gracia. */
+	public static final SoundEvent PARRY_PERFECT = register("parry_perfect");
+	public static final SoundEvent PARRY_RIPOSTE = register("parry_riposte");
+	/** INT-2 (fase B): golpe cargado listo y golpe cargado. */
+	public static final SoundEvent CHARGE_READY = register("charge_ready");
+	public static final SoundEvent CHARGED_STRIKE = register("charged_strike");
 	public static final SoundEvent GRAND_BERSERKER = register("grand_berserker");
 	public static final SoundEvent GRAND_ELEMENTALIST = register("grand_elementalist");
 	public static final SoundEvent GRAND_SHAPESHIFTER = register("grand_shapeshifter");
 	public static final SoundEvent GRAND_PALADIN = register("grand_paladin");
 	public static final SoundEvent GRAND_ENGINEER = register("grand_engineer");
 	public static final SoundEvent GRAND_RUMBLE = register("grand_rumble");
-	/** Motivo de la firma y la definitiva de cada rol, indexado por ordinal del rol (V96). */
+	/** Motivo de la firma y la definitiva de cada rol, indexado por ordinal del rol (V97). */
 	public static final SoundEvent[] GRAND_BY_ROLE = grandByRole();
-	/** Sonido de cada plantilla de activa evolucionada (V96), indexado por ordinal de {@code EvolvedTree.Template}. */
+	/** Sonido de cada plantilla de activa evolucionada (V97), indexado por ordinal de {@code EvolvedTree.Template}. */
 	public static final SoundEvent[] EVOLVED = evolved();
 
 	private ModSounds() {

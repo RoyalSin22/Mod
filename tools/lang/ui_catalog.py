@@ -102,7 +102,6 @@ cmd.unknown_structure¦Estrutura desconhecida: %s¦Structure inconnue : %s¦Unbe
 cmd.place_ok¦%s gerado em %s.¦%s généré en %s.¦%s erzeugt bei %s.
 cmd.place_fail¦Nenhum local plano e seco encontrado em %s blocos. Vá para um terreno plano (sem água nem montanhas) e tente de novo.¦Aucun site plat et sec trouvé dans un rayon de %s blocs. Allez sur un terrain plat (ni eau ni montagnes) et réessayez.¦Kein flacher, trockener Platz im Umkreis von %s Blöcken gefunden. Geh auf flaches Gelände (kein Wasser, keine Berge) und versuche es erneut.
 structure.custodian_temple¦Templo do Custódio¦Temple du Gardien¦Tempel des Wächters
-structure.temple¦templo selado antigo¦ancien temple scellé¦alter versiegelter Tempel
 structure.tower¦torre em ruínas¦tour en ruine¦Turmruine
 structure.bonfire_shrine¦santuário da Fogueira¦sanctuaire du Feu de camp¦Lagerfeuer-Schrein
 structure.camp¦acampamento¦campement¦Lager
@@ -494,7 +493,7 @@ merchant.desc¦Comércio e astúcia: descontos, lucro extra e subornos. XP: nego
 monk¦Monge¦Moine¦Mönch
 monk.desc¦Artes marciais desarmadas: punhos de ferro, esquiva e meditação. XP: acertar com as mãos vazias.¦Arts martiaux à mains nues : poings de fer, esquive et méditation. XP : frapper à mains nues.¦Unbewaffnete Kampfkunst: Eisenfäuste, Ausweichen und Meditation. EP: Treffer mit bloßen Händen.
 elementalist¦Xamã¦Chaman¦Schamane
-elementalist.desc¦Domina até 3 de 9 elementos (nos níveis 1, 10 e 20). As habilidades mudam com o elemento ativo (tecla G).¦Maîtrise jusqu'à 3 éléments sur 9 (aux niveaux 1, 10 et 20). Les capacités changent avec l'élément actif (touche G).¦Meistert bis zu 3 von 9 Elementen (auf Stufe 1, 10 und 20). Fähigkeiten ändern sich mit dem aktiven Element (Taste G).
+elementalist.desc¦Domina até 3 de 14 elementos (nos níveis 1, 10 e 20). As habilidades mudam com o elemento ativo (tecla G).¦Maîtrise jusqu'à 3 éléments sur 14 (aux niveaux 1, 10 et 20). Les capacités changent avec l'élément actif (touche G).¦Meistert bis zu 3 von 14 Elementen (auf Stufe 1, 10 und 20). Fähigkeiten ändern sich mit dem aktiven Element (Taste G).
 shapeshifter¦Metamorfo¦Métamorphe¦Gestaltwandler
 shapeshifter.desc¦Transforma-se em criaturas (desbloqueadas ao derrotá-las) e usa seus poderes. Outros jogadores veem você como a criatura. XP: usar transformações e poderes.¦Se transforme en créatures (débloquées en les vainquant) et utilise leurs pouvoirs. Les autres joueurs voient la créature. XP : transformations et pouvoirs.¦Verwandelt sich in Kreaturen (durch Besiegen freigeschaltet) und nutzt deren Kräfte. Andere Spieler sehen dich als diese Kreatur. EP: Verwandlungen und Kräfte nutzen.
 gunslinger¦Mago Pistoleiro¦Mage pistolero¦Revolvermagier
@@ -1618,7 +1617,7 @@ bestiary.aptitudes.kills¦Derrotadas: %s¦Vaincues : %s¦Besiegt: %s
 bestiary.aptitudes.stats¦Vida %s · Armadura %s · Dano %s¦Vie %s · Armure %s · Dégâts %s¦Leben %s · Rüstung %s · Schaden %s
 bestiary.aptitudes.boss_stats¦Chefe: atributos de elite reforçados¦Boss : statistiques d'élite renforcées¦Boss: verstärkte Elitewerte
 bestiary.aptitudes.drops¦Saque¦Butin¦Beute
-bestiary.aptitudes.custodio.tip¦Guardião de pedra e cobre do selo de um templo. Não vaga: defende seu selo. Golpes lentos e pesados; esquive após cada golpe.¦Gardien de pierre et de cuivre du sceau d’un temple. Il ne rôde pas : il défend son sceau. Coups lents et lourds ; esquivez après chaque coup.¦Wächter aus Stein und Kupfer am Siegel eines Tempels. Er streift nicht umher: Er verteidigt sein Siegel. Langsame, schwere Schläge; weiche nach jedem Hieb aus.
+bestiary.aptitudes.custodio.tip¦Guardião de pedra e cobre de um templo. Não vaga: defende suas câmaras. Golpes lentos e pesados; esquive após cada golpe.¦Gardien de pierre et de cuivre d’un temple. Il ne rôde pas : il défend ses chambres. Coups lents et lourds ; esquivez après chaque coup.¦Wächter aus Stein und Kupfer eines Tempels. Er streift nicht umher: Er verteidigt seine Kammern. Langsame, schwere Schläge; weiche nach jedem Hieb aus.
 bestiary.aptitudes.reveal¦%s abates a mais para revelar¦%s victoires de plus pour révéler¦Noch %s Siege, um dies zu enthüllen
 bestiary.aptitudes.reveal.one¦1 abate a mais para revelar¦1 victoire de plus pour révéler¦Noch 1 Sieg, um dies zu enthüllen
 bestiary.aptitudes.section.tips¦Dicas¦Conseils¦Tipps
@@ -1626,8 +1625,8 @@ bestiary.aptitudes.section.lore¦Lenda¦Légende¦Legende
 bestiary.aptitudes.osario_quebrado.lore¦Ele arrasta ossos e terra de uma sepultura inacabada. Um luto antigo ainda mantém os restos unidos.¦Il traîne les os et la terre d’une sépulture inachevée. Un vieux deuil lie encore ces restes.¦Es schleift Knochen und Erde aus einem unvollendeten Grab mit sich. Eine alte Trauer hält die Überreste noch zusammen.
 bestiary.aptitudes.errante_velado.lore¦Uma alma perdida na névoa que vaga até o amanhecer dissolvê-la.¦Une âme perdue dans la brume qui erre jusqu’à ce que l’aube la dissolve.¦Eine im Nebel verlorene Seele, die umherirrt, bis die Morgendämmerung sie auflöst.
 bestiary.aptitudes.escorificador_hierro.lore¦Escória e ferro com vontade própria pela chuva de brasas; não forja nada, só queima.¦Scories et fer dotés d’une volonté par la pluie de braises ; il ne forge rien, il ne fait que brûler.¦Schlacke und Eisen, denen der Funkenregen einen Willen gab; es schmiedet nichts, es brennt nur.
-bestiary.aptitudes.custodio.lore¦Do seu corpo de pedra pendem quatro chaves e ele ainda lembra o juramento de guardar o selo.¦Quatre clés pendent à son corps de pierre, et il se souvient encore du serment de garder le sceau.¦Vier Schlüssel hängen an seinem steinernen Körper, und er erinnert sich noch an den Eid, das Siegel zu bewachen.
-bestiary.aptitudes.faceless_colossus.lore¦Um gigante sem rosto, feito para não temer nada. Nunca soube por quê.¦Un géant sans visage, conçu pour ne rien craindre. Il n’a jamais su pourquoi.¦Ein Riese ohne Gesicht, geschaffen, um nichts zu fürchten. Er hat nie erfahren, warum.
+bestiary.aptitudes.custodio.lore¦Do seu corpo de pedra pendem quatro chaves e ele ainda lembra o juramento de guardar as câmaras do templo.¦Quatre clés pendent à son corps de pierre, et il se souvient encore du serment de garder les chambres du temple.¦Vier Schlüssel hängen an seinem steinernen Körper, und er erinnert sich noch an den Eid, die Kammern des Tempels zu bewachen.
+bestiary.aptitudes.faceless_colossus.lore¦A armadura do Marechal, sem rosto. Um Eco preso ao metal ainda a move, e nunca soube por quê.¦L’armure du Maréchal, sans visage. Un Écho lié au métal l’anime encore, et il n’a jamais su pourquoi.¦Die Rüstung des Marschalls, ohne Gesicht. Ein an das Metall gebundenes Echo bewegt sie noch, und es hat nie erfahren, warum.
 bestiary.aptitudes.dismantled_guardian.lore¦Um guardião desmontado peça por peça; cada peça ainda obedece, mas já não juntas.¦Un gardien démonté pièce par pièce ; chaque pièce obéit encore, mais plus ensemble.¦Ein Wächter, Stück für Stück zerlegt; jedes Teil gehorcht noch, aber nicht mehr gemeinsam.
 bestiary.aptitudes.ancient_automaton.lore¦Engrenagens mais velhas que o reino mais antigo, ainda contando um tempo que acabou há muito.¦Des engrenages plus vieux que le plus ancien royaume, comptant encore un temps révolu depuis longtemps.¦Zahnräder, älter als das älteste Königreich, die noch immer eine längst vergangene Zeit zählen.
 bestiary.aptitudes.boss_tower_sentinel.lore¦Vigia da torre para que ninguém volte a descer o mesmo.¦Il veille depuis la tour pour que nul ne redescende le même.¦Es wacht vom Turm aus, damit niemand unverändert wieder hinabsteigt.
@@ -1673,17 +1672,14 @@ item.aptitudes.rarity.epic¦Raridade: épica¦Rareté : épique¦Seltenheit: epi
 
 # v64 (K6): Templos sellados y Vasos de vida.
 add('', """
-block.aptitudes.sealed_stone¦Pedra selada¦Pierre scellée¦Versiegelter Stein
-block.aptitudes.temple_seal¦Selo do templo¦Sceau du temple¦Tempelsiegel
+block.aptitudes.vigil_gate¦Grade da Vigília¦Grille de la Veille¦Gitter der Wache
+block.aptitudes.temple_controller¦Controlador do templo¦Contrôleur du temple¦Tempelsteuerung
 block.aptitudes.reliquary¦Relicário¦Reliquaire¦Reliquiar
 block.aptitudes.custodian_door¦Porta do Custódio¦Porte du Gardien¦Tür des Wächters
 block.aptitudes.chamber_door_copper¦Porta de câmara de cobre¦Porte de chambre en cuivre¦Kammertür aus Kupfer
 block.aptitudes.chamber_door_iron¦Porta de câmara de ferro¦Porte de chambre en fer¦Kammertür aus Eisen
 block.aptitudes.chamber_door_gold¦Porta de câmara de ouro¦Porte de chambre en or¦Kammertür aus Gold
 block.aptitudes.chamber_door_diamond¦Porta de câmara de diamante¦Porte de chambre en diamant¦Kammertür aus Diamant
-item.aptitudes.temple_key¦Chave do templo¦Clé du temple¦Tempelschlüssel
-item.aptitudes.temple_key.tooltip¦Abre o Relicário do templo cujo guardião a deixou cair.¦Ouvre le Reliquaire du temple dont le gardien l'a lâchée.¦Öffnet das Reliquiar des Tempels, dessen Wächter ihn fallen ließ.
-item.aptitudes.temple_key.blank¦Uma chave vazia: não pertence a nenhum templo.¦Une clé vide : elle n'appartient à aucun temple.¦Ein leerer Schlüssel: Er gehört zu keinem Tempel.
 item.aptitudes.custodian_key_copper¦Chave de cobre do Custódio¦Clé de cuivre du Gardien¦Kupferschlüssel des Wächters
 item.aptitudes.custodian_key_iron¦Chave de ferro do Custódio¦Clé de fer du Gardien¦Eisenschlüssel des Wächters
 item.aptitudes.custodian_key_gold¦Chave de ouro do Custódio¦Clé d'or du Gardien¦Goldschlüssel des Wächters
@@ -1696,11 +1692,7 @@ entity.aptitudes.temple_guardian¦Guardião do templo¦Gardien du temple¦Tempel
 temple.aptitudes.levers_solved¦As alavancas se encaixam no lugar.¦Les leviers s'enclenchent.¦Die Hebel rasten ein.
 temple.aptitudes.plates_reset¦O selo rejeita a ordem. Comece de novo.¦Le sceau refuse cet ordre. Recommencez.¦Das Siegel verwirft die Reihenfolge. Fang von vorn an.
 temple.aptitudes.awakened¦O selo se rompe: o guardião do templo desperta!¦Le sceau se brise : le gardien du temple s'éveille !¦Das Siegel bricht: Der Tempelwächter erwacht!
-temple.aptitudes.guardian_defeated¦O guardião cai e deixa a chave do templo.¦Le gardien tombe et laisse la clé du temple.¦Der Wächter fällt und hinterlässt den Tempelschlüssel.
-temple.aptitudes.seal.levers¦Selo: reproduza com as alavancas as luzes sobre a porta.¦Sceau : reproduisez avec les leviers les lumières au-dessus de la porte.¦Siegel: Stelle mit den Hebeln die Lichter über der Tür nach.
-temple.aptitudes.seal.plates¦Selo: pise nas placas na ordem das velas.¦Sceau : marchez sur les plaques dans l'ordre de leurs bougies.¦Siegel: Betritt die Platten in der Reihenfolge ihrer Kerzen.
-temple.aptitudes.seal.awakened¦Selo: o guardião vigia o santuário.¦Sceau : le gardien veille sur le sanctuaire.¦Siegel: Der Wächter bewacht das Heiligtum.
-temple.aptitudes.seal.cleared¦Selo: este templo está aberto.¦Sceau : ce temple est ouvert.¦Siegel: Dieser Tempel ist offen.
+temple.aptitudes.guardian_defeated¦O guardião cai. O Relicário já pode ser aberto.¦Le gardien tombe. Le Reliquaire peut maintenant être ouvert.¦Der Wächter fällt. Das Reliquiar lässt sich jetzt öffnen.
 temple.aptitudes.stairs_open¦A escada se abre: algo espera lá embaixo.¦L'escalier s'ouvre : quelque chose attend en bas.¦Die Treppe öffnet sich: Unten wartet etwas.
 temple.aptitudes.automaton.woke¦Algo antigo desperta no átrio…¦Quelque chose d'ancien s'éveille dans l'atrium…¦Im Atrium regt sich etwas Uraltes…
 temple.aptitudes.automaton.down¦O Autômato se cala. Os mecanismos do templo respondem.¦L'Automate se tait. Les mécanismes du temple répondent.¦Der Automat verstummt. Die Mechanismen des Tempels antworten.
@@ -1714,20 +1706,12 @@ temple.aptitudes.chamber.wrong_temple¦Esta chave é de outro templo.¦Cette cl�
 temple.aptitudes.chamber.wrong_metal¦A fechadura não encaixa: esta chave é de outro metal.¦La serrure ne correspond pas : cette clé est d'un autre métal.¦Das Schloss passt nicht: Dieser Schlüssel ist aus einem anderen Metall.
 temple.aptitudes.chamber.opened¦A fechadura cede e a câmara se abre.¦La serrure cède et la chambre s'ouvre.¦Das Schloss gibt nach und die Kammer öffnet sich.
 temple.aptitudes.guardian_defeated_keys¦O Custódio cai e deixa quatro chaves.¦Le Gardien tombe et laisse quatre clés.¦Der Wächter fällt und hinterlässt vier Schlüssel.
-temple.aptitudes.seal.flow_dormant¦Selo: algo antigo dorme no átrio.¦Sceau : quelque chose d'ancien dort dans l'atrium.¦Siegel: Im Atrium schläft etwas Uraltes.
-temple.aptitudes.seal.flow_automaton¦Selo: o Autômato vigia o átrio. Derrote-o antes de tocar nos mecanismos.¦Sceau : l'Automate veille sur l'atrium. Vainquez-le avant de toucher aux mécanismes.¦Siegel: Der Automat bewacht das Atrium. Besiege ihn, bevor du die Mechanismen berührst.
-temple.aptitudes.seal.flow_automaton_deep¦Selo: o Autômato vigia o átrio. Derrote-o para abrir a escada para baixo.¦Sceau : l’Automate veille sur l’atrium. Vainquez-le pour ouvrir l’escalier vers le bas.¦Siegel: Der Automat bewacht das Atrium. Besiege ihn, um die Treppe nach unten zu öffnen.
-temple.aptitudes.seal.flow_door_locked¦Selo: a porta do Custódio aguarda uma Âncora do Véu.¦Sceau : la porte du Gardien attend une Ancre du voile.¦Siegel: Die Tür des Wächters erwartet einen Schleieranker.
-temple.aptitudes.seal.flow_custodian¦Selo: o Custódio guarda a câmara.¦Sceau : le Gardien garde la chambre.¦Siegel: Der Wächter bewacht die Kammer.
-temple.aptitudes.seal.flow_cleared¦Selo: este templo está aberto.¦Sceau : ce temple est ouvert.¦Siegel: Dieser Tempel ist offen.
-temple.aptitudes.seal.flow_trial¦Selo: é preciso superar a sala de provas abaixo para abrir o caminho.¦Sceau : il faut survivre à la salle d’épreuves en contrebas pour ouvrir le chemin.¦Siegel: Die Prüfungshalle darunter muss überstanden werden, bevor der Weg nach unten sich öffnet.
 temple.aptitudes.trial.gate_open¦A escada para a sala de provas se abre.¦L’escalier vers la salle d’épreuves s’ouvre.¦Die Treppe zur Prüfungshalle öffnet sich.
 temple.aptitudes.trial.wave_1¦Primeira prova: os guardiões despertam.¦Première épreuve : les gardiens s’éveillent.¦Erste Prüfung: Die Wächter erwachen.
 temple.aptitudes.trial.wave_2¦Segunda prova: chegam mais guardiões.¦Deuxième épreuve : d’autres gardiens arrivent.¦Zweite Prüfung: Weitere Wächter erscheinen.
 temple.aptitudes.trial.next_wave¦A primeira onda cai. Prepare-se para a próxima.¦La première vague tombe. Préparez-vous à la suivante.¦Die erste Welle fällt. Macht euch auf die nächste gefasst.
 temple.aptitudes.trial.cleared¦Prova superada. O caminho para baixo se abre.¦Épreuve réussie. Le chemin vers le bas s’ouvre.¦Prüfung bestanden. Der Weg nach unten öffnet sich.
-temple.aptitudes.reliquary.sealed¦O Relicário está trancado. O guardião do templo guarda a chave.¦Le Reliquaire est verrouillé. Le gardien du temple en garde la clé.¦Das Reliquiar ist verschlossen. Der Tempelwächter trägt den Schlüssel.
-temple.aptitudes.reliquary.wrong_key¦Esta chave é de outro templo.¦Cette clé appartient à un autre temple.¦Dieser Schlüssel gehört zu einem anderen Tempel.
+temple.aptitudes.reliquary.sealed¦O Relicário está fechado. Ele se abre quando o guardião do templo cair.¦Le Reliquaire est fermé. Il s'ouvre quand le gardien du temple est tombé.¦Das Reliquiar ist geschlossen. Es öffnet sich, sobald der Tempelwächter gefallen ist.
 temple.aptitudes.reliquary.opened¦O Relicário se abre.¦Le Reliquaire s'ouvre.¦Das Reliquiar öffnet sich.
 temple.aptitudes.reliquary.vessel¦Você recebe um Vaso de vida.¦Vous recevez un Vase de vie.¦Du erhältst ein Lebensgefäß.
 temple.aptitudes.reliquary.claimed¦Você já pegou seu vaso deste Relicário.¦Vous avez déjà pris votre vase dans ce Reliquaire.¦Du hast dein Gefäß aus diesem Reliquiar schon genommen.
@@ -1736,7 +1720,7 @@ temple.aptitudes.vessel.limit¦Você já tem o máximo de vasos.¦Vous avez déj
 temple.aptitudes.vessel.duplicate¦Este vaso já foi usado.¦Ce vase a déjà été utilisé.¦Dieses Gefäß wurde bereits benutzt.
 temple.aptitudes.vessel.disabled¦Os Vasos de vida estão desativados neste servidor.¦Les Vases de vie sont désactivés sur ce serveur.¦Lebensgefäße sind auf diesem Server deaktiviert.
 advancement.aptitudes.temple_opened.title¦Sem selo¦Descellé¦Entsiegelt
-advancement.aptitudes.temple_opened.description¦Abra o Relicário de um templo com sua chave.¦Ouvrez le Reliquaire d'un temple avec sa clé.¦Öffne das Reliquiar eines Tempels mit seinem Schlüssel.
+advancement.aptitudes.temple_opened.description¦Abra o Relicário de um templo depois de vencer seu guardião.¦Ouvrez le Reliquaire d'un temple après avoir vaincu son gardien.¦Öffne das Reliquiar eines Tempels, nachdem du seinen Wächter besiegt hast.
 advancement.aptitudes.life_vessel.title¦Coração pleno¦Cœur comblé¦Volles Herz
 advancement.aptitudes.life_vessel.description¦Use um Vaso de vida.¦Utilisez un Vase de vie.¦Benutze ein Lebensgefäß.
 advancement.aptitudes.bestiary_complete.title¦Cronista¦Chroniqueur¦Chronist
@@ -1888,6 +1872,10 @@ subtitles.aptitudes.feedback_crit¦Um golpe crítico¦Un coup critique¦Ein krit
 subtitles.aptitudes.feedback_block¦Um golpe é bloqueado¦Un coup est paré¦Ein Schlag wird geblockt
 subtitles.aptitudes.feedback_heal¦A cura faz efeito¦Un soin fait effet¦Eine Heilung wirkt
 subtitles.aptitudes.feedback_denied¦Falta energia¦Pas assez d'énergie¦Nicht genug Energie
+subtitles.aptitudes.parry_perfect¦Aparo perfeito¦Parade parfaite¦Perfekte Parade
+subtitles.aptitudes.parry_riposte¦Golpe de misericórdia¦Coup de grâce¦Gnadenstoß
+subtitles.aptitudes.charge_ready¦Uma arma se carrega¦Une arme se charge¦Eine Waffe lädt sich auf
+subtitles.aptitudes.charged_strike¦Um golpe carregado acerta¦Un coup chargé frappe¦Ein aufgeladener Schlag trifft
 subtitles.aptitudes.grand_berserker¦O rugido de um berserker sacode o ar¦Le rugissement d'un berserker secoue l'air¦Das Brüllen eines Berserkers erschüttert die Luft
 subtitles.aptitudes.grand_elementalist¦Os elementos convergem¦Les éléments convergent¦Die Elemente vereinen sich
 subtitles.aptitudes.grand_shapeshifter¦Carne e osso se transformam¦La chair et l'os changent¦Fleisch und Knochen wandeln sich
@@ -1929,7 +1917,7 @@ item.aptitudes.gran_osario_quebrado_spawn_egg¦Ovo de aparição do Grande Ossu�
 bestiary.aptitudes.gran_osario_quebrado.tip¦Um enorme ossuário que a Névoa das Almas ergue perto do fim. Seu arranhão, seu anel de névoa e seu açoite de almas são avisados antes de atingir. Ele chama Andarilhos Velados que o protegem: enquanto vivem, recebe muito menos dano, então mate-os primeiro. Na fase final, os absorve para se curar. Dissolve-se alguns minutos depois que a névoa termina.¦Un immense ossuaire que la Brume des âmes dresse vers sa fin. Son coup de griffes, son anneau de brume et son fouet d’âmes sont annoncés avant de frapper. Il appelle des Errants voilés qui le protègent : tant qu’ils vivent, il subit bien moins de dégâts, tuez-les d’abord. En phase finale, il les absorbe pour se soigner. Il se dissout quelques minutes après la fin de la brume.¦Ein riesiges Beinhaus, das der Seelennebel gegen sein Ende erhebt. Sein Prankenhieb, sein Nebelring und seine Seelenpeitsche werden vor dem Schlag angekündigt. Es ruft Verschleierte Wanderer, die es schützen: Solange sie leben, erleidet es weit weniger Schaden – tötet sie zuerst. In der letzten Phase absorbiert es sie, um sich zu heilen. Es löst sich wenige Minuten nach dem Ende des Nebels auf.
 bestiary.aptitudes.gran_osario_quebrado.lore¦Tudo o que a névoa reúne acaba aqui: ossos, nomes e ecos que ninguém mais reclama.¦Tout ce que la brume rassemble finit ici : os, noms et échos que plus personne ne réclame.¦Alles, was der Nebel sammelt, endet hier: Knochen, Namen und Echos, die niemand mehr einfordert.
 item.aptitudes.craneo_gran_osario¦Crânio do Grande Ossuário¦Crâne du Grand Ossuaire¦Schädel des Großen Beinhauses
-item.aptitudes.craneo_gran_osario.tooltip¦Uma relíquia do maior ossuário da Névoa das Almas. Ainda não tem uso.¦Une relique du plus grand ossuaire de la Brume des âmes. Elle ne sert encore à rien.¦Eine Reliquie des größten Beinhauses des Seelennebels. Sie hat noch keinen Nutzen.
+item.aptitudes.craneo_gran_osario.tooltip¦Uma relíquia do maior ossuário da Névoa das Almas. Serve para fabricar a Chave do Véu.¦Une relique du plus grand ossuaire de la Brume des âmes. Elle sert à fabriquer la Clé du Voile.¦Eine Reliquie des größten Beinhauses des Seelennebels. Daraus wird der Schlüssel des Schleiers hergestellt.
 item.aptitudes.llave_del_velo¦Chave do Véu¦Clé du Voile¦Schlüssel des Schleiers
 item.aptitudes.llave_del_velo.tooltip¦Abre a escotilha da Cripta da Névoa, sob a câmara do Custódio. É consumida.¦Ouvre la trappe de la Crypte de la Brume, sous la chambre du Gardien. Elle est consommée.¦Öffnet die Luke der Nebelgruft unter der Kammer des Wächters. Er wird verbraucht.
 block.aptitudes.crypt_hatch¦Escotilha da Cripta da Névoa¦Trappe de la Crypte de la Brume¦Luke der Nebelgruft
@@ -1985,6 +1973,16 @@ summon.disabled¦O Eclipse está desativado neste servidor.¦L’Éclipse est d�
 add('parry.aptitudes.', """
 success¦Aparada!¦Parade !¦Parade!
 finisher¦Golpe de misericórdia!¦Coup de grâce !¦Gnadenstoß!
+late¦Aparada tardia!¦Parade tardive !¦Späte Parade!
+""")
+
+add('death.attack.aptitudes.', """
+unblockable_strike¦%2$s esmagou %1$s através do escudo¦%2$s a écrasé %1$s à travers son bouclier¦%1$s wurde von %2$s durch den Schild zerschmettert
+unblockable_strike.player¦%2$s esmagou %1$s através do escudo enquanto lutava contra %3$s¦%2$s a écrasé %1$s à travers son bouclier en combattant %3$s¦%1$s wurde im Kampf gegen %3$s von %2$s durch den Schild zerschmettert
+""")
+
+add('charge.aptitudes.', """
+strike¦Golpe carregado!¦Coup chargé !¦Aufgeladener Schlag!
 """)
 
 add('message.aptitudes.', """
@@ -2017,6 +2015,15 @@ list_header¦Frases disponíveis:¦Phrases disponibles :¦Verfügbare Phrasen:
 
 add('contract.aptitudes.', """
 kind.soul_fog¦Convocar a Névoa das Almas¦Convoquer la Brume des âmes¦Seelennebel herbeirufen
+kind.camp_clear¦Limpe um acampamento de¦Nettoyez un camp de¦Säubere ein Lager von
+line_camp_clear¦[%s] Limpe um acampamento de %s ×%s¦[%s] Nettoyez un camp de %s ×%s¦[%s] Säubere ein Lager von %s ×%s
+camp_type.hunter¦caçadores¦chasseurs¦Jägern
+camp_type.warlock¦bruxos¦sorciers¦Hexern
+camp_type.bandit¦bandidos¦bandits¦Banditen
+camp_type.raided_merchant¦mercadores assaltados¦marchands pillés¦überfallenen Händlern
+camp_type.deserter¦desertores¦déserteurs¦Deserteuren
+camp_type.veil_cultist¦cultistas do Véu¦adeptes du Voile¦Schleierkultisten
+camp_type.relic_seeker¦caçadores de relíquias¦chercheurs de reliques¦Reliquiensuchern
 fog_disabled¦A Névoa das Almas está desativada neste servidor.¦La Brume des âmes est désactivée sur ce serveur.¦Der Seelennebel ist auf diesem Server deaktiviert.
 """)
 
@@ -2029,6 +2036,7 @@ block.aptitudes.three_towers_controller¦Pedra da Vigília¦Pierre de la Veille�
 towers.aptitudes.guardian_woke¦Um cavaleiro oco se ergue de seu posto…¦Un chevalier creux se lève de son poste…¦Ein hohler Ritter erhebt sich von seinem Posten…
 towers.aptitudes.guardian_down¦Um guardião caiu. Restam %s.¦Un gardien est tombé. Il en reste %s.¦Ein Wächter ist gefallen. Noch %s übrig.
 towers.aptitudes.lord_open¦A porta selada da torre do Marechal cede.¦La porte scellée de la tour du Maréchal cède.¦Die versiegelte Tür des Marschallturms gibt nach.
+towers.aptitudes.marshal_ready¦Os dois Guardiões caíram. O Marechal já pode ser enfrentado.¦Les deux Gardiens sont tombés. Vous pouvez désormais affronter le Maréchal.¦Beide Wächter sind gefallen. Der Marschall kann nun herausgefordert werden.
 towers.aptitudes.colossus_woke¦O Marechal sem rosto desperta.¦Le Maréchal sans visage s’éveille.¦Der gesichtslose Marschall erwacht.
 towers.aptitudes.colossus_down¦A Vigília terminou.¦La Veille est terminée.¦Die Wacht ist vorbei.
 advancement.aptitudes.three_towers.title¦Fim da Vigília¦Fin de la Veille¦Das Ende der Wacht

@@ -67,7 +67,7 @@ public final class Abilities {
 				e.damage(p.getDamageSources().indirectMagic(p, p), e == target ? damage : damage / 2);
 				if (e == target) effect(e, StatusEffects.GLOWING, 60, 0); // runa de rastreo
 			}
-			MageFx.bolt(p, end); // V83
+			MageFx.bolt(p, end); // V92
 			return true;
 		});
 		register("blink", (p, r) -> {
@@ -80,7 +80,7 @@ public final class Abilities {
 			Vec3d from = p.getPos();
 			p.requestTeleport(spot.x, spot.y, spot.z);
 			p.fallDistance = 0;
-			MageFx.blink(p, from, spot); // V83
+			MageFx.blink(p, from, spot); // V92
 			return true;
 		});
 
@@ -94,7 +94,7 @@ public final class Abilities {
 					m -> m.getTarget() == p)) {
 				mob.setTarget(null);
 			}
-			AssassinFx.vanish(p); // V84
+			AssassinFx.vanish(p); // V92
 			return true;
 		});
 		register("shadow_step", (p, r) -> {
@@ -107,7 +107,7 @@ public final class Abilities {
 			// Aparece mirando en la misma dirección que el objetivo: justo a su espalda.
 			p.networkHandler.requestTeleport(spot.x, spot.y, spot.z, target.getYaw(), 10.0f);
 			p.fallDistance = 0;
-			AssassinFx.step(p, from, spot); // V84
+			AssassinFx.step(p, from, spot); // V92
 			return true;
 		});
 
@@ -115,11 +115,11 @@ public final class Abilities {
 		register("balm", (p, r) -> {
 			var allies = Targeting.playersAround(p, 6);
 			for (PlayerEntity ally : allies) {
-				CombatEvents.heal(p, ally, HerbalistKit.heal(p, 2 + 2 * r)); // V95
+				CombatEvents.heal(p, ally, HerbalistKit.heal(p, 2 + 2 * r)); // V96
 				HerbalistKit.onHealed(p, ally);
 				effect(ally, StatusEffects.REGENERATION, 100, 0);
 			}
-			HerbalistFx.balm(p, 6, allies); // V85
+			HerbalistFx.balm(p, 6, allies); // V92
 			return true;
 		});
 		register("poison_thorns", (p, r) -> {

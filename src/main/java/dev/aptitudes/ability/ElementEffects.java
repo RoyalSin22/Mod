@@ -51,7 +51,7 @@ public final class ElementEffects {
 		LivingEntity target = Targeting.raycastLiving(p, 24);
 		Vec3d end = target != null ? target.getPos().add(0, target.getHeight() / 2, 0) : Targeting.lookEnd(p, 24);
 		if (target == null) return false;
-		ElementFx.bolt(p, element, end); // V91
+		ElementFx.bolt(p, element, end); // V93
 		float damage = 5 + r;
 		DamageSource source = p.getDamageSources().indirectMagic(p, p);
 
@@ -74,7 +74,7 @@ public final class ElementEffects {
 				Vec3d from = end;
 				for (LivingEntity next : chain) {
 					Vec3d to = next.getPos().add(0, next.getHeight() / 2, 0);
-					ElementFx.arc(p, element, from, to); // V91
+					ElementFx.arc(p, element, from, to); // V93
 					next.damage(source, damage * 0.6f);
 					from = to;
 				}
@@ -151,7 +151,7 @@ public final class ElementEffects {
 		float damage = 3 + r;
 		DamageSource source = p.getDamageSources().indirectMagic(p, p);
 		List<LivingEntity> hostiles = Targeting.hostilesAround(p, radius);
-		ElementFx.burst(p, element, radius); // V91
+		ElementFx.burst(p, element, radius); // V93
 
 		switch (element) {
 			case FIRE -> hostiles.forEach(e -> { e.damage(source, damage); e.setOnFireFor(4); });

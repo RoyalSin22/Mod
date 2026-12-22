@@ -14,7 +14,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V90: coreografía visual del Bardo. Las canciones son ondas de notas que se abren en espiral con el color de cada una (dorado para el
+ * V93: coreografía visual del Bardo. Las canciones son ondas de notas que se abren en espiral con el color de cada una (dorado para el
  * valor, azul para el escudo, violeta para el réquiem); la disonancia es una onda de notas rotas y chispas rojas que sacude la cámara.
  */
 final class BardClientFx {

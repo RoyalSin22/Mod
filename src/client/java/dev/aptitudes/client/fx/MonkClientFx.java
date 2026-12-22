@@ -12,7 +12,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V88: coreografía visual del Monje. La patada deja una estela naranja de ki con una onda de choque al impactar; los cien puños
+ * V93: coreografía visual del Monje. La patada deja una estela naranja de ki con una onda de choque al impactar; los cien puños
  * lanzan un destello y anillos de choque por golpe, cada vez más cerrados.
  */
 final class MonkClientFx {

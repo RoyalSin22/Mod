@@ -12,7 +12,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V89: efectos de batalla de Abalanzarse y el Aullido de la bestia del Cambiaformas. Dibujados por
+ * V93: efectos de batalla de Abalanzarse y el Aullido de la bestia del Cambiaformas. Dibujados por
  * {@code client/fx/ShapeshifterClientFx}.
  */
 public final class ShapeshifterFx {

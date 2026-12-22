@@ -17,7 +17,7 @@ import static net.minecraft.server.command.CommandManager.argument;
 import static net.minecraft.server.command.CommandManager.literal;
 
 /**
- * V93: {@code /aptitudes telemetry}. {@code me} lo puede usar cualquiera; el resto (resumen por rol, etiqueta de escenario y reinicio)
+ * V94: {@code /aptitudes telemetry}. {@code me} lo puede usar cualquiera; el resto (resumen por rol, etiqueta de escenario y reinicio)
  * exige permiso de operador. Es una herramienta de equilibrio: los textos están en español y no se traducen.
  */
 public final class TelemetryCommand {

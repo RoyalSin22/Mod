@@ -54,7 +54,8 @@ public final class EngineerKit {
 	/** Jugador → tick en que acaba el exotraje. */
 	private static final Map<UUID, Long> EXO = new HashMap<>();
 	/** Víctimas de un artilugio → tick del golpe (Reciclaje). */
-	private static final Map<UUID, Long> GADGET_HITS = new HashMap<>();
+	private static final Map<UUID, Long> GADGET_HITS =
+			dev.aptitudes.util.SessionCleanup.global().sessionMap("engineer.gadget_hits", new HashMap<>());
 
 	private EngineerKit() {
 	}
@@ -221,7 +222,7 @@ public final class EngineerKit {
 		KitSupport.sound(p, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), 1.5f);
 	}
 
-	/** V98: minas de proximidad (N3) colocadas por el jugador; solo aparece si hay alguna. */
+	/** V99: minas de proximidad (N3) colocadas por el jugador; solo aparece si hay alguna. */
 	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
 		if (RoleManager.activeRank(p, N + "3") <= 0) return;
 		int owned = 0;

@@ -14,7 +14,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V85: coreografía visual del Herbolista. Un bálsamo que florece en ondas de hojas y remolinos sobre cada aliado, una nube de lluvia con
+ * V92: coreografía visual del Herbolista. Un bálsamo que florece en ondas de hojas y remolinos sobre cada aliado, una nube de lluvia con
  * gotas que caen y un círculo luminoso en el suelo, y una vaina de esporas que describe un arco y estalla en una niebla verde y violeta.
  */
 final class HerbalistClientFx {

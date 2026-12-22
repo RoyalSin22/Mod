@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V90: efectos de batalla de la Marca, la Trampa de oso, la Lluvia de flechas y el Golpe de halcón del Cazador. Dibujados por
+ * V93: efectos de batalla de la Marca, la Trampa de oso, la Lluvia de flechas y el Golpe de halcón del Cazador. Dibujados por
  * {@code client/fx/HunterClientFx}.
  */
 public final class HunterFx {

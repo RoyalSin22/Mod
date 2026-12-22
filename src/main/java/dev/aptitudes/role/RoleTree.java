@@ -501,17 +501,6 @@ public final class RoleTree {
 		return node.prerequisite() == null || rankOf.applyAsInt(node.prerequisite()) > 0;
 	}
 
-	/** v46: ids de los escalones nuevos (S4–S6) de una senda, en orden; no están en la cuadrícula del árbol. */
-	public static List<RoleNode> deeperNodes(Role role, int path) {
-		List<RoleNode> out = new ArrayList<>();
-		for (PathRules.Step step : PathRules.Step.values()) {
-			if (!step.added()) continue;
-			RoleNode n = BY_ID.get(PathRules.nodeId(role.key(), path, step));
-			if (n != null) out.add(n);
-		}
-		return out;
-	}
-
 	/** Clave de texto del nombre de una senda ({@code path.aptitudes.<rol>_a|b|c}). */
 	public static String pathKey(Role role, int path) {
 		return "path.aptitudes." + role.key() + PATH_LETTERS[path - 1];

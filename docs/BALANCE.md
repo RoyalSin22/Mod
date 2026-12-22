@@ -3,6 +3,38 @@
 Documento de referencia de las fórmulas de progresión. Cada cambio indica fórmula anterior, nueva,
 justificación, valores de ejemplo e impacto, como pide la política del proyecto.
 
+## Torre menor y campamentos (V90)
+
+Las tiradas siguen siendo 1/240 chunks para `tower` y 1/200 para `camp`; no cambian vida, daño ni
+recompensas del Centinela y del Campeón. Antes, la torre generaba un Centinela, dos generadores y cofres
+en cuatro pisos; ahora añade sótano y quinto piso, manteniendo los dos generadores en P2 y P3. Por
+anillo 0–I / II–III / IV–V, aparecen respectivamente 1 / 1 / 2 élites por piso; el patio tiene 2 / 3 / 4
+guardias y un campeón adicional desde II. El botín nuevo de exploración usa las tablas `tower_*`
+existentes. El mayor tamaño y el rechazo de fluidos y desniveles pueden bajar la frecuencia efectiva.
+
+Antes el campamento tenía 1 capitán y 1–2 guardias en tres temáticas. Ahora tiene 1 capitán más
+4 / 6 / 8 miembros en los mismos tramos de anillo; 0 / 1 / 2 de ellos son élites visibles. Los
+contratos de limpieza exigen un capitán del tipo correspondiente y usan la fórmula común de recompensa
+del gremio, sin nuevos valores de configuración ni objetos de poder. Falta medir frecuencia y dificultad
+real en partida antes de ajustar cualquier cifra por defecto.
+
+### Revisión de campamentos (V93)
+
+Cada puesto tiene un cofre visible y uno oculto. Los dos usan la misma tabla del tipo de
+campamento. En cazadores, brujos y bandidos el grupo de la Plantilla de ascensión hace cero
+o una tirada, con una única entrada. El peso de esa entrada se divide por el peso total del
+grupo y siempre da uno. La probabilidad es del 50 % por cofre y del 75 % de obtener al menos
+una entre los dos si las tiradas son independientes. Las otras cuatro tablas carecen de ese
+grupo. Las nuevas pistas pueden hacer más fácil encontrar el segundo cofre.
+
+El filtro hace una tirada de 1/200 por chunk. Los controles de terreno pueden descartar esa
+tirada. La prueba natural selecciona candidatos y sirve para validar la colocación. Medir la
+densidad exige contar también todos los chunks sin campamento de una zona predeterminada.
+
+## Templo desértico (V89)
+
+No cambian la vida ni daño del Autómata y Custodio, las dos oleadas, el Vaso de vida ni las cuatro llaves. Antes el recorrido principal ocupaba 31×31 bloques y tres niveles; ahora ocupa 112×112 y una espiral de tres niveles. La región sigue siendo 32×32 chunks, pero el sitio requiere desierto/badlands, desnivel ≤4 y subsuelo seco, de modo que la frecuencia real baja; falta medirla en semillas reales. Se añaden dos campeones husk opcionales, sin poder nuevo, y cofres modestos/ocultos. El botín principal conserva sus tablas y condición de derrota del Custodio.
+
 ## Osario Quebrado (V84)
 
 El golpe inmediato de base 5 se sustituye por cuatro ataques con aviso. Conserva 24 de vida, velocidad 0,27
@@ -778,4 +810,14 @@ regeneración conectada (D-33) el total es finito. Las tablas son datapack: se a
 
 Pendiente de playtest: si aparecen demasiados o muy pocos, basta con cambiar `chance`. Un mundo de pruebas con `/locate` no
 sirve (es un feature, no una estructura): hay que explorar o usar `/place feature aptitudes:custodian_temple`.
+
+## V88 — Fortaleza de las Tres Torres
+
+La región de 24×24 chunks no cambia; la fortaleza nueva ocupa 64 chunks exactos y solo se acepta en terreno seco con desnivel
+de hasta 12 bloques en sus columnas ocupadas. Esto puede reducir mucho la frecuencia **efectiva** frente a V86; hay que medirla
+en partida antes de cambiar la región o el tope. Las dos torres de vigilancia conservan el anillo de Amenaza efectivo, los
+Guardianes y sus estados persistentes. El Mariscal conserva al Coloso y hasta cinco cofres personales con Plantilla de
+ascensión garantizada, accesibles tras vencerlo. Los cofres distribuidos usan `three_towers_supplies` (2–4 tiradas de pan,
+hierro, libros, experiencia o fragmentos de alma); no conceden equipo de evolución ni poder nuevo. El monasterio activa un
+campeón opcional con las reglas habituales de élites. El botín y la dificultad requieren revisión en partida.
 

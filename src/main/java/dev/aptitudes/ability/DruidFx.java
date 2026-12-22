@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V88: efectos de batalla de la Manada y la Tormenta de espinas del Druida. Dibujados por {@code client/fx/DruidClientFx}.
+ * V93: efectos de batalla de la Manada y la Tormenta de espinas del Druida. Dibujados por {@code client/fx/DruidClientFx}.
  */
 public final class DruidFx {
 	private static final Set<String> HANDLED = Set.of("summon_wolves", "thorn_storm");

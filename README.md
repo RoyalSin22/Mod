@@ -9,7 +9,11 @@ Sistema RPG con tres capas que se combinan:
 - **Evolución de roles**: Base → **Maestro** → **Definitivo** (nivel + prueba + ítem), con títulos propios, una **habilidad característica** al llegar a Maestro (tecla `Z`) y una **definitiva** al llegar a Definitivo (tecla `R`).
 - **16 habilidades legendarias** (tecla `H`; se eligen en el árbol de talentos): la exclusividad por servidor es opcional y está desactivada por defecto.
 - **Armas, la Armadura Ascendida, accesorios, runas y cuatro pociones propias**, con recetas consultables en el grimorio.
-- **Templos sellados** con puzles, un guardián y Vasos de vida (+1 corazón permanente, hasta 5) (v64).
+- **Templo del Custodio** subterráneo en desierto y badlands: cisterna, alas en espiral, prueba de combate, guardián, cámaras de metal y Vasos de vida (+1 corazón permanente, hasta 5). Plano en [`docs/V89_REDISENO_TEMPLO.md`](docs/V89_REDISENO_TEMPLO.md).
+- **Fortaleza de las Tres Torres**: barbacana, murallas rotas, dos torres de vigilancia y Torre del Mariscal con el Coloso;
+  botín de exploración y cámara final. Plano en [`docs/V88_REDISENO_ESTRUCTURAS.md`](docs/V88_REDISENO_ESTRUCTURAS.md).
+- **Torre en ruinas y campamentos**: torre de cinco pisos con patio roto; campamentos de cuatro formas y siete tipos,
+  con contratos para eliminar a sus capitanes. Plano en [`docs/V90_REDISENO_TORRE_CAMPAMENTOS.md`](docs/V90_REDISENO_TORRE_CAMPAMENTOS.md).
 - **Niebla de almas**: el Errante Velado anuncia el sector de su barrido con un contorno cian y puede debilitar
   a varios objetivos. Heraldo de la Muerte lo reconoce como no muerto. Los
   ejemplares del evento pueden soltar un Jirón de Velo Espectral.
@@ -218,7 +222,9 @@ Cada rango cuesta 1 punto del rol y exige 5 niveles más que el anterior. Puntos
 
 ### Elementalista
 
-Domina **hasta 3 de 9 elementos**: el 1.º al elegir el rol, el 2.º al nivel 10 y el 3.º al nivel 20. Se eligen en la pantalla de roles y la elección es permanente: solo se liberan reiniciando el árbol (`/roles respec elementalist`). Con `G` (o el Orbe) cambias el **elemento activo**, que determina el efecto de los nodos.
+Domina **hasta 3 de 14 elementos**: el 1.º al elegir el rol, el 2.º al nivel 10 y el 3.º al nivel 20. Se eligen en la pantalla de roles y la elección es permanente: solo se liberan reiniciando el árbol (`/roles respec elementalist`). Con `G` (o el Orbe) cambias el **elemento activo**, que determina el efecto de los nodos.
+
+`r` es el rango del nodo. Con el rango 3 de Afinidad, el Fuego evoluciona a Magma (`ElementRules.EVOLUTION_RANK`).
 
 | Elemento | Proyectil | Estallido | Pasiva |
 |---|---|---|---|
@@ -231,6 +237,11 @@ Domina **hasta 3 de 9 elementos**: el 1.º al elegir el rol, el 2.º al nivel 10
 | Planta | Veneno | Raíces + veneno | Regeneración sobre tierra u hojas |
 | Magma | Daño alto + fuego + empuje | Daño de fuego alto | Inmune a bloques de magma, +1 de dureza/rango |
 | Sombra | Descomposición + ceguera | Ceguera y debilidad; te vuelves invisible | Visión nocturna en la oscuridad |
+| Luz | Doble daño a no muertos; el objetivo brilla | Cura 2+r a los aliados; doble daño a no muertos | Inmune a ceguera y oscuridad |
+| Vacío | +10 % de daño y atrae al objetivo | Atrae, daña y ralentiza en área | −8 % de gravedad/rango |
+| Veneno | 70 % del daño + veneno (II desde el rango 3) y náusea | Veneno II y debilidad en área | Inmune al veneno |
+| Cristal | +30 % de daño y ralentiza | +20 % de daño en área; te da absorción | +10 % de resistencia al empuje/rango |
+| Sonido | Empuje fuerte, náusea y lentitud | Daño, empuje y náusea en área | Ecolocalización: brillan los hostiles a 8+4·r bloques |
 
 ### Nigromante: esbirros
 
@@ -557,9 +568,15 @@ Si tienes las dos, cuenta la del rol principal.
 ### Estructuras (Overworld)
 | Estructura | Rareza (1 de cada N chunks) | Contenido |
 |---|---|---|
-| Torre en ruinas | 240 | 4 pisos, cofre por piso, generadores (zombi/esqueleto/araña), cofre de azotea con Plantillas de ascensión y herramientas de alma |
+| Torre en ruinas | 240 | Patio roto, sótano, 5 pisos y Centinela; generadores zombi/esqueleto y araña/esqueleto en los pisos 2 y 3; cofre oculto y botín de azotea |
 | Santuario de Hoguera | 150 | Hoguera encendida, cofre con fragmentos, frascos y a veces una Ofrenda |
-| Campamento | 200 | Cazadores (pillagers), brujos (brujas) o bandidos (vindicadores); botín temático |
+| Campamento | 200 | Cuatro formas y siete tipos: cazadores, brujos, bandidos, mercaderes asaltados, desertores, cultistas del Velo y buscadores de reliquias; alarma y botín temático |
+
+Los campamentos nuevos tienen tres accesos y se organizan alrededor de una plaza, una vigía,
+un camino entre carros o dos bancales. Busca el puesto de trabajo del grupo. Además del cofre
+visible hay un alijo bajo un bloque que destaca entre los materiales del puesto. Al verte, el
+capitán o un centinela puede alertar a sus compañeros. El contrato de limpieza se completa
+al derrotar al capitán del tipo indicado.
 
 Las tablas de botín están en `data/aptitudes/loot_table/chests/` y la rareza en
 `data/aptitudes/worldgen/placed_feature/` (editables con un datapack).
@@ -788,7 +805,7 @@ src/main/java/dev/aptitudes/            (común: cliente + servidor)
 │   ├── Abilities.java                  las 16 activas
 │   ├── RolePassives.java               las 16 pasivas (atributos, tick, daño)
 │   ├── Ultimates.java                  las 13 habilidades definitivas
-│   ├── ElementEffects.java             proyectil, estallido y pasivas de los 9 elementos
+│   ├── ElementEffects.java             proyectil, estallido y pasivas de los 14 elementos
 │   ├── Minions.java, MinionBrain.java  creación y comportamiento de los esbirros
 │   ├── AbilityState.java, Targeting.java   invocaciones, soborno, contraataque y selección de objetivos
 ├── item/                               ModItems + bastón/pistola, saquito, llave

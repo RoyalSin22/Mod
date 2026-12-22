@@ -14,7 +14,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V87: coreografía visual del Paladín. La consagración abre un círculo de luz dorada con pilares que suben mientras dura; el martillo de
+ * V93: coreografía visual del Paladín. La consagración abre un círculo de luz dorada con pilares que suben mientras dura; el martillo de
  * la justicia traza un rayo dorado y cae con un estallido, un anillo vertical y chispas sagradas.
  */
 final class PaladinClientFx {

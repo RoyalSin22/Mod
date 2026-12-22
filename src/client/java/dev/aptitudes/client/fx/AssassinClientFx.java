@@ -18,7 +18,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V84: coreografía visual del Asesino. Humo negro que estalla y se queda flotando, un paso que deja estela de sombra y remata con un
+ * V92: coreografía visual del Asesino. Humo negro que estalla y se queda flotando, un paso que deja estela de sombra y remata con un
  * tajo, cuchillas y shuriken que giran por el aire con su estela y se clavan soltando esquirlas de hierro con gravedad real. Todo sale
  * de la semilla del evento (todos ven lo mismo) y cae en el fotograma de impacto de la animación del cuerpo.
  */

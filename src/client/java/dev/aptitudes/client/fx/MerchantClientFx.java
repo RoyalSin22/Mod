@@ -17,7 +17,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V88: coreografía visual del Mercader táctico. La moneda es un destello dorado con estela y monedas que saltan al impactar; la
+ * V93: coreografía visual del Mercader táctico. La moneda es un destello dorado con estela y monedas que saltan al impactar; la
  * guardia dorada levanta un domo de motas y un anillo de monedas que giran.
  */
 final class MerchantClientFx {

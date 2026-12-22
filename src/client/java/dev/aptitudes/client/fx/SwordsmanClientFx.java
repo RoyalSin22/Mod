@@ -12,7 +12,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V87: coreografía visual del Espadachín. El iaido deja una estela blanca de acero con un tajo que se abre al final; Mil cortes cae como
+ * V93: coreografía visual del Espadachín. El iaido deja una estela blanca de acero con un tajo que se abre al final; Mil cortes cae como
  * una ráfaga de tajos diagonales con chispas y un destello por golpe.
  */
 final class SwordsmanClientFx {

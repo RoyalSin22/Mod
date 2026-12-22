@@ -66,10 +66,6 @@ public final class StructureSearch {
 		JOBS.put(owner, new Job(world, kind, px, pz, onFound, onFail, onProgress));
 	}
 
-	public static boolean running(String owner) {
-		return JOBS.containsKey(owner);
-	}
-
 	private static void tick(MinecraftServer server) {
 		if (JOBS.isEmpty()) return;
 		for (Map.Entry<String, Job> entry : JOBS.entrySet()) {
@@ -81,10 +77,10 @@ public final class StructureSearch {
 					int[] d = job.cells[job.next++];
 					if (job.regionSize > 0) {
 						// Un solo chunk por región: el designado, donde se intenta colocar la estructura.
-						int[] chunk = AridBiomeProbe.aridOnly(job.kind) && !AridBiomeProbe.fixedBiome(job.world.getChunkManager().getChunkGenerator().getBiomeSource())
-								// E2: el chunk ganador depende del bioma; una región sin biomas áridos no tiene que generar nada.
-								? AridPlacementRules.winner(job.world.getSeed(), job.kind, job.cx + d[0], job.cz + d[1], job.regionSize,
-										AridBiomeProbe.of(job.world))
+						int[] chunk = "custodian_temple".equals(job.kind)
+								// E2: el chunk de origen depende del bioma; una región sin desierto no tiene que generar nada.
+								? AridBiomeProbe.regionChunk(job.world.getSeed(), job.kind, job.cx + d[0], job.cz + d[1], job.regionSize,
+										job.world.getChunkManager().getChunkGenerator().getBiomeSource(), job.world.getChunkManager().getNoiseConfig().getMultiNoiseSampler())
 								: StructureLocateRules.designatedChunk(job.world.getSeed(), job.kind, job.cx + d[0], job.cz + d[1], job.regionSize);
 						if (chunk != null) job.world.getChunk(chunk[0], chunk[1]);
 					} else {

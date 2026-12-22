@@ -28,6 +28,12 @@ public final class LoreRules {
 	/** Lore desbloqueado al sacrificar el Damnorath en la Hoguera (T5). */
 	public static final String LORE_ECLIPSE_SACRIFICE = "eclipse_sacrifice_lore";
 
+	/**
+	 * Crónica objetiva del Eclipse (EVENT-003): la anota quien está en el Overworld cuando un jugador convoca el Eclipse,
+	 * con el Damnorath o con el Astrolabio del Ocaso (2026-12-09). Separada del sacrificio porque el Astrolabio no consume reliquia.
+	 */
+	public static final String LORE_ECLIPSE_WITNESSED = "eclipse_witnessed_lore";
+
 	/** Lore desbloqueado al sobrevivir o presenciar el final del Eclipse (T1, T5). */
 	public static final String LORE_ECLIPSE_AFTERMATH = "eclipse_aftermath_lore";
 
@@ -36,6 +42,15 @@ public final class LoreRules {
 
 	/** V72: lore del segundo arco, que se revela al sobrevivir a un segundo Eclipse. */
 	public static final String LORE_UNFINISHED_OATH = "unfinished_oath_lore";
+
+	/** LOR-2 (2026-12-16): el Coloso de las Tres Torres cae y el Mariscal queda vencido (D-38, D-39). */
+	public static final String LORE_MARSHAL_FALLEN = "marshal_fallen_lore";
+
+	/** LOR-2: cae el primer Guardián Desmontado (vasallo) de las Tres Torres (D-38). */
+	public static final String LORE_VASSAL_FALLEN = "vassal_fallen_lore";
+
+	/** LOR-2: cae el campeón de un campamento de la ruta (V90). */
+	public static final String LORE_CAMP_CHAMPION_DEFEATED = "camp_champion_lore";
 
 	/** V72: marca interna (no revela entradas por sí sola): el jugador ya sobrevivió a un Eclipse. */
 	public static final String MARKER_ECLIPSE_SURVIVED = "eclipse_survived_once";
@@ -47,9 +62,13 @@ public final class LoreRules {
 			LORE_CUSTODIAN_DEFEATED,
 			LORE_ARTIFACT_FOUND,
 			LORE_ECLIPSE_SACRIFICE,
+			LORE_ECLIPSE_WITNESSED,
 			LORE_ECLIPSE_AFTERMATH,
 			LORE_CRYPT_CLEARED,
 			LORE_UNFINISHED_OATH,
+			LORE_MARSHAL_FALLEN,
+			LORE_VASSAL_FALLEN,
+			LORE_CAMP_CHAMPION_DEFEATED,
 			MARKER_ECLIPSE_SURVIVED
 	);
 
@@ -92,6 +111,25 @@ public final class LoreRules {
 		return Set.of(LORE_ECLIPSE_SACRIFICE);
 	}
 
+	/**
+	 * Desbloqueos al convocar un Eclipse (D-13, 2026-12-08; crónica con el Astrolabio, 2026-12-09). Las dos convocatorias anotan
+	 * la crónica objetiva ({@link #LORE_ECLIPSE_WITNESSED}); solo el sacrificio del Damnorath anota además la entrada del
+	 * sacrificio («La llama consumió la reliquia»). El comando y el calendario no llaman a este método.
+	 */
+	public static Set<String> unlocksOnEclipseStart(boolean damnorathSacrifice) {
+		return damnorathSacrifice ? Set.of(LORE_ECLIPSE_SACRIFICE, LORE_ECLIPSE_WITNESSED) : Set.of(LORE_ECLIPSE_WITNESSED);
+	}
+
+	/**
+	 * Migración al entrar (2026-12-09): antes la crónica del Eclipse dependía de {@link #LORE_ECLIPSE_SACRIFICE}. Quien ya la
+	 * tenía conserva la crónica recibiendo {@link #LORE_ECLIPSE_WITNESSED}. Vacío si no hace falta nada.
+	 *
+	 * @param has si el jugador ya tiene ese id de lore
+	 */
+	public static Set<String> migrateOnJoin(java.util.function.Predicate<String> has) {
+		return has.test(LORE_ECLIPSE_SACRIFICE) && !has.test(LORE_ECLIPSE_WITNESSED) ? Set.of(LORE_ECLIPSE_WITNESSED) : Set.of();
+	}
+
 	/** Desbloqueos al finalizar el Eclipse (evento global). */
 	public static Set<String> unlocksOnEclipseEnd() {
 		return Set.of(LORE_ECLIPSE_AFTERMATH);
@@ -110,5 +148,20 @@ public final class LoreRules {
 	 */
 	public static Set<String> unlocksOnEclipseSurvived(java.util.function.Predicate<String> has) {
 		return has.test(MARKER_ECLIPSE_SURVIVED) ? Set.of(MARKER_ECLIPSE_SURVIVED, LORE_UNFINISHED_OATH) : Set.of(MARKER_ECLIPSE_SURVIVED);
+	}
+
+	/** LOR-2: al vencer al Coloso de las Tres Torres (el Mariscal). */
+	public static Set<String> unlocksOnColossusFallen() {
+		return Set.of(LORE_MARSHAL_FALLEN);
+	}
+
+	/** LOR-2: al caer un Guardián Desmontado de las Tres Torres. */
+	public static Set<String> unlocksOnVassalFallen() {
+		return Set.of(LORE_VASSAL_FALLEN);
+	}
+
+	/** LOR-2: al vencer al campeón de un campamento. */
+	public static Set<String> unlocksOnCampChampionDefeated() {
+		return Set.of(LORE_CAMP_CHAMPION_DEFEATED);
 	}
 }

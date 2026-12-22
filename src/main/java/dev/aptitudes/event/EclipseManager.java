@@ -231,8 +231,7 @@ public final class EclipseManager {
 		playToAll(world, dev.aptitudes.sound.ModSounds.ECLIPSE_START, 1.0f);
 		long eventTime = forced ? 0 : EclipseRules.timeInDay(world.getTimeOfDay());
 		syncAll(server, eventTime);
-		// V71: quienes están en el Overworld al empezar el Eclipse lo anotan en sus Crónicas.
-		for (ServerPlayerEntity p : world.getPlayers()) dev.aptitudes.guide.LoreManager.unlocksOnDamnorathSacrifice(p);
+		// D-13 (2026-12-08): la entrada del sacrificio ya no se desbloquea aquí, sino solo en startBySummon con un Damnorath.
 	}
 
 	/** Termina el eclipse; si {@code completed}, premia a los supervivientes del Mundo Normal. */
@@ -594,6 +593,8 @@ public final class EclipseManager {
 		EclipseState state = EclipseState.get(world);
 		if (state.active || WorldEventManager.active(server)) return false; // v41: un evento a la vez
 		start(server, world, state, true, EclipseRules.dayOf(world.getTimeOfDay()));
+		// 2026-12-22: el comando convoca el Eclipse como el Astrolabio: anota la crónica, no el sacrificio.
+		for (ServerPlayerEntity p : world.getPlayers()) dev.aptitudes.guide.LoreManager.unlocksOnEclipseStart(p, false);
 		return true;
 	}
 
@@ -639,10 +640,15 @@ public final class EclipseManager {
 		player.sendMessage(text.copy().formatted(Formatting.RED), true);
 	}
 
-	/** C3: inicia el Eclipse convocado por un jugador (Astrolabio o Damnorath). Hay que haber comprobado {@link #summonVerdict}. */
-	public static void startBySummon(ServerPlayerEntity summoner) {
+	/**
+	 * C3: inicia el Eclipse convocado por un jugador (Astrolabio o Damnorath). Hay que haber comprobado {@link #summonVerdict}.
+	 * Quienes están en el Overworld anotan la crónica del Eclipse con las dos convocatorias; {@code damnorathSacrifice}
+	 * (D-13): solo el sacrificio del Damnorath anota además la entrada del sacrificio. Ver {@link dev.aptitudes.guide.LoreRules#unlocksOnEclipseStart}.
+	 */
+	public static void startBySummon(ServerPlayerEntity summoner, boolean damnorathSacrifice) {
 		ServerWorld overworld = summoner.getServer().getOverworld();
 		start(summoner.getServer(), overworld, EclipseState.get(overworld), true, EclipseRules.dayOf(overworld.getTimeOfDay()));
+		for (ServerPlayerEntity p : overworld.getPlayers()) dev.aptitudes.guide.LoreManager.unlocksOnEclipseStart(p, damnorathSacrifice);
 		dev.aptitudes.achievement.Achievements.grant(summoner, dev.aptitudes.achievement.Achievement.ECLIPSE_CALLER);
 	}
 }

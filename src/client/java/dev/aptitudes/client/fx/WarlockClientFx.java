@@ -14,7 +14,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V90: coreografía visual del Brujo abisal. La maldición es un hilo carmesí que se enrosca hasta la víctima y late; el rayo abismal es
+ * V93: coreografía visual del Brujo abisal. La maldición es un hilo carmesí que se enrosca hasta la víctima y late; el rayo abismal es
  * una línea violeta con jirones de sombra; los diablillos salen del suelo en un anillo de azufre; la perdición marca un sello que se
  * llena de almas y cae como una sentencia.
  */

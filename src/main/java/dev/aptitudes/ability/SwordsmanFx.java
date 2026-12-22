@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V87: efectos de batalla del Iaido y Mil cortes del Espadachín. Un evento por efecto (un evento por tajo en Mil cortes), dibujado por
+ * V93: efectos de batalla del Iaido y Mil cortes del Espadachín. Un evento por efecto (un evento por tajo en Mil cortes), dibujado por
  * {@code client/fx/SwordsmanClientFx}.
  */
 public final class SwordsmanFx {

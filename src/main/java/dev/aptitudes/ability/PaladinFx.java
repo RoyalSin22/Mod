@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V87: efectos de batalla de la Consagración y el Martillo de la justicia del Paladín. Un evento por efecto, dibujado por
+ * V93: efectos de batalla de la Consagración y el Martillo de la justicia del Paladín. Un evento por efecto, dibujado por
  * {@code client/fx/PaladinClientFx}, con los sonidos en el fotograma de impacto de cada animación.
  */
 public final class PaladinFx {

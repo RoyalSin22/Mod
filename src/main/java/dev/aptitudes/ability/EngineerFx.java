@@ -12,7 +12,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V86: efectos de batalla del Garfio y la Granada de pulso del Ingeniero. Misma estructura que {@link MageFx}: un evento por efecto,
+ * V92: efectos de batalla del Garfio y la Granada de pulso del Ingeniero. Misma estructura que {@link MageFx}: un evento por efecto,
  * dibujado por {@code client/fx/EngineerClientFx}, con los sonidos en el fotograma de impacto de la animación.
  */
 public final class EngineerFx {

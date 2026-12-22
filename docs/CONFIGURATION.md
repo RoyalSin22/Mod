@@ -43,13 +43,16 @@ Las probabilidades, tamaños y presupuestos se vuelven a acotar en las reglas pu
 
 ## Templos (v64)
 
-Desde T3 los chunks nuevos generan el **Templo del Custodio** (`aptitudes:custodian_temple`, 31×31 en dos niveles) en lugar
-del templo sellado antiguo, con **1 de cada 120 chunks** (el templo antiguo era 1 de cada 400) y sin campos de configuración propios. Los
-templos antiguos ya generados siguen funcionando. La frecuencia está en `data/aptitudes/worldgen/placed_feature/`.
+V89 no añade campos: la región del Custodio sigue siendo 32×32 chunks; el nuevo plano de 112×112 solo se acepta en desierto/badlands, con desnivel ≤4, sin fluidos preexistentes y lejos de candidatos de pirámide. `cryptEnabled` conserva la cripta opcional, y `lifeVesselMax` conserva el límite de Vasos. Los templos ya generados conservan su distribución.
+
+Los chunks nuevos intentan generar el **Templo del Custodio** (`aptitudes:custodian_temple`, 112×112 y tres niveles), con un candidato por región de 32×32 chunks, sujeto a los filtros de terreno y bioma descritos arriba. La frecuencia real aún no está medida. Los templos antiguos ya generados siguen funcionando. La cuadrícula está en `data/aptitudes/worldgen/placed_feature/`.
 
 | Campo | Defecto | Dominio | Descripción |
 |---|---:|---|---|
 | `lifeVesselMax` | 5 | 0–20 | Vasos de vida que cuentan por jugador (+1 corazón cada uno). 0 desactiva su uso. Si se rebaja, los vasos ya usados se conservan pero solo cuentan hasta el nuevo tope. |
+| `custodioHealthBonus` | 0 | 0–200 | MOB-1: vida extra del Custodio de las Cuatro Llaves, en porcentaje de su vida base (80). Se aplica al aparecer; los Custodios que ya existen no cambian. El guardián del templo suma después su bono por anillo. |
+| `mobTactics` | true | — | IA-2: los mobs del marco de ataques avisados (Custodio y Escorificador) rodean al jugador mientras esperan turno, lo flanquean si otro ya lo ataca y el Custodio guarda 4,5–7,5 bloques cuando tiene listo el Sello. Desactivada, van derechos a por el jugador como en IA-1. Diseño en `docs/IA2_TACTICA.md`. |
+| `mobPosture` | true | — | MEC-1: el Osario Quebrado, el Errante Velado, el Custodio y el Escorificador tienen postura. Cada golpe de un jugador quita tanta como el daño, el doble en su punto débil (que además hace +25 % de daño, dentro de `maxDamageMultiplier`). Al vaciarse quedan aturdidos 2 s, con el golpe de gracia de la parada, y 8 s inmunes. Los élites y campeones conservan su propia postura. Diseño en `docs/MEC1_POSTURA.md`. |
 
 ## Frascos (v60)
 
@@ -67,8 +70,8 @@ templos antiguos ya generados siguen funcionando. La frecuencia está en `data/a
 | `hudMinimal` | false | true / false | Oculta avisos de XP y tutorial, contador de combos, mecánicas de rol y números de daño. Conserva las barras, habilidades, piedras angulares, avisos de amenaza, eventos, jefes y grupo. `null` recupera false. |
 | `hudAnimations` | true | true / false | Transiciones de vida, maná, jefes y XP, entrada de avisos y pulso de nivel en la tarjeta de XP. Al desactivarlas, el HUD muestra los cambios de inmediato y sus indicadores de estado dejan de latir. `null` recupera true. Los efectos del mundo y del cielo tienen sus propios interruptores. |
 | `guideBookmarks` | `[]` | hasta 24 ids `chapter:` / `item:` / `beast:` / `role:` | Marcadores del grimorio (v61). Se guardan al pulsar ☆; los ids no válidos o repetidos se descartan al cargar. |
-| `impactFeedback` | true | true / false | V95: señales comunes de combate (golpe pesado, crítico, bloqueo con escudo y curación efectiva), en `config/aptitudes-client.json`. Se escalan con `fxIntensity` y un `null` explícito recupera true. |
-| `combatStances` | true | true / false | V97: posturas de combate (Bersérker, Lancero, Monje y Mago) mientras se sostiene su arma y hay combate; solo se ven en tercera persona y en otros jugadores. Requiere `playerAnimations`; en `config/aptitudes-client.json`. Un `null` explícito recupera true. |
+| `impactFeedback` | true | true / false | V96: señales comunes de combate (golpe pesado, crítico, bloqueo con escudo y curación efectiva), en `config/aptitudes-client.json`. Se escalan con `fxIntensity` y un `null` explícito recupera true. |
+| `combatStances` | true | true / false | V98: posturas de combate (Bersérker, Lancero, Monje y Mago) mientras se sostiene su arma y hay combate; solo se ven en tercera persona y en otros jugadores. Requiere `playerAnimations`; en `config/aptitudes-client.json`. Un `null` explícito recupera true. |
 | `castAnimations` | true | true / false | Remates 3D de las habilidades, desde Mayús + O → Animaciones 3D. Un `null` explícito recupera true en `ClientConfig.validated(...)`. |
 
 ## Tutorial (v44)
@@ -196,7 +199,8 @@ de configuración con validación del servidor.
 2. **Límites específicos:** probabilidades ≤ 1 (`eliteChance`, `farmingExtraDropChancePerLevel`),
    afinidades ≤ 5, divisores ≥ 1 (`levelCostDivisor`, `soulLevelsPerPoint`, `rolePointsEveryLevels`),
    `attributeSoftCapSecond ≥ attributeSoftCapFirst`, niveles máximos 1-1000, etc.
-3. `attributeScaling` desconocido → `LINEAR` con aviso.
+3. `attributeScaling` desconocido → `LINEAR` con aviso. **Revisión 85:** un `SOFTCAP` guardado por un archivo anterior a esa revisión
+   vuelve a `LINEAR` (el commit `8f12150` lo había dejado por defecto sin querer); quien lo quiera debe volver a ponerlo.
 4. **Máximos (v66, auditoría):** los campos que solo tenían la validación general ahora también tienen un tope, muy
    por encima de su valor por defecto (los valores por defecto no cambian). Un valor mayor se reduce al tope sin aviso:
    XP por acción y de rol (enteros) ≤ 100 000; XP por vida máxima, por daño y de rol por daño ≤ 1000; bonificaciones
@@ -421,10 +425,10 @@ desde que el evento **empieza** (provisional) y no las consumen los comandos `/a
 | `fogCooldownDays` | 10 | [1, 365] | Días de espera entre dos Nieblas de almas. |
 | `fogDurationTicks` | 24000 | [1200, 240000] | Duración de la Niebla en ticks (24 000 = un día de Minecraft). Antes duraba 12 000 desde las 18:00. |
 | `emberRainCooldownDays` | 5 | [1, 365] | Días de espera entre dos Lluvias de brasas provocadas por un portal. |
-| `summonBudget` | 16 | [0, 64] | V94: presupuesto de invocaciones por jugador. Cada invocación cuesta puntos (esbirro 2, diablillo 1, lobo 3, golem y torreta 4) y la suma de todas las activas, de cualquier rol, no puede pasar de este valor: al pasarse se retiran las más antiguas. 0 = sin límite. |
+| `summonBudget` | 16 | [0, 64] | V95: presupuesto de invocaciones por jugador. Cada invocación cuesta puntos (esbirro 2, diablillo 1, lobo 3, golem y torreta 4) y la suma de todas las activas, de cualquier rol, no puede pasar de este valor: al pasarse se retiran las más antiguas. 0 = sin límite. |
 | `eclipseSummonCooldownDays` | 3 | [0, 365] | C3: días de juego de espera por mundo, desde el fin del último Eclipse, para volver a convocarlo con el Astrolabio del Ocaso o el Damnorath. 0 quita la espera. No la consumen `/aptitudes eclipse start` ni `/aptitudes event start`. |
-| `threeTowersEnabled` | true | — | V86: permite que se generen **Las Tres Torres Señoriales** (dungeon de superficie con región de 24×24 chunks: **más frecuente** que el Templo del Custodio, de 32×32, por decisión del autor). Solo afecta a chunks sin generar. Hasta la fase 3 el controlador es un marcador y no hay jefes. |
-| `custodianTempleAridOnly` | true | — | E2: el **Templo del Custodio** solo se genera en desierto y badlands (y sus variantes). En cada región de 32×32 chunks gana el primer chunk candidato (de 16) en bioma árido (por id de vanilla o por las etiquetas `c:is_desert`, `c:is_badlands` y `minecraft:is_badlands`, así que los biomas de otros mods cuentan); si no hay ninguno, el primero en sabana (respaldo), y si tampoco, la región queda sin templo. Mantiene como máximo un templo por región. `false` vuelve a la regla anterior (un chunk designado por región, en cualquier bioma). Solo afecta a chunks sin generar; `/aptitudes locate` respeta la regla. |
+| `threeTowersEnabled` | true | — | V88: permite que se genere la fortaleza de 128×128 por chunks (región de 24×24 chunks: **más frecuente** que el Templo del Custodio, de 32×32). Solo afecta a chunks sin generar. No se añade ningún campo de configuración nuevo. |
+| `custodianTempleAridOnly` | true | — | E2: el **Templo del Custodio** solo se genera en desierto y badlands (y sus variantes). En cada región de 32×32 chunks gana el primer chunk candidato (de 16) cuyo centro y esquinas de la huella de 112×112 sean bioma árido (por id de vanilla o por las etiquetas `c:is_desert`, `c:is_badlands` y `minecraft:is_badlands`, así que los biomas de otros mods cuentan); si no hay ninguno, la región queda sin templo (la sabana ya no es respaldo: V89 exige una huella entera de desierto o badlands, comprobada con las mismas etiquetas). El candidato 0 es el chunk designado de siempre, así que los mundos empezados no cambian donde ya había desierto. Mantiene como máximo un templo por región. `false` vuelve a la regla anterior (un chunk designado por región, en cualquier bioma). Solo afecta a chunks sin generar; `/aptitudes locate` respeta la regla. |
 | `deathEchoesEnabled` | **false** | — | C7 · S6: al morir un jugador, un eco con su cabeza (brillante) repite sus últimos 5 s mientras haya otro jugador a menos de 24 bloques. **Desactivado por defecto** porque genera entidades y no está probado en partida. |
 | `deathEchoLifetimeSeconds` | 120 | [10, 1800] | Segundos que dura un eco. |
 | `deathEchoMaxActive` | 6 | [1, 50] | Ecos vivos a la vez en el servidor; al pasarse se retira el más antiguo. |
@@ -432,10 +436,16 @@ desde que el evento **empieza** (provisional) y no las consumen los comandos `/a
 | `groundMessagesPerPlayer` | 3 | [1, 20] | Notas que cada jugador puede tener colocadas a la vez. |
 | `groundMessageLifetimeDays` | 7 | [1, 365] | Días que dura una nota. |
 | `groundMessageCooldownSeconds` | 30 | [1, 3600] | Espera entre dos notas del mismo jugador. |
-| `parryEnabled` | true | — | C7 · S3: bloquear el golpe cuerpo a cuerpo de una criatura justo al alzar el escudo (ventana de 4 ticks, la misma «guardia perfecta» de los jefes) la aturde y abre un golpe de gracia. Nunca afecta a jugadores, jefes (del mod y de vanilla) ni campeones. |
-| `parryStunTicks` | 40 | [0, 200] | Ticks de aturdimiento de la criatura parada (Lentitud y Debilidad altas). 0 = no aturde. |
+| `parryEnabled` | true | — | C7 · S3: bloquear el golpe cuerpo a cuerpo de una criatura justo al alzar el escudo (ventana de 4 ticks, la misma «guardia perfecta» de los jefes) aturde a una criatura normal o quita postura a un élite o campeón (25, como el parry a los jefes), y abre un golpe de gracia. Nunca afecta a jefes (del mod y de vanilla); contra jugadores, ver `parryPvp`. |
+| `parryStunTicks` | 40 | [0, 200] | Ticks de aturdimiento de la criatura parada (Lentitud y Debilidad altas). 0 = no aturde. Tras el aturdimiento, la criatura es inmune a otro durante 3 s (`ParryRules.STUN_IMMUNITY_TICKS`, fijo); en ese tiempo la parada solo abre el golpe de gracia. |
 | `parryFinisherTicks` | 60 | [10, 200] | Plazo para asestar el golpe de gracia tras la parada. |
-| `parryFinisherMultiplier` | 1.5 | [1, 4] | Multiplicador del daño del siguiente golpe directo del jugador a esa criatura. Se gasta en un solo golpe. |
+| `parryFinisherMultiplier` | 1.5 | [1, 4] | Multiplicador del daño del siguiente golpe directo del jugador a esa criatura. Se gasta en un solo golpe. Desde INT-2 entra en el multiplicador combinado y lo limita `maxDamageMultiplier`. |
+| `parryLateTicks` | 4 | [0, 10] | INT-2: ticks tras la ventana perfecta que aún cuentan como **parada tardía**: no aturde ni quita postura y abre un golpe de gracia con la mitad del extra (×1,5 → ×1,25). 0 = sin parada tardía. |
+| `parryPvp` | true | — | INT-2: la parada también funciona contra jugadores cuando el daño entre ellos está permitido (fuego amigo del grupo, que decide su líder, o PvP del servidor). Contra un jugador el aturdimiento dura como mucho 1 s (`ParryRules.PVP_MAX_STUN_TICKS`) y no lleva Debilidad. |
+| `chargedStrikeEnabled` | true | — | INT-2 (fase B): quieto o agachado con un arma cuerpo a cuerpo (espadas y hojas de evolución, hachas, mazas, vendas de monje), una lanza o un tridente, el siguiente golpe a plena carga es un **golpe cargado**: más daño, 15 de postura extra a élites y campeones y rompe 5 s el escudo de un jugador que bloquea (solo si el daño entre ellos está permitido). Moverse, soltar el arma o recibir daño descarga el golpe. Sin tecla ni paquete nuevo. |
+| `chargedStrikeTicks` | 20 | [10, 100] | Ticks quieto que tarda en cargarse el golpe. |
+| `chargedStrikeBonus` | 0.35 | [0, 1] | Daño extra del golpe cargado (0,35 = +35 %), dentro del tope combinado `maxDamageMultiplier`. |
+| `combatChains` | true | — | INT-2 (fase C): encadenamiento. El golpe de gracia cuenta como 2 golpes de combo; con 3 o más de combo el golpe cargado tarda la mitad; una parada perfecta carga 10 de recurso del rol principal. Matiz de los roles con postura: Bersérker, el doble de Furia al parar; Lancero, el golpe cargado empuja; Monje, golpe de gracia abierto un 50 % más; Mago, carga un 25 % antes. Cifras en `logic/ChainRules`. |
 | `osarioBossEnabled` | true | — | V68: permite que el Gran Osario Quebrado se levante hacia el final de la Niebla. |
 | `osarioBossFogPercent` | 75 | [10, 100] | V68: porcentaje de la duración de la Niebla a partir del cual aparece el jefe (una vez por sesión). |
 | `osarioBossLingerTicks` | 6000 | [0, 72000] | V68: ticks que sigue vivo tras cerrarse la Niebla antes de disolverse sin botín ni XP. 6000 = 5 minutos. |

@@ -1,7 +1,7 @@
 package dev.aptitudes.logic;
 
 /**
- * V93: aritmética pura de la telemetría de combate (sin Minecraft, probada con JUnit). Una {@link Sample} acumula el daño de un jugador
+ * V94: aritmética pura de la telemetría de combate (sin Minecraft, probada con JUnit). Una {@link Sample} acumula el daño de un jugador
  * por origen (habilidad, derivado de otra, o vanilla), el tiempo de combate activo, las bajas y el tiempo medio hasta derrotar.
  */
 public final class CombatTelemetryRules {
@@ -14,7 +14,7 @@ public final class CombatTelemetryRules {
 	}
 
 	/**
-	 * Origen del daño: la habilidad lanzada directamente, un efecto derivado de otra, un golpe/disparo vanilla, o (V94) el golpe
+	 * Origen del daño: la habilidad lanzada directamente, un efecto derivado de otra, un golpe/disparo vanilla, o (V95) el golpe
 	 * autónomo de una invocación o mascota del jugador.
 	 */
 	public enum Kind {

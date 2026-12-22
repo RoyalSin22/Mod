@@ -106,7 +106,7 @@ public final class AptitudesCommand {
 								.executes(ctx -> placeStructure(ctx, getString(ctx, "structure")))))
 				.then(TutorialCommand.branch())
 				.then(SynergyCommand.branch())
-				.then(TelemetryCommand.branch()) // V93
+				.then(TelemetryCommand.branch()) // V94
 				.then(GroundMessageCommand.branch())
 				// v34: el Eclipse. Consultar es libre; iniciar y detener exige permiso de administrador.
 				.then(literal("eclipse")
@@ -276,17 +276,26 @@ public final class AptitudesCommand {
 		var key = net.minecraft.registry.RegistryKey.of(net.minecraft.registry.RegistryKeys.CONFIGURED_FEATURE, Aptitudes.id(kind));
 		var feature = world.getRegistryManager().get(net.minecraft.registry.RegistryKeys.CONFIGURED_FEATURE).get(key);
 		if (feature == null) throw UNKNOWN_STRUCTURE.create(kind);
-		final int minRadius = 24, maxRadius = 96;
+		final boolean fortress = "three_towers".equals(kind);
+		final boolean desertTemple = "custodian_temple".equals(kind);
+		final boolean large = fortress || desertTemple;
+		final int minRadius = large ? 96 : 24, maxRadius = large ? 192 : 96;
 		int bx = (int) src.getPosition().x, bz = (int) src.getPosition().z;
-		for (int[] off : dev.aptitudes.world.StructureLocateRules.placementOffsets(60, minRadius, maxRadius, world.getTime() ^ bx * 31L ^ bz)) {
+		for (int[] off : dev.aptitudes.world.StructureLocateRules.placementOffsets(large ? 12 : 60, minRadius, maxRadius, world.getTime() ^ bx * 31L ^ bz)) {
 			int x = bx + off[0], z = bz + off[1];
-			world.getChunk(x >> 4, z >> 4);
-			int y = world.getTopY(net.minecraft.world.Heightmap.Type.WORLD_SURFACE_WG, x, z);
+			if (!large) world.getChunk(x >> 4, z >> 4);
+			int y = large ? 0 : world.getTopY(net.minecraft.world.Heightmap.Type.WORLD_SURFACE_WG, x, z);
 			net.minecraft.util.math.BlockPos origin = new net.minecraft.util.math.BlockPos(x, y, z);
-			if (feature.generate(world, world.getChunkManager().getChunkGenerator(), world.getRandom(), origin)) {
+			net.minecraft.util.math.BlockPos largeOrigin = fortress
+					? dev.aptitudes.world.ThreeTowersFeature.placeAt(world, world.getChunkManager().getChunkGenerator(), x, z)
+					: desertTemple ? dev.aptitudes.world.DesertTempleFeature.placeAt(world, world.getChunkManager().getChunkGenerator(), x, z) : null;
+			boolean placed = large ? largeOrigin != null
+					: feature.generate(world, world.getChunkManager().getChunkGenerator(), world.getRandom(), origin);
+			if (placed) {
 				dev.aptitudes.world.StructureIndex.drain(src.getServer());
 				Text name = Text.translatable("aptitudes.structure." + kind);
-				src.sendFeedback(() -> Text.translatable("aptitudes.cmd.place_ok", name, coordinates(origin)), true);
+				net.minecraft.util.math.BlockPos placedOrigin = large ? largeOrigin : origin;
+				src.sendFeedback(() -> Text.translatable("aptitudes.cmd.place_ok", name, coordinates(placedOrigin)), true);
 				return 1;
 			}
 		}

@@ -1,5 +1,135 @@
 # Pruebas de Aptitudes
 
+## Ejecutar las pruebas en local: usar `--no-daemon`
+
+Con el demonio de Gradle activo, el ejecutor de JUnit puede fallar con
+`java.lang.NoSuchMethodError: ... TestDescriptor.getAncestors()`. La causa es que el worker de pruebas carga el
+`junit-platform-engine` 1.8.2 que trae la propia distribución de Gradle 8.14.3 en lugar del 1.10.2 del proyecto. No es un error del mod ni de `build.gradle`, y se reproduce también en `origin/main`.
+
+Solución: ejecutar Gradle sin demonio.
+
+```
+./gradlew test --no-daemon          # Linux / macOS
+.\gradlew.bat test --no-daemon      # Windows
+./gradlew build --no-daemon         # lo mismo que hace el CI (build.yml)
+```
+
+Si el error ya aparece con el demonio, para el demonio con `./gradlew --stop` y vuelve a ejecutar. Comprobación del 2026-12-16 en esta máquina: `./gradlew test --no-daemon` terminó con **BUILD SUCCESSFUL**, 186 clases y 1120 pruebas, sin fallos.
+
+## V91 — Revisión visual de Tres Torres
+
+`FortressPaletteTest` comprueba estados deterministas por anillo y bioma, propiedades de escaleras
+y camas y que solo el controlador nuevo requiere un bloque propio. `FortressLayoutTest` comprueba
+los caminos por planta y escaleras, la llegada al tesoro, posiciones de cofres y apariciones,
+determinismo con otro orden de consultas y el presupuesto de 9772 columnas, 197 111 celdas y
+11 725 celdas en el chunk más denso. `exportFortressSchem` genera ese volumen y
+`tools/fortress/preview.py` valida el NBT Sponge v3 contra cada vóxel antes de dibujar las plantas
+y la isométrica. Importar el esquema en WorldEdit, comprobar las cuatro fachadas y recorrerlo a
+altura de jugador sigue pendiente. [Procedimiento y revisión](V91_FORTALEZA_REVISION.md).
+
+Verificación de la Fase 2, 2026-11-27: `.\gradlew.bat --offline build --console=plain` terminó con
+**BUILD SUCCESSFUL**; `python tools/lang/check_lang.py`,
+`gen_fortress_lang.py --check` y `gen_interface_lang.py --check` pasaron. El exportador y el visor
+regeneraron y validaron `build/fortress.schem`. El build se repitió después de corregir la
+accesibilidad de los cuatro cofres ocultos y terminó con **BUILD SUCCESSFUL** (1033 pruebas Java,
+ningún fallo). No se ha probado en partida.
+
+Verificación de la Fase 3, 2026-11-27: `.\gradlew.bat --offline build --console=plain` terminó con
+**BUILD SUCCESSFUL**; `python tools/lang/check_lang.py` pasó. La prueba de caminos sigue pasando
+con la arcada y las dos figuras nuevas. El exportador contó 197 111 celdas: 108 911 de despeje
+y 88 200 de material. La nueva comprobación en `ThreeTowersFeature` omite la escritura de una
+celda de despeje cuando el mundo ya contiene aire; aún no se ha medido MSPT ni probado en partida.
+
+Pulido posterior: `FortressLayoutTest` comprueba que el alero se genera fuera del muro sin añadir
+cimiento, que las torres conservan sus rutas y que el pavimento tiene parches variados.
+`FortressPaletteTest` comprueba el degradado vertical. El exportador mide 10 246 columnas,
+200 274 celdas y 11 726 en el chunk más denso. El visor compara el `.schem` con los vóxeles antes
+de dibujar también las cuatro elevaciones. La comprobación en partida sigue pendiente.
+Verificación del 2026-11-27: `.\gradlew.bat --offline build --console=plain` terminó con
+**BUILD SUCCESSFUL**; `python tools/lang/check_lang.py` y `git diff --check` pasaron.
+
+## V93 — Alarma y recorridos de campamentos
+
+`CampLayoutTest` recorre las 28 variantes y comprueba accesos, cofres, vigía, terraza y espacio
+de aparición para los encuentros. El GameTest de la alarma usa entidades reales en el servidor
+y un jugador conectado en memoria. Comprueba la visión inicial, el modo creativo, la
+separación entre sitios y el aviso a un guardia que llega tarde.
+
+```powershell
+.\gradlew.bat -I tools/testing/camp/runtime.init.gradle --offline runCampQa
+```
+
+El informe se escribe en `build/camp-qa/server/gametest.xml`.
+
+La revisión visual usa un mundo plano nuevo con tramos de tierra a la misma altura o en
+dos escalones. Ejecuta la `Feature` registrada y guarda pares de capturas con la cámara fija
+a altura de jugador. El CSV distingue calentamiento, muestras y casos de rechazo. Los
+chunks están cargados cuando empieza el cronómetro de cada colocación. El laboratorio
+también coloca una acacia después de calcular la altura del terreno para reproducir el
+orden de decoración entre vecinos. Comprueba la conservación de sus siete troncos en el
+margen y el rechazo previo a la escritura cuando la acacia ocupa el camino.
+
+```powershell
+.\gradlew.bat -I tools/testing/camp/runtime.init.gradle -PcampVisualQa --offline runCampVisualQa
+```
+
+Los resultados quedan en `build/camp-qa/client/screenshots/` y `build/camp-qa/client/generation.csv`.
+
+Para repetir solo las vistas de la nueva terraza, usa `-PcampVisualQa=terrace`. La prueba
+comprueba la orientación de las dos subidas en Minecraft y mide la luz de bloque en el
+mirador. Los resultados se guardan en `build/camp-qa/terrace-redesign/`.
+
+Para comprobar los siete escondites, usa `-PcampVisualQa=stashes`. El cliente de laboratorio
+genera un campamento por tema, compara las tablas de los dos cofres y verifica que retirar
+la cubierta permite abrir el inventario y generar botín. Las capturas de cada cubierta se
+guardan en `build/camp-qa/stashes/screenshots/`.
+
+Con `-PcampVisualQa=scenes`, el laboratorio comprueba los escondites y verifica los bloques
+característicos de las escenas secundarias, incluida la fogata apagada y la orientación de la
+estantería. Guarda las vistas de día y de noche en `build/camp-qa/scenes/screenshots/`.
+
+El modo natural crea un mundo normal dentro de `build/camp-qa/natural-<semilla>/`. Usa el
+índice de decoración de Minecraft y una estimación de altura para seleccionar candidatos.
+La generación del mundo coloca las estructuras. Se comprueban el índice de Aptitudes, el
+material de la entrada y de la pista, las tablas de ambos cofres, el capitán y el tamaño del
+grupo en llanura, desierto y sabana. También se comprueban los oficios, la persistencia y
+el equipo de los centinelas según el anillo. La cámara toma vistas desde el acceso y desde el
+interior de cada planta. Las semillas de referencia son 75 y 293.
+
+```powershell
+.\gradlew.bat -I tools/testing/camp/runtime.init.gradle -PcampVisualQa=natural -PcampWorldSeed=75 --offline runCampVisualQa
+```
+
+En la primera ubicación, el cliente y un jugador simulado en el servidor activan la alarma.
+El laboratorio espera a que se descarguen el chunk y las entidades, vuelve a cargar la zona y
+compara los identificadores y las etiquetas de alerta. Al derrotar al capitán, verifica que
+ambos miembros del grupo completen el contrato correcto y mantengan a cero el de otro tipo.
+Consulta `natural.csv`, `screenshots/` y el registro de la ejecución para ver los resultados.
+
+La tarea `gradlew.bat exportCampSchems` escribe los esquemas y los planos de lectura por
+capas en `build/camps/`. El plano usa la misma paleta que el esquema. En el juego el bioma,
+el terreno y el anillo influyen en los materiales. La geometría se puede contrastar en
+WorldEdit. El comportamiento del botín y de los encuentros se comprueba en Minecraft.
+
+## V90 — Torre menor y campamentos
+
+`TowerCompoundLayoutTest` recorre las dos formas de torre con tres grados de daño y verifica entrada, sótano,
+cofres de los cinco pisos, cofre oculto, caseta y Centinela. `CampLayoutTest` recorre las 28 combinaciones de
+forma y temática; comprueba capitán, cofres, pista del cofre oculto y puesto de vigía. `ContractRulesTest`
+verifica que `CAMP_CLEAR` se añadió al final, que hay siete objetivos y que solo avanza el tipo correcto.
+La lista manual está en [`V90_REDISENO_TORRE_CAMPAMENTOS.md`](V90_REDISENO_TORRE_CAMPAMENTOS.md).
+
+Verificación del 2026-11-26: `gradlew.bat build` terminó con **BUILD SUCCESSFUL** (1028 pruebas Java
+ejecutadas); `python tools/lang/check_lang.py`, `gen_interface_lang.py --check` y
+`gen_guide_lang.py --check` pasaron. Los cuatro JSON de botín nuevos se parsearon. No se hizo
+prueba en partida.
+
+## V89 — Templo del Custodio desértico
+
+JUnit `DesertTempleLayoutTest` comprueba cotas, puertas, espacio de aparición, botín de las cámaras y que la espiral solo llega al santuario después de abrir las dos rejas; `StructureLocateRulesTest` comprueba los 49 chunks por región y `TempleFlowRulesTest` los layouts añadidos 5 y 6. Se actualizó la expectativa de `DeepTempleLayoutTest` que antes trataba 5 como layout desconocido: ahora 5 y 6 son válidos, 7 sigue siendo desconocido. `./gradlew build` y `python tools/lang/check_lang.py` son las puertas de validación. Pruebas manuales pendientes: biomas, pirámides, rendimiento de generación, carga de chunks en distinto orden, recorrido completo, guardado/carga, cripta y salida. Detalle en [`V89_REDISENO_TEMPLO.md`](V89_REDISENO_TEMPLO.md).
+
+Verificación del 2026-11-26: `gradlew.bat build --no-daemon` terminó con **BUILD SUCCESSFUL**; `python tools/lang/check_lang.py` pasó (4499 claves por idioma adicional, orden y marcadores correctos). El wrapper reutilizó las tareas de una compilación completa ejecutada inmediatamente antes; no se hizo prueba en partida.
+
 ## V84 — Osario Quebrado, Fases 0–6
 
 Referencia en `20bc230`: `.\gradlew.bat build --offline --console=plain` terminó con **BUILD SUCCESSFUL**;
@@ -500,7 +630,7 @@ los jefes) no existen: dependen de Minecraft y se validan en partida.
    lectura de ojos, horno y puños desde varios ángulos.
 3. Revisar `idle`, `walk`, la entrada y salida de `slam`, el apoyo de los pies y el paso de los puños junto al
    suelo. Comparar el tick de daño con el contacto visual del puño, también cuando el daño se rechaza.
-4. Probar selección y alcance con la caja de 1,0 × 1,8 bloques, escalones, terreno irregular, obstáculos y pasos
+4. Probar selección y alcance con la caja de 1,4 × 2,7 bloques (MOB-3), escalones, terreno irregular, obstáculos y pasos
    bajos. Repetir con varias entidades en cliente y servidor separados.
 
 ## v63d — Correcciones: aldeano del gremio, modelos y esferas
@@ -604,15 +734,12 @@ y del avance `summon_eclipse`. El diagnóstico del Coloso conserva estos mensaje
 Automáticas: `temple/TempleRulesTest` y `temple/VesselRulesTest`. Texturas:
 `python3 tools/textures/gen_temple_blocks.py src/main/resources/assets/aptitudes/textures/block --check`.
 
-1. Coloca un templo con `/place feature aptitudes:temple` cerca de la aparición (anillo 0): tres palancas,
-   luces sobre la puerta sellada y el Sello en el suelo. Clic derecho en el Sello: indica la etapa.
-2. Activa las palancas según las luces: suenan, la puerta desaparece y aparece el Guardián del templo con
-   su barra. Una combinación errónea no hace nada. Los espectadores no cuentan.
-3. A 2 000 bloques o más de la aparición (anillo II+, con `threatRingSize` 1000): placas con 1–4 velas. Pisa en orden: suena un tono por paso; una
-   placa fuera de turno reinicia la secuencia con aviso.
-4. Vence al guardián: suelta la Llave del templo (no desaparece). Con otra llave el Relicario dice
-   «Esta llave es de otro templo». Con la suya se abre, da el logro «Sin sello» y un Vaso de vida; un segundo
-   intento dice que ya lo tomaste; otro jugador recibe el suyo.
+1. V87: ya no hay Sello, puzle ni Llave del templo. Coloca un Templo del Custodio con `/aptitudes place custodian_temple`
+   y baja hasta el Piso 3 (ver el guion de la V70). El controlador es un bloque oculto de aspecto de pizarra: no tiene interacción.
+2. Antes de vencer al Custodio, clic derecho en el Relicario: «El Relicario está cerrado. Se abrirá cuando caiga el guardián del templo.»
+3. Las puertas entre fases son Rejas de la Vigilia (barrotes de hierro negro, irrompibles); se abren al vencer al Autómata y la sala de pruebas.
+4. Vence al Custodio: el Relicario se abre solo al hacer clic derecho (sin llave), da el logro «Sin sello» y un Vaso de vida; un segundo
+   intento dice que ya lo tomaste; otro jugador recibe el suyo. El Custodio suelta las cuatro llaves de cámara, pero ninguna llave del templo.
 5. Usa el vaso en supervivencia: vida máxima +2 (20 → 22) y logro «Corazón colmado». Muere, desconéctate
    y vuelve: se conserva. Una copia del mismo vaso (creativo) se rechaza. Con 5 vasos, el sexto no se usa.
 6. Cambia `lifeVesselMax` a 2 y a 0: la vida extra se ajusta y 0 impide usar vasos.
@@ -1977,9 +2104,66 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 2. Golpéalo cuerpo a cuerpo en el plazo (3 s): aviso «¡Golpe de gracia!» y el daño es ×1,5. Un segundo golpe ya no multiplica.
 3. Espera más de 3 s tras la parada: el golpe es normal. Cambia a un arco: la flecha no gasta el golpe de gracia.
 4. Un esqueleto o una flecha (a distancia) bloqueados con el escudo **no** abren parada.
-5. Un campeón, el Wither, el Dragón, el Warden y los jefes del mod no se aturden ni abren golpe de gracia.
+5. El Wither, el Dragón, el Warden y los jefes del mod no se aturden ni abren golpe de gracia.
+   Un élite o un campeón parado **no** queda inmóvil: pierde postura (25 de 60) y abre golpe de gracia; la tercera parada seguida (o una
+   parada tras varios golpes) rompe su postura y lo deja quieto unos segundos, como al romperla a golpes (INT-2).
+   Golpe de gracia y tope (INT-2): con muchos bonos apilados (combo alto, set, Marca de muerte) el golpe de gracia no supera
+   `maxDamageMultiplier` × daño base.
 6. Otro jugador con escudo golpeado por ti: sin parada (sin PvP).
-7. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
+7. Inmunidad (INT-2): para al mismo zombi dos veces seguidas. La segunda parada, mientras sigue inmóvil o en los 3 s siguientes, anula el golpe y da
+   «¡Parada!», pero **no** lo vuelve a inmovilizar; pasados esos 3 s, una nueva parada sí lo aturde. Repite con dos jugadores turnándose: el zombi
+   no queda bloqueado de forma permanente.
+8. Fase A (INT-2): en tercera persona (F5), al parar el brazo del escudo barre hacia fuera y salen chispas doradas hacia el zombi con un sonido
+   metálico agudo; contra un élite o campeón las chispas son rojizas con brasas. El golpe de gracia hace una estocada de remate, un tajo dorado y un
+   sonido grave. Con `playerAnimations` desactivado no hay gesto; con `impactFeedback` desactivado no hay partículas (el sonido sigue).
+9. Fase A: mientras el zombi está aturdido (unos 2 s) no te hace daño aunque te alcance; al acabar el aturdimiento vuelve a golpear.
+   Un esqueleto aturdido a corta distancia sigue pudiendo disparar flechas ya tensadas.
+10. Comprueba que el sonido de bloqueo común (V96) y el de parada no saturan al sonar juntos.
+11. Parada tardía: alza el escudo un poco antes de lo ideal (unos 5–8 ticks antes del golpe). Aviso gris «¡Parada tardía!», chispas plateadas
+    pequeñas, el zombi **no** queda inmóvil y el siguiente golpe hace ×1,25. Con `parryLateTicks = 0` ese bloqueo es un bloqueo normal.
+12. PvP: dos jugadores en el mismo grupo con fuego amigo desactivado no pueden pararse (el golpe ni llega). El líder activa el fuego amigo: al parar
+    el golpe del otro, este queda frenado 1 s, sin poder golpear cuerpo a cuerpo, y el golpe de gracia multiplica. Con `parryPvp = false`, nada.
+13. `parryEnabled = false`: nada de lo anterior ocurre.
+
+# INT-2 · Fase B — Golpe cargado (verificación manual, pendiente)
+
+1. Con una espada, quédate quieto 1 s: destello ámbar en la mano y un tintineo que solo oyes tú. Golpea con el ataque recargado: aviso «¡Golpe cargado!»,
+   gesto pesado (F5), onda de polvo, chispas y sacudida; el daño es ×1,35 (dentro del tope `maxDamageMultiplier`).
+2. Muévete o recibe daño antes de golpear: la carga se pierde (sin aviso al golpear). Agachado y andando, la carga no se pierde.
+3. Golpea sin esperar a que se recargue el ataque (clics rápidos): no es golpe cargado aunque estuvieras cargado; la carga sigue hasta el primer golpe pleno.
+4. Repite con un hacha, una lanza, un tridente, una maza, las vendas del monje y un arma de evolución cuerpo a cuerpo: todas cargan. Un foco de evolución,
+   un arco o la mano vacía no cargan.
+5. Contra un élite: el golpe cargado le quita más postura (dos o tres seguidos la rompen).
+6. PvP: un jugador bloquea con escudo y le das un golpe cargado con el fuego amigo del grupo activado: su escudo queda en espera 5 s y el golpe entra. Con
+   el fuego amigo desactivado no pasa nada (ni se rompe el escudo).
+7. `chargedStrikeEnabled = false`: nada de lo anterior ocurre.
+
+# INT-2 · Fase C — Encadenamiento (verificación manual, pendiente)
+
+1. Para a un zombi y remátalo con el golpe de gracia: el contador de combo sube 2 (no 1). Con el combo cerca del umbral, el golpe de gracia puede disparar
+   el remate de combo.
+2. Con 3 o más de combo, quédate quieto: el destello de golpe cargado llega en ~0,5 s en vez de 1 s. Si el combo caduca, vuelve a tardar 1 s.
+3. Parada perfecta con cada rol: el recurso del rol principal sube (Bersérker, el doble). La parada tardía no da recurso.
+4. Lancero: el golpe cargado empuja al objetivo. Monje: el golpe de gracia sigue abierto ~4,5 s (60 → 90 ticks). Mago: el golpe se carga en ~0,75 s.
+5. `combatChains = false`: el golpe de gracia cuenta 1, la carga siempre tarda `chargedStrikeTicks` y la parada no da recurso. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
+
+# INT-2 · Fase D — Respuesta de los mobs avisados (verificación manual, pendiente)
+
+Invoca un Custodio de las Cuatro Llaves y un Escorificador de Hierro (`/summon aptitudes:custodio_cuatro_llaves`,
+`/summon aptitudes:escorificador_hierro`), en Supervivencia y con escudo.
+
+1. Avisos: el barrido de placas del Custodio y el golpe aplastante del Escorificador sueltan chispas **doradas** alrededor del mob durante el aviso.
+   El sello en el suelo del Custodio pinta el círculo de **rojo** con alguna llama. El pulso del núcleo no lleva color extra.
+2. Para el barrido o el golpe aplastante con el escudo recién alzado: «¡Parada!», el ataque se corta (el clip se interrumpe si ya hay `stagger`;
+   si no, el mob sigue la animación pero no hace daño), chispas de crítico sobre el mob y se queda **quieto 2 s** sin girar ni andar. El golpe
+   de gracia funciona. Ese ataque tarda su espera completa en repetirse.
+3. Pulso del núcleo: el escudo lo bloquea, pero **no** hay parada (ni mensaje ni aturdimiento).
+4. Sello en el suelo: con el escudo alzado, el daño **atraviesa el escudo**. Saliendo del círculo rojo antes del golpe no hace daño.
+   Si te mata, el mensaje es «… aplastó a … a través de su escudo».
+5. Élite o campeón del marco: la parada quita postura y no aturde (como en la fase A).
+6. Con `parryEnabled = false` nada de lo anterior cambia el combate salvo los avisos de color y el sello imbloqueable.
+7. Cuando ChatGPT entregue `stagger` (`docs/PROMPT_CHATGPT_TAMBALEO.md`) y se marque `*_STAGGER_READY = true`: al parar, el mob se echa atrás,
+   se tambalea y vuelve a reposo en 2 s; al acabar retoma sus ataques con normalidad.
 
 # C7 · S5 — Mensajes en el suelo (verificación manual, pendiente)
 
@@ -2006,7 +2190,15 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 6. Desactiva la opción con un eco vivo: todos desaparecen en un tick. Con la opción apagada (por defecto) no se crea ninguna entidad al morir.
 7. Rendimiento: con 10 jugadores el coste es una copia de 4 números cada 2 ticks por jugador; con los ecos lejos de todos, cero.
 
-# V86 · fase 2 — Las Tres Torres Señoriales (verificación manual, pendiente; no se pudo arrancar un servidor al implementarla)
+# V88 — Fortaleza de las Tres Torres (verificación manual pendiente)
+
+El diseño nuevo y los riesgos de partida están en `docs/V88_REDISENO_ESTRUCTURAS.md`. `FortressLayoutTest` comprueba el
+recorrido horizontal entre barbacana, alas y vigilancias; ascenso a las tres salas de jefe; cierre de la Torre del Mariscal; volumen libre del Coloso;
+tesoro bloqueado; cofres y puntos de combate; límites de 128×128 y reparto de 64 chunks; presupuesto de columnas y bloques.
+Falta verificar en un mundo real el tiempo de generación, la continuidad entre chunks, los desniveles, las escaleras,
+la carga del controlador lejano, el combate cerrado del Coloso y el botín tras reiniciar.
+
+# V86 · fase 2 — Las Tres Torres Señoriales (diseño antiguo; solo mundos ya generados)
 
 1. En un mundo nuevo con operador: `/aptitudes place three_towers`. Debe aparecer, a 24–96 bloques, un patio con **tres torres de piedra musgosa**: dos
    de 11×11 (techo en y+26) y una de 13×13 (techo en y+34) al norte, cada una con parapeto almenado y una **empuñadura de espada** de pizarra encima.
@@ -2040,16 +2232,131 @@ Con operador, supervivencia y dificultad Normal o superior (en Pacífico no apar
 8. **Controlador:** la Piedra de la Vigilia del patio no se rompe en supervivencia. Con un jefe despierto, `/kill` del jefe cuenta como derrota (es lo esperado).
 9. Revisa el registro del servidor: sin excepciones al despertar jefes ni al colocar los cofres.
 
+# OPT-1 — limpieza de memoria del servidor (verificación manual, pendiente)
+
+Automático: `SessionCleanupTest` (orden, fallos aislados, nombres duplicados, mapas por jugador y por criatura, listas de sesión, esperas que sobreviven
+a la desconexión y poda sin cambiar respuestas). En partida:
+
+1. **Esperas tras cambiar de mundo (un jugador):** juega en un mundo hasta activar el Amuleto del fénix o la Segunda oportunidad (Defensa 50), sal al
+   menú y abre otro mundo. Debe poder volver a salvarte sin esperar (antes podía quedar bloqueado horas).
+2. **Reconectar no reinicia la espera:** en un servidor, activa el Amuleto del fénix, desconéctate y vuelve antes de 10 min: sigue en espera.
+3. **Marcas:** marca una criatura con el Asesino (firma) o el Cazador y mátala o aléjate hasta descargarla; no debe haber errores en el registro.
+4. **Tareas diferidas:** lanza una habilidad con varias fases y sal al menú en mitad de ella; al abrir otro mundo no debe ocurrir nada de la habilidad.
+5. **Índice de estructuras:** genera terreno nuevo, sal al menú en menos de 1 s y vuelve a entrar al mismo mundo: `/aptitudes locate` debe seguir encontrando
+   lo generado antes de salir; en otro mundo no deben aparecer estructuras del anterior.
+6. **Telemetría:** `/aptitudes telemetry` tras combatir conserva los datos de jugadores desconectados; al reiniciar el servidor sale vacía.
+7. Revisa el registro: no debe aparecer «Fallo al limpiar».
+
+# IA-1 — Ataques avisados de Custodio y Escorificador (verificación manual, pendiente)
+
+Diseño en `docs/IA_MOBS_DISENO.md`. Pruebas automáticas: `mob/ai/MoveSelectorRulesTest`, `AttackTokenRulesTest`, `TelegraphedMoveTest`
+y `TelegraphedClipResourcesTest`. En supervivencia, dificultad Normal, con `/summon aptitudes:escorificador_hierro` y
+`/summon aptitudes:custodio_cuatro_llaves`.
+
+1. **Animaciones del Custodio:** antes de IA-1 no se movía (claves sin prefijo). Ahora debe respirar en reposo y andar al perseguirte.
+2. **Aviso visible:** el Escorificador se para, levanta los brazos y suelta llamas y un chasquido de horno ~0,2 s después de empezar; el golpe cae a 0,5 s.
+   El Custodio abre los brazos con partículas de cera y el sonido de una bombilla de cobre; cierra a 1 s.
+3. **Daño solo en la ventana:** quédate delante y aléjate 3 bloques en cuanto veas el aviso: no recibes daño. Quédate quieto: recibes un único golpe
+   (8 de daño en Normal), aunque el área siga activa un tick más.
+4. **Área y frente:** el golpe del Escorificador cae delante (círculo de 1,6 bloques a 1,2 bloques); ponerte detrás o a un lado durante el aviso lo esquiva.
+   El cono del Custodio (70°, 3,5 bloques) alcanza a dos jugadores juntos delante de él.
+5. **Cancelación:** durante los primeros 0,4 s (Escorificador) o 0,8 s (Custodio) pasa a creativo (objetivo no válido): el ataque
+   se corta y vuelve a intentarlo poco después; no hay daño.
+6. **No golpean a aliados:** pon dos Escorificadores y un zombi pegados al jugador: los golpes de área no dañan al otro Escorificador ni al zombi.
+   Una invocación de jugador que ataque al Escorificador sí puede recibir el golpe.
+7. **Turnos de grupo:** con tres Escorificadores sobre el mismo jugador, como mucho dos están en aviso o golpe a la vez; el tercero espera a unos 3 bloques.
+8. **Paredes:** el golpe no atraviesa un muro de un bloque entre el mob y el jugador.
+9. **Limpieza:** mata a un mob a mitad del aviso y descarga el chunk: los demás siguen atacando con normalidad (la ficha caduca o se libera).
+10. Revisa el registro del servidor: sin excepciones de GeckoLib por animaciones inexistentes.
+
+# MOB-1 — Combate propio del Custodio (verificación manual, pendiente)
+
+Diseño en `docs/MOB1_CUSTODIO.md`. Pruebas automáticas: `mob/CustodioRulesTest`, `config/CustodioConfigValidationTest` y
+`mob/ai/TelegraphedClipResourcesTest`. En supervivencia, dificultad Normal, con `/summon aptitudes:custodio_cuatro_llaves`
+en terreno llano y abierto.
+
+1. **Barrido de placas (cerca):** pégate a menos de 3 bloques delante. Abre los brazos con virutas de cobre y cierra a 1 s.
+   Ponerte detrás o a un lado durante el aviso lo esquiva; dos jugadores juntos delante reciben el golpe los dos.
+2. **Pulso del núcleo (media distancia):** quédate a 3–4 bloques. El pecho se enciende en ámbar y los bordes del anillo (2 y
+   5 bloques) se marcan en el suelo. Acercarte a menos de 2 bloques o alejarte a más de 5 lo esquiva; dentro del anillo
+   recibes daño, empuje y algo de elevación.
+3. **Sello en el suelo (lejos):** quédate a 6–8 bloques a la vista. Aparece un círculo ámbar de 2 bloques bajo tus pies durante
+   1 s. Salir de él lo esquiva; quedarte dentro te lanza hacia arriba.
+4. **Esperas:** tras un pulso no repite otro en ~5 s, ni un sello en ~8 s; entre dos ataques cualesquiera pasa al menos 1 s.
+5. **Fuera de alcance:** a más de 10 bloques o sin línea de visión, se acerca sin atacar.
+6. **Animaciones:** los tres clips se ven en el Custodio, sin quedarse congelado ni saltar a la pose de reposo a mitad.
+7. **Vida extra:** con `custodioHealthBonus` a 50, un Custodio nuevo tiene 120 de vida (80 + 50 %). Uno que ya existía no cambia.
+   Con 0 vuelve a 80. Un guardián de templo suma además su bono por anillo.
+8. **Paredes y aliados:** el sello y el pulso no atraviesan un muro de un bloque y no dañan a otros mobs cercanos.
+9. Revisa el registro del servidor: sin excepciones de GeckoLib por animaciones inexistentes.
+
+# MOB-3 — Caja y sincronía del Escorificador (verificación manual, pendiente)
+
+Diseño en `docs/MOB3_ESCORIFICADOR.md`. Prueba automática: `mob/EscorificadorResourcesTest`. Con `/summon
+aptitudes:escorificador_hierro` y F3 + B para ver las cajas de colisión.
+
+1. **Caja:** la caja blanca llega a la coronilla (no a la chimenea) y abarca el torso. Antes acababa a la altura del pecho.
+2. **Golpes:** pégale en el pecho y en la cabeza con espada y con flechas: todos cuentan. Antes atravesaban el modelo.
+3. **Sincronía:** colócate delante y observa el `slam`. El puño toca el suelo en el mismo instante en que recibes el daño,
+   sin el pequeño retraso de antes. Repite el aviso del Custodio (`keys_turn`): el cierre de los brazos coincide con el daño.
+4. **Techos:** bajo un techo de 2 bloques no puede pasar; con 3 bloques sí. Ya no atraviesa visualmente el techo.
+5. **Nether:** sigue apareciendo de forma natural (menos en cuevas bajas). En la Lluvia de brasas aparece igual que antes.
+6. **Élite:** un Escorificador élite (más grande) tiene una caja proporcional y no se queda atascado al aparecer.
+
+# MOB-5 — Gran Osario según su fase (verificación manual, pendiente)
+
+Diseño en `docs/MOB5_GRAN_OSARIO.md`. Prueba automática: `boss/GreatOssuaryVisualRulesTest`. Con
+`/summon aptitudes:gran_osario_quebrado` (de noche o en una cueva para ver el brillo).
+
+1. **Entrada:** al invocarlo sale de la tierra (la mano antes que el cráneo) y se queda quieto unos 3 s sin atacar.
+2. **Fase I:** solo brilla el cristal del pecho; los engastes izquierdo y derecho se ven apagados y no hay brazos extra.
+3. **Fase II** (bájale de 66 %, por ejemplo con `/damage`): el cristal izquierdo se enciende con un destello.
+4. **Fase III** (por debajo de 33 %): se enciende el derecho, brotan los dos brazos de las masas y aparecen las fisuras verdes.
+   Antes repetía la animación de la fase II.
+5. **Golpes:** cada golpe sacude el torso, también en mitad de un ataque, sin cortarlo.
+6. **Muerte:** se derrumba con su animación y no gira de lado.
+7. **Recarga:** sal y vuelve a entrar al mundo con un jefe en fase III: sigue en fase III, con brazos y fisuras, y no repite
+   la entrada.
+8. **Invisibilidad:** con Invisibilidad, las fisuras desaparecen con el jefe.
+
+# IA-2 — Tácticas del Custodio y del Escorificador (verificación manual, pendiente)
+
+Diseño en `docs/IA2_TACTICA.md`. Prueba automática: `mob/ai/TacticsRulesTest`. En superviviente, en un llano.
+
+1. **Rodear:** invoca 4 Escorificadores (`/summon aptitudes:escorificador_hierro`). Dos te atacan; los otros dos te dan
+   vueltas a unos 4 bloques, cada uno en su sentido, y cambian de sentido de vez en cuando. Antes se quedaban quietos a un paso.
+2. **Relevo:** mata a uno de los que atacan: uno de los que rodean entra a atacar.
+3. **Flanqueo:** con 2 Escorificadores delante, el segundo se coloca a tu costado y no detrás del primero.
+4. **Distancia del Custodio:** acércate a un Custodio con el Sello listo: retrocede mirándote hasta unos 6 bloques y lanza
+   el Sello. Con el Sello en espera, se te acerca para el Barrido o el Pulso.
+5. **Opción:** con `mobTactics` en `false` (pantalla de configuración), vuelven a quedarse plantados a un paso y van en línea recta.
+6. **Terreno:** en un pasillo de 2 bloques de ancho no se atascan contra las paredes al intentar rodear.
+
+# MEC-1 — Postura y puntos débiles (verificación manual, pendiente)
+
+Diseño en `docs/MEC1_POSTURA.md`. Prueba automática: `mob/MobPostureRulesTest`. En superviviente, con espada de hierro.
+
+1. **Custodio de frente:** golpéale en el núcleo del pecho (apunta a la mitad del torso) y comprueba que saltan chispas.
+   En pocos golpes se tambalea 2 s y tu siguiente golpe es un golpe de gracia (mensaje y efecto de la parada).
+2. **Custodio por detrás:** a la misma altura pero por la espalda no hay chispas y tarda más en romperse.
+3. **Escorificador:** las chispas solo salen al darle en la chimenea o la parte alta de la espalda. Al romperse corta el
+   golpe aplastante que estuviera preparando.
+4. **Osario y Errante:** núcleo del Osario de frente y cabeza del Errante desde cualquier lado. Al romperse se quedan
+   quietos 2 s y luego siguen. Un Errante que se retira con la Niebla no vuelve a moverse.
+5. **Flechas:** una flecha al punto débil también da chispas.
+6. **Inmunidad:** justo después del aturdimiento no se puede volver a romper durante 8 s.
+7. **Élite:** un Custodio élite sigue con su postura de élite (5 s) y no se aturde dos veces.
+8. **Opción:** con `mobPosture` en `false` no hay chispas ni aturdimiento.
+
 # E2 — Templo del Custodio solo en biomas áridos (verificación manual, pendiente)
 
 Con operador, en mundos nuevos (la regla solo afecta a chunks sin generar).
 
-1. En 3 semillas distintas: `/aptitudes locate custodian_temple` desde el origen. Todo templo hallado debe estar en desierto, badlands (o variantes) o,
-   como respaldo, sabana. Anota cuántos aparecen en un radio de 3000 bloques y compáralo con la opción desactivada (punto 4): debe ser similar o algo menor.
-2. Región sin ningún bioma árido ni de sabana (por ejemplo, la zona de un océano o taiga extensa): no debe haber templo en esa región. Es lo esperado.
+1. En 3 semillas distintas: `/aptitudes locate custodian_temple` desde el origen. Todo templo hallado debe estar en desierto o badlands (o variantes de mods). Anota cuántos aparecen en un radio de 3000 bloques y compáralo con la opción desactivada (punto 4): debe ser similar o algo menor.
+2. Región sin ningún bioma árido (por ejemplo, la zona de un océano o taiga extensa): no debe haber templo en esa región. Es lo esperado.
 3. Un mismo desierto grande: solo un templo por región de 32×32 chunks (≈512 bloques de lado), nunca dos pegados.
 4. `custodianTempleAridOnly = false` en un mundo nuevo: vuelve la regla antigua (cualquier bioma, un chunk fijo por región).
 5. Mundo superplano o de bioma único: con la opción activada se usa la regla antigua (no se queda sin templos).
 6. Con un mod de biomas (Terralith u otro): sus desiertos y badlands, etiquetados como `c:is_desert` o `c:is_badlands`, también reciben templo.
 7. `/aptitudes place custodian_temple` sigue funcionando en cualquier bioma (es una orden de operador).
-8. Terreno inadecuado (pendiente, agua): si el chunk ganador no es apto la región se queda sin templo (limitación conocida, no hay segundo intento).
+8. Terreno inadecuado (pendiente, agua): si el sitio del chunk ganador no es apto (V89 comprueba la huella entera) la región se queda sin templo (limitación conocida, no hay segundo intento).

@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V90: efectos de batalla del Domador: Azuzar, Vínculo vital, Estampida y Rugido del alfa. Dibujados por
+ * V93: efectos de batalla del Domador: Azuzar, Vínculo vital, Estampida y Rugido del alfa. Dibujados por
  * {@code client/fx/TamerClientFx}.
  */
 public final class TamerFx {

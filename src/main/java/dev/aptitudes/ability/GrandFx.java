@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V96 (primera tanda): guion de batalla de la firma (Z) y la definitiva (R) de los 20 roles (cinco pilotos y quince más): Bersérker, Elementalista,
+ * V97 (primera tanda): guion de batalla de la firma (Z) y la definitiva (R) de los 20 roles (cinco pilotos y quince más): Bersérker, Elementalista,
  * Cambiaformas, Paladín e Ingeniero. Un solo evento por lanzamiento; el cliente ({@code client/fx/GrandClientFx}) dibuja el
  * encuadre (aura, anillos, pilar, cámara) y el sonido cae en el tick de impacto del gesto. Las partículas del mundo que ya hacía
  * cada firma o definitiva se conservan: este guion solo sustituye al efecto genérico de {@link CastFx}.

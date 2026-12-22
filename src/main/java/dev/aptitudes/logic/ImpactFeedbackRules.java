@@ -1,7 +1,7 @@
 package dev.aptitudes.logic;
 
 /**
- * V95: reglas puras del lenguaje común de feedback de combate. Decide qué golpes merecen una señal visual y sonora propia (para no
+ * V96: reglas puras del lenguaje común de feedback de combate. Decide qué golpes merecen una señal visual y sonora propia (para no
  * saturar la pantalla), cuánta curación fue de verdad efectiva y cada cuánto se puede repetir una señal.
  */
 public final class ImpactFeedbackRules {

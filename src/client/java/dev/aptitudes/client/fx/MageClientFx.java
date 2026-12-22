@@ -18,7 +18,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V83: coreografía visual del Mago. Magia que se concentra en la mano y sale en un rayo helicoidal, fragmentos de amatista con
+ * V92: coreografía visual del Mago. Magia que se concentra en la mano y sale en un rayo helicoidal, fragmentos de amatista con
  * gravedad real, un salto con estela y estallido, relojes que giran al frenar el tiempo y misiles que describen una curva. Todo sale de
  * la semilla del evento (todos ven lo mismo) y cae en el fotograma de impacto de la animación del cuerpo.
  */

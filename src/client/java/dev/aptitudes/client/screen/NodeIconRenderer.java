@@ -5,11 +5,9 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.role.KeystoneRules;
 import dev.aptitudes.role.NodeIcons;
-import dev.aptitudes.role.PathRules;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleCategory;
 import dev.aptitudes.role.RoleNode;
-import dev.aptitudes.role.RoleTree;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.client.MinecraftClient;
@@ -162,56 +160,12 @@ public final class NodeIconRenderer {
 		return true;
 	}
 
-	/** v66: icono de rol de 32×32 (generado por gen_role_icons.py); si falta, el de 16×16 ampliado al doble. */
-	public static void drawRoleLarge(DrawContext ctx, Role role, int x, int y) {
-		Identifier texture = Aptitudes.id("textures/gui/role/" + role.key() + ".png");
-		boolean present = HAS_TEXTURE.computeIfAbsent("role-large/" + role.key(), id ->
-				MinecraftClient.getInstance().getResourceManager().getResource(texture).isPresent());
-		if (present) {
-			RenderSystem.enableBlend();
-			RenderSystem.defaultBlendFunc();
-			try {
-				ctx.drawTexture(texture, x, y, 0.0F, 0.0F, 32, 32, 32, 32);
-			} finally {
-				RenderSystem.disableBlend();
-			}
-			return;
-		}
-		ctx.getMatrices().push();
-		ctx.getMatrices().translate(x, y, 0);
-		ctx.getMatrices().scale(2f, 2f, 1f);
-		drawRole(ctx, role, Badge.CORE, 0, 0);
-		ctx.getMatrices().pop();
-	}
-
 	/** v66: la esfera de maná existe en el paquete de recursos (generada por gen_hud_sprites.py). */
 	public static boolean hasManaOrb() {
 		return HAS_TEXTURE.computeIfAbsent("hud-orb/energia", id -> {
 			ResourceManager manager = MinecraftClient.getInstance().getResourceManager();
 			return manager.getResource(ORB_EMPTY).isPresent() && manager.getResource(ORB_FULL).isPresent();
 		});
-	}
-
-	/**
-	 * v66: esfera de maná de la dirección de arte. Dibuja la esfera vacía y, encima, la llena recortada desde abajo
-	 * según {@code fraction} (0-1). Falso si el paquete de recursos no trae los sprites.
-	 */
-	public static boolean drawManaOrb(DrawContext ctx, int x, int y, float fraction) {
-		if (!hasManaOrb()) return false;
-		float f = Float.isNaN(fraction) ? 0f : Math.max(0f, Math.min(1f, fraction));
-		RenderSystem.enableBlend();
-		RenderSystem.defaultBlendFunc();
-		try {
-			int size = MANA_ORB_SIZE;
-			ctx.drawTexture(ORB_EMPTY, x, y, 0.0F, 0.0F, size, size, size, size);
-			if (f > 0f) {
-				int level = ORB_LIQUID_END - Math.round((ORB_LIQUID_END - ORB_LIQUID_TOP) * f);
-				ctx.drawTexture(ORB_FULL, x, y + level, 0.0F, (float) level, size, size - level, size, size);
-			}
-		} finally {
-			RenderSystem.disableBlend();
-		}
-		return true;
 	}
 
 	/**
@@ -255,13 +209,5 @@ public final class NodeIconRenderer {
 		if (!drawSprite(ctx, KEYSTONES[template.ordinal()], x, y)) {
 			ctx.drawItem(NodeIcons.keystone(template), x, y);
 		}
-	}
-
-	/** Busca la piedra angular S7 de una senda (1–3) y dibuja su PNG de senda. */
-	public static void drawKeystone(DrawContext ctx, Role role, int path, int x, int y) {
-		String id = PathRules.nodeId(role.key(), path, PathRules.Step.S7);
-		RoleNode node = RoleTree.get(id);
-		if (node == null) throw new IllegalArgumentException("Piedra angular desconocida: " + id);
-		draw(ctx, node, x, y);
 	}
 }

@@ -14,7 +14,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V96: encuadre visual de las activas de Maestro y Definitivo, una por plantilla (las diez que comparten los 20 roles). El gesto del
+ * V97: encuadre visual de las activas de Maestro y Definitivo, una por plantilla (las diez que comparten los 20 roles). El gesto del
  * cuerpo es el mismo y breve; cada plantilla añade su capa de partículas con el color del rol. El Definitivo (dx = 1) multiplica la
  * cantidad y mueve más la cámara. Las partículas del mundo con el área real las sigue dibujando el servidor.
  */

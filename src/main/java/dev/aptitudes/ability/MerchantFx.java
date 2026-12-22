@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V88: efectos de batalla del Lanzamiento de moneda y la Guardia dorada del Mercader táctico. Dibujados por
+ * V93: efectos de batalla del Lanzamiento de moneda y la Guardia dorada del Mercader táctico. Dibujados por
  * {@code client/fx/MerchantClientFx}.
  */
 public final class MerchantFx {

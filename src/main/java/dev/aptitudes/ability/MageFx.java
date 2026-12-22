@@ -12,7 +12,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V83: efectos de batalla de las cuatro activas base del Mago (sonido, partículas, cámara y pantalla). El servidor decide cuándo y
+ * V92: efectos de batalla de las cuatro activas base del Mago (sonido, partículas, cámara y pantalla). El servidor decide cuándo y
  * dónde y manda un evento por efecto; cada cliente lo dibuja ({@code client/fx/MageClientFx}). Los sonidos caen en el fotograma de
  * impacto de la animación del cuerpo ({@link PlayerAnimIds#IMPACT_TICKS}).
  */

@@ -134,7 +134,7 @@ public final class Keystones {
 				SoundCategory.PLAYERS, volume, 1.0f);
 	}
 
-	/** V96: guion visual de la plantilla en {@code pos}; {@code dir} lleva la dirección al segundo objetivo o el radio en {@code x}. */
+	/** V97: guion visual de la plantilla en {@code pos}; {@code dir} lleva la dirección al segundo objetivo o el radio en {@code x}. */
 	private static void fx(ServerPlayerEntity p, Template t, Vec3d pos, Vec3d dir) {
 		dev.aptitudes.role.Role role = RoleManager.get(p).primary();
 		FxEvents.onAt(p, pos, dev.aptitudes.logic.FxIds.KEYSTONE, CastFx.colorOf(p, role), t.ordinal(), dir, p.getRandom().nextInt());

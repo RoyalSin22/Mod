@@ -15,7 +15,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Random;
 
 /**
- * V90: coreografía visual del Domador. Las órdenes abren un anillo de polvo que se vuelve rojo al azuzar, verde al vincular y dorado
+ * V93: coreografía visual del Domador. Las órdenes abren un anillo de polvo que se vuelve rojo al azuzar, verde al vincular y dorado
  * en el rugido del alfa; cada mascota recibe su propia aureola; la estampida arrasa en línea recta con una nube de polvo y pezuñas.
  */
 final class TamerClientFx {

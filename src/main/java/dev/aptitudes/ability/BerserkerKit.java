@@ -87,7 +87,8 @@ public final class BerserkerKit {
 	private record Fissure(ServerWorld world, UUID owner, List<Vec3d> points, long until) {}
 
 	private static final Map<UUID, State> STATES = new HashMap<>();
-	private static final Map<UUID, Bleed> BLEEDS = new HashMap<>();
+	private static final Map<UUID, Bleed> BLEEDS =
+			dev.aptitudes.util.SessionCleanup.global().sessionMap("berserker.bleeds", new HashMap<>());
 	private static final List<Fissure> FISSURES = new ArrayList<>();
 	/** Daño de las propias habilidades: no consume Cadena ni Eco, ni prende con Sangre hirviente. */
 	private static boolean skillDamage;
@@ -473,7 +474,7 @@ public final class BerserkerKit {
 		return point.distanceTo(a.add(ab.multiply(t)));
 	}
 
-	/** V98: cicatrices activas (N1) en el indicador de la mecánica; solo aparece si hay alguna. */
+	/** V99: cicatrices activas (N1) en el indicador de la mecánica; solo aparece si hay alguna. */
 	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
 		int rank = RoleManager.activeRank(p, N + "1");
 		if (rank <= 0) return;

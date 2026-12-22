@@ -40,7 +40,7 @@ public final class ExtraKits {
 		TamerKit.registerAll();
 	}
 
-	/** V98: recursos de los nodos de los pilotos que se muestran junto a la mecánica del rol en el HUD (solo si están activos). */
+	/** V99: recursos de los nodos de los pilotos que se muestran junto a la mecánica del rol en el HUD (solo si están activos). */
 	public static void hud(ServerPlayerEntity p, dev.aptitudes.role.Role role, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
 		switch (role) {
 			case BERSERKER -> BerserkerKit.hud(p, out);

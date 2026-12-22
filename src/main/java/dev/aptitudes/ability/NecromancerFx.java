@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V88: efectos de batalla de la Lanza de hueso y el Sifón de almas del Nigromante. Un evento por efecto (y uno por hilo de alma),
+ * V93: efectos de batalla de la Lanza de hueso y el Sifón de almas del Nigromante. Un evento por efecto (y uno por hilo de alma),
  * dibujado por {@code client/fx/NecromancerClientFx}, con los sonidos en el fotograma de impacto de la animación.
  */
 public final class NecromancerFx {

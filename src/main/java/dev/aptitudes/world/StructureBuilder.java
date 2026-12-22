@@ -1,6 +1,7 @@
 package dev.aptitudes.world;
 
 import dev.aptitudes.Aptitudes;
+import dev.aptitudes.elite.Elites;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -17,6 +18,8 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.StructureWorldAccess;
+
+import java.util.function.Consumer;
 
 /**
  * Utilidades para construir estructuras bloque a bloque desde un {@code Feature}:
@@ -86,31 +89,51 @@ final class StructureBuilder {
 	}
 
 	/** Campeón (élite con barra de jefe) en la posición relativa. */
-	void champion(EntityType<? extends MobEntity> type, int x, int y, int z) {
+	MobEntity champion(EntityType<? extends MobEntity> type, int x, int y, int z) {
 		MobEntity mob = type.create(world.toServerWorld());
-		if (mob == null) return;
+		if (mob == null) return null;
 		BlockPos p = at(x, y, z);
 		mob.refreshPositionAndAngles(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, random.nextFloat() * 360f, 0);
 		mob.initialize(world, world.getLocalDifficulty(p), SpawnReason.STRUCTURE, null);
-		dev.aptitudes.elite.Elites.makeElite(mob, true, random);
+		Elites.makeElite(mob, true, random);
 		world.spawnEntityAndPassengers(mob);
+		return mob;
+	}
+
+	MobEntity elite(EntityType<? extends MobEntity> type, int x, int y, int z) {
+		return mob(type, x, y, z, mob -> Elites.makeElite(mob, false, random));
 	}
 
 	/** Jefe propio del mod generado dentro de una estructura existente. */
-	void boss(EntityType<? extends MobEntity> type, int x, int y, int z, dev.aptitudes.boss.BossKind kind) {
-		BlockPos center = kind == dev.aptitudes.boss.BossKind.TOWER_SENTINEL ? at(0, y, 0) : origin;
-		dev.aptitudes.boss.BossManager.spawn(world, type, at(x, y, z), kind, random, mob -> BossArenas.mark(mob, center));
+	MobEntity boss(EntityType<? extends MobEntity> type, int x, int y, int z, dev.aptitudes.boss.BossKind kind) {
+		return boss(type, x, y, z, kind, mob -> {});
+	}
+
+	MobEntity boss(EntityType<? extends MobEntity> type, int x, int y, int z, dev.aptitudes.boss.BossKind kind,
+			Consumer<MobEntity> prepare) {
+		BlockPos center = kind == dev.aptitudes.boss.BossKind.TOWER_SENTINEL ? at(x, y, z) : origin;
+		return dev.aptitudes.boss.BossManager.spawn(world, type, at(x, y, z), kind, random, mob -> {
+			BossArenas.mark(mob, center);
+			prepare.accept(mob);
+		});
 	}
 
 	/** Aparece un monstruo persistente (no desaparece) en la posición relativa. */
-	void mob(EntityType<? extends MobEntity> type, int x, int y, int z) {
+	MobEntity mob(EntityType<? extends MobEntity> type, int x, int y, int z) {
+		return mob(type, x, y, z, mob -> {});
+	}
+
+	/** El protochunk serializa la entidad al insertarla. Las etiquetas y el equipo deben estar listos antes. */
+	MobEntity mob(EntityType<? extends MobEntity> type, int x, int y, int z, Consumer<MobEntity> prepare) {
 		MobEntity mob = type.create(world.toServerWorld());
-		if (mob == null) return;
+		if (mob == null) return null;
 		BlockPos p = at(x, y, z);
 		mob.refreshPositionAndAngles(p.getX() + 0.5, p.getY(), p.getZ() + 0.5, random.nextFloat() * 360f, 0);
 		mob.initialize(world, world.getLocalDifficulty(p), SpawnReason.STRUCTURE, null);
 		mob.setPersistent();
+		prepare.accept(mob);
 		world.spawnEntityAndPassengers(mob);
+		return mob;
 	}
 
 	/**

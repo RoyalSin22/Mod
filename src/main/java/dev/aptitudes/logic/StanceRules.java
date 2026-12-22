@@ -1,7 +1,7 @@
 package dev.aptitudes.logic;
 
 /**
- * V97: reglas puras de las posturas de combate (piloto con Bersérker, Lancero, Monje y Mago). La postura se muestra mientras el jugador
+ * V98: reglas puras de las posturas de combate (piloto con Bersérker, Lancero, Monje y Mago). La postura se muestra mientras el jugador
  * sostiene el arma del rol y está «en combate» (acaba de golpear, de recibir daño o hay un enemigo cerca), y se mantiene {@link #HOLD_TICKS}
  * ticks tras el último motivo para que no parpadee. Nunca se muestra corriendo, nadando, planeando, montado, durmiendo, trepando,
  * usando un objeto ni muerto: ahí manda la locomoción vanilla. La precedencia completa (muerte &gt; reacción &gt; habilidad &gt; postura &gt;

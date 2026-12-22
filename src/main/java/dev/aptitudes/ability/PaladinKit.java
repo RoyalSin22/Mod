@@ -263,7 +263,7 @@ public final class PaladinKit {
 		return out;
 	}
 
-	/** V98: carga de Ira justa (N9) en cinco tramos del máximo de su rango; solo aparece con carga. */
+	/** V99: carga de Ira justa (N9) en cinco tramos del máximo de su rango; solo aparece con carga. */
 	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
 		int rank = RoleManager.activeRank(p, N + "9");
 		if (rank <= 0) return;

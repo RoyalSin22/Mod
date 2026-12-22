@@ -6,9 +6,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** V77: localizar las estructuras del mod (Features) con /aptitudes locate. */
 class StructureLocateRulesTest {
-	@Test void kindsAreTheSixStructuresOfTheMod() {
-		assertEquals(6, StructureLocateRules.KINDS.size()); // V86: + three_towers
-		for (String k : new String[] {"custodian_temple", "temple", "tower", "bonfire_shrine", "camp", "three_towers"}) assertTrue(StructureLocateRules.isKind(k), k);
+	@Test void kindsAreTheFiveStructuresOfTheMod() {
+		assertEquals(5, StructureLocateRules.KINDS.size()); // V86: + three_towers; V87: sin el templo sellado antiguo
+		for (String k : new String[] {"custodian_temple", "tower", "bonfire_shrine", "camp", "three_towers"}) assertTrue(StructureLocateRules.isKind(k), k);
 		assertFalse(StructureLocateRules.isKind("village"));
 		assertFalse(StructureLocateRules.isKind(""));
 		assertFalse(StructureLocateRules.isKind(null));
@@ -36,7 +36,7 @@ class StructureLocateRulesTest {
 		assertTrue(StructureLocateRules.shouldSearch(java.util.Optional.empty(), 600));
 	}
 
-	@Test void theOldTempleIsNotSearchedBecauseItNoLongerGenerates() {
+	@Test void theRemovedSealedTempleIsNoLongerAKind() {
 		assertFalse(StructureLocateRules.searchable("temple"));
 		assertTrue(StructureLocateRules.searchable("custodian_temple"));
 		assertFalse(StructureLocateRules.searchable("village"));
@@ -60,6 +60,20 @@ class StructureLocateRulesTest {
 		assertEquals(1, count, "una región de 32×32 chunks, un solo chunk designado");
 	}
 
+	@Test void desertTempleUsesSevenBySevenChunksInsideOneRegion() {
+		long seed=238901L;
+		int[] d=StructureLocateRules.designatedChunk(seed,"custodian_temple",-2,3,32);
+		int count=0;
+		for(int cx=d[0]-3;cx<=d[0]+3;cx++) for(int cz=d[1]-3;cz<=d[1]+3;cz++) {
+			assertArrayEquals(new int[]{d[0]<<4,d[1]<<4},StructureLocateRules.templeOrigin(seed,cx,cz));
+			assertEquals(-2,StructureLocateRules.regionOf(cx,32));
+			assertEquals(3,StructureLocateRules.regionOf(cz,32));
+			count++;
+		}
+		assertEquals(49,count);
+		assertNull(StructureLocateRules.templeOrigin(seed,d[0]+4,d[1]));
+	}
+
 	@Test void designationVariesWithSeedRegionAndKind() {
 		int[] base = StructureLocateRules.designatedChunk(1L, "custodian_temple", 0, 0, 32);
 		int different = 0;
@@ -73,7 +87,7 @@ class StructureLocateRulesTest {
 
 	@Test void onlyTheCustodianTempleUsesTheRegionGrid() {
 		assertEquals(32, StructureLocateRules.regionSize("custodian_temple"));
-		for (String k : new String[] {"temple", "tower", "bonfire_shrine", "camp", "village"}) assertEquals(0, StructureLocateRules.regionSize(k), k);
+		for (String k : new String[] {"tower", "bonfire_shrine", "camp", "village"}) assertEquals(0, StructureLocateRules.regionSize(k), k);
 		assertEquals(-1, StructureLocateRules.regionOf(-1, 32));
 		assertEquals(0, StructureLocateRules.regionOf(31, 32));
 		assertEquals(1, StructureLocateRules.regionOf(32, 32));

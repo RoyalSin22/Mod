@@ -13,7 +13,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.Set;
 
 /**
- * V87: efectos de batalla del Salto del dragón y la Estocada perforante del Lancero. Un evento por efecto, dibujado por
+ * V93: efectos de batalla del Salto del dragón y la Estocada perforante del Lancero. Un evento por efecto, dibujado por
  * {@code client/fx/LancerClientFx}, con los sonidos en el fotograma de impacto de cada animación.
  */
 public final class LancerFx {

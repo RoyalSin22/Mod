@@ -138,7 +138,7 @@ public final class RoleMechanics {
 			String node = mechanicNode(role);
 			int r = rank(p, node);
 			if (r <= 0) {
-				ExtraKits.hud(p, role, entries); // V98: aunque no tenga la mecánica base, sus recursos activos se muestran
+				ExtraKits.hud(p, role, entries); // V99: aunque no tenga la mecánica base, sus recursos activos se muestran
 				continue;
 			}
 			MechanicPayload.Entry e = switch (node) {
@@ -165,7 +165,7 @@ public final class RoleMechanics {
 				default -> NewRoles.mechanic(p, node, r);
 			};
 			if (e != null) entries.add(e);
-			ExtraKits.hud(p, role, entries); // V98: recursos de los nodos del rol (solo los activos)
+			ExtraKits.hud(p, role, entries); // V99: recursos de los nodos del rol (solo los activos)
 		}
 		List<MechanicPayload.Entry> last = LAST_SENT.get(p.getUuid());
 		if (entries.equals(last)) return;

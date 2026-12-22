@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * V93: bus central de eventos de combate en el servidor. Un único punto detecta los lanzamientos aceptados y el daño que causan los
+ * V94: bus central de eventos de combate en el servidor. Un único punto detecta los lanzamientos aceptados y el daño que causan los
  * jugadores, y los reparte a los oyentes ({@link CombatTelemetry} y, a medida que se migren, los {@code *Kit}), en vez de que cada rol
  * enganche por su cuenta los mismos acontecimientos.
  *
@@ -110,7 +110,7 @@ public final class CombatEvents {
 	}
 
 	/**
-	 * V95: cura a {@code target} y avisa a los oyentes de cuánto fue curación efectiva y cuánto sobrecuración. Es el punto común para las
+	 * V96: cura a {@code target} y avisa a los oyentes de cuánto fue curación efectiva y cuánto sobrecuración. Es el punto común para las
 	 * habilidades de curación; si no se usa, la curación funciona igual pero no cuenta en la telemetría ni da señal.
 	 *
 	 * @return la curación efectiva (puntos de vida que subieron de verdad)
@@ -147,7 +147,7 @@ public final class CombatEvents {
 					entity instanceof PlayerEntity, vanilla && scope == null, autonomous, entity.getServer().getTicks());
 			dispatchDamage(event, scope);
 		});
-		// V94: política de invocaciones. Si el dueño muere, sus invocaciones se retiran; si cambia de dimensión, las que quedaron atrás.
+		// V95: política de invocaciones. Si el dueño muere, sus invocaciones se retiran; si cambia de dimensión, las que quedaron atrás.
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (entity instanceof ServerPlayerEntity dead) AbilityState.discardSummonsOf(dead, null);
 		});
@@ -185,7 +185,7 @@ public final class CombatEvents {
 	}
 
 	/**
-	 * V94: el jugador al que se atribuye un golpe: el propio jugador, el dueño de una invocación registrada ({@link AbilityState}) o el
+	 * V95: el jugador al que se atribuye un golpe: el propio jugador, el dueño de una invocación registrada ({@link AbilityState}) o el
 	 * dueño de una mascota domesticada. {@code null} si el atacante no es de ningún jugador.
 	 */
 	static ServerPlayerEntity ownerOf(net.minecraft.entity.Entity attacker) {

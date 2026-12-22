@@ -51,7 +51,8 @@ public final class NewRoles {
 	}
 
 	/** Marcas del Cazador: objetivo → [dueño, tick de fin, bonificación ×100]. */
-	private static final Map<UUID, Object[]> MARKS = new HashMap<>();
+	private static final Map<UUID, Object[]> MARKS =
+			dev.aptitudes.util.SessionCleanup.global().entityMap("new_roles.marks", new HashMap<>());
 	private static final Map<UUID, State> STATES = new HashMap<>();
 	private static boolean registered;
 
@@ -89,7 +90,7 @@ public final class NewRoles {
 			LivingEntity t = Targeting.raycastLiving(p, 32);
 			Vec3d end = t != null ? t.getEyePos() : Targeting.lookEnd(p, 32);
 			if (t == null) return false;
-			GunslingerFx.shot(p, muzzle(p), end, GunslingerFx.ARCANE, true); // V89
+			GunslingerFx.shot(p, muzzle(p), end, GunslingerFx.ARCANE, true); // V93
 			t.damage(magic(p), 6 + 2 * r);
 			t.takeKnockback(0.6, p.getX() - t.getX(), p.getZ() - t.getZ());
 			return true;
@@ -100,7 +101,7 @@ public final class NewRoles {
 			AbilityState.repeat(server(p), 6, 4, i -> {
 				LivingEntity t = targets.get(i % targets.size());
 				if (!t.isAlive()) return;
-				GunslingerFx.shot(p, muzzle(p), t.getEyePos(), GunslingerFx.FAN, i == 0); // V89
+				GunslingerFx.shot(p, muzzle(p), t.getEyePos(), GunslingerFx.FAN, i == 0); // V93
 				t.timeUntilRegen = 0;
 				t.damage(magic(p), 2 + r);
 			});
@@ -124,7 +125,7 @@ public final class NewRoles {
 			Vec3d prev = muzzle(p);
 			boolean firstLink = true;
 			for (LivingEntity e : chain) {
-				GunslingerFx.shot(p, prev, e.getEyePos(), GunslingerFx.RICOCHET, firstLink); // V89
+				GunslingerFx.shot(p, prev, e.getEyePos(), GunslingerFx.RICOCHET, firstLink); // V93
 				firstLink = false;
 				prev = e.getEyePos();
 				e.damage(magic(p), 5 + r);
@@ -137,13 +138,13 @@ public final class NewRoles {
 			boolean firstMark = true;
 			for (LivingEntity t : targets) {
 				effect(t, StatusEffects.GLOWING, 40, 0);
-				GunslingerFx.mark(p, new Vec3d(t.getX(), t.getBodyY(0.6), t.getZ()), firstMark); // V89
+				GunslingerFx.mark(p, new Vec3d(t.getX(), t.getBodyY(0.6), t.getZ()), firstMark); // V93
 				firstMark = false;
 			}
 			AbilityState.schedule(server(p), 30, () -> {
 				for (LivingEntity t : targets) {
 					if (!t.isAlive()) continue;
-					GunslingerFx.shot(p, muzzle(p), t.getEyePos(), GunslingerFx.DEADEYE, false); // V89
+					GunslingerFx.shot(p, muzzle(p), t.getEyePos(), GunslingerFx.DEADEYE, false); // V93
 					t.damage(magic(p), 8 + 3 * r);
 				}
 			});
@@ -159,7 +160,7 @@ public final class NewRoles {
 			s.blades = 0;
 			AbilityState.repeat(server(p), count, 3, i -> {
 				if (!t.isAlive()) return;
-				WeaponFx.blade(p, p.getEyePos().add(orbit(i, 1.2)), t.getEyePos(), WeaponFx.VOLLEY, i == 0, i); // V89
+				WeaponFx.blade(p, p.getEyePos().add(orbit(i, 1.2)), t.getEyePos(), WeaponFx.VOLLEY, i == 0, i); // V93
 				t.timeUntilRegen = 0;
 				t.damage(magic(p), bladeDamage(p, 4 + r));
 			});
@@ -169,7 +170,7 @@ public final class NewRoles {
 			Vec3d center = Targeting.lookEnd(p, 20);
 			AbilityState.repeat(server(p), 8, 4, i -> {
 				Vec3d hit = center.add((p.getRandom().nextDouble() - 0.5) * 5, 0, (p.getRandom().nextDouble() - 0.5) * 5);
-				WeaponFx.blade(p, hit.add(0, 6, 0), hit, WeaponFx.RAIN, i == 0, i); // V89
+				WeaponFx.blade(p, hit.add(0, 6, 0), hit, WeaponFx.RAIN, i == 0, i); // V93
 				for (LivingEntity e : around(p, hit, 2.0)) e.damage(magic(p), bladeDamage(p, 3 + r));
 			});
 			return true;
@@ -177,7 +178,7 @@ public final class NewRoles {
 		Abilities.register("spectral_greatsword", (p, r) -> {
 			int hits = lineDamage(p, 7, 8 + 2 * r, null, true);
 			if (hits == 0) return false;
-			WeaponFx.greatsword(p, Targeting.lookEnd(p, 7)); // V89
+			WeaponFx.greatsword(p, Targeting.lookEnd(p, 7)); // V93
 			return true;
 		});
 		Abilities.register("blade_prison", (p, r) -> {
@@ -189,7 +190,7 @@ public final class NewRoles {
 				t.timeUntilRegen = 0;
 				t.damage(magic(p), bladeDamage(p, 2 + r));
 			});
-			WeaponFx.prison(p, new Vec3d(t.getX(), t.getBodyY(0.5), t.getZ())); // V89
+			WeaponFx.prison(p, new Vec3d(t.getX(), t.getBodyY(0.5), t.getZ())); // V93
 			return true;
 		});
 
@@ -199,7 +200,7 @@ public final class NewRoles {
 			if (t == null) return false;
 			MARKS.put(t.getUuid(), new Object[]{p.getUuid(), now(p) + 200, 5 + 10 * r});
 			effect(t, StatusEffects.GLOWING, 200, 0);
-			HunterFx.mark(p, t); // V90
+			HunterFx.mark(p, t); // V93
 			return true;
 		});
 		Abilities.register("bear_trap", (p, r) -> {
@@ -210,20 +211,20 @@ public final class NewRoles {
 				if (i % 2 == 0) world(p).spawnParticles(ParticleFx.dust(0x8D6E63, 1.0f), spot.x, spot.y + 0.1, spot.z, 1, 0.3, 0, 0.3, 0);
 				for (LivingEntity e : around(p, spot, 1.4)) {
 					sprung[0] = true;
-					HunterFx.trap(p, spot, true); // V90
+					HunterFx.trap(p, spot, true); // V93
 					effect(e, StatusEffects.SLOWNESS, 60, 6);
 					e.damage(p.getDamageSources().playerAttack(p), 4 + 2 * r);
 					break;
 				}
 			});
-			HunterFx.trap(p, spot, false); // V90
+			HunterFx.trap(p, spot, false); // V93
 			return true;
 		});
 		Abilities.register("arrow_volley", (p, r) -> {
 			Vec3d center = Targeting.lookEnd(p, 24);
 			AbilityState.repeat(server(p), 10, 2, i -> {
 				Vec3d hit = center.add((p.getRandom().nextDouble() - 0.5) * 6, 0, (p.getRandom().nextDouble() - 0.5) * 6);
-				HunterFx.arrow(p, hit.add(1, 8, 0), hit, i); // V90
+				HunterFx.arrow(p, hit.add(1, 8, 0), hit, i); // V93
 				for (LivingEntity e : around(p, hit, 1.6)) {
 					e.timeUntilRegen = 0;
 					e.damage(p.getDamageSources().playerAttack(p), 2 + r);
@@ -238,7 +239,7 @@ public final class NewRoles {
 			LivingEntity target = t;
 			AbilityState.repeat(server(p), 4, 8, i -> {
 				if (!target.isAlive()) return;
-				HunterFx.falcon(p, target, i); // V90
+				HunterFx.falcon(p, target, i); // V93
 				target.timeUntilRegen = 0;
 				target.damage(p.getDamageSources().playerAttack(p), 3 + r);
 			});
@@ -251,7 +252,7 @@ public final class NewRoles {
 				effect(ally, StatusEffects.STRENGTH, 200, r >= 3 ? 1 : 0);
 				ally.heal(2.0f);
 			}
-			BardFx.song(p, BardFx.VALOR, 10); // V90
+			BardFx.song(p, BardFx.VALOR, 10); // V93
 			return true;
 		});
 		Abilities.register("dissonance", (p, r) -> {
@@ -263,7 +264,7 @@ public final class NewRoles {
 				e.takeKnockback(0.6, p.getX() - e.getX(), p.getZ() - e.getZ());
 			}
 			if (targets.isEmpty()) return false;
-			BardFx.dissonance(p, 8); // V90
+			BardFx.dissonance(p, 8); // V93
 			return true;
 		});
 		Abilities.register("ballad_of_shielding", (p, r) -> {
@@ -271,7 +272,7 @@ public final class NewRoles {
 				effect(ally, StatusEffects.ABSORPTION, 200, 1);
 				effect(ally, StatusEffects.RESISTANCE, 100, 0);
 			}
-			BardFx.song(p, BardFx.SHIELD, 10); // V90
+			BardFx.song(p, BardFx.SHIELD, 10); // V93
 			return true;
 		});
 		Abilities.register("requiem", (p, r) -> {
@@ -280,7 +281,7 @@ public final class NewRoles {
 				effect(e, StatusEffects.WITHER, 60, 0);
 			}
 			for (PlayerEntity ally : allies(p, 10)) effect(ally, StatusEffects.SPEED, 160, 1);
-			BardFx.song(p, BardFx.REQUIEM, 10); // V90
+			BardFx.song(p, BardFx.REQUIEM, 10); // V93
 			return true;
 		});
 
@@ -289,7 +290,7 @@ public final class NewRoles {
 			LivingEntity t = Targeting.raycastLiving(p, 24);
 			if (t == null) return false;
 			effect(t, StatusEffects.WEAKNESS, 160, 0);
-			WarlockFx.curse(p, t); // V90
+			WarlockFx.curse(p, t); // V93
 			AbilityState.repeat(server(p), 8, 20, i -> {
 				if (!t.isAlive()) return;
 				t.timeUntilRegen = 0;
@@ -302,7 +303,7 @@ public final class NewRoles {
 			LivingEntity t = Targeting.raycastLiving(p, 24);
 			Vec3d end = t != null ? t.getEyePos() : Targeting.lookEnd(p, 24);
 			if (t == null) return false;
-			WarlockFx.bolt(p, end); // V90
+			WarlockFx.bolt(p, end); // V93
 			t.damage(magic(p), 7 + 2 * r);
 			effect(t, StatusEffects.WITHER, 60, 0);
 			return true;
@@ -310,18 +311,18 @@ public final class NewRoles {
 		Abilities.register("summon_imps", (p, r) -> {
 			int count = r >= 3 ? 3 : 2;
 			for (int i = 0; i < count; i++) Minions.spawn(p, EntityType.VEX, i);
-			WarlockFx.imps(p); // V90
+			WarlockFx.imps(p); // V93
 			return true;
 		});
 		Abilities.register("doom", (p, r) -> {
 			LivingEntity t = Targeting.raycastLiving(p, 24);
 			if (t == null) return false;
 			effect(t, StatusEffects.GLOWING, 100, 0);
-			WarlockFx.doom(p, t, false); // V90
+			WarlockFx.doom(p, t, false); // V93
 			AbilityState.schedule(server(p), 100, () -> {
 				if (!t.isAlive()) return;
 				t.damage(magic(p), 12 + 4 * r);
-				WarlockFx.doom(p, t, true); // V90
+				WarlockFx.doom(p, t, true); // V93
 			});
 			return true;
 		});
@@ -338,7 +339,7 @@ public final class NewRoles {
 				effect(pet, StatusEffects.STRENGTH, 200, r - 1);
 			}
 			effect(t, StatusEffects.GLOWING, 100, 0);
-			TamerFx.command(p, TamerFx.SIC, 24); // V90
+			TamerFx.command(p, TamerFx.SIC, 24); // V93
 			for (TameableEntity pet : pets) TamerFx.pet(p, pet, false);
 			return true;
 		});
@@ -348,7 +349,7 @@ public final class NewRoles {
 			for (TameableEntity pet : pets) {
 				pet.setHealth(pet.getMaxHealth());
 				effect(pet, StatusEffects.ABSORPTION, 600, 0);
-				TamerFx.pet(p, pet, true); // V90
+				TamerFx.pet(p, pet, true); // V93
 			}
 			p.heal(Math.min(8, 2 * pets.size()));
 			TamerFx.command(p, TamerFx.BOND, 24);
@@ -357,7 +358,7 @@ public final class NewRoles {
 		Abilities.register("stampede", (p, r) -> {
 			int hits = lineDamage(p, 8, 5 + 2 * r, null, true);
 			if (hits == 0) return false;
-			TamerFx.stampede(p, Targeting.lookEnd(p, 8)); // V90
+			TamerFx.stampede(p, Targeting.lookEnd(p, 8)); // V93
 			return true;
 		});
 		Abilities.register("alpha_roar", (p, r) -> {
@@ -368,7 +369,7 @@ public final class NewRoles {
 				for (LivingEntity e : around(p, pet.getPos(), 6)) effect(e, StatusEffects.WEAKNESS, 160, 0);
 			}
 			effect(p, StatusEffects.STRENGTH, 200, 0);
-			TamerFx.command(p, TamerFx.ALPHA, 6); // V90
+			TamerFx.command(p, TamerFx.ALPHA, 6); // V93
 			for (TameableEntity pet : pets) TamerFx.pet(p, pet, false);
 			return true;
 		});

@@ -75,7 +75,7 @@ arriba (pitch entre −35° y −170°) para entrar en pantalla.
 - **No verificado:** el aspecto de las poses en primera persona. La causa de que no se vieran era el modo `NONE`; el arreglo se ha
   comprobado en el código de la librería, pero no se ha visto en partida. El signo del roll de los brazos sigue siendo una deducción.
 
-## Fase 2: Mago (V83)
+## Fase 2: Mago (V92)
 
 Mismo sistema (un evento por efecto, cliente que dibuja, animación PAL, golpe sincronizado), con identidad arcana: violeta y turquesa,
 destellos, runas y cristal en vez de escombros y brasas.
@@ -95,7 +95,7 @@ destellos, runas y cristal en vez de escombros y brasas.
 - Pieza nueva: `FxClient.handPos` (posición aproximada de la mano, para que la carga y el misil salgan de ella).
 - **No verificado en partida:** el aspecto, el momento exacto de las partículas respecto a la mano y el rendimiento de los fragmentos.
 
-## Fase 3: Asesino (V84)
+## Fase 3: Asesino (V92)
 
 Identidad de sombra: acero oscuro, humo negro, tajos y esquirlas de hierro. Mismo sistema (un evento por efecto, cliente que dibuja,
 animación PAL, golpe sincronizado).
@@ -114,7 +114,7 @@ animación PAL, golpe sincronizado).
 - **Verificado:** compilación y 908 pruebas, incluida la carga de `assassin.json` con el cargador real de PAL.
 - **No verificado en partida:** el aspecto, el momento exacto de las partículas respecto a la mano, el rendimiento y la mezcla de sonido.
 
-## Fase 4: Herbolista (V85)
+## Fase 4: Herbolista (V92)
 
 Identidad de bosque: verdes y dorado, hojas, gotas y esporas. Cubre las tres activas con efecto visible; Espinas venenosas conserva el efecto genérico.
 
@@ -128,7 +128,7 @@ Identidad de bosque: verdes y dorado, hojas, gotas y esporas. Cubre las tres act
 - Las partículas y el sonido genéricos que las tres activas dibujaban en el servidor se sustituyen por el evento único.
 - **Verificado:** compilación y pruebas, incluida la carga de `herbalist.json` con el cargador real de PAL. **No verificado en partida:** aspecto, momento y rendimiento.
 
-## Fase 5: Ingeniero (V86)
+## Fase 5: Ingeniero (V92)
 
 Identidad de taller: naranja y cian, chispas, cable y esquirlas de hierro. Cubre Garfio y Granada de pulso; Propulsores y Torreta conservan el efecto genérico.
 
@@ -141,7 +141,7 @@ Identidad de taller: naranja y cian, chispas, cable y esquirlas de hierro. Cubre
 - Las partículas y sonidos genéricos que ambas activas dibujaban en el servidor se sustituyen por el evento único.
 - **No verificado en partida:** aspecto, sincronía del parpadeo con la explosión y rendimiento.
 
-## Fase 6: Lancero, Espadachín y Paladín (V87)
+## Fase 6: Lancero, Espadachín y Paladín (V93)
 
 | Rol | Activa | Efecto | Animación | Golpe |
 |---|---|---|---|---|
@@ -156,7 +156,7 @@ Identidad de taller: naranja y cian, chispas, cable y esquirlas de hierro. Cubre
 - Embestida (`lunge`) y las pasivas conservan su efecto genérico.
 - **No verificado en partida:** aspecto, sincronía del aterrizaje con el daño y del iaido con el desplazamiento, y rendimiento.
 
-## Fase 7: Nigromante, Druida, Mercader táctico y Monje (V88)
+## Fase 7: Nigromante, Druida, Mercader táctico y Monje (V93)
 
 | Rol | Activa | Efecto | Animación | Golpe |
 |---|---|---|---|---|
@@ -173,7 +173,7 @@ Identidad de taller: naranja y cian, chispas, cable y esquirlas de hierro. Cubre
 - Las partículas y sonidos que esas activas dibujaban en el servidor se sustituyen por los eventos nuevos.
 - **No verificado en partida:** aspecto, sincronía y rendimiento (la Manada con tres lobos y los Cien puños son lo más cargado).
 
-## Fase 8: Mago pistolero, Invocador de armas y Cambiaformas (V89)
+## Fase 8: Mago pistolero, Invocador de armas y Cambiaformas (V93)
 
 | Rol | Activa | Efecto | Animación | Golpe |
 |---|---|---|---|---|
@@ -192,7 +192,7 @@ Identidad de taller: naranja y cian, chispas, cable y esquirlas de hierro. Cubre
 - `NewRoles` expone ahora `muzzle` y `orbit`, y `lineDamage` admite `particle == null` (sin trazo).
 - **No verificado en partida:** aspecto, sincronía de ráfagas y rendimiento (la Lluvia de espadas y el Espadón son lo más cargado).
 
-## Fase 9: Cazador, Bardo, Brujo abisal y Domador (V90)
+## Fase 9: Cazador, Bardo, Brujo abisal y Domador (V93)
 
 | Rol | Activa | Efecto | Animación | Golpe |
 |---|---|---|---|---|
@@ -210,11 +210,11 @@ Identidad de taller: naranja y cian, chispas, cable y esquirlas de hierro. Cubre
 | Domador | Estampida (`stampede`) | Franja de tres carriles con nubes y escombros físicos; solo si acierta | `tamer_stampede` | tick 3 |
 
 - Once sonidos sintetizados (`hunter_shot`, `hunter_trap`, `hunter_falcon`, `bard_song`, `bard_dissonance`, `warlock_curse`, `warlock_bolt`, `warlock_imps`, `warlock_doom`, `tamer_command`, `tamer_stampede`).
-- Se corrige además `PlayerAnimIds.ALL`, al que faltaban tres animaciones de V89 (`gunslinger_deadeye`, `weapon_summon`, `weapon_greatsword`).
+- Se corrige además `PlayerAnimIds.ALL`, al que faltaban tres animaciones de V93 (`gunslinger_deadeye`, `weapon_summon`, `weapon_greatsword`).
 - **Queda sin cubrir** el Elementalista (efectos por elemento).
 - **No verificado en partida:** aspecto, sincronía y rendimiento (la Lluvia de flechas y las espirales del Bardo son lo más cargado).
 
-## Fase 11: Firmas y definitivas de los roles piloto (V96, 1.ª tanda)
+## Fase 11: Firmas y definitivas de los roles piloto (V97, 1.ª tanda)
 
 `GrandFx` (servidor) + `GrandClientFx` (cliente); ids 67 (firma) y 68 (definitiva), `power` = ordinal del rol, `dx` = variante (elemento activo del Elementalista).
 Animaciones `grand_signature` (tick 5) y `grand_ultimate` (tick 8) en `grand.json`; sonidos `grand_berserker|elementalist|shapeshifter|paladin|engineer` y `grand_rumble` (solo definitivas).
@@ -227,7 +227,7 @@ Animaciones `grand_signature` (tick 5) y `grand_ultimate` (tick 8) en `grand.jso
 | Paladín | Halo y cera dorada ascendente | Campana mayor y coro |
 | Ingeniero | Chispas eléctricas dispersas | Servo, engranaje y descarga |
 
-## Fase 12: Posturas de combate (V97, piloto)
+## Fase 12: Posturas de combate (V98, piloto)
 
 | Rol (arma) | Pose |
 |---|---|
@@ -238,7 +238,7 @@ Animaciones `grand_signature` (tick 5) y `grand_ultimate` (tick 8) en `grand.jso
 
 Precedencia: muerte y reacción (vanilla) > habilidad (capa 1500) > postura (capa 1100) > locomoción. Ver `StanceRules`.
 
-### V96, 5.ª tanda: activas de los nodos extra
+### V97, 5.ª tanda: activas de los nodos extra
 
 `role/ExtraFxShapes` asigna a cada activa `<rol>_n3|n4|n6|n8|n10` una de las diez formas de la 4.ª tanda; N8 y N10 usan la intensidad del Definitivo.
 Orden de la tabla (N3, N4, N6, N8, N10), por rol: Bersérker rayo/vórtice/cono/aura/nova; Mago rayo/escudo/zona/aura/nova; Asesino nova/embestida/rayo/aura/aura;
@@ -247,7 +247,7 @@ Paladín rayo/cono/escudo/aura/zona; Nigromante rayo/aura/zona/aura/vórtice; Dr
 Monje nova/cono/rayo/aura/vórtice; Elementalista rayo/zona/invocación/aura/vórtice; Cambiaformas embestida/aura/cono/aura/embestida; Mago pistolero rayo/zona/rayo/aura/rayo;
 Invocador de armas rayo/escudo/nova/invocación/zona; Cazador zona/rayo/cono/aura/rayo; Bardo rayo/aura/nova/aura/nova; Brujo rayo/vórtice/zona/aura/vórtice; Domador invocación/aura/escudo/aura/invocación.
 
-### V96, 4.ª tanda: activas de Maestro y Definitivo
+### V97, 4.ª tanda: activas de Maestro y Definitivo
 
 Id 70 (`FxIds.EVOLVED`), `power` = ordinal de `EvolvedTree.Template`, `dx` = nivel (0 Maestro, 1 Definitivo), `dy` = rango. Una animación común `evolved_cast` (tick 3) y un sonido por plantilla (`ModSounds.EVOLVED`).
 
@@ -264,7 +264,7 @@ Id 70 (`FxIds.EVOLVED`), `power` = ordinal de `EvolvedTree.Template`, `dx` = niv
 | Escudo | Anillo de cera, destello y FOV hacia atrás |
 | Invocación | Llama de almas y almas que suben |
 
-### V96, 3.ª tanda: firmas y definitivas de los otros 15 roles
+### V97, 3.ª tanda: firmas y definitivas de los otros 15 roles
 
 Mismo evento (ids 67–68) y mismos gestos; solo cambian el motivo de partículas y el sonido (`ModSounds.GRAND_BY_ROLE[ordinal del rol]`).
 
@@ -286,7 +286,7 @@ Mismo evento (ids 67–68) y mismos gestos; solo cambian el motivo de partícula
 | Brujo abisal | Bordón oscuro | Humo |
 | Domador | Cuerno | Nube radial |
 
-### V96, 2.ª tanda: piedras angulares
+### V97, 2.ª tanda: piedras angulares
 
 Id 69 (`FxIds.KEYSTONE`), `power` = ordinal de `KeystoneRules.Template`. Se dibuja por plantilla, no por rol, y el color es el del rol principal.
 
@@ -303,7 +303,7 @@ Id 69 (`FxIds.KEYSTONE`), `power` = ordinal de `KeystoneRules.Template`. Se dibu
 | Tempestad | Rayo quebrado hasta el segundo objetivo |
 | Santuario | Pulso de luz al radio real y motas verdes |
 
-## Fase 10: Elementalista (V91)
+## Fase 10: Elementalista (V93)
 
 Los efectos se enganchan en `ElementEffects.bolt` y `burst`, no en cada activa, así que el Proyectil, el Estallido, la Ráfaga (3 proyectiles),
 el Aura (4 estallidos), la Firma y la Definitiva comparten guion. El servidor manda el ordinal del elemento y el color sale de `Element.color()`.

@@ -1,7 +1,6 @@
 package dev.aptitudes.dungeon;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -62,7 +61,7 @@ public final class TowersLayout {
 		/** Peldaño que asciende hacia el oeste (−x). */
 		STAIR_WEST,
 		/** Puerta de la Torre del Señor: desaparece al vencer a los dos Guardianes. */
-		SEALED,
+		GATE,
 		/** Empuñadura gigante que remata cada torre. */
 		GRIP, GUARD, POMMEL,
 		/** Bloque controlador, en el centro del patio. */
@@ -203,7 +202,7 @@ public final class TowersLayout {
 		for (int dx = -1; dx <= 1; dx++) {
 			for (int y = 1; y <= 3; y++) {
 				if (t.role() == Role.LORD) {
-					r.set(cx + dx, y, cz + h, Cell.SEALED);
+					r.set(cx + dx, y, cz + h, Cell.GATE);
 					r.sealed.add(new int[] {cx + dx, y, cz + h});
 				} else {
 					r.set(cx + dx, y, cz + h, Cell.AIR);
@@ -249,10 +248,5 @@ public final class TowersLayout {
 	public static Tower towerAt(int x, int z) {
 		for (Tower t : TOWERS) if (Math.abs(x - t.cx()) <= t.half() && Math.abs(z - t.cz()) <= t.half()) return t;
 		return null;
-	}
-
-	/** Lista inmodificable de las celdas selladas, para quien solo quiera leerlas. */
-	public static List<int[]> sealedCells(Result r) {
-		return Collections.unmodifiableList(r.sealed);
 	}
 }
