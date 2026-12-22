@@ -65,7 +65,7 @@ los 20 roles jueguen con las mismas reglas.
 | A · Hoja ligera | Asesino, Cazador, Cambiaformas, **Monje** | +8 % velocidad de ataque | −2 de armadura | +20 % velocidad agachado (sigilo) |
 | B · Guardia de hoja | Espadachín, **Lancero** | +0,5 bloques de alcance contra criaturas | −5 % velocidad de movimiento | +2 bloques de caída sin daño |
 | C · Arma pesada | Paladín, Ingeniero, **Bersérker** | +20 % resistencia al empuje y +1 de armadura | −6 % velocidad de movimiento | +10 % velocidad de minado |
-| D · Foco arcano | Nigromante, Druida, Brujo, Invocador, **Mago** (Chamán tras V103) | +10 % regeneración de energía | −2 de armadura | +25 % regeneración de energía |
+| D · Foco arcano | Nigromante, Druida, Brujo, Invocador, **Mago**, Chamán (añadido tras V103) | +10 % regeneración de energía | −2 de armadura | +25 % regeneración de energía |
 | E · Tirador | Mago pistolero | +5 % velocidad de movimiento | −2 de armadura | +10 % regeneración de energía |
 | F · Apoyo | Herbolista, Mercader táctico, Bardo, Domador | +10 % a las curaciones que haces | −5 % daño cuerpo a cuerpo | +1 de suerte (mejor botín de los cofres y la pesca) |
 
@@ -79,7 +79,9 @@ Lancero; la armadura negativa de A, D y E castiga quedarse quieto. Las cifras so
 ## 4. Casos especiales
 
 - **Chamán (Elementalista):** otra sesión lo está rediseñando (V103, rama `claude/happy-meitner-7drapx`: elementos base, mezcla y
-  rueda), y esa misma rama retira las runas. Propongo dejar su postura para cuando V103 llegue a `main`, por si cambia su arma o su
+  rueda), y esa misma rama retira las runas. **Hecho (2026-12-22):** V103 llegó a `main` sin cambiar su arma (orbe elemental) y el Chamán ya
+  tiene postura de Foco arcano (`stance_elementalist`, orbe a la altura del pecho entre las dos manos) con la mecánica de esa plantilla.
+  Antes: propongo dejar su postura para cuando V103 llegue a `main`, por si cambia su arma o su
   forma de lanzar. Hasta entonces se queda sin postura, como hoy.
 - **Mago pistolero y Bardo:** sus armas no son de cuerpo a cuerpo. La postura sale igual (las del Mago también salen), pero conviene
   comprobar en partida que no tape la animación de disparo o de tocar.

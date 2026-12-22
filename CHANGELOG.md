@@ -15,6 +15,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Mixin nuevo** `DetectionMixin`, sobre el mismo factor de distancia que usan agacharse y la invisibilidad.
 - Sin probar en partida.
 
+### Añadido (EST-1, postura del Chamán, 2026-12-22)
+- Con el rediseño V103 ya en `main` (su arma sigue siendo el orbe elemental), el Chamán tiene postura de **Foco arcano**: orbe a la altura del pecho
+  entre las dos manos (`stance_elementalist`) y la mecánica de esa plantilla (+10 % de energía y −2 de armadura en combate; +25 % de energía fuera
+  de combate). Con esto los 20 roles tienen postura. **Sin probar en partida.**
+
 ### Añadido (CFG-1 fase 1, categorías de la configuración)
 - La pantalla de configuración tiene un botón **Categoría** (abajo a la izquierda; Mayús + clic, hacia atrás) que filtra las 222
   opciones por Progresión, Combate, Roles, Eventos, Mundo, Jefes, Interfaz o Rendimiento, y se combina con la búsqueda.
