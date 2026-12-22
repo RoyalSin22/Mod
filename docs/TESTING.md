@@ -1,5 +1,7 @@
 # Pruebas de Aptitudes
 
+> **Ronda de pruebas en partida (QA-1):** el orden recomendado para probar todo lo pendiente está en [`QA1_RONDA_PRUEBAS.md`](QA1_RONDA_PRUEBAS.md).
+
 ## Ejecutar las pruebas en local: usar `--no-daemon`
 
 Con el demonio de Gradle activo, el ejecutor de JUnit puede fallar con
