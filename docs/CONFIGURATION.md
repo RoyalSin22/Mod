@@ -50,6 +50,7 @@ Los chunks nuevos intentan generar el **Templo del Custodio** (`aptitudes:custod
 | Campo | Defecto | Dominio | Descripción |
 |---|---:|---|---|
 | `lifeVesselMax` | 5 | 0–20 | Vasos de vida que cuentan por jugador (+1 corazón cada uno). 0 desactiva su uso. Si se rebaja, los vasos ya usados se conservan pero solo cuentan hasta el nuevo tope. |
+| `custodioHealthBonus` | 0 | 0–200 | MOB-1: vida extra del Custodio de las Cuatro Llaves, en porcentaje de su vida base (80). Se aplica al aparecer; los Custodios que ya existen no cambian. El guardián del templo suma después su bono por anillo. |
 
 ## Frascos (v60)
 
@@ -432,10 +433,15 @@ desde que el evento **empieza** (provisional) y no las consumen los comandos `/a
 | `groundMessagesPerPlayer` | 3 | [1, 20] | Notas que cada jugador puede tener colocadas a la vez. |
 | `groundMessageLifetimeDays` | 7 | [1, 365] | Días que dura una nota. |
 | `groundMessageCooldownSeconds` | 30 | [1, 3600] | Espera entre dos notas del mismo jugador. |
-| `parryEnabled` | true | — | C7 · S3: bloquear el golpe cuerpo a cuerpo de una criatura justo al alzar el escudo (ventana de 4 ticks, la misma «guardia perfecta» de los jefes) la aturde y abre un golpe de gracia. Nunca afecta a jugadores, jefes (del mod y de vanilla) ni campeones. |
-| `parryStunTicks` | 40 | [0, 200] | Ticks de aturdimiento de la criatura parada (Lentitud y Debilidad altas). 0 = no aturde. |
+| `parryEnabled` | true | — | C7 · S3: bloquear el golpe cuerpo a cuerpo de una criatura justo al alzar el escudo (ventana de 4 ticks, la misma «guardia perfecta» de los jefes) aturde a una criatura normal o quita postura a un élite o campeón (25, como el parry a los jefes), y abre un golpe de gracia. Nunca afecta a jefes (del mod y de vanilla); contra jugadores, ver `parryPvp`. |
+| `parryStunTicks` | 40 | [0, 200] | Ticks de aturdimiento de la criatura parada (Lentitud y Debilidad altas). 0 = no aturde. Tras el aturdimiento, la criatura es inmune a otro durante 3 s (`ParryRules.STUN_IMMUNITY_TICKS`, fijo); en ese tiempo la parada solo abre el golpe de gracia. |
 | `parryFinisherTicks` | 60 | [10, 200] | Plazo para asestar el golpe de gracia tras la parada. |
-| `parryFinisherMultiplier` | 1.5 | [1, 4] | Multiplicador del daño del siguiente golpe directo del jugador a esa criatura. Se gasta en un solo golpe. |
+| `parryFinisherMultiplier` | 1.5 | [1, 4] | Multiplicador del daño del siguiente golpe directo del jugador a esa criatura. Se gasta en un solo golpe. Desde INT-2 entra en el multiplicador combinado y lo limita `maxDamageMultiplier`. |
+| `parryLateTicks` | 4 | [0, 10] | INT-2: ticks tras la ventana perfecta que aún cuentan como **parada tardía**: no aturde ni quita postura y abre un golpe de gracia con la mitad del extra (×1,5 → ×1,25). 0 = sin parada tardía. |
+| `parryPvp` | true | — | INT-2: la parada también funciona contra jugadores cuando el daño entre ellos está permitido (fuego amigo del grupo, que decide su líder, o PvP del servidor). Contra un jugador el aturdimiento dura como mucho 1 s (`ParryRules.PVP_MAX_STUN_TICKS`) y no lleva Debilidad. |
+| `chargedStrikeEnabled` | true | — | INT-2 (fase B): quieto o agachado con un arma cuerpo a cuerpo (espadas y hojas de evolución, hachas, mazas, vendas de monje), una lanza o un tridente, el siguiente golpe a plena carga es un **golpe cargado**: más daño, 15 de postura extra a élites y campeones y rompe 5 s el escudo de un jugador que bloquea (solo si el daño entre ellos está permitido). Moverse, soltar el arma o recibir daño descarga el golpe. Sin tecla ni paquete nuevo. |
+| `chargedStrikeTicks` | 20 | [10, 100] | Ticks quieto que tarda en cargarse el golpe. |
+| `chargedStrikeBonus` | 0.35 | [0, 1] | Daño extra del golpe cargado (0,35 = +35 %), dentro del tope combinado `maxDamageMultiplier`. |
 | `osarioBossEnabled` | true | — | V68: permite que el Gran Osario Quebrado se levante hacia el final de la Niebla. |
 | `osarioBossFogPercent` | 75 | [10, 100] | V68: porcentaje de la duración de la Niebla a partir del cual aparece el jefe (una vez por sesión). |
 | `osarioBossLingerTicks` | 6000 | [0, 72000] | V68: ticks que sigue vivo tras cerrarse la Niebla antes de disolverse sin botín ni XP. 6000 = 5 minutos. |

@@ -17,15 +17,19 @@ public final class TelegraphedGeometry {
 
 	public record Point(double x, double y, double z) {}
 
-	/** Punto de contacto (para la línea de visión) o null si el área no toca la caja. */
+	/**
+	 * Punto de contacto (para la línea de visión) o null si el área no toca la caja. La caja va relativa al origen del
+	 * área: los pies del mob o, para {@link TelegraphedMove.Shape#MARK}, el punto fijado bajo el objetivo.
+	 */
 	public static Point contact(TelegraphedMove.Area area, Bounds box, double fx, double fz, double scale) {
 		double lower = Math.max(box.minY(), area.minY() * scale), upper = Math.min(box.maxY(), area.maxY() * scale);
 		if (lower > upper + EPSILON) return null;
 		double y = Math.clamp((area.minY() + area.maxY()) * .5 * scale, lower, Math.max(lower, upper));
 		double radius = area.radius() * scale;
 		return switch (area.shape()) {
-			case CIRCLE -> {
-				double cx = fx * area.offset() * scale, cz = fz * area.offset() * scale;
+			case CIRCLE, MARK -> {
+				double ahead = area.shape() == TelegraphedMove.Shape.MARK ? 0 : area.offset() * scale;
+				double cx = fx * ahead, cz = fz * ahead;
 				double x = Math.clamp(cx, box.minX(), box.maxX()), z = Math.clamp(cz, box.minZ(), box.maxZ());
 				yield sq(x - cx) + sq(z - cz) <= sq(radius) + EPSILON ? new Point(x, y, z) : null;
 			}

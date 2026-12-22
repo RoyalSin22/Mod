@@ -493,7 +493,7 @@ merchant.desc¦Comércio e astúcia: descontos, lucro extra e subornos. XP: nego
 monk¦Monge¦Moine¦Mönch
 monk.desc¦Artes marciais desarmadas: punhos de ferro, esquiva e meditação. XP: acertar com as mãos vazias.¦Arts martiaux à mains nues : poings de fer, esquive et méditation. XP : frapper à mains nues.¦Unbewaffnete Kampfkunst: Eisenfäuste, Ausweichen und Meditation. EP: Treffer mit bloßen Händen.
 elementalist¦Xamã¦Chaman¦Schamane
-elementalist.desc¦Domina até 3 de 9 elementos (nos níveis 1, 10 e 20). As habilidades mudam com o elemento ativo (tecla G).¦Maîtrise jusqu'à 3 éléments sur 9 (aux niveaux 1, 10 et 20). Les capacités changent avec l'élément actif (touche G).¦Meistert bis zu 3 von 9 Elementen (auf Stufe 1, 10 und 20). Fähigkeiten ändern sich mit dem aktiven Element (Taste G).
+elementalist.desc¦Domina até 3 de 14 elementos (nos níveis 1, 10 e 20). As habilidades mudam com o elemento ativo (tecla G).¦Maîtrise jusqu'à 3 éléments sur 14 (aux niveaux 1, 10 et 20). Les capacités changent avec l'élément actif (touche G).¦Meistert bis zu 3 von 14 Elementen (auf Stufe 1, 10 und 20). Fähigkeiten ändern sich mit dem aktiven Element (Taste G).
 shapeshifter¦Metamorfo¦Métamorphe¦Gestaltwandler
 shapeshifter.desc¦Transforma-se em criaturas (desbloqueadas ao derrotá-las) e usa seus poderes. Outros jogadores veem você como a criatura. XP: usar transformações e poderes.¦Se transforme en créatures (débloquées en les vainquant) et utilise leurs pouvoirs. Les autres joueurs voient la créature. XP : transformations et pouvoirs.¦Verwandelt sich in Kreaturen (durch Besiegen freigeschaltet) und nutzt deren Kräfte. Andere Spieler sehen dich als diese Kreatur. EP: Verwandlungen und Kräfte nutzen.
 gunslinger¦Mago Pistoleiro¦Mage pistolero¦Revolvermagier
@@ -1872,6 +1872,10 @@ subtitles.aptitudes.feedback_crit¦Um golpe crítico¦Un coup critique¦Ein krit
 subtitles.aptitudes.feedback_block¦Um golpe é bloqueado¦Un coup est paré¦Ein Schlag wird geblockt
 subtitles.aptitudes.feedback_heal¦A cura faz efeito¦Un soin fait effet¦Eine Heilung wirkt
 subtitles.aptitudes.feedback_denied¦Falta energia¦Pas assez d'énergie¦Nicht genug Energie
+subtitles.aptitudes.parry_perfect¦Aparo perfeito¦Parade parfaite¦Perfekte Parade
+subtitles.aptitudes.parry_riposte¦Golpe de misericórdia¦Coup de grâce¦Gnadenstoß
+subtitles.aptitudes.charge_ready¦Uma arma se carrega¦Une arme se charge¦Eine Waffe lädt sich auf
+subtitles.aptitudes.charged_strike¦Um golpe carregado acerta¦Un coup chargé frappe¦Ein aufgeladener Schlag trifft
 subtitles.aptitudes.grand_berserker¦O rugido de um berserker sacode o ar¦Le rugissement d'un berserker secoue l'air¦Das Brüllen eines Berserkers erschüttert die Luft
 subtitles.aptitudes.grand_elementalist¦Os elementos convergem¦Les éléments convergent¦Die Elemente vereinen sich
 subtitles.aptitudes.grand_shapeshifter¦Carne e osso se transformam¦La chair et l'os changent¦Fleisch und Knochen wandeln sich
@@ -1913,7 +1917,7 @@ item.aptitudes.gran_osario_quebrado_spawn_egg¦Ovo de aparição do Grande Ossu�
 bestiary.aptitudes.gran_osario_quebrado.tip¦Um enorme ossuário que a Névoa das Almas ergue perto do fim. Seu arranhão, seu anel de névoa e seu açoite de almas são avisados antes de atingir. Ele chama Andarilhos Velados que o protegem: enquanto vivem, recebe muito menos dano, então mate-os primeiro. Na fase final, os absorve para se curar. Dissolve-se alguns minutos depois que a névoa termina.¦Un immense ossuaire que la Brume des âmes dresse vers sa fin. Son coup de griffes, son anneau de brume et son fouet d’âmes sont annoncés avant de frapper. Il appelle des Errants voilés qui le protègent : tant qu’ils vivent, il subit bien moins de dégâts, tuez-les d’abord. En phase finale, il les absorbe pour se soigner. Il se dissout quelques minutes après la fin de la brume.¦Ein riesiges Beinhaus, das der Seelennebel gegen sein Ende erhebt. Sein Prankenhieb, sein Nebelring und seine Seelenpeitsche werden vor dem Schlag angekündigt. Es ruft Verschleierte Wanderer, die es schützen: Solange sie leben, erleidet es weit weniger Schaden – tötet sie zuerst. In der letzten Phase absorbiert es sie, um sich zu heilen. Es löst sich wenige Minuten nach dem Ende des Nebels auf.
 bestiary.aptitudes.gran_osario_quebrado.lore¦Tudo o que a névoa reúne acaba aqui: ossos, nomes e ecos que ninguém mais reclama.¦Tout ce que la brume rassemble finit ici : os, noms et échos que plus personne ne réclame.¦Alles, was der Nebel sammelt, endet hier: Knochen, Namen und Echos, die niemand mehr einfordert.
 item.aptitudes.craneo_gran_osario¦Crânio do Grande Ossuário¦Crâne du Grand Ossuaire¦Schädel des Großen Beinhauses
-item.aptitudes.craneo_gran_osario.tooltip¦Uma relíquia do maior ossuário da Névoa das Almas. Ainda não tem uso.¦Une relique du plus grand ossuaire de la Brume des âmes. Elle ne sert encore à rien.¦Eine Reliquie des größten Beinhauses des Seelennebels. Sie hat noch keinen Nutzen.
+item.aptitudes.craneo_gran_osario.tooltip¦Uma relíquia do maior ossuário da Névoa das Almas. Serve para fabricar a Chave do Véu.¦Une relique du plus grand ossuaire de la Brume des âmes. Elle sert à fabriquer la Clé du Voile.¦Eine Reliquie des größten Beinhauses des Seelennebels. Daraus wird der Schlüssel des Schleiers hergestellt.
 item.aptitudes.llave_del_velo¦Chave do Véu¦Clé du Voile¦Schlüssel des Schleiers
 item.aptitudes.llave_del_velo.tooltip¦Abre a escotilha da Cripta da Névoa, sob a câmara do Custódio. É consumida.¦Ouvre la trappe de la Crypte de la Brume, sous la chambre du Gardien. Elle est consommée.¦Öffnet die Luke der Nebelgruft unter der Kammer des Wächters. Er wird verbraucht.
 block.aptitudes.crypt_hatch¦Escotilha da Cripta da Névoa¦Trappe de la Crypte de la Brume¦Luke der Nebelgruft
@@ -1969,6 +1973,11 @@ summon.disabled¦O Eclipse está desativado neste servidor.¦L’Éclipse est d�
 add('parry.aptitudes.', """
 success¦Aparada!¦Parade !¦Parade!
 finisher¦Golpe de misericórdia!¦Coup de grâce !¦Gnadenstoß!
+late¦Aparada tardia!¦Parade tardive !¦Späte Parade!
+""")
+
+add('charge.aptitudes.', """
+strike¦Golpe carregado!¦Coup chargé !¦Aufgeladener Schlag!
 """)
 
 add('message.aptitudes.', """
