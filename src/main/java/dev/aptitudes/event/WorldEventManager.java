@@ -441,7 +441,8 @@ public final class WorldEventManager {
 				ServerPlayerEntity target = group.get(i % groupSize);
 				BlockPos pos = EclipseManager.findSpawn(world, target.getBlockPos(), 14, 28);
 				if (pos == null) continue;
-				EntityType<? extends MobEntity> type = switch (dev.aptitudes.mob.FogMobRules.choose(world.random.nextInt(100))) {
+				EntityType<? extends MobEntity> type = switch (dev.aptitudes.mob.FogMobRules.choose(world.random.nextInt(100),
+						dev.aptitudes.Aptitudes.config().modSpawnScale)) { // GEN-2: escala de los mobs del mod
 					case OSARIO -> dev.aptitudes.mob.OsarioEntities.OSARIO;
 					case ERRANTE -> dev.aptitudes.mob.NewMobs.ERRANTE;
 					case VANILLA -> fogType(world, pos);
@@ -500,7 +501,8 @@ public final class WorldEventManager {
 			if (nearby >= EmberMobRules.MAX_NEARBY) continue;
 			BlockPos pos = EclipseManager.findSpawn(world, player.getBlockPos(), 14, 28);
 			if (pos == null) continue;
-			MobEntity mob = emberType(EmberMobRules.choose(world.random.nextInt(100))).create(world);
+			int scale = dev.aptitudes.Aptitudes.config().modSpawnScale; // GEN-2: escala de los mobs del mod
+			MobEntity mob = emberType(EmberMobRules.choose(world.random.nextInt(EmberMobRules.total(scale)), scale)).create(world);
 			if (mob == null) continue;
 			mob.refreshPositionAndAngles(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, world.random.nextFloat() * 360f, 0);
 			mob.initialize(world, world.getLocalDifficulty(pos), SpawnReason.EVENT, null);
