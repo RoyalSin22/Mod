@@ -79,6 +79,22 @@ public final class PlayerAnimIds {
 	public static final String STANCE_LANCER = "stance_lancer";
 	public static final String STANCE_MONK = "stance_monk";
 	public static final String STANCE_MAGE = "stance_mage";
+	/** EST-1: posturas de los demás roles (seis plantillas). */
+	public static final String STANCE_ASSASSIN = "stance_assassin";
+	public static final String STANCE_HUNTER = "stance_hunter";
+	public static final String STANCE_SHAPESHIFTER = "stance_shapeshifter";
+	public static final String STANCE_SWORDSMAN = "stance_swordsman";
+	public static final String STANCE_PALADIN = "stance_paladin";
+	public static final String STANCE_ENGINEER = "stance_engineer";
+	public static final String STANCE_NECROMANCER = "stance_necromancer";
+	public static final String STANCE_DRUID = "stance_druid";
+	public static final String STANCE_WARLOCK = "stance_warlock";
+	public static final String STANCE_WEAPON_SUMMONER = "stance_weapon_summoner";
+	public static final String STANCE_GUNSLINGER = "stance_gunslinger";
+	public static final String STANCE_HERBALIST = "stance_herbalist";
+	public static final String STANCE_MERCHANT = "stance_merchant";
+	public static final String STANCE_BARD = "stance_bard";
+	public static final String STANCE_TAMER = "stance_tamer";
 
 	/**
 	 * Tick (20 por segundo) en que cada animación llega a su golpe. Los efectos de partículas, cámara y pantalla se retrasan esos ticks
@@ -109,7 +125,8 @@ public final class PlayerAnimIds {
 			ELEMENT_BOLT, ELEMENT_BURST,
 			GRAND_SIGNATURE, GRAND_ULTIMATE, EVOLVED_CAST,
 			PARRY_DEFLECT, PARRY_RIPOSTE, CHARGED_STRIKE,
-			STANCE_BERSERKER, STANCE_LANCER, STANCE_MONK, STANCE_MAGE);
+			STANCE_BERSERKER, STANCE_LANCER, STANCE_MONK, STANCE_MAGE,
+			STANCE_ASSASSIN, STANCE_HUNTER, STANCE_SHAPESHIFTER, STANCE_SWORDSMAN, STANCE_PALADIN, STANCE_ENGINEER, STANCE_NECROMANCER, STANCE_DRUID, STANCE_WARLOCK, STANCE_WEAPON_SUMMONER, STANCE_GUNSLINGER, STANCE_HERBALIST, STANCE_MERCHANT, STANCE_BARD, STANCE_TAMER);
 
 	private PlayerAnimIds() {
 	}

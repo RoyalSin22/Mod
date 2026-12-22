@@ -74,6 +74,19 @@ public final class RoleWeapons {
 		return tier == Evolution.MASTER ? WEAPONS.get(role) : null;
 	}
 
+	/**
+	 * EST-1: rol al que pertenece un arma, sea la base ({@link Role#weapon()}) o la de Maestro; {@code null} si no es arma de
+	 * ningún rol.
+	 */
+	@Nullable
+	public static Role roleOf(Item item) {
+		if (item == null) return null;
+		for (Role role : Role.values()) {
+			if (role.weapon() == item || WEAPONS.get(role) == item) return role;
+		}
+		return null;
+	}
+
 	public static List<Item> all() {
 		return List.copyOf(ALL);
 	}

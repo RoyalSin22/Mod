@@ -811,6 +811,29 @@ def build_stance():
     anims["stance_monk"] = stance([-104, 10, 22], [-92, -10, -22], [8, 0, 0], [4, 0, 0], -1.0, 3.0)
     # Mago: báculo erguido junto al cuerpo, mano libre abierta al frente y cuerpo ligeramente flotante.
     anims["stance_mage"] = stance([-26, 0, 14], [-62, 0, -12], [-2, 0, 0], [-6, 0, 0], 0.4, 1.2)
+
+    # EST-1: los demás roles, en seis plantillas (docs/EST1_POSTURAS.md). Ángulos orientativos: se ajustan viéndolos en partida.
+    # A · Hoja ligera: agachado, peso adelante, hoja baja y la mano libre equilibrando.
+    anims["stance_assassin"] = stance([-30, 0, 20], [-40, 10, -20], [22, 0, 0], [-10, 0, 0], -2.0, 2.0)
+    anims["stance_hunter"] = stance([-20, 15, 12], [-50, -15, -10], [14, 20, 0], [-4, -18, 0], -1.2, 1.8)
+    anims["stance_shapeshifter"] = stance([-55, 0, 30], [-55, 0, -30], [28, 0, 0], [-18, 0, 0], -1.8, 3.0)
+    # B · Guardia de hoja: de lado, mano en la empuñadura junto a la cadera (iaido).
+    anims["stance_swordsman"] = stance([-20, -20, 10], [-30, 25, 15], [6, 30, 0], [0, -28, 0], -0.8, 1.2)
+    # C · Arma pesada: pies abiertos, arma cruzada delante o al hombro.
+    anims["stance_paladin"] = stance([-50, -30, 0], [-50, 30, 0], [-2, 0, 0], [0, 0, 0], 0.0, 1.0)
+    anims["stance_engineer"] = stance([-150, 0, 10], [10, 0, -10], [4, 0, 0], [2, 0, 0], -0.4, 1.5)
+    # D · Foco arcano: objeto delante del pecho y la otra mano canalizando.
+    anims["stance_necromancer"] = stance([-50, -20, 0], [-60, 20, 0], [10, 0, 0], [18, 0, 0], -0.3, 1.2)
+    anims["stance_druid"] = stance([-20, 0, 6], [-45, 0, -15], [0, 0, 0], [-4, 0, 0], -0.6, 1.0)
+    anims["stance_warlock"] = stance([-70, 0, 10], [5, 0, -6], [12, 0, 0], [8, 0, 0], -0.5, 1.6)
+    anims["stance_weapon_summoner"] = stance([-160, 0, 10], [-60, 0, -20], [-6, 0, 0], [-14, 0, 0], 0.2, 1.4)
+    # E · Tirador: arma baja apuntando al suelo delante y la otra mano en la cadera.
+    anims["stance_gunslinger"] = stance([-35, 0, 6], [10, 0, -24], [0, 30, 0], [0, -26, 6], -0.4, 1.0)
+    # F · Apoyo: postura abierta, el objeto junto al pecho y la mano libre a punto.
+    anims["stance_herbalist"] = stance([10, 0, 14], [-40, 0, -10], [2, 0, 0], [-2, 0, 0], 0.0, 1.0)
+    anims["stance_merchant"] = stance([-110, 0, 10], [-10, 0, -14], [-4, 0, 0], [-6, 0, 0], 0.2, 1.0)
+    anims["stance_bard"] = stance([-60, -30, 0], [-70, 35, 0], [2, 0, 0], [6, 0, 0], 0.0, 1.4)
+    anims["stance_tamer"] = stance([-120, -20, 10], [-30, 0, -14], [-4, 0, 0], [-4, 0, 0], -0.6, 1.2)
     return {"format_version": "1.8.0", "animations": anims}
 
 

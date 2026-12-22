@@ -1,6 +1,6 @@
 # EST-1 — Posturas de combate para los 20 roles (propuesta para el autor)
 
-**Estado (2026-12-22): propuesta, sin programar.** Respuestas del autor: E1 posturas visuales **y** con mecánica; E2 plantillas
+**Estado (2026-12-22): implementada, sin probar en partida** (cifras del §3 aprobadas: «Valen así»). Antes: propuesta, sin programar. Respuestas del autor: E1 posturas visuales **y** con mecánica; E2 plantillas
 aprobadas; E3 el arma de Maestro también saca la postura; E4 el Chamán espera a V103. Falta aprobar las cifras del §3. El plan maestro (§3, EST-1) pide no programar hasta que el autor apruebe la
 tabla. Nada de estamina ni esquiva: EST-2 sigue aplazado.
 
@@ -92,4 +92,11 @@ Lancero; la armadura negativa de A, D y E castiga quedarse quieto. Las cifras so
 | E2 | ¿Seis plantillas y reparto del §2? | **Sí** |
 | E3 | ¿El arma de Maestro también saca la postura? | **Sí** |
 | E4 | ¿El Chamán espera a V103? | **Sí** |
-| E6 | ¿Valen las cifras y las condiciones del §3 (rol principal, pilotos incluidos, `stanceMechanics` activada)? | Pendiente |
+| E6 | ¿Valen las cifras y las condiciones del §3 (rol principal, pilotos incluidos, `stanceMechanics` activada)? | **Sí** («Valen así») |
+
+## 6. Implementación
+
+- `logic/StanceRules` (puro): 19 posturas con su plantilla, `forRole`, `phase` y la tabla de efectos (`effects`, `amount`, `multiplier`). Pruebas en `StanceRulesTest`.
+- `ability/StanceMechanics` (servidor): cada 5 ticks, arma del rol principal (base o Maestro, `RoleWeapons.roleOf`) y combate (golpear o recibir daño, u hostil a 10 bloques; 3 s). Los atributos se tocan solo al cambiar de postura o de fase, con ids `aptitudes:stance/<stat>`. Al entrar o reaparecer se limpian los modificadores guardados. Energía en `AbilityManager.regenPerSecond`, curación en `CombatEvents.heal` y daño cuerpo a cuerpo en `RolePassives` (dentro del tope).
+- Cliente: `StanceClient` decide la postura visual por el rol del arma (base o Maestro); 15 animaciones nuevas en `stance.json` (generador `build_stance`).
+- Opción `stanceMechanics` (activada); `StanceConfigValidationTest`.

@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (EST-1, posturas de combate para los 20 roles, 2026-12-22; cifras aprobadas por el autor)
+- **15 posturas nuevas** (todos los roles salvo el Chamán, que espera a su rediseño V103), en seis plantillas: Hoja ligera, Guardia de hoja, Arma
+  pesada, Foco arcano, Tirador y Apoyo. Los cuatro pilotos de V98 entran en la suya. También salen con el arma de Maestro del rol.
+- **Mecánica** (opción `stanceMechanics`, activada): con el arma base o de Maestro del **rol principal** en la mano, ventaja y contrapartida en
+  combate y un efecto fuera de combate. Hoja ligera +8 % velocidad de ataque / −2 armadura / +20 % velocidad agachado; Guardia de hoja +0,5 bloques de
+  alcance / −5 % velocidad / +2 bloques de caída sin daño; Arma pesada +20 % resistencia al empuje y +1 armadura / −6 % velocidad / +10 % minado; Foco
+  arcano +10 % energía / −2 armadura / +25 % energía; Tirador +5 % velocidad / −2 armadura / +10 % energía; Apoyo +10 % curación / −5 % daño cuerpo a
+  cuerpo / +1 suerte. Cifras en `logic/StanceRules` (puro, `StanceRulesTest`); servidor en `ability/StanceMechanics`. Diseño en `docs/EST1_POSTURAS.md`.
+  **Sin probar en partida.**
+
 ### Añadido (MEC-2, debilidades y resistencias a los elementos)
 - **Ocho criaturas** (Custodio, Escorificador, Osario, Errante, Gran Osario, Coloso, Guardián y Autómata) tienen dos
   elementos débiles (+25 % de daño, dentro del tope) y dos que resisten (−25 %). Ejemplos: el Rayo hiere más a los
