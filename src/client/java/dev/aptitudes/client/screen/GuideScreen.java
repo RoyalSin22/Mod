@@ -810,6 +810,14 @@ public class GuideScreen extends Screen {
 		ctx.drawText(textRenderer, Text.translatable("bestiary.aptitudes.section.tips"), tx, cy + card.tipsY(), UiStyle.GOLD, false);
 		if (tipsOpen) {
 			int ty = cy + card.tipsY() + line, n = 0;
+			// MEC-1: el punto débil, primera línea de los consejos.
+			var posture = dev.aptitudes.mob.MobPostureRules.byEntityId(entry.entity());
+			if (posture != null && dev.aptitudes.client.ClientServerConfig.get().mobPosture) {
+				ctx.drawText(textRenderer, UiStyle.fit(textRenderer,
+						Text.translatable(dev.aptitudes.mob.MobPostureRules.weakPointKey(posture)), tw), tx, ty, UiStyle.GOLD, false);
+				ty += line;
+				n++;
+			}
 			for (OrderedText l : textRenderer.wrapLines(Text.translatable(entry.tipKey()), tw)) {
 				if (n++ >= card.tipsLines()) break;
 				ctx.drawText(textRenderer, l, tx, ty, UiStyle.TEXT, false);

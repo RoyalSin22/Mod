@@ -1628,6 +1628,10 @@ bestiary.aptitudes.champion.lore¦A mais forte das marcadas; as outras se curvam
 bestiary.aptitudes.weak.smite¦Vulnerável a Julgamento¦Vulnérable à Châtiment¦Anfällig für Bann
 bestiary.aptitudes.affinity.weak¦Fraco contra: %s¦Faible face à : %s¦Schwach gegen: %s
 bestiary.aptitudes.affinity.resist¦Resiste a: %s¦Résiste à : %s¦Widersteht: %s
+bestiary.aptitudes.weak_point.custodio¦Ponto fraco: núcleo do peito, de frente¦Point faible : noyau du torse, de face¦Schwachpunkt: Brustkern, von vorn
+bestiary.aptitudes.weak_point.escorificador¦Ponto fraco: chaminé, pelas costas¦Point faible : cheminée, par derrière¦Schwachpunkt: Schlot, von hinten
+bestiary.aptitudes.weak_point.osario¦Ponto fraco: núcleo do tórax, de frente¦Point faible : noyau de la cage thoracique, de face¦Schwachpunkt: Kern im Brustkorb, von vorn
+bestiary.aptitudes.weak_point.errante¦Ponto fraco: a cabeça, de qualquer lado¦Point faible : la tête, de n’importe quel côté¦Schwachpunkt: der Kopf, von jeder Seite
 bestiary.aptitudes.weak.bane¦Vulnerável a Ruína dos Artrópodes¦Vulnérable à Fléau des arthropodes¦Anfällig für Nemesis der Gliederfüßer
 bestiary.aptitudes.weak.impaling¦Vulnerável a Penetração¦Vulnérable à Empalement¦Anfällig für Harpune
 bestiary.aptitudes.fire_immune¦Imune ao fogo¦Insensible au feu¦Immun gegen Feuer
