@@ -31,7 +31,8 @@ public final class SynergyCommand {
 		int mask = SynergyTracker.mask(player);
 		context.getSource().sendFeedback(() -> Text.translatable("synergy.aptitudes.status",
 				SynergyMask.count(mask), SynergyMask.COUNT), false);
-		for (int i = 0; i < SynergyMask.COUNT; i++) {
+		for (int i = 0; i < SynergyMask.SLOTS; i++) {
+			if (!SynergyMask.valid(i)) continue;
 			int index = i;
 			boolean on = SynergyMask.has(mask, i);
 			context.getSource().sendFeedback(() -> Text.translatable("synergy.aptitudes.line", "Y" + (index + 1),

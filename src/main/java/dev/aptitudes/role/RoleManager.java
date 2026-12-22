@@ -386,29 +386,67 @@ public final class RoleManager {
 
 	// ------------------------------------------------------------- Elementos
 
-	public enum ElementResult { OK, NOT_ELEMENTALIST, ALREADY_MASTERED, NO_SLOT }
+	public enum ElementResult { OK, NOT_ELEMENTALIST, ALREADY_MASTERED, NO_SLOT, UNAVAILABLE, NO_SWAPS }
 
-	/** Domina un nuevo elemento si el nivel de Elementalista lo permite. La elección es permanente. */
+	/** Coloca un elemento base en una casilla libre. */
 	public static ElementResult chooseElement(ServerPlayerEntity player, Element element) {
 		RoleData data = get(player);
 		if (!data.isActive(Role.ELEMENTALIST)) return ElementResult.NOT_ELEMENTALIST;
 		if (data.masters(element)) return ElementResult.ALREADY_MASTERED;
-		if (data.elements().size() >= Element.allowedCount(data.level(Role.ELEMENTALIST))) return ElementResult.NO_SLOT;
+		if (!element.selectable()) return ElementResult.UNAVAILABLE;
+		if (data.baseElements() >= ElementSlotsRules.slots(data.level(Role.ELEMENTALIST))) return ElementResult.NO_SLOT;
 		data.addElement(element);
 		refresh(player);
 		return ElementResult.OK;
 	}
 
-	/** Cambia al siguiente elemento dominado (tecla G). */
+	/** V103: cambia un elemento base ya colocado por otro; gasta uno de los cambios ganados cada 5 niveles. */
+	public static ElementResult swapElement(ServerPlayerEntity player, Element old, Element element) {
+		RoleData data = get(player);
+		if (!data.isActive(Role.ELEMENTALIST)) return ElementResult.NOT_ELEMENTALIST;
+		if (data.masters(element)) return ElementResult.ALREADY_MASTERED;
+		if (!element.selectable() || !old.selectable() || !data.masters(old)) return ElementResult.UNAVAILABLE;
+		if (elementSwaps(player) <= 0) return ElementResult.NO_SWAPS;
+		data.replaceElement(old, element);
+		player.setAttached(ModAttachments.ELEMENT_PROGRESS, elementProgress(player).withSwapUsed());
+		dev.aptitudes.ability.ElementMix.clear(player);
+		player.sendMessage(Text.translatable("aptitudes.element.swapped", Text.translatable(old.translationKey()),
+				Text.translatable(element.translationKey()), elementSwaps(player)).withColor(element.color()), true);
+		refresh(player);
+		return ElementResult.OK;
+	}
+
+	public static ElementProgress elementProgress(ServerPlayerEntity player) {
+		return player.getAttachedOrElse(ModAttachments.ELEMENT_PROGRESS, ElementProgress.EMPTY);
+	}
+
+	/** Cambios de elemento que le quedan al jugador. */
+	public static int elementSwaps(ServerPlayerEntity player) {
+		return ElementSlotsRules.swapsLeft(get(player).level(Role.ELEMENTALIST), elementProgress(player).swapsUsed());
+	}
+
+	/** Cambia al siguiente elemento dominado (toque de la tecla G u Orbe elemental). */
 	public static void cycleElement(ServerPlayerEntity player) {
 		RoleData data = get(player);
 		if (!data.isActive(Role.ELEMENTALIST) || data.elements().size() < 2) return;
 		data.cycleElement();
+		elementChanged(player, data);
+	}
+
+	/** V103: activa un elemento dominado (rueda de elementos). */
+	public static void selectElement(ServerPlayerEntity player, Element element) {
+		RoleData data = get(player);
+		if (data.isActive(Role.ELEMENTALIST) && data.selectElement(element)) elementChanged(player, data);
+	}
+
+	private static void elementChanged(ServerPlayerEntity player, RoleData data) {
 		dev.aptitudes.ability.RoleMechanics.onElementSwitch(player);
 		Element active = data.activeElement();
 		if (active != null) {
-			player.sendMessage(Text.translatable("aptitudes.element.switched",
-					Text.translatable(active.translationKey())).withColor(active.color()), true);
+			int level = dev.aptitudes.ability.ElementEvolution.level(player, active);
+			Text name = Text.translatable(active.translationKey());
+			if (level > 1) name = Text.translatable("screen.aptitudes.elements.level", name, Text.translatable(active.levelKey(level)));
+			player.sendMessage(Text.translatable("aptitudes.element.switched", name).withColor(active.color(level)), true);
 		}
 		refresh(player); // los atributos pasivos dependen del elemento activo
 	}
@@ -500,10 +538,10 @@ public final class RoleManager {
 				}
 			}
 		}
+		data.trimElements(); // V103: los elementos que ya no caben al nivel actual quedan libres
 		for (Role role : Role.values()) {
 			// Si la configuración redujo los puntos, se devuelven los del árbol afectado.
-			if (availablePoints(data, role) < 0
-					|| (role == Role.ELEMENTALIST && data.elements().size() > Element.allowedCount(data.level(role)))) {
+			if (availablePoints(data, role) < 0) {
 				data.clearRanks(role);
 				player.sendMessage(Text.translatable("aptitudes.role.tree_reset",
 						Text.translatable(role.translationKey())).formatted(Formatting.YELLOW), false);
@@ -515,8 +553,10 @@ public final class RoleManager {
 		dev.aptitudes.logic.MasteryManager.sync(player);
 		if (!ServerPlayNetworking.canSend(player, RoleSyncPayload.ID)) return;
 		RoleData data = get(player);
+		ElementProgress progress = elementProgress(player);
+		int[] affinity = java.util.Arrays.stream(Element.values()).mapToInt(e -> (int) progress.points(e.key())).toArray();
 		ServerPlayNetworking.send(player, RoleSyncPayload.of(data, rules(),
-				AbilityManager.slotCooldowns(player), data.rebirths()));
+				AbilityManager.slotCooldowns(player), data.rebirths(), elementSwaps(player), affinity));
 	}
 
 	@Nullable

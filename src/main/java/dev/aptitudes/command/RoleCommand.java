@@ -5,6 +5,9 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import dev.aptitudes.ability.ElementEvolution;
+import dev.aptitudes.role.AffinityRules;
+import dev.aptitudes.role.ElementTable;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.ability.AbilityManager;
 import dev.aptitudes.role.Role;
@@ -40,6 +43,7 @@ import static net.minecraft.server.command.CommandManager.literal;
  * /roles respec &lt;rol&gt;                           si allowSelfRespec = true
  * /roles admin setlevel|addxp &lt;jugador&gt; &lt;rol&gt; &lt;n&gt;
  * /roles admin settier &lt;jugador&gt; &lt;rol&gt; &lt;0-2&gt;
+ * /roles admin affinity &lt;jugador&gt; &lt;elemento&gt; &lt;0-600&gt;   (Chamán)
  * /roles admin reset|clearcooldown &lt;jugador&gt;
  * </pre>
  */
@@ -109,6 +113,23 @@ public final class RoleCommand {
 											ctx.getSource().sendFeedback(() -> Text.translatable("aptitudes.cmd.settier",
 													Text.translatable(role.translationKey()), p.getDisplayName(),
 													Text.translatable(dev.aptitudes.role.Evolution.titleKey(role, tier))), true);
+											return 1;
+										})))))
+						.then(literal("affinity").then(argument("player", EntityArgumentType.player())
+								.then(argument("element", word())
+										.suggests((ctx, builder) -> CommandSource.suggestMatching(ElementTable.BASES, builder))
+										.then(argument("points", integer(0, AffinityRules.LEVEL_3)).executes(ctx -> {
+											ServerPlayerEntity p = EntityArgumentType.getPlayer(ctx, "player");
+											String element = getString(ctx, "element");
+											int points = getInteger(ctx, "points");
+											if (!ElementTable.selectable(element)) {
+												ctx.getSource().sendError(Text.translatable("aptitudes.element.unavailable"));
+												return 0;
+											}
+											ElementEvolution.setPoints(p, element, points);
+											RoleManager.sync(p);
+											ctx.getSource().sendFeedback(() -> Text.translatable("aptitudes.cmd.affinity",
+													Text.translatable("element.aptitudes." + element), p.getDisplayName(), points), true);
 											return 1;
 										})))))
 						.then(literal("clearcooldown").then(argument("player", EntityArgumentType.player())

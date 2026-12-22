@@ -1680,7 +1680,7 @@ Protocolo detallado, con comandos y resultados esperados para la v15–v19: [PLA
 15. En el Nether, sobornar a un piglin (Soborno) → deja de atacar en menos de medio segundo. Con el
     camuflaje del Cambiaformas, los piglins brutos y hoglins no te persiguen.
 
-# v32 — runas de armas (verificación manual)
+# v32 — runas de armas (OBSOLETA: sistema retirado)
 
 1. Fabrica las cuatro runas en la Mesa del gremio; verifica que no se fabriquen en mesa de trabajo.
 2. Sostén un arma de rol y una runa en manos opuestas, usa la Mesa del gremio y confirma consumo y mensaje de ranura.
@@ -1714,7 +1714,7 @@ Protocolo detallado, con comandos y resultados esperados para la v15–v19: [PLA
 9. Mayús + O → «Cielo del Eclipse» desactivado: cielo normal, pero viñeta y ceniza visibles.
 10. Dificultad Pacífica: hay cielo y avisos, pero no aparecen criaturas ni Heraldo.
 
-# v35 — Runas+ (verificación manual)
+# v35 — Runas+ (OBSOLETA: sistema retirado)
 
 1. Fabrica Escarcha, Trueno y Guardia en la Mesa del gremio; no se fabrican en la mesa de trabajo.
 2. Escarcha: el objetivo queda con Lentitud II 3 s y salen copos de nieve.
@@ -2341,6 +2341,59 @@ aptitudes:escorificador_hierro` y F3 + B para ver las cajas de colisión.
 4. **Techos:** bajo un techo de 2 bloques no puede pasar; con 3 bloques sí. Ya no atraviesa visualmente el techo.
 5. **Nether:** sigue apareciendo de forma natural (menos en cuevas bajas). En la Lluvia de brasas aparece igual que antes.
 6. **Élite:** un Escorificador élite (más grande) tiene una caja proporcional y no se queda atascado al aparecer.
+
+# Retirada de las runas (verificación manual, pendiente)
+
+Prueba automática: `item/LegacyRuneRulesTest` y `ability/SynergyMaskTest`. Usa una **copia** de un mundo anterior que tenga runas
+sueltas en el inventario y en un cofre, y un arma con Fuerza y otra runa engarzadas.
+
+1. **Runas sueltas:** al cargar, cada runa del inventario y del cofre es un Fragmento de alma, con la misma cantidad.
+2. **Arma engarzada:** a los 5 s como máximo recibes 2 fragmentos y un aviso en el chat. El tooltip vuelve al daño y la velocidad
+   normales, ya no muestra ranuras, y conserva nombre, desgaste, encantamientos, núcleos y reforja. Sal y entra: no se repite.
+3. **Arma en un cofre:** se limpia al sacarla a tu inventario.
+4. **Mesa del gremio:** con un arma en la mano se abre la fabricación; no hay recetas de runas ni en el grimorio ni en la Mesa.
+5. **Contrato de forja:** avanza al fabricar un arma, un accesorio o una herramienta en la Mesa; no avanza con el grimorio
+   ni con materiales.
+6. **Logros:** «Azote de lo salvaje» (jefe) cuelga de la raíz y no hay hueco en la pestaña.
+7. **Sinergias:** `/aptitudes synergy` muestra cuatro (Y1, Y2, Y4 e Y5) y «Sinergista» se consigue con ellas.
+8. **Registro:** sin errores por ids `aptitudes:rune_*`. El libro de recetas puede avisar una vez de recetas desconocidas.
+
+# V103 fase 2: afinidad del Chamán (verificación manual, pendiente)
+
+Pruebas automáticas: `role/AffinityRulesTest` y `role/ElementProgressTest`. Para no lanzar 600 veces:
+`/roles admin affinity <jugador> <elemento> <puntos>`.
+
+1. **Ganar afinidad:** lanza Proyectil a un zombi varias veces: J → Elementos sube (la pantalla se actualiza cada 5 puntos). Sin objetivo no sube.
+   Con una fusión sube la mitad en cada base.
+2. **Subir de nivel:** fija 149 y golpea: sale «¡Fuego evoluciona a Llamarada!». Repite con 599.
+3. **Persistencia:** muere, sal y entra, y cambia el elemento por otro y de vuelta: los puntos siguen ahí.
+4. **Aspecto:** compara Proyectil y Estallido a nivel 1, 2 y 3: cambian color, partículas y sonido. Magma con Fuego y Tierra a nivel 3 se llama Volcán.
+5. **Pasivas (nivel 2, elemento activo):** Fuego contra un enemigo ardiendo; Agua golpeando mojado; Viento acelera 3 s tras lanzar; Rayo salta a
+   veces a otro enemigo; Tierra da 2 de armadura sobre hierba o piedra y la quita sobre tablones. Al cambiar de elemento desaparecen.
+6. **Utilidad (nivel 3, aunque no esté activo):** pisa magma con Fuego (sin la resistencia de Afinidad, con otro elemento activo) y mina hierro; bucea y
+   espera bajo la lluvia con Agua; corre y cae agachado con Viento; mina y espera junto a cultivos con Tierra.
+7. **Lluvia:** Rayo activo a nivel 3, agáchate y usa el Orbe elemental: llueve. Repítelo el mismo día: avisa y no hace nada. Sin agacharte cambia de
+   elemento, como siempre.
+8. **Entorno:** compara el daño del Proyectil de Agua con lluvia y sin ella (+10 %).
+
+# V103 fase 1: elementos y mezclas del Chamán (verificación manual, pendiente)
+
+Pruebas automáticas: `role/ElementTableTest`, `role/ElementSlotsRulesTest`, `role/MixRulesTest`, `ability/FusionRulesTest` y
+`logic/ElementWheelRulesTest`.
+
+1. **Mundo anterior (copia):** entra con un Chamán que tuviera Magma, Hielo o Planta: pasan a Fuego, Agua o Tierra. Con Veneno, Cristal o
+   Sonido queda una casilla libre. No se pierde ningún nodo del árbol. Sal y entra: no cambia nada más.
+2. **Elegir y cambiar:** en J → Elementos solo salen los 5 base (y Luz o Sombra si ya las tenías). Con las casillas llenas, el clic en otro pide
+   confirmación, sustituye al activo y resta un cambio. Muere y reaparece: los cambios gastados se conservan.
+3. **Mezcla:** Proyectil de Fuego, `G` hasta Tierra y Proyectil: sale Magma, con su nombre sobre la barra. El HUD enseña antes «Fuego» y,
+   al cambiar, «Magma». Pasados 4 s no hay fusión. Un Proyectil sin objetivo no gasta la carga.
+4. **Las diez fusiones:** comprueba cada pareja con Proyectil, Estallido, Ráfaga y Lanza contra varios enemigos. En la Ráfaga, el charco, los rayos y
+   la curación ocurren una sola vez.
+5. **Rueda:** mantén `G` mientras corres: se abre sin frenarte, señala un elemento y suelta. En el centro aparece la fusión. Un toque corto
+   pasa al siguiente. Prueba también con la tecla asignada a un botón del ratón.
+6. **Ventaja:** Agua contra un blaze hace un 20 % más; Viento, un 15 % menos. Un zombi es neutro.
+7. **Nodos:** Reacción en cadena devuelve maná con cualquier fusión; Fusión estable no se repite antes de 15 s.
+8. **Pasivas:** quien tenía Magma, Vacío o Cristal pierde su dureza, gravedad o resistencia al empuje al entrar.
 
 # MOB-5 — Gran Osario según su fase (verificación manual, pendiente)
 

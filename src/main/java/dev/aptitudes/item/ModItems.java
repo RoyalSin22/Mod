@@ -182,21 +182,12 @@ public final class ModItems {
 	// Los sellos de invocación de los jefes se retiraron por completo (T6, y D-37 decidió que no vuelven): el Coloso y el Guardián
 	// aparecen ahora dentro de Las Tres Torres Señoriales (V86), y el Autómata en el Templo del Custodio.
 
-	public static final Item RUNE_FLAME = register("rune_flame", new dev.aptitudes.rune.RuneItem(dev.aptitudes.rune.RuneKind.FLAME, new Item.Settings().rarity(Rarity.UNCOMMON)));
-	public static final Item RUNE_LEECH = register("rune_leech", new dev.aptitudes.rune.RuneItem(dev.aptitudes.rune.RuneKind.LEECH, new Item.Settings().rarity(Rarity.RARE)));
-	public static final Item RUNE_SWIFT = register("rune_swift", new dev.aptitudes.rune.RuneItem(dev.aptitudes.rune.RuneKind.SWIFT, new Item.Settings().rarity(Rarity.RARE)));
-	public static final Item RUNE_FORCE = register("rune_force", new dev.aptitudes.rune.RuneItem(dev.aptitudes.rune.RuneKind.FORCE, new Item.Settings().rarity(Rarity.UNCOMMON)));
 	public static final Item TOWER_CORE = register("tower_core", new dev.aptitudes.boss.BossCoreItem("tower", new Item.Settings().rarity(Rarity.EPIC).fireproof()));
 	public static final Item SHRINE_SIGIL = register("shrine_sigil", new dev.aptitudes.boss.BossCoreItem("shrine", new Item.Settings().rarity(Rarity.EPIC)));
 	public static final Item WARLORD_MEDALLION = register("warlord_medallion", new dev.aptitudes.boss.BossCoreItem("camp", new Item.Settings().rarity(Rarity.EPIC)));
 	// v34: Eclipse
 	public static final Item ECLIPSE_FRAGMENT = register("eclipse_fragment", new Item(new Item.Settings().rarity(Rarity.RARE)));
 	public static final Item ECLIPSE_CORE = register("eclipse_core", new dev.aptitudes.boss.BossCoreItem("eclipse", new Item.Settings().rarity(Rarity.EPIC).fireproof()));
-	public static final Item RUNE_ECLIPSE = register("rune_eclipse", new dev.aptitudes.rune.RuneItem(dev.aptitudes.rune.RuneKind.ECLIPSE, new Item.Settings().rarity(Rarity.EPIC)));
-	// v35: Runas+
-	public static final Item RUNE_FROST = register("rune_frost", new dev.aptitudes.rune.RuneItem(dev.aptitudes.rune.RuneKind.FROST, new Item.Settings().rarity(Rarity.UNCOMMON)));
-	public static final Item RUNE_THUNDER = register("rune_thunder", new dev.aptitudes.rune.RuneItem(dev.aptitudes.rune.RuneKind.THUNDER, new Item.Settings().rarity(Rarity.RARE)));
-	public static final Item RUNE_GUARD = register("rune_guard", new dev.aptitudes.rune.RuneItem(dev.aptitudes.rune.RuneKind.GUARD, new Item.Settings().rarity(Rarity.RARE)));
 
 	public static final java.util.Map<dev.aptitudes.accessory.Accessory, Item> ACCESSORIES = registerAccessories();
 
@@ -261,19 +252,11 @@ public final class ModItems {
 						entries.add(ASCENDED_TEMPLATE);
 						entries.add(ELITE_ESSENCE);
 						entries.add(CHAMPION_HEART);
-						entries.add(RUNE_FLAME);
-						entries.add(RUNE_LEECH);
-						entries.add(RUNE_SWIFT);
-						entries.add(RUNE_FORCE);
 						entries.add(TOWER_CORE);
 						entries.add(SHRINE_SIGIL);
 						entries.add(WARLORD_MEDALLION);
 						entries.add(ECLIPSE_FRAGMENT);
 						entries.add(ECLIPSE_CORE);
-						entries.add(RUNE_ECLIPSE);
-						entries.add(RUNE_FROST);
-						entries.add(RUNE_THUNDER);
-						entries.add(RUNE_GUARD);
 						for (Item accessory : ACCESSORIES.values()) entries.add(accessory);
 						for (Item weapon : dev.aptitudes.item.weapon.RoleWeapons.all()) entries.add(weapon);
 						entries.add(dev.aptitudes.world.GuildVillagers.GUILD_DESK_ITEM);

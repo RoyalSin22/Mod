@@ -168,11 +168,17 @@ public final class ModNetworking {
 				case RoleActionPayload.CHOOSE_ELEMENT -> {
 					Element element = Element.byIndex(payload.roleIndex());
 					if (element == null) return;
-					RoleManager.ElementResult result = RoleManager.chooseElement(player, element);
-					if (result != RoleManager.ElementResult.OK) {
-						player.sendMessage(Text.translatable("aptitudes.element."
-								+ result.name().toLowerCase(java.util.Locale.ROOT)).formatted(Formatting.RED), true);
-					}
+					elementResult(player, RoleManager.chooseElement(player, element));
+				}
+				case RoleActionPayload.SWAP_ELEMENT -> {
+					Element element = Element.byIndex(payload.roleIndex());
+					Element old = Element.byKey(payload.nodeId()).orElse(null);
+					if (element == null || old == null) return;
+					elementResult(player, RoleManager.swapElement(player, old, element));
+				}
+				case RoleActionPayload.SELECT_ELEMENT -> {
+					Element element = Element.byIndex(payload.roleIndex());
+					if (element != null) RoleManager.selectElement(player, element);
 				}
 				case RoleActionPayload.CYCLE_ELEMENT -> RoleManager.cycleElement(player);
 				case RoleActionPayload.RESPEC_TREE -> {
@@ -215,5 +221,12 @@ public final class ModNetworking {
 				}
 			}
 		});
+	}
+
+	/** Avisa al jugador de por qué no se aceptó su elección de elemento. */
+	private static void elementResult(net.minecraft.server.network.ServerPlayerEntity player, RoleManager.ElementResult result) {
+		if (result == RoleManager.ElementResult.OK) return;
+		player.sendMessage(Text.translatable("aptitudes.element." + result.name().toLowerCase(java.util.Locale.ROOT))
+				.formatted(Formatting.RED), true);
 	}
 }

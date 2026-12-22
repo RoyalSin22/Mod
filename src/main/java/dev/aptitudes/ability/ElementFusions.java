@@ -1,12 +1,10 @@
 package dev.aptitudes.ability;
 
-import dev.aptitudes.Aptitudes;
 import dev.aptitudes.role.Element;
-import dev.aptitudes.role.RoleData;
-import dev.aptitudes.role.RoleManager;
+import dev.aptitudes.role.Fusion;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LightningEntity;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -14,143 +12,197 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
+import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
+import java.util.function.IntConsumer;
+
+import static dev.aptitudes.ability.FusionRules.*;
 
 /**
- * Fusiones elementales del Elementalista. Si dominas los DOS elementos de una pareja y
- * lanzas el Estallido elemental con uno de ellos activo, el estallido añade el efecto de
- * la fusión. Las fusiones no cuestan nada extra: premian elegir bien tus 3 elementos.
+ * V103: efectos de las fusiones de la mezcla al vuelo ({@link Fusion}). Sustituyen al efecto del elemento en Proyectil,
+ * Estallido, Ráfaga y Lanza. Cada objetivo recibe un solo golpe por lanzamiento: un segundo golpe en el mismo tick lo
+ * anularía la invulnerabilidad breve de Minecraft.
  */
-public enum ElementFusions {
-	FIRESTORM(Element.FIRE, Element.WIND),         // Tormenta ígnea
-	ELECTROCUTION(Element.WATER, Element.LIGHTNING), // Electrocución
-	BLIZZARD(Element.ICE, Element.WATER),          // Ventisca
-	ERUPTION(Element.EARTH, Element.MAGMA),        // Erupción
-	PLAGUE(Element.PLANT, Element.SHADOW),         // Plaga (v65: el veneno se retira; la sombra aporta la descomposición)
-	ECLIPSE(Element.LIGHT, Element.SHADOW),        // Eclipse
-	CRYSTAL_SINGULARITY(Element.VOID, Element.CRYSTAL), // Singularidad cristalina
-	RESONANCE(Element.SOUND, Element.WIND),        // Resonancia
-	PRISM(Element.LIGHTNING, Element.CRYSTAL),     // Prisma
-	THERMAL_SHOCK(Element.FIRE, Element.ICE),      // Choque térmico
-	// v65: añadidas al final (el orden de un enum guarda índices).
-	VAPOR(Element.FIRE, Element.WATER),            // Vapor: ceguera y lentitud en área
-	GREEN_TIDE(Element.WATER, Element.PLANT);      // Marea verde: cura y regenera a los aliados cercanos
-
-	private final Element a;
-	private final Element b;
-
-	ElementFusions(Element a, Element b) {
-		this.a = a;
-		this.b = b;
+public final class ElementFusions {
+	private ElementFusions() {
 	}
 
-	public Element first() { return a; }
-	public Element second() { return b; }
-
-	public boolean involves(Element e) {
-		return e == a || e == b;
+	/** Elemento cuyo estilo visual y sonoro usa la fusión. */
+	static Element style(Fusion fusion) {
+		return switch (fusion) {
+			case MAGMA -> Element.MAGMA;
+			case CALDERA -> Element.WATER;
+			case WILDFIRE -> Element.FIRE;
+			case PLASMA, DISCHARGE, TEMPEST -> Element.LIGHTNING;
+			case ICE -> Element.ICE;
+			case WOOD -> Element.PLANT;
+			case AVALANCHE, MAGNET -> Element.EARTH;
+		};
 	}
 
-	public String translationKey() {
-		return "fusion." + Aptitudes.MOD_ID + "." + name().toLowerCase(Locale.ROOT);
-	}
-
-	public String descriptionKey() {
-		return translationKey() + ".desc";
-	}
-
-	/** ¿Están desbloqueadas (domina ambos elementos)? */
-	public boolean unlocked(List<Element> mastered) {
-		return mastered.contains(a) && mastered.contains(b);
-	}
-
-	/** Aplica las fusiones del elemento activo tras un Estallido. */
-	static void apply(ServerPlayerEntity p, Element active, int r, List<LivingEntity> hostiles) {
-		RoleData data = RoleManager.get(p);
-		List<Element> mastered = data.elements();
-		ServerWorld world = p.getServerWorld();
-		DamageSource source = p.getDamageSources().indirectMagic(p, p);
-
-		// v65 C5 Y3: Sinergia elementos ↔ runas (bonificador de daño de fusión)
-		float runeBonus = SynergyRules.elementRuneSynergyBonus(p, active, p.getMainHandStack());
-		if (runeBonus > 1.0f) SynergyTracker.mark(p, 2);
-
-		for (ElementFusions f : values()) {
-			if (!f.involves(active) || !f.unlocked(mastered)) continue;
-			// MEC-2: el daño de la fusión se ajusta a la afinidad de cada víctima con sus dos elementos (la media).
-			dev.aptitudes.mob.ElementAffinity.during(f.a, f.b, () -> {
-				switch (f) {
-					case FIRESTORM -> hostiles.forEach(e -> {
-						e.setOnFireFor(4);
-						e.damage(source, (2 + r) * runeBonus);
-					});
-					case ELECTROCUTION -> hostiles.forEach(e -> {
-						e.damage(source, (3 + r) * runeBonus);
-						e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 40, 4)); // aturdido
-					});
-					case BLIZZARD -> hostiles.forEach(e -> {
-						e.setFrozenTicks(e.getMinFreezeDamageTicks() + 100);
-						e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 100, 2));
-					});
-					case ERUPTION -> hostiles.forEach(e -> {
-						e.addVelocity(0, 0.8, 0);
-						e.velocityModified = true;
-						e.setOnFireFor(3);
-					});
-					case PLAGUE -> hostiles.forEach(e -> {
-						e.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 120, 1));
-						e.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, 60, 0));
-					});
-					case VAPOR -> hostiles.forEach(e -> {
-						e.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 80, 0));
-						e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 60, 1));
-					});
-					case GREEN_TIDE -> {
-						p.heal(2 + r);
-						p.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 60, 0));
-						for (ServerPlayerEntity ally : world.getEntitiesByClass(ServerPlayerEntity.class,
-								p.getBoundingBox().expand(6), other -> other != p)) {
-							ally.heal(2 + r);
-							ally.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 60, 0));
-						}
-					}
-					case ECLIPSE -> {
-						hostiles.forEach(e -> e.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 100, 0)));
-						p.heal(4);
-					}
-					case CRYSTAL_SINGULARITY -> hostiles.forEach(e -> {
-						Vec3d pull = p.getPos().subtract(e.getPos()).normalize().multiply(1.2);
-						e.addVelocity(pull.x, 0.1, pull.z);
-						e.velocityModified = true;
-						e.damage(source, 4 * runeBonus);
-					});
-					case RESONANCE -> hostiles.forEach(e -> {
-						e.takeKnockback(2.5, p.getX() - e.getX(), p.getZ() - e.getZ());
-						e.addStatusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 120, 0));
-					});
-					case PRISM -> hostiles.stream().sorted(Comparator.comparingDouble(p::squaredDistanceTo)).limit(3)
-							.forEach(e -> {
-								Targeting.particleLine(world, ParticleTypes.GLOW, p.getEyePos(), e.getEyePos());
-								e.damage(source, (4 + r) * runeBonus);
-							});
-					case THERMAL_SHOCK -> hostiles.forEach(e -> {
-						e.damage(source, (3 + r) * runeBonus);
-						world.spawnParticles(ParticleTypes.CLOUD, e.getX(), e.getBodyY(0.6), e.getZ(), 8, 0.3, 0.3, 0.3, 0.02);
-					});
+	/**
+	 * Golpea a {@code targets} (el primero es el principal) con la fusión.
+	 *
+	 * @param at     centro de los efectos de zona
+	 * @param damage daño de la activa antes de los multiplicadores de la fusión
+	 * @param full   {@code false} en los proyectiles 2.º y 3.º de la Ráfaga: sin zonas, curación ni aviso repetidos
+	 */
+	static void strike(ServerPlayerEntity p, Fusion fusion, List<LivingEntity> targets, Vec3d at, float damage, int r,
+					   boolean full) {
+		LivingEntity main = targets.isEmpty() ? null : targets.getFirst();
+		switch (fusion) {
+			case MAGMA -> {
+				for (LivingEntity e : targets) {
+					hit(p, fusion, e, damage);
+					e.setOnFireFor(3);
 				}
-				return true;
-			});
-			// Aviso y efecto visual de la fusión (mezcla de los dos colores)
-			ParticleFx.ring(world, p.getPos().add(0, 0.2, 0), 3.5, ParticleFx.dust(f.a.color(), 1.3f), 28);
-			ParticleFx.ring(world, p.getPos().add(0, 0.6, 0), 3.0, ParticleFx.dust(f.b.color(), 1.3f), 24);
-			world.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BLOCK_BEACON_POWER_SELECT,
-					SoundCategory.PLAYERS, 0.8f, 1.6f);
-			p.sendMessage(Text.translatable("aptitudes.fusion.triggered", Text.translatable(f.translationKey()))
-					.withColor(f.a.color()), true);
+				if (full) pulses(p, POOL_PULSES, i -> {
+					ParticleFx.ring(p.getServerWorld(), at.add(0, 0.15, 0), POOL_RADIUS, ParticleTypes.LAVA, 10);
+					for (LivingEntity e : around(p, at, POOL_RADIUS)) {
+						hit(p, fusion, e, poolDamage(r));
+						e.setOnFireFor(2);
+					}
+				});
+			}
+			case CALDERA -> {
+				for (LivingEntity e : targets) hit(p, fusion, e, damage * CALDERA_DAMAGE);
+				p.getServerWorld().spawnParticles(ParticleTypes.CLOUD, at.x, at.y + 0.8, at.z, 40, 1.4, 0.7, 1.4, 0.01);
+				for (LivingEntity e : around(p, at, CLOUD_RADIUS)) {
+					KitSupport.effect(e, StatusEffects.BLINDNESS, 80, 0);
+					KitSupport.effect(e, StatusEffects.SLOWNESS, 60, 1);
+				}
+			}
+			case WILDFIRE -> {
+				for (LivingEntity e : targets) {
+					hit(p, fusion, e, damage);
+					e.setOnFireFor(5);
+				}
+				if (main == null) break;
+				for (LivingEntity e : nearest(p, main, targets, SPREAD_RADIUS, SPREAD_TARGETS)) {
+					ElementFx.arc(p, Element.FIRE, center(main), center(e));
+					hit(p, fusion, e, damage * SPREAD_DAMAGE);
+					e.setOnFireFor(5);
+				}
+			}
+			case PLASMA -> {
+				for (LivingEntity e : targets) hit(p, fusion, e, damage * plasma(e == main));
+			}
+			case ICE -> {
+				for (LivingEntity e : targets) {
+					hit(p, fusion, e, damage);
+					KitSupport.effect(e, StatusEffects.SLOWNESS, 60, 3);
+					e.setFrozenTicks(e.getMinFreezeDamageTicks() + 60);
+				}
+			}
+			case WOOD -> {
+				for (LivingEntity e : targets) {
+					hit(p, fusion, e, damage * WOOD_DAMAGE);
+					e.setVelocity(Vec3d.ZERO);
+					e.velocityModified = true;
+					KitSupport.effect(e, StatusEffects.SLOWNESS, ROOT_TICKS, 6);
+				}
+				if (full && main != null) p.heal(woodHeal(r));
+			}
+			case DISCHARGE -> {
+				for (LivingEntity e : targets) hit(p, fusion, e, damage * wet(e));
+				if (main == null) break;
+				LivingEntity from = main;
+				for (LivingEntity e : nearest(p, main, targets, CHAIN_RADIUS, CHAIN_TARGETS)) {
+					ElementFx.arc(p, Element.LIGHTNING, center(from), center(e));
+					hit(p, fusion, e, damage * CHAIN_DAMAGE * wet(e));
+					from = e;
+				}
+			}
+			case AVALANCHE -> {
+				Vec3d push = Targeting.horizontalFacing(p).multiply(0.9 + 0.1 * r);
+				for (LivingEntity e : targets) {
+					hit(p, fusion, e, damage);
+					e.addVelocity(push.x, 0.35, push.z);
+					e.velocityModified = true;
+					KitSupport.effect(e, StatusEffects.SLOWNESS, 40, 2);
+				}
+			}
+			case TEMPEST -> {
+				for (LivingEntity e : targets) hit(p, fusion, e, damage * TEMPEST_DAMAGE);
+				if (full) pulses(p, STORM_PULSES, i -> {
+					List<LivingEntity> inside = around(p, at, STORM_RADIUS);
+					bolt(p.getServerWorld(), inside.isEmpty() ? at : inside.getFirst().getPos());
+					for (LivingEntity e : inside) hit(p, fusion, e, stormDamage(r));
+				});
+			}
+			case MAGNET -> {
+				for (LivingEntity e : targets) hit(p, fusion, e, damage * MAGNET_DAMAGE);
+				for (LivingEntity e : around(p, at, MAGNET_RADIUS)) {
+					Vec3d pull = at.subtract(e.getPos()).multiply(1, 0, 1);
+					if (pull.lengthSquared() < 0.25) continue;
+					// Más fuerza cuanto más lejos, sin pasarse del punto.
+					pull = pull.normalize().multiply(Math.min(1.1, 0.25 * pull.length()));
+					e.addVelocity(pull.x, 0.15, pull.z);
+					e.velocityModified = true;
+				}
+			}
 		}
+		if (full) announce(p, fusion);
+	}
+
+	private static void hit(ServerPlayerEntity p, Fusion fusion, LivingEntity e, float damage) {
+		// MEC-2: el golpe se ajusta a la afinidad de la víctima con la fusión.
+		dev.aptitudes.mob.ElementAffinity.during(fusion, () -> e.damage(KitSupport.magic(p), damage * ElementAdvantage.of(p, fusion, e)));
+	}
+
+	private static float wet(LivingEntity e) {
+		return e.isTouchingWaterOrRain() ? WET_DAMAGE : 1f;
+	}
+
+	private static Vec3d center(LivingEntity e) {
+		return e.getPos().add(0, e.getHeight() / 2, 0);
+	}
+
+	private static List<LivingEntity> around(ServerPlayerEntity p, Vec3d at, double radius) {
+		return p.getWorld().getEntitiesByClass(LivingEntity.class, new Box(at, at).expand(radius),
+				e -> Targeting.isHostileTo(p, e) && e.squaredDistanceTo(at) <= radius * radius);
+	}
+
+	/** Enemigos más cercanos a {@code main} que no estén ya entre los golpeados. */
+	private static List<LivingEntity> nearest(ServerPlayerEntity p, LivingEntity main, List<LivingEntity> hit, double radius,
+											  int limit) {
+		return around(p, main.getPos(), radius).stream().filter(e -> !hit.contains(e))
+				.sorted(Comparator.comparingDouble(main::squaredDistanceTo)).limit(limit).toList();
+	}
+
+	/** Un pulso por segundo desde 1 s después; se corta si el jugador muere o cambia de dimensión. */
+	private static void pulses(ServerPlayerEntity p, int count, IntConsumer body) {
+		ServerWorld world = p.getServerWorld();
+		for (int i = 1; i <= count; i++) {
+			int index = i;
+			AbilityState.schedule(p.getServer(), i * PULSE_TICKS, () -> {
+				if (p.isAlive() && p.getServerWorld() == world) body.accept(index);
+			});
+		}
+	}
+
+	/** Rayo solo visual: no prende fuego ni daña. */
+	private static void bolt(ServerWorld world, Vec3d at) {
+		LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(world);
+		if (bolt == null) return;
+		bolt.refreshPositionAfterTeleport(at);
+		bolt.setCosmetic(true);
+		world.spawnEntity(bolt);
+	}
+
+	/** Aviso de la fusión: un anillo de cada elemento y su nombre sobre la barra. */
+	private static void announce(ServerPlayerEntity p, Fusion fusion) {
+		ServerWorld world = p.getServerWorld();
+		Element a = Element.byKey(fusion.first()).orElseThrow();
+		Element b = Element.byKey(fusion.second()).orElseThrow();
+		ParticleFx.ring(world, p.getPos().add(0, 0.2, 0), 1.6, ParticleFx.dust(a.color(), 1.3f), 20);
+		ParticleFx.ring(world, p.getPos().add(0, 0.6, 0), 1.3, ParticleFx.dust(b.color(), 1.3f), 16);
+		world.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BLOCK_BEACON_POWER_SELECT,
+				SoundCategory.PLAYERS, 0.8f, 1.6f);
+		p.sendMessage(Text.translatable("aptitudes.fusion.triggered", Text.translatable(fusion.translationKey(ElementEvolution.level(p, fusion))))
+				.withColor(fusion.color()), true);
 	}
 }

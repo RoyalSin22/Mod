@@ -1,3 +1,5 @@
+> **Retirada** junto con el sistema de runas. Este documento queda como referencia histórica.
+
 # v65 — Sinergia Y3: Elementos ↔ Runas
 
 **Estado:** Base implementada; integración en ElementFusions pendiente.

@@ -53,7 +53,7 @@ public final class RoleData {
 	private double energy;
 	/** Tiempo del mundo (ticks) del último cambio de rol. */
 	private long lastRoleChange;
-	/** Elementos dominados por el Elementalista, en orden de elección (máx. 3). */
+	/** Elementos dominados por el Chamán, en orden de elección (casillas en {@link ElementSlotsRules}). */
 	private final List<Element> elements;
 	/** Índice dentro de {@link #elements} del elemento activo. */
 	private int activeElement;
@@ -90,11 +90,7 @@ public final class RoleData {
 		this.energy = Math.max(0.0, energy);
 		this.lastRoleChange = lastRoleChange;
 		this.elements = new ArrayList<>();
-		for (String key : elements) {
-			Element.byKey(key).filter(e -> !this.elements.contains(e)).ifPresent(this.elements::add);
-			if (this.elements.size() >= Element.MAX_MASTERED) break;
-		}
-		this.activeElement = this.elements.isEmpty() ? 0 : Math.floorMod(activeElement, this.elements.size());
+		setElements(ElementSlotsRules.convert(elements, activeElement, level(Role.ELEMENTALIST))); // V103: mundos anteriores
 		this.tiers = fromNames(tiers);
 		this.tiers.replaceAll((r, t) -> Math.min(t, Evolution.ULTIMATE));
 		this.trials = fromNames(trials);
@@ -178,11 +174,45 @@ public final class RoleData {
 
 	public boolean masters(Element element) { return elements.contains(element); }
 
+	/** Elementos base dominados (Luz y Sombra tienen casillas propias). */
+	public int baseElements() {
+		return (int) elements.stream().filter(e -> !e.advanced()).count();
+	}
+
 	public boolean addElement(Element element) {
-		if (elements.contains(element) || elements.size() >= Element.MAX_MASTERED) return false;
+		if (elements.contains(element)) return false;
 		elements.add(element);
-		if (elements.size() == 1) activeElement = 0;
 		return true;
+	}
+
+	/** Cambia un elemento dominado por otro en la misma posición. */
+	public boolean replaceElement(Element old, Element element) {
+		int index = elements.indexOf(old);
+		if (index < 0 || elements.contains(element)) return false;
+		elements.set(index, element);
+		return true;
+	}
+
+	/** Activa un elemento dominado; {@code false} si no se domina o ya estaba activo. */
+	public boolean selectElement(Element element) {
+		int index = elements.indexOf(element);
+		if (index < 0 || index == activeElement) return false;
+		activeElement = index;
+		return true;
+	}
+
+	/** Quita los elementos que ya no caben al nivel actual (p. ej., si un administrador lo bajó). */
+	public boolean trimElements() {
+		int before = elements.size();
+		setElements(ElementSlotsRules.convert(elements.stream().map(Element::key).toList(), activeElement,
+				level(Role.ELEMENTALIST)));
+		return elements.size() != before;
+	}
+
+	private void setElements(ElementSlotsRules.Converted converted) {
+		elements.clear();
+		for (String key : converted.elements()) Element.byKey(key).ifPresent(elements::add);
+		activeElement = elements.isEmpty() ? 0 : Math.floorMod(converted.active(), elements.size());
 	}
 
 	public void clearElements() {

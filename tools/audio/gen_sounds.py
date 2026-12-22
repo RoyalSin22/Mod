@@ -108,26 +108,6 @@ def combo_finisher(rng):
     return fade_out(normalize(0.6 * whoosh + hit))
 
 
-def rune_socket(rng):
-    """Campanilla cristalina en dos notas: la runa encaja en el arma."""
-    t = t_axis(1.0)
-    x = np.zeros_like(t)
-    for start, f in ((0.0, 1318.5), (0.09, 1975.5)):
-        tt = np.maximum(t - start, 0)
-        note = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2.76 * tt)) * env(tt, 0.002, 0.28)
-        x += note * (t >= start)
-    return fade_out(normalize(x, 0.7))
-
-
-def rune_remove(rng):
-    """Raspado de piedra con un chasquido final: la runa se rompe al extraerla."""
-    t = t_axis(0.9)
-    grit = lowpass(rng.standard_normal(len(t)), 1800) * (0.6 + 0.4 * np.sin(2 * np.pi * 28 * t)) * env(t, 0.03, 0.4)
-    crack_t = np.maximum(t - 0.62, 0)
-    crack = rng.standard_normal(len(t)) * env(crack_t, 0.001, 0.04) * (t >= 0.62) * 1.5
-    return fade_out(normalize(grit + crack, 0.75))
-
-
 # ---------------------------------------------------------------- Piedras angulares (v46.1)
 
 def _tone(t, f, attack, decay, harm=0.0):
@@ -1334,8 +1314,6 @@ SOUNDS = {
     'eclipse_totality': eclipse_totality,
     'herald_spawn': herald_spawn,
     'combo_finisher': combo_finisher,
-    'rune_socket': rune_socket,
-    'rune_remove': rune_remove,
     'keystone_carnage': keystone_carnage,
     'keystone_bulwark': keystone_bulwark,
     'keystone_overload': keystone_overload,

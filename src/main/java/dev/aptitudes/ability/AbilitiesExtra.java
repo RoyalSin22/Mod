@@ -394,8 +394,9 @@ final class AbilitiesExtra {
 		Abilities.register("elemental_barrage", (p, r) -> {
 			Element element = ElementEffects.activeElement(p);
 			if (element == null) return false;
+			dev.aptitudes.role.Fusion fusion = ElementMix.fusionFor(p, element, "elemental_barrage"); // V103: los 3 salen fusionados
 			AbilityState.repeat(server(p), 3, 10, i -> {
-				if (p.isAlive()) ElementEffects.bolt(p, element, Math.max(1, r - 1));
+				if (p.isAlive()) ElementEffects.bolt(p, element, fusion, Math.max(1, r - 1), i == 0);
 			});
 			return true;
 		});

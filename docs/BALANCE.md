@@ -380,11 +380,12 @@ sendas × 9 rangos = 18; ahora 1 senda, 9 rangos hasta S3); a partir del 26 la p
 la senda completa da 18 rangos, con S6 al ×1,5. La piedra angular (S7) llega en la v46.1.
 - Rol secundario: gana XP al 50 % (`secondaryRoleXpMultiplier`) y sus activas ocupan las teclas N/M.
 
-# Runas para armas (v32)
+# Runas (retiradas)
 
-Cada arma de rol admite dos runas distintas. Fuego aplica 3 segundos de ignición al golpear; Robo de vida cura
-1 punto de salud y tiene enfriamiento de 4 segundos; Aceleración suma 10 % a la velocidad de ataque o reduce
-2 ticks el enfriamiento del foco; Fuerza suma 1 punto de daño. Son valores fijos y no escalan con XP ni atributos.
+El sistema de runas (v32 y v35) se quitó del mod por decisión del autor. Un arma pierde como mucho dos de estos efectos: +1 de
+daño, +10 % de velocidad de ataque (o −2 ticks en focos), +15 % contra élites y jefes, 3 s de fuego, curación, lentitud,
+descarga o absorción. Las fusiones del Chamán pierden el ×1,20 de la sinergia Y3. No se compensó con otros números: si el
+daño queda corto, se ajusta con datos de `/aptitudes telemetry`. Las runas guardadas valen un Fragmento de alma cada una.
 
 # Jefes propios (v33 y v56)
 
@@ -471,7 +472,6 @@ tope del recurso. Los dos afijos son excluyentes y cambiar de afijo conserva el 
 | Equipo visible (v47) | Completo en élites: malla en Penumbra, hierro en Totalidad; campeones de diamante | Usa zombis/esqueletos. Irrompible y no se suelta; las unidades normales conservan 35 % por pieza. Interruptor de configuración para volver al equipo aleatorio |
 | Heraldo | Campeón esqueleto wither con armadura de netherita | Vida ×(1 + 0,5 por jugador extra), máx. ×4; fases y golpe de área de la v33 |
 | Fragmentos | Élite 1, campeón 3, Heraldo 8, normal 10 % → 1 | — |
-| Runa del Eclipse | +15 % de daño contra élites, campeones y jefes | Multiplicador aditivo dentro del tope global `maxDamageMultiplier` |
 | Núcleo del eclipse | +0,5 de daño en un arma de evolución | Cuenta para el tope de 3 núcleos por arma |
 | Superviviente | 300 XP de rol principal y 200 de Combate | Solo si no mueres durante el evento |
 
@@ -496,23 +496,11 @@ Efecto de balance: en la Totalidad las criaturas resisten ≈ +25 % más y la ar
 recibido sin contar las piezas) alarga los combates. Para volver a la v41: `eclipseTotalityBonus = 0`,
 `eclipseMobArmor = 0`, `eclipseArmorChance = 0`; desde v47, también `eclipseGuaranteedEliteArmor = false`.
 
-# Runas+ (v35)
-
-| Runa | Efecto por defecto | Espera | Receta (Mesa del gremio) |
-|---|---|---|---|
-| Escarcha | Lentitud II 3 s al golpear | — | Hielo compacto ×4 + Fragmento de alma |
-| Trueno | 25 %: descarga a 2 monstruos a ≤4 bloques, 3 de daño cada uno | 3 s | Cobre ×4 + pararrayos ×4 + Fragmento de alma |
-| Guardia | +2 de absorción (tope 6) | 6 s | Escama de tortuga ×4 + Fragmento de alma |
-
-- La descarga del Trueno nunca salta a jugadores ni a invocaciones y no vuelve a activar runas (sin cadenas infinitas).
-- Quitar una runa cuesta 4 esmeraldas y la runa **se pierde**: cambiar de combinación tiene un coste real.
-- Todos los valores de las runas (también los de la v32) son ahora configurables (`docs/CONFIGURATION.md`).
-
 # Eventos rotativos (v41)
 
 | Evento | Horario | Amenaza | Recompensa |
 |---|---|---|---|
-| Eclipse | 6:00–18:00 | Ver «Eclipse (v34)» | Fragmentos, Núcleo y Runa del Eclipse; XP de superviviente |
+| Eclipse | 6:00–18:00 | Ver «Eclipse (v34)» | Fragmentos y Núcleo del Eclipse; XP de superviviente |
 | Niebla de almas | 18:00–6:00 | Oleadas de 2 por jugador cada 30 s (solo no muertos a pie según el clima del bioma: templado 40 % zombi, 20 % zombi aldeano, 40 % esqueleto; agua 50 % ahogado, 20 % esqueleto pantanoso, 15 % zombi, 15 % esqueleto; cálido 50 % momia; frío 50 % errante — `event/SoulFogRules`); 15 % élites; tope = mitad del del Eclipse | 1 Fragmento de alma por criatura (25 %: 2) |
 | Lluvia de brasas | 6:00–18:00 | Meteoritos cerca de cada jugador (≈ uno cada 25 s), sin romper bloques. v41.2: pequeño 70 % (potencia 1,5, aviso 2 s), grande 25 % (potencia 3, aviso 3 s, magma temporal radio 1) y enorme 5 % (potencia 4,5, aviso 4 s, magma radio 2); los grandes caen a 14–32 bloques del jugador. Criaturas del Nether con probabilidad 50 % (25 % en los pequeños): 1/2/3 según tamaño — pequeño: cubo de magma 70 %, blaze 30 %; grande: magma 35 %, blaze 35 %, piglin bruto 15 %, hoglin 15 %; enorme: blaze 30 %, esqueleto wither 25 %, piglin bruto 25 %, hoglin 20 % (25 % élites). Tope por zona = mitad del del Eclipse | Por tirada: hierro (50 %), cobre (30 %), oro (15 %) o diamante (5 %); 1 / 3 / 6 tiradas según tamaño; en los enormes, 8 % de chatarra de netherita por tirada |
 
@@ -545,7 +533,7 @@ respiración bajo el agua y la selección de aliados del Wither mediante las eti
   Los demás miembros reciben la misma fracción para ese rol aunque no lo tengan activo. Se respeta su modo de
   juego y el tope de nivel del rol.
 - El fuego amigo está desactivado inicialmente. El líder puede habilitarlo; el servidor bloquea ataques directos,
-  proyectiles, habilidades y runas entre integrantes mediante la regla de aliados de `Targeting`.
+  proyectiles y habilidades entre integrantes mediante la regla de aliados de `Targeting`.
 - El apoyo con objetivos de jugadores cercanos conserva su radio y limita los objetivos al grupo cuando el lanzador
   pertenece a uno. Sin grupo, mantiene los objetivos anteriores.
 - El Heraldo del Eclipse usa el tamaño del grupo persistente para escalar su vida y aparece una sola vez por grupo.
@@ -609,7 +597,7 @@ Se conserva el consumo y cancelación vanilla. Un chunk descargado no se acelera
 | Pesca | 3 + 2·s (+0–2) | Fácil |
 | Oficio (XP de una habilidad) | 150·s | Fácil |
 | Encantamiento | 1 + s | Normal |
-| Forja (armaduras de rol y runas en la Mesa del gremio) | 1 (2 en Élite y Legendario) | Normal |
+| Forja (equipo no apilable fabricado en la Mesa del gremio, salvo el grimorio) | 1 (2 en Élite y Legendario) | Normal |
 | Evento (sobrevivir) | 1 | Difícil |
 | Jefe | 1 | Legendario |
 
@@ -821,3 +809,32 @@ ascensión garantizada, accesibles tras vencerlo. Los cofres distribuidos usan `
 hierro, libros, experiencia o fragmentos de alma); no conceden equipo de evolución ni poder nuevo. El monasterio activa un
 campeón opcional con las reglas habituales de élites. El botín y la dificultad requieren revisión en partida.
 
+## V103 fase 2: afinidad del Chamán (cifras aprobadas con el diseño, sin medir en partida)
+
+| Fuente | Cifra | Freno |
+|---|---|---|
+| Fuego, nivel 2 | +10 % contra objetivos ardiendo, con cualquier golpe | Solo con Fuego activo; dentro de `maxDamageMultiplier` |
+| Rayo, nivel 2 | 15 % de repetir la mitad del daño en otro enemigo | El salto es daño derivado: no encadena |
+| Agua, nivel 2 | 1 de salud | Espera de 4 s |
+| Tierra, nivel 2 | +2 de armadura | Solo en suelo natural |
+| Viento, nivel 2 y 3 | +10 % de velocidad | Las dos no se suman |
+| Entorno | +10 % | Se multiplica con la ventaja: hasta ×1,32 |
+
+- El nivel no aumenta el daño base: solo da la pasiva, la utilidad y el aspecto.
+- 600 puntos son al menos 600 lanzamientos con un elemento. Si resulta lento, los umbrales están en `role/AffinityRules`.
+
+## V103 fase 1: Chamán (cifras aprobadas con el diseño, sin medir en partida)
+
+| Regla | Valor | Dónde |
+|---|---|---|
+| Ventana de la mezcla | 4 s, +1 s por rango de Cambio de marea | `role/MixRules` |
+| Ventaja elemental | ×1,20 contra el débil, ×0,85 contra el fuerte; una fusión usa la media de sus bases | `role/ElementTable` |
+| Multiplicadores, zonas y saltos de las fusiones | ver `README.md` | `ability/FusionRules` |
+| Charco de Magma / rayos de Tempestad | 1 + 0,5·r / 2 + 0,5·r por pulso, 3 pulsos (uno por segundo) | `ability/FusionRules` |
+| Curación de Madera | 2 + r, una vez por lanzamiento | `ability/FusionRules` |
+| Espera de Fusión estable | 15 s | `ability/FusionRules` |
+
+- Cada objetivo recibe **un solo golpe** por lanzamiento: el daño extra de las fusiones antiguas caía en el mismo tick que el Estallido y la
+  invulnerabilidad breve de Minecraft lo anulaba casi siempre.
+- La mezcla no gasta más maná. Compara el Chamán con `/aptitudes telemetry` antes de cambiar cifras.
+- Al lanzar sin fusión, el rol pierde los elementos con más daño directo (Magma, Cristal +30 %).

@@ -1,5 +1,6 @@
 package dev.aptitudes.client.fx;
 
+import dev.aptitudes.ability.ElementFx;
 import dev.aptitudes.ability.ParticleFx;
 import dev.aptitudes.logic.FxMath;
 import dev.aptitudes.logic.PlayerAnimIds;
@@ -29,7 +30,16 @@ final class ElementClientFx {
 	}
 
 	private static Element elementOf(FxEventPayload p) {
-		return Element.byIndex(Math.round(p.power()));
+		return Element.byIndex(Math.round(p.power()) % ElementFx.LEVEL_STRIDE);
+	}
+
+	/** Nivel del elemento (1–3): más partículas cuanto más alto (V103). */
+	private static int levelOf(FxEventPayload p) {
+		return Math.min(3, Math.round(p.power()) / ElementFx.LEVEL_STRIDE + 1);
+	}
+
+	private static double density(FxEventPayload p) {
+		return 1 + 0.35 * (levelOf(p) - 1);
 	}
 
 	private static Vec3d randomDirection(Random rng) {
@@ -39,8 +49,8 @@ final class ElementClientFx {
 		return new Vec3d(r * Math.cos(a), z, r * Math.sin(a));
 	}
 
-	private static ParticleEffect tint(Element e, float size) {
-		return ParticleFx.transition(e.color(), 0xFFFFFF, size);
+	private static ParticleEffect tint(int color, float size) {
+		return ParticleFx.transition(color, 0xFFFFFF, size);
 	}
 
 	private static ParticleEffect item(net.minecraft.item.Item item) {
@@ -48,8 +58,8 @@ final class ElementClientFx {
 	}
 
 	/** Partículas propias del elemento en un punto de la estela. */
-	private static void trailPoint(ClientWorld world, Element e, Vec3d c, Vec3d axis, Random rng) {
-		FxClient.spawn(tint(e, 1.0f), c.x, c.y, c.z, 0, 0, 0);
+	private static void trailPoint(ClientWorld world, Element e, int color, Vec3d c, Vec3d axis, Random rng) {
+		FxClient.spawn(tint(color, 1.0f), c.x, c.y, c.z, 0, 0, 0);
 		switch (e) {
 			case FIRE -> { FxClient.spawn(ParticleTypes.FLAME, c.x, c.y, c.z, 0, 0.01, 0); if (rng.nextDouble() < 0.3) FxClient.spawn(ParticleTypes.SMOKE, c.x, c.y, c.z, 0, 0.02, 0); }
 			case MAGMA -> { FxClient.spawn(ParticleTypes.LAVA, c.x, c.y, c.z, 0, 0, 0); FxClient.spawn(ParticleTypes.FLAME, c.x, c.y, c.z, 0, 0, 0); }
@@ -69,12 +79,12 @@ final class ElementClientFx {
 	}
 
 	/** Estallido propio del elemento en un punto. */
-	private static void impactAt(ClientWorld world, Element e, Vec3d c, Random rng, int scale) {
+	private static void impactAt(ClientWorld world, Element e, int color, Vec3d c, Random rng, int scale) {
 		int sparks = FxClient.n(10 * scale);
 		for (int i = 0; i < sparks; i++) {
 			Vec3d d = randomDirection(rng).multiply(0.1 + rng.nextDouble() * 0.2);
 			FxClient.spawn(e.particle(), c.x, c.y, c.z, d.x, d.y, d.z);
-			FxClient.spawn(tint(e, 1.2f), c.x, c.y, c.z, d.x * 0.7, d.y * 0.7, d.z * 0.7);
+			FxClient.spawn(tint(color, 1.2f), c.x, c.y, c.z, d.x * 0.7, d.y * 0.7, d.z * 0.7);
 		}
 		switch (e) {
 			case FIRE, MAGMA -> FxClient.spawn(ParticleTypes.EXPLOSION, c.x, c.y, c.z, 0, 0, 0);
@@ -106,7 +116,7 @@ final class ElementClientFx {
 			if (now == null) return;
 			Vec3d h = FxClient.handPos(now, true);
 			FxClient.spawn(e.particle(), h.x, h.y, h.z, 0, 0.01, 0);
-			FxClient.spawn(tint(e, 0.9f), h.x, h.y, h.z, 0, 0, 0);
+			FxClient.spawn(tint(p.color(), 0.9f), h.x, h.y, h.z, 0, 0, 0);
 		});
 		FxTimeline.later(delay, () -> {
 			Entity en = FxClient.entity(world, p.entityId());
@@ -119,19 +129,19 @@ final class ElementClientFx {
 			Vec3d u = axis.crossProduct(UP);
 			u = u.lengthSquared() < 1e-6 ? new Vec3d(1, 0, 0) : u.normalize();
 			Vec3d v = axis.crossProduct(u).normalize();
-			double step = 0.3 / Math.max(0.35f, FxClient.intensity() * FxClient.particleFactor());
+			double step = 0.3 / density(p) / Math.max(0.35f, FxClient.intensity() * FxClient.particleFactor());
 			for (double d = 0; d < len; d += step) {
 				// El rayo y el viento van en espiral; el resto, recto con ruido.
 				double wob = e == Element.LIGHTNING ? 0.3 : (e == Element.WIND ? 0.25 : 0.05);
 				double ph = e == Element.LIGHTNING ? rng.nextDouble() * 6.28 : d * 3;
 				Vec3d c = start.add(axis.multiply(d)).add(u.multiply(Math.cos(ph) * wob)).add(v.multiply(Math.sin(ph) * wob));
-				trailPoint(world, e, c, axis, rng);
+				trailPoint(world, e, p.color(), c, axis, rng);
 			}
-			impactAt(world, e, end, rng, 2);
+			impactAt(world, e, p.color(), end, rng, 1 + levelOf(p));
 			float f = FxClient.isLocal(p.entityId()) ? 1f : FxMath.falloff(FxClient.distanceTo(start), 12);
 			if (f > 0) {
 				ScreenDynamics.kick(-1.4f * f, 0, 30, 260);
-				ScreenDynamics.vignette(e.color(), 0.2f * f, 30, 80, 320, 0f);
+				ScreenDynamics.vignette(p.color(), 0.2f * f, 30, 80, 320, 0f);
 				if (e == Element.LIGHTNING || e == Element.EARTH) ScreenDynamics.shake(0.25f * f, 160, 24);
 			}
 		});
@@ -150,9 +160,9 @@ final class ElementClientFx {
 			Vec3d axis = to.subtract(from).normalize();
 			for (double d = 0; d < len; d += 0.25) {
 				Vec3d c = from.add(axis.multiply(d)).add((rng.nextDouble() - 0.5) * 0.4, (rng.nextDouble() - 0.5) * 0.4, (rng.nextDouble() - 0.5) * 0.4);
-				trailPoint(world, e, c, axis, rng);
+				trailPoint(world, e, p.color(), c, axis, rng);
 			}
-			impactAt(world, e, to, rng, 1);
+			impactAt(world, e, p.color(), to, rng, 1);
 		});
 	}
 
@@ -169,22 +179,22 @@ final class ElementClientFx {
 			// Anillo que se abre hasta el radio con la partícula del elemento y, en el borde, su firma.
 			FxTimeline.every(8, 1, i -> {
 				double r = FxMath.ringRadius(i + 1, 8, radius);
-				int pts = FxClient.n(Math.max(14, (int) (r * 7)));
+				int pts = FxClient.n(Math.max(14, (int) (r * 7 * density(p))));
 				for (int j = 0; j < pts; j++) {
 					double a = Math.PI * 2 * j / pts + rng.nextDouble() * 0.1;
 					Vec3d pos = new Vec3d(c.x + Math.cos(a) * r, c.y + 0.2, c.z + Math.sin(a) * r);
 					Particle pt = FxClient.spawn(e.particle(), pos.x, pos.y, pos.z, Math.cos(a) * 0.03, 0.04, Math.sin(a) * 0.03);
 					if (pt != null) pt.setMaxAge(14);
-					if (j % 4 == 0) trailPoint(world, e, pos.add(0, 0.2, 0), UP, rng);
+					if (j % 4 == 0) trailPoint(world, e, p.color(), pos.add(0, 0.2, 0), UP, rng);
 				}
 			});
-			impactAt(world, e, c.add(0, 1.0, 0), rng, 3);
+			impactAt(world, e, p.color(), c.add(0, 1.0, 0), rng, 2 + levelOf(p));
 			float f = FxClient.isLocal(p.entityId()) ? 1f : FxMath.falloff(FxClient.distanceTo(c), radius * 3);
 			if (f > 0) {
 				ScreenDynamics.shake(0.35f * f, 240, 22);
 				ScreenDynamics.fovPunch(-5f * f, 40, 40, 340);
-				ScreenDynamics.vignette(e.color(), 0.28f * f, 40, 100, 450, 0f);
-				FxClient.flash(e.color(), 0.18f * f);
+				ScreenDynamics.vignette(p.color(), 0.28f * f, 40, 100, 450, 0f);
+				FxClient.flash(p.color(), 0.18f * f);
 			}
 		});
 	}

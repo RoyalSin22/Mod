@@ -53,7 +53,7 @@ Los chunks nuevos intentan generar el **Templo del Custodio** (`aptitudes:custod
 | `custodioHealthBonus` | 0 | 0–200 | MOB-1: vida extra del Custodio de las Cuatro Llaves, en porcentaje de su vida base (80). Se aplica al aparecer; los Custodios que ya existen no cambian. El guardián del templo suma después su bono por anillo. |
 | `mobTactics` | true | — | IA-2: los mobs del marco de ataques avisados (Custodio y Escorificador) rodean al jugador mientras esperan turno, lo flanquean si otro ya lo ataca y el Custodio guarda 4,5–7,5 bloques cuando tiene listo el Sello. Desactivada, van derechos a por el jugador como en IA-1. Diseño en `docs/IA2_TACTICA.md`. |
 | `mobPosture` | true | — | MEC-1: el Osario Quebrado, el Errante Velado, el Custodio y el Escorificador tienen postura. Cada golpe de un jugador quita tanta como el daño, el doble en su punto débil (que además hace +25 % de daño, dentro de `maxDamageMultiplier`). Al vaciarse quedan aturdidos 2 s, con el golpe de gracia de la parada, y 8 s inmunes. Los élites y campeones conservan su propia postura. Diseño en `docs/MEC1_POSTURA.md`. |
-| `elementAffinities` | true | — | MEC-2: el Custodio, el Escorificador, el Osario, el Errante, el Gran Osario, el Coloso, el Guardián y el Autómata reciben +25 % de daño de sus dos elementos débiles y −25 % de los dos que resisten (proyectil, estallido, fusiones y nodos del Elementalista; dentro de `maxDamageMultiplier`). La carta del bestiario lo muestra. Tabla en `docs/MEC2_AFINIDADES.md`. |
+| `elementAffinities` | true | — | MEC-2: el Custodio, el Escorificador, el Osario, el Errante, el Gran Osario, el Coloso, el Guardián y el Autómata reciben +25 % de daño de sus elementos débiles y −25 % de los que resisten; contra ellos no se aplica el ciclo de ventaja de V103 (proyectil, estallido, fusiones y nodos del Elementalista; dentro de `maxDamageMultiplier`). La carta del bestiario lo muestra. Tabla en `docs/MEC2_AFINIDADES.md`. |
 | `modSpawnScale` | 100 | 0–200 | GEN-2: escala, en porcentaje, la parte de los mobs del mod en las apariciones naturales (Escorificador en el Nether, Osario y Errante en la Superficie), la Niebla, la Lluvia de brasas y la Cripta. 0 los quita de esas fuentes y 200 los duplica. No toca a los guardianes ni a las invocaciones de jefes. Las apariciones naturales se leen al arrancar, así que hay que reiniciar. Un valor negativo vuelve a 100. Tabla en `docs/GEN2_APARICIONES.md`. |
 
 ## Frascos (v60)
@@ -350,33 +350,6 @@ Opción del cliente (`config/aptitudes-client.json`, también en Mayús + O): `e
 cielo, la niebla y las nubes y cambia la textura del sol. Desactívala si los efectos molestan; la viñeta y la
 ceniza se siguen viendo.
 
-## Runas (v35)
-
-Antes eran valores fijos en el código. Fuerza (en armas cuerpo a cuerpo) y Aceleración (velocidad de ataque)
-se **fijan en el arma al engarzar** la runa: cambiar el valor solo afecta a las runas engarzadas después.
-
-| Campo | Defecto | Límites | Descripción |
-|---|---|---|---|
-| `runeFlameSeconds` | 3 | [0, 20] | Segundos de fuego de la Runa de Fuego. |
-| `runeLeechAmount` | 1.0 | [0, 10] | Salud que cura el Robo de vida. |
-| `runeLeechCooldownSeconds` | 4.0 | [0,5, 60] | Espera del Robo de vida. |
-| `runeSwiftAttackSpeed` | 0.10 | [0, 1] | Velocidad de ataque de la Aceleración (al engarzar). |
-| `runeSwiftFocusTicks` | 2 | [0, 10] | Ticks menos de espera de los focos con Aceleración (mínimo 4 ticks). |
-| `runeForceDamage` | 1.0 | [0, 10] | Daño de la Fuerza (al engarzar en cuerpo a cuerpo; en cada disparo en focos). |
-| `runeEclipseBonus` | 0.15 | [0, 1] | Daño extra de la Runa del Eclipse contra élites, campeones y jefes. |
-| `runeFrostSeconds` | 3 | [0, 20] | Segundos de Lentitud de la Escarcha. |
-| `runeFrostLevel` | 1 | [0, 4] | Nivel de Lentitud (0 = I, 1 = II). |
-| `runeThunderChance` | 0.25 | [0, 1] | Probabilidad de descarga del Trueno. |
-| `runeThunderDamage` | 3.0 | [0, 20] | Daño de la descarga a cada objetivo extra. |
-| `runeThunderTargets` | 2 | [0, 5] | Monstruos a los que salta la descarga (4 bloques). |
-| `runeThunderCooldownSeconds` | 3.0 | [0,5, 60] | Espera entre descargas. |
-| `runeGuardAbsorption` | 2.0 | [0, 20] | Absorción que da la Guardia al golpear. |
-| `runeGuardMaxAbsorption` | 6.0 | [0, 40] | Tope de absorción de la Guardia (no reduce una absorción mayor). |
-| `runeGuardCooldownSeconds` | 6.0 | [0,5, 60] | Espera de la Guardia. |
-| `runeRemovalEmeraldCost` | 4 | [0, 64] | Esmeraldas para quitar la última runa (gratis en creativo). |
-
-Los textos de las runas muestran los valores por defecto: si un servidor los cambia, el tooltip no lo refleja.
-
 ## Pantalla de configuración (v40)
 
 - Se abre con `/aptitudes config`, con la pestaña ⚙ de la pantalla K o desde **Mod Menu** (si está instalado).
@@ -386,7 +359,6 @@ Los textos de las runas muestran los valores por defecto: si un servidor los cam
   limita con las mismas reglas que al cargar el archivo, lo guarda en `config/aptitudes.json` y lo reenvía a
   todos. El mensaje de confirmación muestra el valor final (por si se limitó). Cada cambio queda en el registro.
 - Un jugador sin permiso la ve en solo lectura. El botón «HUD y efectos» abre las opciones del cliente.
-- Los tooltips de las runas muestran ahora los valores reales del servidor.
 - `/aptitudes admin reload` también reenvía la configuración a los clientes.
 
 ## Eventos rotativos (v41, DEPRECATED en v67)
@@ -459,7 +431,6 @@ desde que el evento **empieza** (provisional) y no las consumen los comandos `/a
 | `synergyBonusY1Damage` | 1.15 | [1.0, 2.0] | Y1: multiplicador de daño de activas ofensivas con senda coincidente. |
 | `synergyBonusY1Energy` | 0.90 | [0.5, 1.0] | Y1: multiplicador del coste de energía (menor es más barato). |
 | `synergyBonusY2Xp` | 1.15 | [1.0, 2.0] | Y2: multiplicador de la bonificación de XP de grupo con piedra angular compartida. |
-| `synergyBonusY3Damage` | 1.20 | [1.0, 2.0] | Y3: multiplicador de daño de fusión con runa del elemento activo. |
 | `synergyBonusY4Defense` | 1.10 | [1.0, 2.0] | Y4: sinergia armadura ↔ senda; el exceso sobre 1.0 se aplica como resistencia al empuje (1.10 = +0,10). |
 | `synergyY5KeystoneCooldownSeconds` | 20 | [1, 120] | Y5: espera entre disparos de piedra angular por remate de combo. |
 | `cryptEnabled` | true | — | V69: los Templos del Custodio nuevos pueden generarse con la Cripta de la Niebla (si el terreno lo permite). No afecta a templos ya generados. |

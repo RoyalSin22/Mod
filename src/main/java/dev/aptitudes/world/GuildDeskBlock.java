@@ -31,8 +31,6 @@ public class GuildDeskBlock extends Block {
 			var off = player.getOffHandStack();
 			if (dev.aptitudes.boss.BossManager.upgrade(serverPlayer, main, off)
 					|| dev.aptitudes.boss.BossManager.upgrade(serverPlayer, off, main)) return ActionResult.CONSUME;
-			if (dev.aptitudes.rune.RuneSocketing.socket(serverPlayer, main, off)
-					|| dev.aptitudes.rune.RuneSocketing.socket(serverPlayer, off, main)) return ActionResult.CONSUME;
 		}
 		player.openHandledScreen(state.createScreenHandlerFactory(world, pos));
 		return ActionResult.CONSUME;

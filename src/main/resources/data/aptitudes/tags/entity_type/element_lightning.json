@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:creeper",
+    "minecraft:witch",
+    "minecraft:skeleton_horse"
+  ]
+}
