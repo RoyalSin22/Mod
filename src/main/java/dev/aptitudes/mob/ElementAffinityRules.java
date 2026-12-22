@@ -68,7 +68,7 @@ public final class ElementAffinityRules {
 	}
 
 	/** Multiplicador de una fusión: su propia afinidad o, si no la tiene, la media de sus dos elementos. Nunca sale de ±25 %. */
-	public static double multiplier(String entityId, Fusion fusion) {
+	public static double fusionMultiplier(String entityId, Fusion fusion) {
 		double own = multiplier(entityId, fusion.key());
 		return own != 1.0 ? own : (multiplier(entityId, fusion.first()) + multiplier(entityId, fusion.second())) / 2;
 	}

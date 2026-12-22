@@ -48,7 +48,7 @@ public final class ElementAffinity {
 	public static float multiplier(LivingEntity target) {
 		if ((element == null && fusion == null) || !Aptitudes.config().elementAffinities) return 1.0f;
 		String entity = entityId(target);
-		double m = fusion != null ? ElementAffinityRules.multiplier(entity, fusion) : ElementAffinityRules.multiplier(entity, element);
+		double m = fusion != null ? ElementAffinityRules.fusionMultiplier(entity, fusion) : ElementAffinityRules.multiplier(entity, element);
 		return (float) m;
 	}
 

@@ -33,12 +33,12 @@ class ElementAffinityRulesTest {
 
 	@Test void fusionsUseTheirOwnAffinityOrTheAverage() {
 		String e = "aptitudes:escorificador_hierro";
-		assertEquals(1.25, ElementAffinityRules.multiplier(e, Fusion.ICE), EPS);
-		assertEquals(0.75, ElementAffinityRules.multiplier(e, Fusion.MAGMA), EPS);
+		assertEquals(1.25, ElementAffinityRules.fusionMultiplier(e, Fusion.ICE), EPS);
+		assertEquals(0.75, ElementAffinityRules.fusionMultiplier(e, Fusion.MAGMA), EPS);
 		// Agua (débil) + Fuego (resiste): se compensan. Agua (débil) + Rayo (neutro): la mitad.
-		assertEquals(1.0, ElementAffinityRules.multiplier(e, Fusion.CALDERA), EPS);
-		assertEquals(1.125, ElementAffinityRules.multiplier(e, Fusion.DISCHARGE), EPS);
-		assertEquals(1.0, ElementAffinityRules.multiplier("minecraft:zombie", Fusion.ICE), EPS);
+		assertEquals(1.0, ElementAffinityRules.fusionMultiplier(e, Fusion.CALDERA), EPS);
+		assertEquals(1.125, ElementAffinityRules.fusionMultiplier(e, Fusion.DISCHARGE), EPS);
+		assertEquals(1.0, ElementAffinityRules.fusionMultiplier("minecraft:zombie", Fusion.ICE), EPS);
 	}
 
 	/** Una o dos debilidades y resistencias por criatura, sin repetir, y solo con elementos y fusiones que existen (V103). */
