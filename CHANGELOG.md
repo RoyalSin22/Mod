@@ -12,6 +12,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   rechaza ahora esos tipos. `tower`, `bonfire_shrine` y `camp` conservan la búsqueda activa. Corrección de Codex
   (`codex/locate-estructuras`, 128eb6f), revisada e integrada sin su encargo visual de la V91, que ya está superado.
 
+### Añadido (MEC-1, postura y puntos débiles de los mobs del mod)
+- **Postura** en el Osario Quebrado, el Errante Velado, el Custodio y el Escorificador: cada golpe le quita tanta postura
+  como daño hace. Al vaciarse se queda aturdido 2 s y el jugador que la rompió tiene el golpe de gracia de la parada;
+  después tiene 8 s de inmunidad. El Custodio y el Escorificador se tambalean y cortan su ataque; el Osario y el
+  Errante se quedan quietos.
+- **Un punto débil por mob** (doble de postura y +25 % de daño, dentro del tope): el núcleo del Custodio y del Osario,
+  de frente; la chimenea del Escorificador, por detrás; la cabeza del Errante. Vale para golpes y flechas, y saltan chispas
+  al acertar.
+- Opción `mobPosture` (activada). Reglas puras en `mob/MobPostureRules` (`MobPostureRulesTest`, que compara las zonas
+  con los modelos); `PostureRules.drain` con tiempos propios; `Parry.openPostureBreak`. Diseño en `docs/MEC1_POSTURA.md`.
+  Los élites y campeones conservan su postura. **Sin probar en partida.**
+
 ### Añadido (IA-2, tácticas del Custodio y del Escorificador)
 - **Rodear:** si ya hay 2 atacantes sobre el jugador, el resto le da vueltas a unos 4 bloques (cada uno hacia su lado,
   cambiando cada 4 s) en vez de quedarse plantado a un paso.
