@@ -4511,6 +4511,7 @@
   "config.aptitudes.field.combatChains": "Cadenas: el golpe de gracia cuenta doble en el combo, un combo alto carga antes el golpe y la parada llena el recurso del rol.",
   "config.aptitudes.field.stanceMechanics": "Posturas: con el arma de tu rol principal en la mano, ventaja y contrapartida en combate y un efecto fuera de combate.",
   "config.aptitudes.field.threeTowersEnabled": "Permite que se generen las Tres Torres Señoriales (dungeon de superficie, más frecuente que el Templo del Custodio). Solo afecta a chunks sin generar.",
+  "config.aptitudes.field.custodianTempleAridOnly": "El Templo del Custodio solo se genera en desierto y badlands. Desactivado: cualquier bioma. Solo afecta a chunks nuevos.",
   "config.aptitudes.field.deathEchoesEnabled": "Al morir, un eco con la cabeza del jugador repite sus últimos 5 segundos mientras haya alguien cerca. Desactivado por defecto: genera entidades.",
   "config.aptitudes.field.deathEchoLifetimeSeconds": "Segundos que dura un eco antes de desaparecer.",
   "config.aptitudes.field.deathEchoMaxActive": "Ecos activos a la vez en el servidor; al pasarse se retira el más antiguo.",

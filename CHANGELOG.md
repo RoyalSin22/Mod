@@ -77,6 +77,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   ni invocaciones de jefes. Las apariciones naturales piden reiniciar. Diseño en `docs/GEN2_APARICIONES.md`.
   **Sin probar en partida.**
 
+### Añadido (E2, Templo del Custodio solo en desierto y badlands)
+- **E2 · El Templo del Custodio solo se genera en desierto y badlands.** Nueva regla pura `world/AridPlacementRules` (con `AridPlacementRulesTest`):
+  en cada región de 32×32 chunks se sortean 16 candidatos (el 0 es el chunk designado de siempre, así que un mundo empezado no cambia donde ya había
+  desierto; todos respetan el margen de 3 chunks del templo de 7×7) y gana el primero cuyo centro y esquinas de la huella son bioma árido. Sin ninguno,
+  la región queda sin templo. Los biomas se reconocen por id de vanilla y por las etiquetas `c:is_desert`, `c:is_badlands` y `minecraft:is_badlands`,
+  también en `DesertTempleFeature` (V89), así que los de otros mods cuentan en ambos sitios. En mundos de bioma único (superplano) se usa la regla antigua. Opción `custodianTempleAridOnly` (por defecto `true`;
+  `false` = regla anterior). Solo afecta a chunks sin generar. **Sin probar en un mundo:** conviene `/aptitudes locate custodian_temple` en varias
+  semillas. Plan en `docs/PLAN_ESTRUCTURAS.md`.
+
 ### Eliminado (MEM-1 fase 2, código y archivos sin usar)
 - La opción `roleChangeCooldownMinutes` ya no sale en la pantalla de configuración: no la lee nadie desde que el cambio de rol
   se hace en la Hoguera. El campo sigue en `AptitudesConfig` para que los `aptitudes.json` existentes carguen igual.

@@ -4511,6 +4511,7 @@
   "config.aptitudes.field.combatChains": "Ketten: der Gnadenstoß zählt doppelt im Kombo, ein hohes Kombo lädt Schläge schneller und Paraden füllen die Rollenressource.",
   "config.aptitudes.field.stanceMechanics": "Haltungen: mit der Waffe deiner Hauptrolle in der Hand Vorteil und Nachteil im Kampf und ein Effekt außerhalb des Kampfes.",
   "config.aptitudes.field.threeTowersEnabled": "Erlaubt die Erzeugung der Drei Herrenturme (Oberflächen-Dungeon, häufiger als der Tempel des Hüters). Betrifft nur noch nicht erzeugte Chunks.",
+  "config.aptitudes.field.custodianTempleAridOnly": "Der Tempel des Hüters entsteht nur in Wüste und Badlands. Aus: jedes Biom. Betrifft nur neue Chunks.",
   "config.aptitudes.field.deathEchoesEnabled": "Beim Tod spielt ein Echo mit dem Kopf des Spielers dessen letzte 5 Sekunden ab, solange jemand in der Nähe ist. Standardmäßig aus: erzeugt Entitäten.",
   "config.aptitudes.field.deathEchoLifetimeSeconds": "Sekunden, bis ein Echo verschwindet.",
   "config.aptitudes.field.deathEchoMaxActive": "Gleichzeitig aktive Echos auf dem Server; darüber wird das älteste entfernt.",
