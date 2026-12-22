@@ -1,5 +1,7 @@
 package dev.aptitudes.logic;
 
+import dev.aptitudes.boss.AttackTags;
+import dev.aptitudes.boss.AttackTags.Tag;
 import dev.aptitudes.boss.GuardRules;
 import org.junit.jupiter.api.Test;
 
@@ -180,5 +182,28 @@ class ParryRulesTest {
 	@Test void fxPowerTellsStunFromPosture() {
 		assertEquals(0f, ParryRules.fxPower(ParryRules.Response.STUN));
 		assertEquals(1f, ParryRules.fxPower(ParryRules.Response.POSTURE));
+	}
+
+	// INT-2 (fase D): parada por etiquetas de los ataques avisados.
+	@Test void untaggedStrikesKeepTheGeneralRule() {
+		assertTrue(ParryRules.parryableStrike(null), "golpe que no viene de un ataque avisado");
+		assertTrue(ParryRules.parryableStrike(AttackTags.of()), "ataque avisado sin etiquetas (NORMAL)");
+		assertFalse(ParryRules.bypassesShield(null));
+		assertEquals(ParryRules.Cue.NONE, ParryRules.cue(AttackTags.of()));
+	}
+
+	@Test void taggedStrikesParryOnlyWhenParryable() {
+		assertTrue(ParryRules.parryableStrike(AttackTags.of(Tag.PARRYABLE)));
+		assertTrue(ParryRules.parryableStrike(AttackTags.of(Tag.PARRYABLE, Tag.HEAVY)));
+		assertFalse(ParryRules.parryableStrike(AttackTags.of(Tag.GROUND)), "etiquetado sin PARRYABLE: el escudo bloquea, no se para");
+		assertFalse(ParryRules.parryableStrike(AttackTags.of(Tag.UNBLOCKABLE, Tag.PARRYABLE)), "UNBLOCKABLE gana");
+	}
+
+	@Test void unblockableStrikesBypassTheShieldAndCueRed() {
+		assertTrue(ParryRules.bypassesShield(AttackTags.of(Tag.UNBLOCKABLE, Tag.GROUND)));
+		assertFalse(ParryRules.bypassesShield(AttackTags.of(Tag.PARRYABLE)));
+		assertEquals(ParryRules.Cue.DODGE, ParryRules.cue(AttackTags.of(Tag.UNBLOCKABLE, Tag.PARRYABLE)));
+		assertEquals(ParryRules.Cue.PARRY, ParryRules.cue(AttackTags.of(Tag.PARRYABLE, Tag.HEAVY)));
+		assertEquals(ParryRules.Cue.NONE, ParryRules.cue(AttackTags.of(Tag.GROUND)));
 	}
 }

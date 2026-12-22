@@ -2131,6 +2131,24 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 4. Lancero: el golpe cargado empuja al objetivo. Monje: el golpe de gracia sigue abierto ~4,5 s (60 → 90 ticks). Mago: el golpe se carga en ~0,75 s.
 5. `combatChains = false`: el golpe de gracia cuenta 1, la carga siempre tarda `chargedStrikeTicks` y la parada no da recurso. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
 
+# INT-2 · Fase D — Respuesta de los mobs avisados (verificación manual, pendiente)
+
+Invoca un Custodio de las Cuatro Llaves y un Escorificador de Hierro (`/summon aptitudes:custodio_cuatro_llaves`,
+`/summon aptitudes:escorificador_hierro`), en Supervivencia y con escudo.
+
+1. Avisos: el barrido de placas del Custodio y el golpe aplastante del Escorificador sueltan chispas **doradas** alrededor del mob durante el aviso.
+   El sello en el suelo del Custodio pinta el círculo de **rojo** con alguna llama. El pulso del núcleo no lleva color extra.
+2. Para el barrido o el golpe aplastante con el escudo recién alzado: «¡Parada!», el ataque se corta (el clip se interrumpe si ya hay `stagger`;
+   si no, el mob sigue la animación pero no hace daño), chispas de crítico sobre el mob y se queda **quieto 2 s** sin girar ni andar. El golpe
+   de gracia funciona. Ese ataque tarda su espera completa en repetirse.
+3. Pulso del núcleo: el escudo lo bloquea, pero **no** hay parada (ni mensaje ni aturdimiento).
+4. Sello en el suelo: con el escudo alzado, el daño **atraviesa el escudo**. Saliendo del círculo rojo antes del golpe no hace daño.
+   Si te mata, el mensaje es «… aplastó a … a través de su escudo».
+5. Élite o campeón del marco: la parada quita postura y no aturde (como en la fase A).
+6. Con `parryEnabled = false` nada de lo anterior cambia el combate salvo los avisos de color y el sello imbloqueable.
+7. Cuando ChatGPT entregue `stagger` (`docs/PROMPT_CHATGPT_TAMBALEO.md`) y se marque `*_STAGGER_READY = true`: al parar, el mob se echa atrás,
+   se tambalea y vuelve a reposo en 2 s; al acabar retoma sus ataques con normalidad.
+
 # C7 · S5 — Mensajes en el suelo (verificación manual, pendiente)
 
 1. `/aptitudes message list` muestra las 12 frases en tu idioma. `/aptitudes message danger` deja una nota con el texto «Peligro adelante

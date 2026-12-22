@@ -2490,6 +2490,8 @@
   "parry.aptitudes.success": "¡Parada!",
   "parry.aptitudes.finisher": "¡Golpe de gracia!",
   "parry.aptitudes.late": "¡Parada tardía!",
+  "death.attack.aptitudes.unblockable_strike": "%2$s aplastó a %1$s a través de su escudo",
+  "death.attack.aptitudes.unblockable_strike.player": "%2$s aplastó a %1$s a través de su escudo mientras luchaba contra %3$s",
   "charge.aptitudes.strike": "¡Golpe cargado!",
   "message.aptitudes.phrase.danger": "Peligro adelante",
   "message.aptitudes.phrase.treasure": "Tesoro adelante",

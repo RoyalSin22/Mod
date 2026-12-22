@@ -5,6 +5,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (INT-2, combate avanzado, fase D: respuesta de los mobs avisados, 2026-12-22; decisiones del autor)
+- **Etiquetas en los ataques avisados de IA-1** (`TelegraphedMove.tags`, con `AttackTags`; sin etiquetas = `NORMAL`, regla de siempre). La parada
+  consulta la etiqueta del golpe (`ParryRules.parryableStrike`): solo un ataque `PARRYABLE` se para. Custodio: barrido de placas `PARRYABLE`, pulso del
+  núcleo `GROUND` (el escudo lo bloquea, pero no se para) y sello en el suelo `UNBLOCKABLE`. Escorificador: golpe aplastante `PARRYABLE` y `HEAVY`.
+- **Imbloqueable:** un ataque `UNBLOCKABLE` atraviesa el escudo con el tipo de daño nuevo `aptitudes:unblockable_strike` (etiqueta
+  `minecraft:bypasses_shield`, mensajes de muerte en los 12 idiomas). Hay que esquivarlo.
+- **Avisos de color (D2):** durante el aviso, chispas doradas alrededor del mob si se puede parar y círculo rojo en el área si atraviesa el escudo.
+- **Al ser parado**, el mob del marco corta el ataque (espera completa), se queda quieto lo que dure el aturdimiento y reproduce su clip `stagger`. El
+  clip lo hace ChatGPT (`docs/PROMPT_CHATGPT_TAMBALEO.md`, validador `tools/models/check_stagger_clip.py`; el del Custodio va en su rediseño). Hasta
+  entonces `*_STAGGER_READY = false` y no se dispara. Nueva prueba `mob/ai/StrikeTagsTest`; `ParryRulesTest` +3. **Sin probar en partida.**
+
 ### Añadido (INT-2, combate avanzado, fase C: encadenamiento, 2026-12-22)
 - **Parada → réplica → combo → golpe cargado** (opción `combatChains`, activada): el golpe de gracia cuenta como 2 golpes de combo (puede llevar al remate
   de combo); con 3 o más de combo el golpe cargado se carga en la mitad de tiempo; cada parada perfecta carga 10 del recurso del rol principal (los 20 roles).

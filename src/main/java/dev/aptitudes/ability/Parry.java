@@ -65,6 +65,8 @@ public final class Parry {
 		boolean againstPlayer = attacker instanceof PlayerEntity;
 		// PvP: si el golpe llegó al escudo, el grupo (fuego amigo) y el servidor ya permitían el daño entre los dos.
 		if (!ParryRules.canParry(againstPlayer, cfg.parryPvp, directMelee, isBoss(attacker))) return;
+		// INT-2 (fase D): los ataques avisados de IA-1 deciden con sus etiquetas (solo PARRYABLE se para); el resto, regla general.
+		if (!ParryRules.parryableStrike(dev.aptitudes.mob.ai.TelegraphedAttackGoal.strikeTags(attacker))) return;
 		int now = world.getServer().getTicks();
 		ParryRules.Timing timing = ParryRules.timing(GuardTracker.ticksSinceRaised(player.getUuid(), now), cfg.parryLateTicks);
 		if (timing == ParryRules.Timing.NONE) return;
@@ -99,6 +101,8 @@ public final class Parry {
 				attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, ticks, againstPlayer ? 3 : 6));
 				if (!againstPlayer) attacker.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, ticks, 4)); // no hace daño
 				if (attacker instanceof MobEntity mob) mob.getNavigation().stop();
+				// INT-2 (fase D): un mob de IA-1 corta el ataque, se queda quieto y se tambalea.
+				dev.aptitudes.mob.ai.TelegraphedAttackGoal.stagger(attacker, ticks);
 			}
 		}
 		// INT-2 (fase C): una parada perfecta carga el recurso del rol principal (el doble para el Bersérker).

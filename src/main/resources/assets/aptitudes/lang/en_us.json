@@ -2490,6 +2490,8 @@
   "parry.aptitudes.success": "Parry!",
   "parry.aptitudes.finisher": "Finisher!",
   "parry.aptitudes.late": "Late parry",
+  "death.attack.aptitudes.unblockable_strike": "%1$s was crushed through their shield by %2$s",
+  "death.attack.aptitudes.unblockable_strike.player": "%1$s was crushed through their shield by %2$s while fighting %3$s",
   "charge.aptitudes.strike": "Charged strike!",
   "message.aptitudes.phrase.danger": "Danger ahead",
   "message.aptitudes.phrase.treasure": "Treasure ahead",

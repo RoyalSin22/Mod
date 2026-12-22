@@ -2490,6 +2490,8 @@
   "parry.aptitudes.success": "Aparada!",
   "parry.aptitudes.finisher": "Golpe de misericórdia!",
   "parry.aptitudes.late": "Aparada tardia!",
+  "death.attack.aptitudes.unblockable_strike": "%2$s esmagou %1$s através do escudo",
+  "death.attack.aptitudes.unblockable_strike.player": "%2$s esmagou %1$s através do escudo enquanto lutava contra %3$s",
   "charge.aptitudes.strike": "Golpe carregado!",
   "message.aptitudes.phrase.danger": "Perigo à frente",
   "message.aptitudes.phrase.treasure": "Tesouro à frente",

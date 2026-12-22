@@ -2490,6 +2490,8 @@
   "parry.aptitudes.success": "Parade !",
   "parry.aptitudes.finisher": "Coup de grâce !",
   "parry.aptitudes.late": "Parade tardive !",
+  "death.attack.aptitudes.unblockable_strike": "%2$s a écrasé %1$s à travers son bouclier",
+  "death.attack.aptitudes.unblockable_strike.player": "%2$s a écrasé %1$s à travers son bouclier en combattant %3$s",
   "charge.aptitudes.strike": "Coup chargé !",
   "message.aptitudes.phrase.danger": "Danger devant",
   "message.aptitudes.phrase.treasure": "Trésor devant",

@@ -2490,6 +2490,8 @@
   "parry.aptitudes.success": "Parade!",
   "parry.aptitudes.finisher": "Gnadenstoß!",
   "parry.aptitudes.late": "Späte Parade!",
+  "death.attack.aptitudes.unblockable_strike": "%1$s wurde von %2$s durch den Schild zerschmettert",
+  "death.attack.aptitudes.unblockable_strike.player": "%1$s wurde im Kampf gegen %3$s von %2$s durch den Schild zerschmettert",
   "charge.aptitudes.strike": "Aufgeladener Schlag!",
   "message.aptitudes.phrase.danger": "Gefahr voraus",
   "message.aptitudes.phrase.treasure": "Schatz voraus",

@@ -1976,6 +1976,11 @@ finisher¦Golpe de misericórdia!¦Coup de grâce !¦Gnadenstoß!
 late¦Aparada tardia!¦Parade tardive !¦Späte Parade!
 """)
 
+add('death.attack.aptitudes.', """
+unblockable_strike¦%2$s esmagou %1$s através do escudo¦%2$s a écrasé %1$s à travers son bouclier¦%1$s wurde von %2$s durch den Schild zerschmettert
+unblockable_strike.player¦%2$s esmagou %1$s através do escudo enquanto lutava contra %3$s¦%2$s a écrasé %1$s à travers son bouclier en combattant %3$s¦%1$s wurde im Kampf gegen %3$s von %2$s durch den Schild zerschmettert
+""")
+
 add('charge.aptitudes.', """
 strike¦Golpe carregado!¦Coup chargé !¦Aufgeladener Schlag!
 """)

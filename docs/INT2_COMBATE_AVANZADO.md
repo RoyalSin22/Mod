@@ -215,6 +215,12 @@ Lancero golpe cargado que empuja, Monje golpe de gracia abierto un 50 % más y M
 
 ### Fase D — Respuesta de los mobs (coordinada con IA-1)
 
+> **Estado (2026-12-22): implementada, sin probar en partida.** Decisiones del autor: tocar `mob/ai` (IA-1 ya en main), avisos
+> dorado (se para) y rojo (se esquiva), etiquetas propuestas para el Custodio y el Escorificador, y el clip `stagger` lo hace
+> ChatGPT (`docs/PROMPT_CHATGPT_TAMBALEO.md`; hasta entonces el mob se queda quieto sin clip). Cambios respecto al plan: en
+> lugar de una interfaz `ParryReceiver`, el goal expone dos métodos estáticos (`strikeTags`, `stagger`) que `ability/Parry`
+> llama; los ataques `UNBLOCKABLE` usan el tipo de daño `aptitudes:unblockable_strike` (etiqueta `minecraft:bypasses_shield`).
+
 **Mecánica.** Que los mobs **respondan** a las herramientas del jugador, usando el marco `mob/ai` de IA-1 cuando exista:
 - Cada `TelegraphedMove` de IA-1 declara etiquetas de `AttackTags` (`PARRYABLE`, `HEAVY`, `UNBLOCKABLE`…): la parada consulta esas
   etiquetas en lugar de «cuerpo a cuerpo directo» para los mobs migrados. Un ataque avisado `UNBLOCKABLE` (aviso rojo) enseña a
@@ -240,6 +246,10 @@ ajustar el daño de los ataques `UNBLOCKABLE`.
 
 **Decisiones del autor.** (D1) ¿Esperar a IA-1 o adelantar la parte de etiquetas en jefes/Osario? (D2) ¿Colores del aviso (dorado
 = parable, rojo = imparable)?
+
+**Respuesta (2026-12-22).** (D1) IA-1 ya está en main: se hace sobre su marco. Los jefes animados ya paraban por etiquetas
+(`GuardRules`) y no cambian. (D2) Dorado y rojo. Etiquetas: barrido de placas `PARRYABLE`; pulso del núcleo `GROUND` (se
+bloquea, no se para); sello en el suelo `UNBLOCKABLE` + `GROUND`; golpe aplastante del Escorificador `PARRYABLE` + `HEAVY`.
 
 ### Fase E (opcional, aplazada) — Estamina y esquiva
 

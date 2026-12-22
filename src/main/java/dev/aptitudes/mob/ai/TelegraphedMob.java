@@ -37,4 +37,11 @@ public interface TelegraphedMob {
 	/** Efecto del impacto en el tick {@code impact}; {@code center} es el centro del área en el suelo. */
 	default void telegraphImpact(ServerWorld world, TelegraphedMove move, Vec3d center) {
 	}
+
+	/**
+	 * INT-2 (fase D): el ataque se ha cortado por una parada y el mob queda aturdido {@code ticks}. La entidad dispara su
+	 * clip de tambaleo si lo tiene; el goal ya lo deja quieto, así que sin clip no pasa nada.
+	 */
+	default void playStagger(int ticks) {
+	}
 }
