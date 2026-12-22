@@ -5,6 +5,11 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### INT-3 — Localizar estructuras grandes sin congelar el servidor (sin validar en partida)
+- `/aptitudes locate three_towers` y `custodian_temple` usan solo el índice persistente y no generan terreno al buscar; en un mundo
+  sin explorar hay que explorar o usar `/aptitudes place`. Pendiente: medir en partida el tiempo del comando y el MSPT.
+- Mejora posible (sin decidir): predecir el sitio sin generar, evaluando la validación del terreno en un hilo aparte.
+
 ### IA-2 — Tácticas del Custodio y del Escorificador (Claude, sin validar en partida)
 
 - Hecho: rodear al esperar turno, flanquear y distancia preferida del Custodio con el Sello listo; opción `mobTactics`.

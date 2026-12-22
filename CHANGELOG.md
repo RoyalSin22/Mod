@@ -5,6 +5,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (INT-3, `/aptitudes locate` sin generación síncrona, 2026-12-22)
+- `locate custodian_temple` y `locate three_towers` consultan solo el índice de estructuras ya generadas. Antes la búsqueda generaba
+  el chunk designado de cada región desde el hilo del servidor; cada chunk de estas estructuras (49 y 64 chunks de huella, con su
+  validación del terreno) podía bloquear el tick mucho más que el presupuesto de 25 ms y congelar el servidor. `StructureSearch.start`
+  rechaza ahora esos tipos. `tower`, `bonfire_shrine` y `camp` conservan la búsqueda activa. Corrección de Codex
+  (`codex/locate-estructuras`, 128eb6f), revisada e integrada sin su encargo visual de la V91, que ya está superado.
+
 ### Añadido (IA-2, tácticas del Custodio y del Escorificador)
 - **Rodear:** si ya hay 2 atacantes sobre el jugador, el resto le da vueltas a unos 4 bloques (cada uno hacia su lado,
   cambiando cada 4 s) en vez de quedarse plantado a un paso.
