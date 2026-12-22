@@ -32,6 +32,69 @@ de dibujar también las cuatro elevaciones. La comprobación en partida sigue pe
 Verificación del 2026-11-27: `.\gradlew.bat --offline build --console=plain` terminó con
 **BUILD SUCCESSFUL**; `python tools/lang/check_lang.py` y `git diff --check` pasaron.
 
+## V93 — Alarma y recorridos de campamentos
+
+`CampLayoutTest` recorre las 28 variantes y comprueba accesos, cofres, vigía, terraza y espacio
+de aparición para los encuentros. El GameTest de la alarma usa entidades reales en el servidor
+y un jugador conectado en memoria. Comprueba la visión inicial, el modo creativo, la
+separación entre sitios y el aviso a un guardia que llega tarde.
+
+```powershell
+.\gradlew.bat -I tools/testing/camp/runtime.init.gradle --offline runCampQa
+```
+
+El informe se escribe en `build/camp-qa/server/gametest.xml`.
+
+La revisión visual usa un mundo plano nuevo con tramos de tierra a la misma altura o en
+dos escalones. Ejecuta la `Feature` registrada y guarda pares de capturas con la cámara fija
+a altura de jugador. El CSV distingue calentamiento, muestras y casos de rechazo. Los
+chunks están cargados cuando empieza el cronómetro de cada colocación. El laboratorio
+también coloca una acacia después de calcular la altura del terreno para reproducir el
+orden de decoración entre vecinos. Comprueba la conservación de sus siete troncos en el
+margen y el rechazo previo a la escritura cuando la acacia ocupa el camino.
+
+```powershell
+.\gradlew.bat -I tools/testing/camp/runtime.init.gradle -PcampVisualQa --offline runCampVisualQa
+```
+
+Los resultados quedan en `build/camp-qa/client/screenshots/` y `build/camp-qa/client/generation.csv`.
+
+Para repetir solo las vistas de la nueva terraza, usa `-PcampVisualQa=terrace`. La prueba
+comprueba la orientación de las dos subidas en Minecraft y mide la luz de bloque en el
+mirador. Los resultados se guardan en `build/camp-qa/terrace-redesign/`.
+
+Para comprobar los siete escondites, usa `-PcampVisualQa=stashes`. El cliente de laboratorio
+genera un campamento por tema, compara las tablas de los dos cofres y verifica que retirar
+la cubierta permite abrir el inventario y generar botín. Las capturas de cada cubierta se
+guardan en `build/camp-qa/stashes/screenshots/`.
+
+Con `-PcampVisualQa=scenes`, el laboratorio comprueba los escondites y verifica los bloques
+característicos de las escenas secundarias, incluida la fogata apagada y la orientación de la
+estantería. Guarda las vistas de día y de noche en `build/camp-qa/scenes/screenshots/`.
+
+El modo natural crea un mundo normal dentro de `build/camp-qa/natural-<semilla>/`. Usa el
+índice de decoración de Minecraft y una estimación de altura para seleccionar candidatos.
+La generación del mundo coloca las estructuras. Se comprueban el índice de Aptitudes, el
+material de la entrada y de la pista, las tablas de ambos cofres, el capitán y el tamaño del
+grupo en llanura, desierto y sabana. También se comprueban los oficios, la persistencia y
+el equipo de los centinelas según el anillo. La cámara toma vistas desde el acceso y desde el
+interior de cada planta. Las semillas de referencia son 75 y 293.
+
+```powershell
+.\gradlew.bat -I tools/testing/camp/runtime.init.gradle -PcampVisualQa=natural -PcampWorldSeed=75 --offline runCampVisualQa
+```
+
+En la primera ubicación, el cliente y un jugador simulado en el servidor activan la alarma.
+El laboratorio espera a que se descarguen el chunk y las entidades, vuelve a cargar la zona y
+compara los identificadores y las etiquetas de alerta. Al derrotar al capitán, verifica que
+ambos miembros del grupo completen el contrato correcto y mantengan a cero el de otro tipo.
+Consulta `natural.csv`, `screenshots/` y el registro de la ejecución para ver los resultados.
+
+La tarea `gradlew.bat exportCampSchems` escribe los esquemas y los planos de lectura por
+capas en `build/camps/`. El plano usa la misma paleta que el esquema. En el juego el bioma,
+el terreno y el anillo influyen en los materiales. La geometría se puede contrastar en
+WorldEdit. El comportamiento del botín y de los encuentros se comprueba en Minecraft.
+
 ## V90 — Torre menor y campamentos
 
 `TowerCompoundLayoutTest` recorre las dos formas de torre con tres grados de daño y verifica entrada, sótano,
@@ -551,7 +614,7 @@ los jefes) no existen: dependen de Minecraft y se validan en partida.
    lectura de ojos, horno y puños desde varios ángulos.
 3. Revisar `idle`, `walk`, la entrada y salida de `slam`, el apoyo de los pies y el paso de los puños junto al
    suelo. Comparar el tick de daño con el contacto visual del puño, también cuando el daño se rechaza.
-4. Probar selección y alcance con la caja de 1,0 × 1,8 bloques, escalones, terreno irregular, obstáculos y pasos
+4. Probar selección y alcance con la caja de 1,4 × 2,7 bloques (MOB-3), escalones, terreno irregular, obstáculos y pasos
    bajos. Repetir con varias entidades en cliente y servidor separados.
 
 ## v63d — Correcciones: aldeano del gremio, modelos y esferas
@@ -2135,3 +2198,73 @@ Con operador, supervivencia y dificultad Normal o superior (en Pacífico no apar
 8. **Controlador:** la Piedra de la Vigilia del patio no se rompe en supervivencia. Con un jefe despierto, `/kill` del jefe cuenta como derrota (es lo esperado).
 9. Revisa el registro del servidor: sin excepciones al despertar jefes ni al colocar los cofres.
 
+# OPT-1 — limpieza de memoria del servidor (verificación manual, pendiente)
+
+Automático: `SessionCleanupTest` (orden, fallos aislados, nombres duplicados, mapas por jugador y por criatura, listas de sesión, esperas que sobreviven
+a la desconexión y poda sin cambiar respuestas). En partida:
+
+1. **Esperas tras cambiar de mundo (un jugador):** juega en un mundo hasta activar el Amuleto del fénix o la Segunda oportunidad (Defensa 50), sal al
+   menú y abre otro mundo. Debe poder volver a salvarte sin esperar (antes podía quedar bloqueado horas).
+2. **Reconectar no reinicia la espera:** en un servidor, activa el Amuleto del fénix, desconéctate y vuelve antes de 10 min: sigue en espera.
+3. **Marcas:** marca una criatura con el Asesino (firma) o el Cazador y mátala o aléjate hasta descargarla; no debe haber errores en el registro.
+4. **Tareas diferidas:** lanza una habilidad con varias fases y sal al menú en mitad de ella; al abrir otro mundo no debe ocurrir nada de la habilidad.
+5. **Índice de estructuras:** genera terreno nuevo, sal al menú en menos de 1 s y vuelve a entrar al mismo mundo: `/aptitudes locate` debe seguir encontrando
+   lo generado antes de salir; en otro mundo no deben aparecer estructuras del anterior.
+6. **Telemetría:** `/aptitudes telemetry` tras combatir conserva los datos de jugadores desconectados; al reiniciar el servidor sale vacía.
+7. Revisa el registro: no debe aparecer «Fallo al limpiar».
+
+# IA-1 — Ataques avisados de Custodio y Escorificador (verificación manual, pendiente)
+
+Diseño en `docs/IA_MOBS_DISENO.md`. Pruebas automáticas: `mob/ai/MoveSelectorRulesTest`, `AttackTokenRulesTest`, `TelegraphedMoveTest`
+y `TelegraphedClipResourcesTest`. En supervivencia, dificultad Normal, con `/summon aptitudes:escorificador_hierro` y
+`/summon aptitudes:custodio_cuatro_llaves`.
+
+1. **Animaciones del Custodio:** antes de IA-1 no se movía (claves sin prefijo). Ahora debe respirar en reposo y andar al perseguirte.
+2. **Aviso visible:** el Escorificador se para, levanta los brazos y suelta llamas y un chasquido de horno ~0,2 s después de empezar; el golpe cae a 0,5 s.
+   El Custodio abre los brazos con partículas de cera y el sonido de una bombilla de cobre; cierra a 1 s.
+3. **Daño solo en la ventana:** quédate delante y aléjate 3 bloques en cuanto veas el aviso: no recibes daño. Quédate quieto: recibes un único golpe
+   (8 de daño en Normal), aunque el área siga activa un tick más.
+4. **Área y frente:** el golpe del Escorificador cae delante (círculo de 1,6 bloques a 1,2 bloques); ponerte detrás o a un lado durante el aviso lo esquiva.
+   El cono del Custodio (70°, 3,5 bloques) alcanza a dos jugadores juntos delante de él.
+5. **Cancelación:** durante los primeros 0,4 s (Escorificador) o 0,8 s (Custodio) pasa a creativo (objetivo no válido): el ataque
+   se corta y vuelve a intentarlo poco después; no hay daño.
+6. **No golpean a aliados:** pon dos Escorificadores y un zombi pegados al jugador: los golpes de área no dañan al otro Escorificador ni al zombi.
+   Una invocación de jugador que ataque al Escorificador sí puede recibir el golpe.
+7. **Turnos de grupo:** con tres Escorificadores sobre el mismo jugador, como mucho dos están en aviso o golpe a la vez; el tercero espera a unos 3 bloques.
+8. **Paredes:** el golpe no atraviesa un muro de un bloque entre el mob y el jugador.
+9. **Limpieza:** mata a un mob a mitad del aviso y descarga el chunk: los demás siguen atacando con normalidad (la ficha caduca o se libera).
+10. Revisa el registro del servidor: sin excepciones de GeckoLib por animaciones inexistentes.
+
+# MOB-1 — Combate propio del Custodio (verificación manual, pendiente)
+
+Diseño en `docs/MOB1_CUSTODIO.md`. Pruebas automáticas: `mob/CustodioRulesTest`, `config/CustodioConfigValidationTest` y
+`mob/ai/TelegraphedClipResourcesTest`. En supervivencia, dificultad Normal, con `/summon aptitudes:custodio_cuatro_llaves`
+en terreno llano y abierto.
+
+1. **Barrido de placas (cerca):** pégate a menos de 3 bloques delante. Abre los brazos con virutas de cobre y cierra a 1 s.
+   Ponerte detrás o a un lado durante el aviso lo esquiva; dos jugadores juntos delante reciben el golpe los dos.
+2. **Pulso del núcleo (media distancia):** quédate a 3–4 bloques. El pecho se enciende en ámbar y los bordes del anillo (2 y
+   5 bloques) se marcan en el suelo. Acercarte a menos de 2 bloques o alejarte a más de 5 lo esquiva; dentro del anillo
+   recibes daño, empuje y algo de elevación.
+3. **Sello en el suelo (lejos):** quédate a 6–8 bloques a la vista. Aparece un círculo ámbar de 2 bloques bajo tus pies durante
+   1 s. Salir de él lo esquiva; quedarte dentro te lanza hacia arriba.
+4. **Esperas:** tras un pulso no repite otro en ~5 s, ni un sello en ~8 s; entre dos ataques cualesquiera pasa al menos 1 s.
+5. **Fuera de alcance:** a más de 10 bloques o sin línea de visión, se acerca sin atacar.
+6. **Animaciones:** los tres clips se ven en el Custodio, sin quedarse congelado ni saltar a la pose de reposo a mitad.
+7. **Vida extra:** con `custodioHealthBonus` a 50, un Custodio nuevo tiene 120 de vida (80 + 50 %). Uno que ya existía no cambia.
+   Con 0 vuelve a 80. Un guardián de templo suma además su bono por anillo.
+8. **Paredes y aliados:** el sello y el pulso no atraviesan un muro de un bloque y no dañan a otros mobs cercanos.
+9. Revisa el registro del servidor: sin excepciones de GeckoLib por animaciones inexistentes.
+
+# MOB-3 — Caja y sincronía del Escorificador (verificación manual, pendiente)
+
+Diseño en `docs/MOB3_ESCORIFICADOR.md`. Prueba automática: `mob/EscorificadorResourcesTest`. Con `/summon
+aptitudes:escorificador_hierro` y F3 + B para ver las cajas de colisión.
+
+1. **Caja:** la caja blanca llega a la coronilla (no a la chimenea) y abarca el torso. Antes acababa a la altura del pecho.
+2. **Golpes:** pégale en el pecho y en la cabeza con espada y con flechas: todos cuentan. Antes atravesaban el modelo.
+3. **Sincronía:** colócate delante y observa el `slam`. El puño toca el suelo en el mismo instante en que recibes el daño,
+   sin el pequeño retraso de antes. Repite el aviso del Custodio (`keys_turn`): el cierre de los brazos coincide con el daño.
+4. **Techos:** bajo un techo de 2 bloques no puede pasar; con 3 bloques sí. Ya no atraviesa visualmente el techo.
+5. **Nether:** sigue apareciendo de forma natural (menos en cuevas bajas). En la Lluvia de brasas aparece igual que antes.
+6. **Élite:** un Escorificador élite (más grande) tiene una caja proporcional y no se queda atascado al aparecer.

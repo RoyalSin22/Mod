@@ -37,6 +37,9 @@ public final class ImpactFeedback implements CombatEvents.Listener {
 
 	public static void register() {
 		CombatEvents.addListener(INSTANCE);
+		// OPT-1 (M1): antes solo se olvidaba al morir el jugador.
+		dev.aptitudes.util.SessionCleanup.global().onPlayerLeft("impact_feedback", INSTANCE::forgetId);
+		dev.aptitudes.util.SessionCleanup.global().onServerStopped("impact_feedback", INSTANCE::clearAll);
 		// Bloqueo con escudo: lo vive la víctima, no el atacante, así que no pasa por el bus de daño de los jugadores.
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
 			if (!blocked || !(entity instanceof ServerPlayerEntity victim) || victim.getServer() == null) return;
@@ -52,11 +55,21 @@ public final class ImpactFeedback implements CombatEvents.Listener {
 	}
 
 	public static void forget(ServerPlayerEntity player) {
-		UUID id = player.getUuid();
-		INSTANCE.lastImpact.remove(id);
-		INSTANCE.lastBlock.remove(id);
-		INSTANCE.lastHeal.remove(id);
-		INSTANCE.lastDenied.remove(id);
+		INSTANCE.forgetId(player.getUuid());
+	}
+
+	private void forgetId(UUID id) {
+		lastImpact.remove(id);
+		lastBlock.remove(id);
+		lastHeal.remove(id);
+		lastDenied.remove(id);
+	}
+
+	private void clearAll() {
+		lastImpact.clear();
+		lastBlock.clear();
+		lastHeal.clear();
+		lastDenied.clear();
 	}
 
 	private static boolean due(Map<UUID, Integer> map, UUID id, int now, int interval) {

@@ -50,7 +50,8 @@ public final class Signatures {
 	private record Beacon(RegistryKey<World> world, Vec3d pos) {}
 	private static final Map<UUID, Beacon> BEACONS = new HashMap<>();
 	/** Asesino: objetivo marcado → (asesino, tick fin). */
-	private static final Map<UUID, Object[]> DEATH_MARKS = new HashMap<>();
+	private static final Map<UUID, Object[]> DEATH_MARKS =
+			dev.aptitudes.util.SessionCleanup.global().entityMap("signatures.death_marks", new HashMap<>());
 
 	static {
 		// Paladín – Bastión sagrado: 10 s sin recibir NINGÚN daño, +50 energía, vida extra, defensa.

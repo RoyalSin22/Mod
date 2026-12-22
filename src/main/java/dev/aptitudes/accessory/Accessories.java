@@ -40,7 +40,8 @@ public final class Accessories {
 			.initializer(() -> new ArrayList<>(List.of(ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY)))
 			.buildAndRegister(Aptitudes.id("accessories"));
 
-	private static final Map<UUID, Integer> PHOENIX_READY = new HashMap<>();
+	private static final Map<UUID, Integer> PHOENIX_READY =
+			dev.aptitudes.util.SessionCleanup.global().readyAtMap("accessories.phoenix_ready", new HashMap<>());
 	private static final Map<UUID, Integer> LAST_HURT = new HashMap<>();
 
 	private Accessories() {

@@ -65,6 +65,112 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **El golpe de gracia entra en el tope combinado** (decisión del autor). Antes multiplicaba el daño fuera de `maxDamageMultiplier`; ahora es un factor
   más del multiplicador combinado de `RolePassives.modifyOutgoingDamage` (`Parry.finisherMultiplier`). Puede bajar remates que ya estaban cerca del tope.
 
+### Corregido (textos desactualizados del grimorio y del Chamán)
+- **Chamán:** la descripción decía «hasta 3 de 9 elementos»; la pantalla de roles ofrece los **14** (v14). Corregido en los
+  11 idiomas. La tabla de elementos del `README.md` añade Luz, Vacío, Veneno, Cristal y Sonido, leídos de
+  `ability/ElementEffects`, y la evolución del Fuego a Magma.
+- **Grimorio, página de eventos:** describía el calendario rotativo (cada 10 días desde el día 10, campana de aviso), retirado
+  en T5. Ahora explica cómo se empieza cada evento (Damnorath o Astrolabio en la Hoguera, contrato «Convocar la Niebla de
+  almas», encender un portal al Nether) con sus esperas por defecto, y las horas cuentan desde el inicio del evento.
+- **Grimorio, página de contratos:** listaba 8 tipos de los 13 que hay; se añaden Caza en el Nether, Criaturas nuevas,
+  Expedición, Convocar la Niebla de almas y Campamento.
+- Las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py` y `tools/lang/guide_catalog.py`.
+
+### Corregido (texto del Cráneo del Gran Osario)
+- La descripción decía «Aún no tiene ningún uso», pero desde V69 es ingrediente de la **Llave del Velo**. Ahora lo dice en los
+  11 idiomas; las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py`.
+
+### Corregido (MOB-3, Escorificador de Hierro)
+- **Caja de colisión de 1,4 × 2,7 bloques** (antes 1,0 × 1,8). El pecho, el horno y la cabeza quedaban fuera y no recibían golpes
+  ni flechas. El tamaño visual (3,25 bloques con la chimenea) no cambia. Medidas en `mob/EscorificadorRules`.
+- **Sincronía de los golpes avisados:** el controlador de acciones de GeckoLib tenía 2 ticks de transición que retrasaban el clip
+  respecto al daño del servidor. Ahora es 0 en el Escorificador y en el Custodio (`TelegraphedMob.ACTION_TRANSITION_TICKS`).
+- Prueba `mob/EscorificadorResourcesTest` (caja frente al modelo y tick de impacto de `slam` frente a la animación). Diseño en
+  `docs/MOB3_ESCORIFICADOR.md`. En el Nether aparecerá algo menos en cuevas bajas (necesita 3 bloques de hueco). Probado en partida por el autor (2026-12-19).
+
+### Añadido (MOB-1, combate propio del Custodio de las Cuatro Llaves)
+- **Tres ataques avisados** sobre el marco de IA-1, con cifras en `mob/CustodioRules` (puro, `CustodioRulesTest`):
+  *Barrido de placas* (cono de 70° y 3,5 bloques, de cerca), *Pulso del núcleo* (anillo de 2 a 5 bloques; pegarse a él lo
+  esquiva) y *Sello en el suelo* (círculo de 2 bloques bajo el objetivo con 1 s de aviso, a distancia). Avisos con partículas
+  y sonidos vanilla. Diseño en `docs/MOB1_CUSTODIO.md`.
+- **Dos animaciones nuevas** del Custodio (`core_pulse`, `ground_seal`) generadas con `tools/models/gen_mob_models.py`.
+- **Marco IA-1:** forma `MARK` (círculo fijado bajo el objetivo) y aviso continuo `telegraphHold`.
+- **Opción `custodioHealthBonus`** (0–200 %, por defecto 0): vida extra al aparecer. Textos en los cinco idiomas.
+- **Balance:** daño base sin cambios; el Custodio gana un ataque a distancia. Probado en partida por el autor (2026-12-19).
+
+### Cambiado (crónica del Eclipse con el Astrolabio, 2026-12-09)
+- **La crónica del Eclipse** (`event.eclipse_chronicle`, EVENT-003) se anota ahora con las dos convocatorias: Damnorath y Astrolabio del Ocaso.
+  La entrada del sacrificio («La llama consumió la reliquia») sigue exigiendo el Damnorath. La crónica tiene fuente propia,
+  `LoreRules.LORE_ECLIPSE_WITNESSED` (`eclipse_witnessed_lore`); `unlocksOnEclipseStart` la concede en ambos casos. El comando y el
+  calendario siguen sin desbloquear nada al empezar.
+- **Migración al entrar** (`LoreRules.migrateOnJoin`, gancho en `LoreManager`): quien ya tenía la crónica por el sacrificio recibe el id nuevo
+  y no la pierde. Prueba `guide/EclipseChronicleRulesTest`; `LoreRulesTest` y `LoreFlowTest` ajustadas al nuevo comportamiento.
+
+### Cambiado (V93, campamentos)
+- Los cuatro campamentos tienen perímetros abiertos y plantas distintas: plaza radial,
+  fortín con vigía, camino entre carros y terraza escalonada con pabellón.
+- Cada tipo de campamento incorpora un puesto propio, desde el secadero de los cazadores
+  hasta la excavación con fósil de los buscadores.
+- Los caminos mezclan materiales locales y dejan parches de terreno natural. Las tiendas
+  ganan altura, remiendos de lona, umbrales de losa y bases de piedra para los postes.
+- Los faroles marcan accesos, giros y puestos. Los bancos y los suministros se agrupan
+  según la actividad de cada escena.
+- La alarma avisa al grupo con una campana y alcanza a miembros que se cargan después.
+  El centinela del círculo vigila desde un punto con visión al acceso sur.
+- El exportador genera los 28 esquemas y láminas para revisar las plantas, las escenas y la luz.
+  Cada variante incluye un plano por altura, cuatro fachadas y un corte por el capitán.
+  El laboratorio de Minecraft guarda las capturas de día y de noche y las mediciones
+  de colocación en llano y pendiente.
+- La terraza tiene dos bancales, subidas laterales, un patio con fogata y un mirador
+  abierto con cubierta de lona y faroles colgados.
+- El cofre oculto se integra en el puesto de cada campamento. Cada temática tiene una
+  cubierta que sirve de pista para encontrar el alijo.
+- Los siete puestos ganan una escena secundaria de trabajo, descanso o deterioro,
+  como una cocina apagada entre la mercancía y una mesa de clasificación junto a la cata.
+
+### Corregido (V93, campamentos)
+- Los enemigos de campamentos nuevos reciben su grupo, oficio y equipo antes de que Minecraft
+  guarde sus datos en el chunk. Así se conserva la información que usan la alarma y los
+  contratos de limpieza al cargar la zona.
+- Las nuevas colocaciones conservan los troncos en los márgenes libres. Si un árbol
+  ocupa un paso o un edificio, se descarta el sitio antes de colocar el campamento.
+
+### Añadido (IA-1, marco común de ataques avisados para mobs normales)
+- **Ataques avisados para Custodio y Escorificador** (`mob/ai`). Sustituyen a `MeleeAttackGoal`: el mob se para, avisa con el clip de GeckoLib
+  (`triggerAnim`, decisión del autor), partículas y sonido, y solo hace daño en la ventana de impacto, una vez por objetivo, con un área propia
+  (cono del Custodio, círculo frontal del Escorificador) que respeta paredes y `AbilityState.shouldBlockTarget` y no golpea a otros mobs.
+- **Turnos de grupo** (`AttackTokenRules`): como mucho dos atacantes a la vez por jugador entre todos los mobs del marco; fichas con caducidad, limpiadas con `SessionCleanup` (OPT-1).
+- Reglas puras `TelegraphedMove`, `MoveSelectorRules`, `TelegraphedGeometry`, `AttackClock` y `MobMoves`, con cuatro clases de pruebas JUnit,
+  incluida la del contrato con los `.animation.json`. Diseño en `docs/IA_MOBS_DISENO.md`. El Osario no cambia.
+- **Corregido:** el Custodio no reproducía ninguna animación (pedía `idle` y su JSON tiene `animation.custodio_cuatro_llaves.idle`).
+- **Balance:** daño por golpe sin cambios (×1,0); el daño por segundo teórico baja ~50 % (Escorificador) y ~60 % (Custodio) porque ahora avisan y se
+  recuperan. Probado en partida por el autor (2026-12-19).
+
+### Corregido (OPT-1, limpieza de memoria del servidor, 2026-12-08)
+- **Registro común `util/SessionCleanup`** (puro, `SessionCleanupTest`) y su enlace `SessionCleanupHooks` (desconexión, descarga y muerte de criaturas,
+  poda cada minuto y parada del servidor). Un gancho que falla no impide los demás y se registra en el log. Auditoría y diseño en `docs/AUDITORIA_MEMORIA.md`.
+- **Fugas de severidad alta corregidas** (A1–A4): las marcas por víctima del Asesino (`Signatures.DEATH_MARKS`) y del Cazador (`NewRoles.MARKS`) se olvidan
+  cuando la criatura muere o se descarga; las tareas diferidas de habilidades (`AbilityState.SCHEDULED`) se vacían al parar el servidor (antes, en un mundo
+  de un jugador, se ejecutaban en el siguiente mundo); las esperas en memoria del Amuleto del fénix, Segunda oportunidad, Renacer del bosque y la piedra
+  angular por combo se vacían al parar y se podan al cumplirse. Siguen sin borrarse al desconectar (reconectar no reinicia la espera). Antes, al cambiar de
+  mundo en la misma partida, podían quedar bloqueadas horas porque el tick del servidor vuelve a 0.
+- **Severidad media (M1–M4, M6):** la retroalimentación de impactos se olvida al desconectar; la telemetría de combate se vacía al parar el servidor
+  (sin tope); el índice de estructuras hace un último volcado al parar y vacía su cola; la espera de la provocación se poda al cumplirse; la inmunidad
+  del Herbolista se olvida también al desconectarse el aliado. La baliza de retorno (M5) no cambia, por decisión del autor.
+- **Severidad baja:** criaturas apaciguadas, golpes de artilugio del Ingeniero, sangrados del Bersérker y entidades pendientes de retirar se vacían al
+  parar el servidor (`SessionCleanup.sessionMap`, nuevo).
+- Sin cambios de balance. Única diferencia observable: una marca de 10–15 s se pierde si su criatura se descarga (o el jugador marcado se desconecta) antes de
+  caducar. **Sin probar en partida.**
+
+### Corregido y cambiado (decisiones de lore LOR-1, 2026-12-08)
+- **Crónicas del Eclipse:** la entrada del sacrificio («La llama consumió la reliquia») solo se desbloquea al sacrificar un Damnorath en la
+  Hoguera. Antes se desbloqueaba al empezar cualquier Eclipse (Astrolabio del Ocaso, `/aptitudes eclipse start` o calendario). Regla pura
+  `LoreRules.unlocksOnEclipseStart`, con prueba; `EclipseManager.startBySummon` recibe si hubo sacrificio (D-13).
+- **Bestiario:** el consejo y el lore del Custodio ya no nombran el «sello» retirado en V87 (D-10); el lore del Coloso Sin Rostro lo presenta
+  como la armadura del Mariscal movida por un Eco (D-07). Cinco idiomas.
+- **Decisiones de lore cerradas** en `docs/lore/DECISIONES_PENDIENTES.md`: D-07, D-08, D-09, D-10, D-11, D-13, D-15, D-16, D-23, D-24, D-27,
+  D-29 y D-30.
+
 ### Cambiado (limpieza y escalado de atributos, 2026-12-08)
 - **`attributeScaling` vuelve a `LINEAR` por defecto** (decisión del autor). El commit `8f12150` lo había dejado en `SOFTCAP` sin querer, aunque
   la documentación siempre decía LINEAR. Migración de configuración **revisión 85**: un `SOFTCAP` guardado antes de esa revisión pasa a `LINEAR`
