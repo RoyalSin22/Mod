@@ -44,7 +44,7 @@ Lo decide una función pura `StructureSkinRules.skin(biomeId)` con JUnit (la imp
 |---|---|---|---|---|
 | **E0** | Prompt de contexto común + normas de entrega | `PROMPT_CHATGPT_ESTRUCTURAS.md` §0 | — | Hecha (este documento) |
 | **E1** | Campamento y santuario con 5 pieles; paleta e iluminación comunes | Prompts A y B | Claude/Codex | Pendiente de entrega |
-| **E2** | Custodio solo en desierto y badlands, con respaldo | Prompt C (solo ajustes visuales opcionales: acentos de arena roja en badlands) | Claude | Se puede implementar **sin** esperar a ChatGPT: es lógica, no diseño |
+| **E2** | Custodio solo en desierto y badlands, con respaldo | Prompt C (solo ajustes visuales opcionales: acentos de arena roja en badlands) | Claude | **Implementada** (`AridPlacementRules`, opción `custodianTempleAridOnly`); pendiente de prueba en un mundo con `/aptitudes locate custodian_temple` en varias semillas |
 | **E3** | Torre en ruinas v2 + lore Vigilia (torre, santuario, campamento) | Prompt D | Claude/Codex | Pendiente de entrega |
 | **E4** | Narrativa ambiental y salas secretas del Custodio y las Tres Torres | Prompt E | Claude/Codex | Pendiente de entrega |
 | **E5** | N1 Mina del Eco | Prompt F1 | Claude/Codex | Pendiente |
