@@ -46,10 +46,32 @@ public class AptitudesClient implements ClientModInitializer {
 	private static KeyBinding openSkillsKey;
 	private static KeyBinding openRolesKey;
 	private static KeyBinding cycleElementKey;
+	/** Ticks que hay que mantener la tecla de elemento para abrir la rueda. */
+	private static final int WHEEL_HOLD_TICKS = 5;
+	/** Ticks que lleva pulsada la tecla de elemento; -1 si no hay pulsación pendiente. */
+	private static int elementKeyTicks = -1;
 	private static KeyBinding toggleHudKey;
 	private static KeyBinding accessoriesKey;
 	private static KeyBinding openPartyKey;
 	private static final KeyBinding[] abilityKeys = new KeyBinding[AbilityManager.SLOTS];
+
+	/** V103: un toque pasa al siguiente elemento; mantener la tecla abre la rueda. */
+	private static void tickElementKey(net.minecraft.client.MinecraftClient client) {
+		boolean pressed = false;
+		while (cycleElementKey.wasPressed()) pressed = true;
+		if (pressed && elementKeyTicks < 0) elementKeyTicks = 0;
+		if (client.player == null || client.currentScreen != null) elementKeyTicks = -1;
+		if (elementKeyTicks < 0) return;
+		if (cycleElementKey.isPressed()) {
+			if (++elementKeyTicks < WHEEL_HOLD_TICKS) return;
+			if (!dev.aptitudes.client.screen.ElementWheelScreen.choices().isEmpty()) {
+				client.setScreen(new dev.aptitudes.client.screen.ElementWheelScreen(cycleElementKey));
+			}
+		} else if (ClientPlayNetworking.canSend(RoleActionPayload.ID)) {
+			ClientPlayNetworking.send(new RoleActionPayload(RoleActionPayload.CYCLE_ELEMENT, 0, ""));
+		}
+		elementKeyTicks = -1;
+	}
 
 	@Override
 	public void onInitializeClient() {
@@ -133,11 +155,7 @@ public class AptitudesClient implements ClientModInitializer {
 			while (openRolesKey.wasPressed()) {
 				if (client.player != null && client.currentScreen == null) client.setScreen(new RolesScreen());
 			}
-			while (cycleElementKey.wasPressed()) {
-				if (client.player != null && ClientPlayNetworking.canSend(RoleActionPayload.ID)) {
-					ClientPlayNetworking.send(new RoleActionPayload(RoleActionPayload.CYCLE_ELEMENT, 0, ""));
-				}
-			}
+			tickElementKey(client);
 			for (int i = 0; i < abilityKeys.length; i++) {
 				while (abilityKeys[i].wasPressed()) {
 					if (client.player != null && ClientPlayNetworking.canSend(UseAbilityPayload.ID)) {

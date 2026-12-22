@@ -498,7 +498,10 @@ public final class RoleMechanics {
 
 	/** Elementalista – Reacción: cambiar de elemento abre una ventana de 5 s. */
 	public static void onElementSwitch(ServerPlayerEntity p) {
-		if (rank(p, "elemental_reaction") <= 0) return;
+		if (rank(p, "elemental_reaction") <= 0) {
+			sync(p); // V103: el HUD muestra la fusión que queda lista
+			return;
+		}
 		state(p).reactionUntil = now(p) + 100;
 		sync(p);
 		ParticleFx.ring(p.getServerWorld(), p.getPos().add(0, 0.1, 0), 1.0, ParticleTypes.ELECTRIC_SPARK, 14);

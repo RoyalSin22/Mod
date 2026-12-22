@@ -21,18 +21,21 @@ import java.util.Map;
  *
  * @param slotCooldowns ticks restantes de enfriamiento de cada ranura (0-3)
  * @param rebirths cambios de rol concedidos por el ritual de la Hoguera y aún no usados
+ * @param elementSwaps cambios de elemento disponibles del Chamán (V103)
  */
 public record RoleSyncPayload(int primary, int secondary, int[] levels, int[] xp, Map<String, Integer> ranks,
 							  RoleRules rules, int[] slotCooldowns, int rebirths,
 							  int[] elements, int activeElement,
-							  int[] tiers, int[] trials, int bossMask, int[] loadout) implements CustomPayload {
+							  int[] tiers, int[] trials, int bossMask, int[] loadout,
+							  int elementSwaps) implements CustomPayload {
 
 	public static final Id<RoleSyncPayload> ID = new Id<>(Aptitudes.id("role_sync"));
 	public static final PacketCodec<PacketByteBuf, RoleSyncPayload> CODEC =
 			PacketCodec.of(RoleSyncPayload::write, RoleSyncPayload::read);
 	private static final int MAX_ENTRIES = 512;
 
-	public static RoleSyncPayload of(RoleData data, RoleRules rules, int[] slotCooldowns, int rebirths) {
+	public static RoleSyncPayload of(RoleData data, RoleRules rules, int[] slotCooldowns, int rebirths,
+									 int elementSwaps) {
 		Role[] roles = Role.values();
 		int[] levels = new int[roles.length];
 		int[] xp = new int[roles.length];
@@ -46,7 +49,7 @@ public record RoleSyncPayload(int primary, int secondary, int[] levels, int[] xp
 				levels, xp, new HashMap<>(data.ranks()), rules, slotCooldowns, rebirths,
 				data.elements().stream().mapToInt(Element::ordinal).toArray(), data.activeElementIndex(),
 				perRole(data::tier), perRole(data::trialProgress), bossMask(data),
-				perRole(r -> dev.aptitudes.role.LoadoutCodec.encode(data.equipped(r, 0), data.equipped(r, 1))));
+				perRole(r -> dev.aptitudes.role.LoadoutCodec.encode(data.equipped(r, 0), data.equipped(r, 1))), elementSwaps);
 	}
 
 	private static int[] perRole(java.util.function.ToIntFunction<Role> f) {
@@ -117,6 +120,7 @@ public record RoleSyncPayload(int primary, int secondary, int[] levels, int[] xp
 		writeArray(buf, trials);
 		buf.writeVarInt(bossMask);
 		writeArray(buf, loadout);
+		buf.writeVarInt(elementSwaps);
 	}
 
 	private static RoleSyncPayload read(PacketByteBuf buf) {
@@ -138,8 +142,9 @@ public record RoleSyncPayload(int primary, int secondary, int[] levels, int[] xp
 		int[] trials = readArray(buf);
 		int bossMask = buf.readVarInt();
 		int[] loadout = readArray(buf);
+		int elementSwaps = buf.readVarInt();
 		return new RoleSyncPayload(primary, secondary, levels, xp, ranks, rules, cooldowns, roleChange,
-				elements, activeElement, tiers, trials, bossMask, loadout);
+				elements, activeElement, tiers, trials, bossMask, loadout, elementSwaps);
 	}
 
 	private static void writeArray(PacketByteBuf buf, int[] values) {

@@ -327,12 +327,12 @@ public final class Abilities {
 		register("elemental_bolt", (p, r) -> {
 			Element element = ElementEffects.activeElement(p);
 			if (element == null) return false;
-			return ElementEffects.bolt(p, element, r);
+			return ElementEffects.bolt(p, element, ElementMix.fusionFor(p, element, "elemental_bolt"), r, true);
 		});
 		register("elemental_burst", (p, r) -> {
 			Element element = ElementEffects.activeElement(p);
 			if (element == null) return false;
-			return ElementEffects.burst(p, element, r);
+			return ElementEffects.burst(p, element, ElementMix.fusionFor(p, element, "elemental_burst"), r);
 		});
 
 		// ---------------- Cambiaformas ----------------

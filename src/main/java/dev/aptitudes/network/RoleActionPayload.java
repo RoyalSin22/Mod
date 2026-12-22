@@ -10,7 +10,8 @@ import net.minecraft.network.packet.CustomPayload;
  * Cliente → servidor: acciones de la pantalla de roles.
  * {@code action}: 0 = fijar principal, 1 = fijar secundario, 2 = subir rango de {@code nodeId},
  * 3 = dominar el elemento {@code roleIndex}, 4 = cambiar al siguiente elemento, 5 = evolucionar el rol,
- * 6 = elegir la forma {@code roleIndex} del Cambiaformas.
+ * 6 = elegir la forma {@code roleIndex} del Cambiaformas, 11 = cambiar el elemento {@code nodeId} por {@code roleIndex},
+ * 12 = activar el elemento dominado {@code roleIndex}.
  */
 public record RoleActionPayload(int action, int roleIndex, String nodeId) implements CustomPayload {
 	public static final int SET_PRIMARY = 0;
@@ -27,6 +28,10 @@ public record RoleActionPayload(int action, int roleIndex, String nodeId) implem
 	public static final int CLAIM_WEAPON = 9;
 	/** Reiniciar el árbol del rol {@code roleIndex} pagando niveles de experiencia (v66, ver {@code RespecRules}). */
 	public static final int RESPEC_TREE = 10;
+	/** V103: cambiar el elemento {@code nodeId} (su clave) por el elemento {@code roleIndex}. */
+	public static final int SWAP_ELEMENT = 11;
+	/** V103: activar el elemento dominado {@code roleIndex} (rueda de elementos). */
+	public static final int SELECT_ELEMENT = 12;
 
 	public static final Id<RoleActionPayload> ID = new Id<>(Aptitudes.id("role_action"));
 	public static final PacketCodec<RegistryByteBuf, RoleActionPayload> CODEC = PacketCodec.tuple(

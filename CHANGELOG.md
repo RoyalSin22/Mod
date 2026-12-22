@@ -5,6 +5,20 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Cambiado (V103 fase 1: elementos y mezclas del Chamán)
+- **Elementos:** de 14 a **5 base** (Fuego, Agua, Viento, Rayo, Tierra), con casillas a nivel 1, 10 y 20. Cada 5 niveles se gana un
+  cambio para sustituir uno por otro; antes la elección era permanente.
+- **Mezcla al vuelo:** lanza con un elemento, cambia y vuelve a lanzar antes de 4 s: Proyectil, Estallido, Ráfaga y Lanza salen como
+  la fusión de los dos. Diez fusiones nuevas sustituyen a las doce que solo se añadían al Estallido. El HUD muestra la carga.
+- **Ventaja elemental** (+20 % / −15 %) por etiquetas de datos `element_*`.
+- **Rueda de elementos** al mantener `G`; un toque sigue pasando al siguiente (ahora al soltar la tecla).
+- **Nodos:** Cambio de marea alarga además la ventana 1 s por rango; Reacción en cadena y Fusión estable valen con cualquier fusión
+  y la segunda gana 15 s de espera. «Tormenta» (Maestro) se llama «Furia elemental» y «Tempestad I–III» (Senda), «Marejada I–III».
+- **Mundos anteriores:** los elementos retirados se convierten al cargar (Magma→Fuego, Hielo→Agua, Planta→Tierra, Vacío→Sombra; el resto
+  y los repetidos quedan como elección libre). Luz y Sombra se conservan desde el nivel 40 y 50, pero aún no se pueden elegir.
+- **Corregido:** con Afinidad a rango 3 el Fuego se convertía en Magma antes de comprobar las fusiones y perdía las suyas.
+- Sin probar en partida.
+
 ### Retirado (sistema de runas, por decisión del autor)
 - **Fuera del mod:** las 8 runas con sus recetas, texturas y modelos, el engarce en la Mesa del gremio, dos sonidos, 17 opciones
   `rune*` y el logro «Forjador de runas» (el logro del jefe pasa a colgar de la raíz). Quedan 22 logros.

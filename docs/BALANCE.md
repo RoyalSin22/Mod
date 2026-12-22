@@ -809,3 +809,18 @@ ascensión garantizada, accesibles tras vencerlo. Los cofres distribuidos usan `
 hierro, libros, experiencia o fragmentos de alma); no conceden equipo de evolución ni poder nuevo. El monasterio activa un
 campeón opcional con las reglas habituales de élites. El botín y la dificultad requieren revisión en partida.
 
+## V103 fase 1: Chamán (cifras aprobadas con el diseño, sin medir en partida)
+
+| Regla | Valor | Dónde |
+|---|---|---|
+| Ventana de la mezcla | 4 s, +1 s por rango de Cambio de marea | `role/MixRules` |
+| Ventaja elemental | ×1,20 contra el débil, ×0,85 contra el fuerte; una fusión usa la media de sus bases | `role/ElementTable` |
+| Multiplicadores, zonas y saltos de las fusiones | ver `README.md` | `ability/FusionRules` |
+| Charco de Magma / rayos de Tempestad | 1 + 0,5·r / 2 + 0,5·r por pulso, 3 pulsos (uno por segundo) | `ability/FusionRules` |
+| Curación de Madera | 2 + r, una vez por lanzamiento | `ability/FusionRules` |
+| Espera de Fusión estable | 15 s | `ability/FusionRules` |
+
+- Cada objetivo recibe **un solo golpe** por lanzamiento: el daño extra de las fusiones antiguas caía en el mismo tick que el Estallido y la
+  invulnerabilidad breve de Minecraft lo anulaba casi siempre.
+- La mezcla no gasta más maná. Compara el Chamán con `/aptitudes telemetry` antes de cambiar cifras.
+- Al lanzar sin fusión, el rol pierde los elementos con más daño directo (Magma, Cristal +30 %).

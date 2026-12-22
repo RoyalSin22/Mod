@@ -1,6 +1,8 @@
 package dev.aptitudes.ability;
 
 import dev.aptitudes.role.Element;
+import dev.aptitudes.role.Fusion;
+import dev.aptitudes.role.MixRules;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleData;
 import dev.aptitudes.role.RoleManager;
@@ -30,14 +32,15 @@ import static dev.aptitudes.ability.ElementalistRules.*;
 
 /**
  * v67 (F5): las 10 habilidades nuevas del Chamán (N1–N10). Cifras en {@link ElementalistRules} (puro, JUnit). Los
- * efectos por elemento viven en {@link #applyElement}: un único conmutador de 14 casos que usan todas las
+ * efectos por elemento viven en {@link #applyElement}: un único conmutador que usan todas las
  * habilidades. Estado en memoria: al reiniciar el servidor se pierden el cambio de marea, la armonía y la forma.
  */
 public final class ElementalistKit {
 	private static final String N = "elementalist_n";
 
 	private static final class State {
-		int lastIndex = -1;
+		Element last;
+		long steadyReadyAt;
 		long tideUntil;
 		long formUntil;
 		long harmonyUntil;
@@ -67,11 +70,19 @@ public final class ElementalistKit {
 		Vec3d start = p.getEyePos();
 		Vec3d end = Targeting.lookEnd(p, LANCE_RANGE);
 		float damage = (float) lanceDamage(rank, KitSupport.scale());
-		Targeting.particleLine(world, element.particle(), start, end);
+		Fusion fusion = ElementMix.fusionFor(p, element, N + "3"); // V103
+		Targeting.particleLine(world, (fusion == null ? element : ElementFusions.style(fusion)).particle(), start, end);
+		List<LivingEntity> hit = new ArrayList<>();
 		for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class, new Box(start, end).expand(LANCE_WIDTH),
 				e -> Targeting.isHostileImpactTarget(p, e))) {
 			if (KitSupport.distanceToSegment(e.getPos().add(0, e.getHeight() / 2, 0), start, end) > LANCE_WIDTH) continue;
-			applyElement(p, element, e, damage);
+			hit.add(e);
+		}
+		hit.sort(Comparator.comparingDouble(p::squaredDistanceTo));
+		if (fusion != null) {
+			ElementFusions.strike(p, fusion, hit, hit.isEmpty() ? end : hit.getFirst().getPos(), damage, rank, true);
+		} else {
+			for (LivingEntity e : hit) applyElement(p, element, e, damage);
 		}
 		KitSupport.sound(p, SoundEvents.ENTITY_BLAZE_SHOOT, 1.2f);
 		return true;
@@ -184,13 +195,15 @@ public final class ElementalistKit {
 		}
 	}
 
-	/** Reacción en cadena, Fusión estable y Armonía: se evalúan tras lanzar una activa del Chamán. */
+	/** Mezcla al vuelo, Reacción en cadena, Fusión estable (con espera propia) y Armonía: se evalúan tras lanzar una activa del Chamán. */
 	public static void onCast(ServerPlayerEntity p, String key, double spent) {
 		RoleNode node = RoleTree.get(key);
 		if (node == null || node.role() != Role.ELEMENTALIST) return;
 		Element element = active(p);
 		if (element == null) return;
 		long now = KitSupport.now(p);
+		Fusion fusion = ElementMix.commit(p, element, key); // V103: gasta o renueva la carga de la mezcla
+		if (MixRules.charges(key)) AbilityState.schedule(p.getServer(), 1, () -> RoleMechanics.sync(p)); // indicador del HUD
 		int harmony = RoleManager.activeRank(p, N + "9");
 		if (harmony > 0) {
 			State s = state(p);
@@ -203,19 +216,11 @@ public final class ElementalistKit {
 				KitSupport.sound(p, SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, 1.4f);
 			}
 		}
-		if (!key.equals("elemental_burst")) return;
-		RoleData data = RoleManager.get(p);
-		boolean fusion = false;
-		for (var f : ElementFusions.values()) {
-			if (f.involves(element) && f.unlocked(data.elements())) {
-				fusion = true;
-				break;
-			}
-		}
-		if (!fusion) return;
+		if (fusion == null) return;
 		int chain = RoleManager.activeRank(p, N + "5");
 		if (chain > 0 && spent > 0) KitSupport.addEnergy(p, spent * chainRefund(chain));
-		if (RoleManager.activeRank(p, N + "7") > 0) {
+		if (RoleManager.activeRank(p, N + "7") > 0 && now >= state(p).steadyReadyAt) {
+			state(p).steadyReadyAt = now + FusionRules.STEADY_COOLDOWN_TICKS;
 			KitSupport.effect(p, StatusEffects.ABSORPTION, STEADY_TICKS, STEADY_ABSORPTION_AMPLIFIER);
 			KitSupport.effect(p, StatusEffects.RESISTANCE, STEADY_TICKS, 0);
 		}
@@ -229,9 +234,9 @@ public final class ElementalistKit {
 			RoleData data = RoleManager.get(p);
 			if (!data.isActive(Role.ELEMENTALIST)) continue;
 			State s = state(p);
-			int index = data.activeElementIndex();
-			if (s.lastIndex >= 0 && s.lastIndex != index && data.elements().size() > 1) s.tideUntil = now + TIDE_TICKS;
-			s.lastIndex = index;
+			Element element = data.activeElement();
+			if (s.last != null && element != null && s.last != element) s.tideUntil = now + TIDE_TICKS;
+			s.last = element;
 		}
 	}
 
@@ -255,10 +260,6 @@ public final class ElementalistKit {
 		float dealt = damage;
 		switch (element) {
 			case FIRE -> e.setOnFireFor(4);
-			case ICE -> {
-				KitSupport.effect(e, StatusEffects.SLOWNESS, 60, 1);
-				e.setFrozenTicks(e.getMinFreezeDamageTicks() + 40);
-			}
 			case LIGHTNING -> dealt = damage * 1.2f;
 			case EARTH -> {
 				e.addVelocity(0, 0.5, 0);
@@ -269,11 +270,6 @@ public final class ElementalistKit {
 				e.extinguish();
 				p.heal(1f);
 			}
-			case PLANT -> KitSupport.effect(e, StatusEffects.POISON, 100, 0);
-			case MAGMA -> {
-				e.setOnFireFor(3);
-				e.takeKnockback(0.5, -dir.x, -dir.z);
-			}
 			case SHADOW -> {
 				KitSupport.effect(e, StatusEffects.WITHER, 60, 0);
 				KitSupport.effect(e, StatusEffects.BLINDNESS, 40, 0);
@@ -282,30 +278,17 @@ public final class ElementalistKit {
 				KitSupport.effect(e, StatusEffects.GLOWING, 100, 0);
 				if (undead) dealt = damage * 2f;
 			}
-			case VOID -> {
-				e.addVelocity(-dir.x * 0.9, 0.25, -dir.z * 0.9);
-				e.velocityModified = true;
-			}
-			case POISON -> {
-				KitSupport.effect(e, StatusEffects.POISON, 100, 0);
-				KitSupport.effect(e, StatusEffects.NAUSEA, 80, 0);
-			}
-			case CRYSTAL -> {
-				KitSupport.effect(e, StatusEffects.SLOWNESS, 40, 1);
-				dealt = damage * 1.3f;
-			}
-			case SOUND -> {
-				e.takeKnockback(1.0, -dir.x, -dir.z);
-				KitSupport.effect(e, StatusEffects.NAUSEA, 60, 0);
-				KitSupport.effect(e, StatusEffects.SLOWNESS, 30, 2);
-			}
 		}
-		if (dealt > 0) e.damage(magic, dealt);
+		if (dealt > 0) e.damage(magic, dealt * ElementAdvantage.of(element, e));
 		Targeting.burst(p.getServerWorld(), element.particle(), e, 6, 0.3);
 	}
 
 	/** V99: Armonía elemental (N9): elementos distintos usados en la ventana (0–3) o, si ya se alcanzó, la ventana abierta. */
 	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		// V103: elemento cargado o fusión lista, con el icono de «Cambio de marea».
+		Element element = active(p);
+		String mix = element == null ? null : ElementMix.hudKey(p, element);
+		if (mix != null) out.add(new dev.aptitudes.network.MechanicPayload.Entry(N + "1", 0, 0, mix));
 		if (RoleManager.activeRank(p, N + "9") <= 0) return;
 		State s = STATES.get(p.getUuid());
 		if (s == null) return;

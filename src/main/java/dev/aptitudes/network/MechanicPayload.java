@@ -32,7 +32,7 @@ public record MechanicPayload(List<Entry> entries) implements CustomPayload {
 
 	private static MechanicPayload read(PacketByteBuf buf) {
 		int count = buf.readVarInt();
-		if (count < 0 || count > 4) throw new IllegalArgumentException("Entradas inválidas: " + count);
+		if (count < 0 || count > 8) throw new IllegalArgumentException("Entradas inválidas: " + count);
 		List<Entry> out = new ArrayList<>(count);
 		for (int i = 0; i < count; i++) {
 			out.add(new Entry(buf.readString(64), buf.readVarInt(), buf.readVarInt(), buf.readString(96)));

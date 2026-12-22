@@ -220,28 +220,38 @@ Cada rango cuesta 1 punto del rol y exige 5 niveles más que el anterior. Puntos
 | Monje | Golpes a mano vacía | Puños de hierro (+daño desarmado) | Palma de chi (golpe y empujón) | Esquiva (evita ataques) | Meditación (regeneración, resistencia y energía) | Vendas de puño (mano secundaria) |
 | Elementalista | Hechizos elementales | Afinidad elemental (pasiva del elemento activo) | Proyectil elemental | Dominio elemental (pasivas de los otros elementos dominados) | Estallido elemental | Orbe elemental (cambia de elemento) |
 
-### Elementalista
+### Chamán (`elementalist`)
 
-Domina **hasta 3 de 14 elementos**: el 1.º al elegir el rol, el 2.º al nivel 10 y el 3.º al nivel 20. Se eligen en la pantalla de roles y la elección es permanente: solo se liberan reiniciando el árbol (`/roles respec elementalist`). Con `G` (o el Orbe) cambias el **elemento activo**, que determina el efecto de los nodos.
+Domina **hasta 3 de los 5 elementos base** (al nivel 1, 10 y 20). Se eligen en J → Elementos; cada 5 niveles del rol se gana **un cambio** para sustituir uno por otro. Un toque de `G` (o el Orbe) pasa al siguiente elemento; **mantener `G`** abre la rueda para elegirlo.
 
-`r` es el rango del nodo. Con el rango 3 de Afinidad, el Fuego evoluciona a Magma (`ElementRules.EVOLUTION_RANK`).
+**Mezcla al vuelo (V103):** una activa elemental deja su elemento cargado 4 s (más con «Cambio de marea»). Si cambias de elemento y lanzas Proyectil, Estallido, Ráfaga o Lanza dentro de esa ventana, sale como la fusión de los dos y gasta la carga. Aura, Muro y Tótem solo cargan.
+
+`r` es el rango del nodo.
 
 | Elemento | Proyectil | Estallido | Pasiva |
 |---|---|---|---|
 | Fuego | Daño + quemadura | Quema en área | Resistencia al fuego |
-| Hielo | Ralentiza y congela | Congelación en área | Inmune a la congelación |
+| Agua | Daño que te cura | Cura a los aliados y empuja | Respiración acuática (+ nado rápido desde el rango 2) |
+| Viento | Gran empuje | Empuje + levitación; te da Velocidad | +3 bloques de caída segura/rango |
 | Rayo | Daño en cadena a r enemigos | Rayos (solo visuales) sobre 1+r enemigos | +3 % de velocidad/rango |
 | Tierra | Lanza al objetivo por los aires | Lanza y ralentiza en área | +1 de armadura/rango |
-| Viento | Gran empuje | Empuje + levitación; te da Velocidad | +3 bloques de caída segura/rango |
-| Agua | Daño que te cura | Cura a los aliados y empuja | Respiración acuática (+ nado rápido desde el rango 2) |
-| Planta | Veneno | Raíces + veneno | Regeneración sobre tierra u hojas |
-| Magma | Daño alto + fuego + empuje | Daño de fuego alto | Inmune a bloques de magma, +1 de dureza/rango |
-| Sombra | Descomposición + ceguera | Ceguera y debilidad; te vuelves invisible | Visión nocturna en la oscuridad |
-| Luz | Doble daño a no muertos; el objetivo brilla | Cura 2+r a los aliados; doble daño a no muertos | Inmune a ceguera y oscuridad |
-| Vacío | +10 % de daño y atrae al objetivo | Atrae, daña y ralentiza en área | −8 % de gravedad/rango |
-| Veneno | 70 % del daño + veneno (II desde el rango 3) y náusea | Veneno II y debilidad en área | Inmune al veneno |
-| Cristal | +30 % de daño y ralentiza | +20 % de daño en área; te da absorción | +10 % de resistencia al empuje/rango |
-| Sonido | Empuje fuerte, náusea y lentitud | Daño, empuje y náusea en área | Ecolocalización: brillan los hostiles a 8+4·r bloques |
+
+| Fusión | Pareja | Efecto (× daño de la activa) |
+|---|---|---|
+| Magma | Fuego + Tierra | ×1, quema y deja un charco que daña 3 veces |
+| Caldera | Fuego + Agua | ×0,8 y nube de vapor: ceguera y lentitud |
+| Incendio | Fuego + Viento | ×1, quema 5 s y se propaga a 3 enemigos a mitad de daño |
+| Plasma | Fuego + Rayo | ×1,6 al más cercano, ×0,75 al resto |
+| Hielo | Agua + Viento | ×1, congela y Lentitud IV 3 s |
+| Madera | Agua + Tierra | ×0,8, inmoviliza 2 s y te cura 2+r |
+| Descarga | Agua + Rayo | ×1 y salta a 3 enemigos al 60 %; ×1,3 a los mojados |
+| Avalancha | Viento + Tierra | ×1, arrastra hacia delante y ralentiza 2 s |
+| Tempestad | Viento + Rayo | ×0,8 y rayos en la zona durante 3 s |
+| Imán | Tierra + Rayo | ×0,9 y junta a los enemigos en un punto |
+
+**Ventaja:** Fuego > Viento > Rayo > Tierra > Agua > Fuego: +20 % contra el débil y −15 % contra el fuerte. El elemento de cada criatura sale de las etiquetas `data/aptitudes/tags/entity_type/element_*`, ampliables con un paquete de datos; las demás son neutras. Una fusión usa la media de sus dos bases.
+
+**Mundos anteriores:** Magma pasa a Fuego, Hielo a Agua, Planta a Tierra y Vacío a Sombra; Veneno, Cristal, Sonido y los repetidos dejan la casilla libre. Luz y Sombra solo las conserva quien ya las tenía, desde el nivel 40 y 50, hasta que se puedan elegir en la fase 3.
 
 ### Nigromante: esbirros
 
@@ -510,7 +520,7 @@ Comandos: `/unique` (lista) · `/unique admin give <jugador> <habilidad>` · `/u
 - **Grimorio de Aptitudes** (libro + pepita de oro; se regala al entrar): guía con 22 capítulos desde T3.
   Incluye «Sendas y piedras angulares», con las diez plantillas y sus valores por defecto, «Logros» y
   «Eventos del mundo» actualizado. Los cuerpos se ajustan al ancho y se desplazan con la rueda.
-- **Elementalista**: 14 elementos (nuevos: Luz, Vacío, Veneno, Cristal, Sonido) y 10 **fusiones**
+- **Elementalista** (sustituido en V103): 14 elementos (nuevos: Luz, Vacío, Veneno, Cristal, Sonido) y 10 **fusiones**
   (Tormenta ígnea, Electrocución, Ventisca, Erupción, Plaga, Eclipse, Singularidad cristalina,
   Resonancia, Prisma, Choque térmico) que se añaden al Estallido si dominas los dos elementos.
 - **Armas de evolución**: al evolucionar a Maestro recibes un arma nueva del rol (hoja de diamante o foco
@@ -805,7 +815,8 @@ src/main/java/dev/aptitudes/            (común: cliente + servidor)
 │   ├── Abilities.java                  las 16 activas
 │   ├── RolePassives.java               las 16 pasivas (atributos, tick, daño)
 │   ├── Ultimates.java                  las 13 habilidades definitivas
-│   ├── ElementEffects.java             proyectil, estallido y pasivas de los 14 elementos
+│   ├── ElementEffects.java             proyectil, estallido y pasivas de los elementos
+│   ├── ElementMix.java, ElementFusions.java   mezcla al vuelo y las 10 fusiones del Chamán (V103)
 │   ├── Minions.java, MinionBrain.java  creación y comportamiento de los esbirros
 │   ├── AbilityState.java, Targeting.java   invocaciones, soborno, contraataque y selección de objetivos
 ├── item/                               ModItems + bastón/pistola, saquito, llave

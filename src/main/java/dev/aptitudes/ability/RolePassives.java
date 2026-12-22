@@ -166,7 +166,7 @@ public final class RolePassives {
 				quietEffect(player, StatusEffects.HERO_OF_THE_VILLAGE, 60, haggling - 1);
 			}
 
-			ElementEffects.tick(player, ticks);
+			ElementEffects.tick(player);
 		}
 	}
 
@@ -310,9 +310,6 @@ public final class RolePassives {
 
 	/** @return {@code false} si el golpe debe cancelarse. */
 	public static boolean allowIncomingDamage(ServerPlayerEntity player, DamageSource source, float amount) {
-		// Elementalista (Magma): inmune al suelo ardiente.
-		if (source.isOf(DamageTypes.HOT_FLOOR) && ElementEffects.ignoresHotFloor(player)) return false;
-
 		// Paladín – Bastión sagrado: ningún daño (salvo el que ignora la invulnerabilidad, p. ej. /kill o el vacío).
 		if (AbilityState.isInvulnerable(player)
 				&& !source.isIn(net.minecraft.registry.tag.DamageTypeTags.BYPASSES_INVULNERABILITY)) {

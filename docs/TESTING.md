@@ -2245,3 +2245,22 @@ sueltas en el inventario y en un cofre, y un arma con Fuerza y otra runa engarza
 6. **Logros:** «Azote de lo salvaje» (jefe) cuelga de la raíz y no hay hueco en la pestaña.
 7. **Sinergias:** `/aptitudes synergy` muestra cuatro (Y1, Y2, Y4 e Y5) y «Sinergista» se consigue con ellas.
 8. **Registro:** sin errores por ids `aptitudes:rune_*`. El libro de recetas puede avisar una vez de recetas desconocidas.
+
+# V103 fase 1: elementos y mezclas del Chamán (verificación manual, pendiente)
+
+Pruebas automáticas: `role/ElementTableTest`, `role/ElementSlotsRulesTest`, `role/MixRulesTest`, `ability/FusionRulesTest` y
+`logic/ElementWheelRulesTest`.
+
+1. **Mundo anterior (copia):** entra con un Chamán que tuviera Magma, Hielo o Planta: pasan a Fuego, Agua o Tierra. Con Veneno, Cristal o
+   Sonido queda una casilla libre. No se pierde ningún nodo del árbol. Sal y entra: no cambia nada más.
+2. **Elegir y cambiar:** en J → Elementos solo salen los 5 base (y Luz o Sombra si ya las tenías). Con las casillas llenas, el clic en otro pide
+   confirmación, sustituye al activo y resta un cambio. Muere y reaparece: los cambios gastados se conservan.
+3. **Mezcla:** Proyectil de Fuego, `G` hasta Tierra y Proyectil: sale Magma, con su nombre sobre la barra. El HUD enseña antes «Fuego» y,
+   al cambiar, «Magma». Pasados 4 s no hay fusión. Un Proyectil sin objetivo no gasta la carga.
+4. **Las diez fusiones:** comprueba cada pareja con Proyectil, Estallido, Ráfaga y Lanza contra varios enemigos. En la Ráfaga, el charco, los rayos y
+   la curación ocurren una sola vez.
+5. **Rueda:** mantén `G` mientras corres: se abre sin frenarte, señala un elemento y suelta. En el centro aparece la fusión. Un toque corto
+   pasa al siguiente. Prueba también con la tecla asignada a un botón del ratón.
+6. **Ventaja:** Agua contra un blaze hace un 20 % más; Viento, un 15 % menos. Un zombi es neutro.
+7. **Nodos:** Reacción en cadena devuelve maná con cualquier fusión; Fusión estable no se repite antes de 15 s.
+8. **Pasivas:** quien tenía Magma, Vacío o Cristal pierde su dureza, gravedad o resistencia al empuje al entrar.

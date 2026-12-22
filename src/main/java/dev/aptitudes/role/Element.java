@@ -9,9 +9,10 @@ import java.util.Locale;
 import java.util.Optional;
 
 /**
- * Elementos del Elementalista. Puede dominar hasta 3 (1 al empezar, otro al
- * nivel 10 y otro al 20); el comportamiento de cada uno está en
- * {@code ElementEffects}.
+ * Elementos del Chamán. Desde V103 los elementos base son Fuego, Agua, Viento, Rayo y Tierra ({@link ElementTable}); las
+ * casillas y la conversión de mundos anteriores están en {@link ElementSlotsRules} y el comportamiento en
+ * {@code ElementEffects}. Los valores retirados no se pueden dominar: se conservan porque el orden se envía por red y las
+ * fusiones usan el estilo visual de Hielo, Planta y Magma.
  */
 public enum Element {
 	FIRE(0xFF6A00, ParticleTypes.FLAME),
@@ -29,10 +30,6 @@ public enum Element {
 	POISON(0x76FF03, ParticleTypes.ITEM_SLIME),
 	CRYSTAL(0xE1BEE7, ParticleTypes.GLOW),
 	SOUND(0x80DEEA, ParticleTypes.NOTE);
-
-	/** Nivel de Elementalista necesario para dominar el 1.º, 2.º y 3.º elemento. */
-	public static final int[] UNLOCK_LEVELS = {1, 10, 20};
-	public static final int MAX_MASTERED = UNLOCK_LEVELS.length;
 
 	private final int color;
 	private final ParticleEffect particle;
@@ -64,13 +61,14 @@ public enum Element {
 		return translationKey() + ".desc";
 	}
 
-	/** Cuántos elementos puede dominar un Elementalista de ese nivel. */
-	public static int allowedCount(int elementalistLevel) {
-		int count = 0;
-		for (int required : UNLOCK_LEVELS) {
-			if (elementalistLevel >= required) count++;
-		}
-		return count;
+	/** ¿Puede elegirse en la pantalla de elementos? */
+	public boolean selectable() {
+		return ElementTable.selectable(key);
+	}
+
+	/** Luz y Sombra: ocupan casillas propias. */
+	public boolean advanced() {
+		return ElementTable.isAdvanced(key);
 	}
 
 	public static Optional<Element> byKey(String key) {

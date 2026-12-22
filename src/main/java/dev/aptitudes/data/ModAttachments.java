@@ -110,6 +110,13 @@ public final class ModAttachments {
 			.initializer(dev.aptitudes.guide.LoreState::new)
 			.buildAndRegister(Aptitudes.id("lore"));
 
+	/** V103: progreso de los elementos del Chamán (cambios gastados); se conserva al morir. */
+	public static final AttachmentType<dev.aptitudes.role.ElementProgress> ELEMENT_PROGRESS =
+			AttachmentRegistry.<dev.aptitudes.role.ElementProgress>builder()
+					.persistent(dev.aptitudes.role.ElementProgress.CODEC)
+					.copyOnDeath()
+					.buildAndRegister(Aptitudes.id("element_affinity"));
+
 	private ModAttachments() {
 	}
 

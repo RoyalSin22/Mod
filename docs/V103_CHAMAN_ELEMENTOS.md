@@ -1,7 +1,8 @@
-# V103 — Chamán: elementos, evolución y mezclas (diseño, pendiente de aprobación)
+# V103 — Chamán: elementos, evolución y mezclas (diseño aprobado; fase 1 en código)
 
-Rol `ELEMENTALIST` (el Chamán). Nada de esto está programado. Lo marcado **[propuesta]** son cifras o decisiones que el autor aún no
-ha visto; el resto se acordó en conversación. Las cifras irán a la configuración o a clases puras con JUnit.
+Rol `ELEMENTALIST` (el Chamán). El autor aprobó el diseño completo el 2026-12-22, incluidas las cifras marcadas **[propuesta]** y los nombres
+«Furia elemental» y «Marejada». La **fase 1 está en código** (sin probar en partida); las fases 2–4, pendientes. Las cifras viven en clases
+puras con JUnit.
 
 ## 1. Idea
 
@@ -135,10 +136,20 @@ dentro de esa lista: se recalcula después de convertir.
 
 | Fase | Contenido | Se puede jugar |
 |---|---|---|
-| 1 | Tabla, casillas, conversión, mezcla al vuelo, 10 fusiones físicas, ventajas, rueda | Sí |
+| 1 ✔ | Tabla, casillas, conversión, mezcla al vuelo, 10 fusiones físicas, ventajas, rueda | Sí |
 | 2 | Afinidad, tres niveles, pasivas, utilidad, entorno, aspecto por nivel | Sí |
 | 3 | Luz y Sombra con sus cuatro fusiones | Sí |
 | 4 | Técnica elemental, Tótem y Forma por elemento, reacciones, supremas | Sí |
+
+### Decisiones tomadas al programar la fase 1
+
+- **Cambio de marea** conserva su bonificación de daño y además alarga la ventana.
+- **Fusión estable:** espera propia de 15 s.
+- **Fusiones y ventaja:** media de las dos bases.
+- **Criaturas por elemento:** Fuego (blaze, cubo de magma, ghast, Escorificador), Agua (ahogado, guardianes), Viento (breeze, fantasma, vex), Rayo
+  (creeper, bruja), Tierra (lepisma, araña de cueva, zombi momificado, devastador, Warden).
+- **Reiniciar el árbol** sigue liberando los elementos, como antes; no devuelve los cambios gastados.
+- **Luz y Sombra** se conservan sin fusiones hasta la fase 3.
 
 ## 10. Riesgos
 

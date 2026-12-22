@@ -1,0 +1,47 @@
+package dev.aptitudes.ability;
+
+import dev.aptitudes.Aptitudes;
+import dev.aptitudes.role.Element;
+import dev.aptitudes.role.ElementTable;
+import dev.aptitudes.role.Fusion;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.tag.TagKey;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * V103: ventaja elemental contra criaturas. El elemento de cada criatura sale de las etiquetas de datos
+ * {@code data/aptitudes/tags/entity_type/element_*}; las que no están en ninguna son neutras.
+ */
+public final class ElementAdvantage {
+	private static final Map<String, TagKey<EntityType<?>>> TAGS = new LinkedHashMap<>();
+
+	static {
+		for (String element : ElementTable.BASES) {
+			TAGS.put(element, TagKey.of(RegistryKeys.ENTITY_TYPE, Aptitudes.id("element_" + element)));
+		}
+	}
+
+	private ElementAdvantage() {
+	}
+
+	@Nullable
+	private static String elementOf(LivingEntity target) {
+		for (var entry : TAGS.entrySet()) {
+			if (target.getType().isIn(entry.getValue())) return entry.getKey();
+		}
+		return null;
+	}
+
+	public static float of(Element element, LivingEntity target) {
+		return (float) ElementTable.multiplier(element.key(), elementOf(target));
+	}
+
+	public static float of(Fusion fusion, LivingEntity target) {
+		return (float) ElementTable.multiplier(fusion, elementOf(target));
+	}
+}

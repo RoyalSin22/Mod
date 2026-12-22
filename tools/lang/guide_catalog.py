@@ -49,7 +49,7 @@ N / M: ativas da classe secundária.
 Z: habilidade característica (Mestre).
 R: definitiva (estágio Definitivo).
 H: habilidade lendária.
-G: trocar elemento (Elementalista).
+G: trocar elemento (Xamã); segure para a roda.
 Y: acessórios.
 O: alternar HUD; Shift + O: ajustes do HUD.
 Na árvore: arraste para mover, roda para zoom, C para centralizar. Se a janela não couber (escala de interface grande), use a roda fora da árvore ou PgUp/PgDn para rolar.
@@ -63,7 +63,7 @@ N / M : capacités actives du rôle secondaire.
 Z : capacité signature (Maître).
 R : ultime (stade Ultime).
 H : capacité légendaire.
-G : changer d'élément (Élémentaliste).
+G : changer d'élément (Chaman) ; maintenir pour la roue.
 Y : accessoires.
 O : afficher/masquer l'ATH ; Maj + O : réglages de l'ATH.
 Dans l'arbre : glisser pour déplacer, molette pour zoomer, C pour centrer. Si la fenêtre dépasse l'écran (grande échelle d'interface), défilez avec la molette hors de l'arbre ou Page préc./suiv.
@@ -77,7 +77,7 @@ N / M: aktive Fähigkeiten der Nebenrolle.
 Z: Signaturfähigkeit (Meister).
 R: ultimative Fähigkeit (Stufe Ultimativ).
 H: legendäre Fähigkeit.
-G: Element wechseln (Elementarist).
+G: Element wechseln (Schamane); halten für das Rad.
 Y: Accessoires.
 O: HUD umschalten; Umschalt + O: HUD-Einstellungen.
 Im Baum: Ziehen zum Verschieben, Mausrad zum Zoomen, C zum Zentrieren. Passt das Fenster nicht (große GUI-Skalierung), scrolle mit dem Mausrad außerhalb des Baums oder Bild auf/ab.
@@ -263,22 +263,37 @@ Si vous la perdez, sélectionnez-la dans l'arbre et appuyez sur Réclamer (seule
 
 Verlierst du die Waffe, wähle sie im Baum und drücke Abholen (nur wenn sie nicht schon im Inventar oder in der Endertruhe liegt)."""))
 
-chapter('elements', ('Elementalista', 'Élémentaliste', 'Elementarist'), (
-    """O Elementalista domina até 3 elementos (nos níveis 1, 10 e 20) entre 14: Fogo, Gelo, Relâmpago, Terra, Vento, Água, Planta, Magma, Sombra, Luz, Vazio, Veneno, Cristal e Som. A escolha é permanente. G alterna o elemento ativo.
+chapter('elements', ('Xamã', 'Chaman', 'Schamane'), (
+    """O Xamã domina até 3 dos 5 elementos base (nos níveis 1, 10 e 20): Fogo, Água, Vento, Relâmpago e Terra. A cada 5 níveis você ganha uma troca para substituir um elemento por outro (J → Elementos).
 
-FUSÕES: ao dominar os dois elementos de um par e lançar Explosão Elemental com um deles ativo, a fusão é adicionada:
-Fogo+Vento: Tempestade de Fogo · Água+Relâmpago: Eletrocussão · Gelo+Água: Nevasca · Terra+Magma: Erupção · Planta+Veneno: Praga · Luz+Sombra: Eclipse · Vazio+Cristal: Singularidade de Cristal · Som+Vento: Ressonância · Relâmpago+Cristal: Prisma · Fogo+Gelo: Choque Térmico.
-Na vista de elementos (J → Elementos), cada elemento mostra suas fusões.""",
-    """L'Élémentaliste maîtrise jusqu'à 3 éléments (aux niveaux 1, 10 et 20) parmi 14 : Feu, Glace, Foudre, Terre, Vent, Eau, Plante, Magma, Ombre, Lumière, Vide, Poison, Cristal et Son. Le choix est permanent. G change l'élément actif.
+G alterna o elemento ativo; segure para abrir a roda e escolher um.
 
-FUSIONS : si vous maîtrisez les deux éléments d'une paire et lancez l'Explosion élémentaire avec l'un d'eux actif, la fusion s'ajoute :
-Feu+Vent : Tempête de feu · Eau+Foudre : Électrocution · Glace+Eau : Blizzard · Terre+Magma : Éruption · Plante+Poison : Peste · Lumière+Ombre : Éclipse · Vide+Cristal : Singularité de cristal · Son+Vent : Résonance · Foudre+Cristal : Prisme · Feu+Glace : Choc thermique.
-Dans la vue des éléments (J → Éléments), chaque élément indique ses fusions.""",
-    """Der Elementarist meistert bis zu 3 Elemente (auf Stufe 1, 10 und 20) aus 14: Feuer, Eis, Blitz, Erde, Wind, Wasser, Pflanze, Magma, Schatten, Licht, Leere, Gift, Kristall und Klang. Die Wahl ist dauerhaft. G wechselt das aktive Element.
+MISTURA: ao lançar uma habilidade elemental, o elemento fica carregado por 4 s. Troque de elemento e lance Projétil, Explosão, Rajada ou Lança: ela sai como a fusão dos dois. O HUD mostra o que está carregado.
+Fogo+Terra: Magma · Fogo+Água: Caldeira · Fogo+Vento: Incêndio · Fogo+Relâmpago: Plasma · Água+Vento: Gelo · Água+Terra: Madeira · Água+Relâmpago: Descarga · Vento+Terra: Avalanche · Vento+Relâmpago: Tempestade · Terra+Relâmpago: Ímã.
 
-FUSIONEN: Meisterst du beide Elemente eines Paares und wirkst den Elementarausbruch mit einem davon aktiv, kommt die Fusion hinzu:
-Feuer+Wind: Feuersturm · Wasser+Blitz: Stromschlag · Eis+Wasser: Schneesturm · Erde+Magma: Eruption · Pflanze+Gift: Seuche · Licht+Schatten: Finsternis · Leere+Kristall: Kristallsingularität · Klang+Wind: Resonanz · Blitz+Kristall: Prisma · Feuer+Eis: Temperaturschock.
-In der Elementansicht (J → Elemente) zeigt jedes Element seine Fusionen."""))
+VANTAGEM: Fogo > Vento > Relâmpago > Terra > Água > Fogo. Você causa 20%% mais dano às criaturas do elemento fraco e 15%% menos às do forte.
+
+Luz e Sombra ainda não podem ser escolhidos; se você já os tinha, mantém-nos a partir dos níveis 40 e 50.""",
+    """Le Chaman maîtrise jusqu'à 3 des 5 éléments de base (aux niveaux 1, 10 et 20) : Feu, Eau, Vent, Foudre et Terre. Tous les 5 niveaux, vous gagnez un échange pour remplacer un élément par un autre (J → Éléments).
+
+G change l'élément actif ; maintenez-la pour ouvrir la roue et en choisir un.
+
+MÉLANGE : quand vous lancez une capacité élémentaire, son élément reste chargé pendant 4 s. Changez d'élément et lancez Trait, Explosion, Barrage ou Lance : elle sort comme la fusion des deux. L'affichage montre ce qui est chargé.
+Feu+Terre : Magma · Feu+Eau : Caldeira · Feu+Vent : Incendie · Feu+Foudre : Plasma · Eau+Vent : Glace · Eau+Terre : Bois · Eau+Foudre : Décharge · Vent+Terre : Avalanche · Vent+Foudre : Tempête · Terre+Foudre : Aimant.
+
+AVANTAGE : Feu > Vent > Foudre > Terre > Eau > Feu. Vous infligez 20%% de dégâts en plus aux créatures de l'élément faible et 15%% de moins à celles du fort.
+
+Lumière et Ombre ne peuvent pas encore être choisis ; si vous les aviez déjà, vous les gardez dès les niveaux 40 et 50.""",
+    """Der Schamane meistert bis zu 3 der 5 Grundelemente (auf Stufe 1, 10 und 20): Feuer, Wasser, Wind, Blitz und Erde. Alle 5 Stufen erhältst du einen Wechsel, um ein Element durch ein anderes zu ersetzen (J → Elemente).
+
+G wechselt das aktive Element; halte die Taste, um das Rad zu öffnen und eines zu wählen.
+
+MISCHEN: Wirkst du eine Elementarfähigkeit, bleibt ihr Element 4 s lang geladen. Wechsle das Element und wirke Geschoss, Ausbruch, Salve oder Lanze: Sie erscheint als Fusion beider. Das HUD zeigt, was geladen ist.
+Feuer+Erde: Magma · Feuer+Wasser: Caldera · Feuer+Wind: Lauffeuer · Feuer+Blitz: Plasma · Wasser+Wind: Eis · Wasser+Erde: Holz · Wasser+Blitz: Entladung · Wind+Erde: Lawine · Wind+Blitz: Unwetter · Erde+Blitz: Magnet.
+
+VORTEIL: Feuer > Wind > Blitz > Erde > Wasser > Feuer. Du verursachst 20%% mehr Schaden an Kreaturen des schwächeren Elements und 15%% weniger an denen des stärkeren.
+
+Licht und Schatten sind noch nicht wählbar; hattest du sie schon, behältst du sie ab Stufe 40 und 50."""))
 
 chapter('armor', ('Armadura Ascendida', 'Armure ascendée', 'Aufgestiegene Rüstung'), (
     """Existe um único conjunto de 4 peças: a Armadura Ascendida, uma melhora da netherita. Para fabricá-la, use a MESA DE FERRARIA: Modelo de Ascensão + peça de netherita + Coração de Campeão (uma peça por vez).

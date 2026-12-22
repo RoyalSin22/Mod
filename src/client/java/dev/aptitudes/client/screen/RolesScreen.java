@@ -14,6 +14,8 @@ import dev.aptitudes.network.FormSyncPayload;
 import dev.aptitudes.network.RoleActionPayload;
 import dev.aptitudes.network.RoleSyncPayload;
 import dev.aptitudes.role.Element;
+import dev.aptitudes.role.ElementSlotsRules;
+import dev.aptitudes.role.Fusion;
 import dev.aptitudes.role.Evolution;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleCategory;
@@ -764,17 +766,56 @@ public class RolesScreen extends Screen {
 		selectTabStart();
 	}
 
+	/** V103: los elementos que se pueden elegir y los que el jugador conserve de antes (Luz y Sombra). */
+	private static List<Element> shownElements(RoleSyncPayload data) {
+		List<Element> mastered = data.elementList();
+		return java.util.Arrays.stream(Element.values()).filter(e -> e.selectable() || mastered.contains(e)).toList();
+	}
+
+	private static int baseElements(RoleSyncPayload data) {
+		return (int) data.elementList().stream().filter(e -> !e.advanced()).count();
+	}
+
+	/** Elemento base que se sustituiría: el activo o, si el activo es Luz o Sombra, el primero. */
+	@org.jetbrains.annotations.Nullable
+	private static Element swapTarget(RoleSyncPayload data) {
+		Element active = data.activeElementValue();
+		if (active != null && !active.advanced()) return active;
+		return data.elementList().stream().filter(e -> !e.advanced()).findFirst().orElse(null);
+	}
+
+	/** Dominado: se activa. Con casilla libre: se elige. Sin casilla: se cambia por el activo, con confirmación. */
+	private void clickElement(RoleSyncPayload data, Element element) {
+		Element old = swapTarget(data);
+		if (data.elementList().contains(element)) {
+			ClientPlayNetworking.send(new RoleActionPayload(RoleActionPayload.SELECT_ELEMENT, element.ordinal(), ""));
+		} else if (baseElements(data) < ElementSlotsRules.slots(data.level(Role.ELEMENTALIST)) || data.elementSwaps() <= 0
+				|| old == null) {
+			ClientPlayNetworking.send(new RoleActionPayload(RoleActionPayload.CHOOSE_ELEMENT, element.ordinal(), ""));
+		} else {
+			client.setScreen(new ConfirmScreen(ok -> {
+				if (ok) ClientPlayNetworking.send(new RoleActionPayload(RoleActionPayload.SWAP_ELEMENT, element.ordinal(), old.key()));
+				keepView = true;
+				client.setScreen(this);
+			}, Text.translatable("screen.aptitudes.elements.swap_title"),
+					Text.translatable("screen.aptitudes.elements.swap_confirm", Text.translatable(old.translationKey()),
+							Text.translatable(element.translationKey()), data.elementSwaps())));
+		}
+	}
+
 	private boolean clickExtra(double mouseX, double mouseY) {
 		int x0 = canvasX() + 8 + frame();
 		int y0 = top + 78 + frame();
 		int stride = (canvasW() - 12 - 2 * frame()) / 3;
 		if (selected == Role.ELEMENTALIST) {
-			Element[] elements = Element.values();
-			for (int i = 0; i < elements.length; i++) {
+			RoleSyncPayload data = ClientRoleState.data();
+			if (data == null) return false;
+			List<Element> elements = shownElements(data);
+			for (int i = 0; i < elements.size(); i++) {
 				int x = x0 + (i % 3) * stride;
 				int y = y0 + (i / 3) * 34;
 				if (mouseX >= x && mouseX < x + stride - 4 && mouseY >= y && mouseY < y + 30) {
-					ClientPlayNetworking.send(new RoleActionPayload(RoleActionPayload.CHOOSE_ELEMENT, i, ""));
+					clickElement(data, elements.get(i));
 					return true;
 				}
 			}
@@ -1450,13 +1491,16 @@ public class RolesScreen extends Screen {
 		int cardW = stride - 4;
 		List<Element> mastered = data.elementList();
 		Element active = data.activeElementValue();
-		int allowed = Element.allowedCount(data.level(Role.ELEMENTALIST));
-		header(ctx, Text.translatable("screen.aptitudes.elements.header", mastered.size(), allowed,
-				Element.MAX_MASTERED), x0, top + 59 + frame(), 200);
+		int level = data.level(Role.ELEMENTALIST);
+		int allowed = ElementSlotsRules.slots(level);
+		int base = baseElements(data);
+		Element old = swapTarget(data);
+		header(ctx, Text.translatable("screen.aptitudes.elements.header", base, allowed,
+				ElementSlotsRules.MAX_SLOTS), x0, top + 59 + frame(), 200);
 		List<Text> tooltip = null;
-		Element[] elements = Element.values();
-		for (int i = 0; i < elements.length; i++) {
-			Element e = elements[i];
+		List<Element> elements = shownElements(data);
+		for (int i = 0; i < elements.size(); i++) {
+			Element e = elements.get(i);
 			int x = x0 + (i % 3) * stride;
 			int y = y0 + (i / 3) * 34;
 			boolean own = mastered.contains(e);
@@ -1464,17 +1508,19 @@ public class RolesScreen extends Screen {
 			ctx.drawBorder(x, y, cardW, 30, e == active ? 0xFFFFFFFF : own ? 0xFF000000 | e.color() : UiStyle.BORDER);
 			UiStyle.label(ctx, textRenderer, Text.translatable(e.translationKey()), x + 6, y + 6, cardW - 12, 0xFF000000 | e.color());
 			Text state = Text.translatable(e == active ? "screen.aptitudes.elements.active"
-					: own ? "screen.aptitudes.elements.mastered" : "screen.aptitudes.elements.available");
+					: own ? "screen.aptitudes.elements.mastered"
+					: base < allowed ? "screen.aptitudes.elements.available"
+					: data.elementSwaps() > 0 && old != null ? "screen.aptitudes.elements.swap" : "screen.aptitudes.elements.locked");
 			UiStyle.label(ctx, textRenderer, state, x + 6, y + 18, cardW - 12, UiStyle.MUTED);
 			if (mouseX >= x && mouseX < x + stride - 4 && mouseY >= y && mouseY < y + 30) {
 				List<Text> lines = new ArrayList<>();
 				lines.add(Text.translatable(e.translationKey()).withColor(e.color()));
 				lines.add(Text.translatable(e.descriptionKey()).formatted(Formatting.GRAY));
 				// Fusiones en las que participa este elemento
-				for (dev.aptitudes.ability.ElementFusions f : dev.aptitudes.ability.ElementFusions.values()) {
-					if (!f.involves(e)) continue;
-					Element partner = f.first() == e ? f.second() : f.first();
-					boolean on = f.unlocked(mastered);
+				for (Fusion f : Fusion.values()) {
+					if (!f.involves(e.key())) continue;
+					Element partner = Element.byKey(f.partner(e.key())).orElseThrow();
+					boolean on = own && mastered.contains(partner);
 					lines.add(Text.literal(on ? "✔ " : "✦ ").formatted(on ? Formatting.GREEN : Formatting.DARK_GRAY)
 							.append(Text.translatable("screen.aptitudes.elements.fusion", Text.translatable(f.translationKey()),
 									Text.translatable(partner.translationKey()).withColor(partner.color())))
@@ -1484,11 +1530,13 @@ public class RolesScreen extends Screen {
 				tooltip = lines;
 			}
 		}
-		if (mastered.size() < Element.MAX_MASTERED) {
-			Text hint = mastered.size() < allowed ? Text.translatable("screen.aptitudes.elements.choose")
-					: Text.translatable("screen.aptitudes.elements.next", Element.UNLOCK_LEVELS[mastered.size()]);
-			UiStyle.label(ctx, textRenderer, hint, x0, infoBottom() - 16, canvasW() - 16, UiStyle.UP);
+		Text hint = base < allowed ? Text.translatable("screen.aptitudes.elements.choose")
+				: Text.translatable("screen.aptitudes.elements.swaps", data.elementSwaps());
+		int next = ElementSlotsRules.nextSlotLevel(level);
+		if (base >= allowed && next > 0) {
+			hint = Text.empty().append(hint).append(" · ").append(Text.translatable("screen.aptitudes.elements.next", next));
 		}
+		UiStyle.label(ctx, textRenderer, hint, x0, infoBottom() - 16, canvasW() - 16, UiStyle.UP);
 		return tooltip;
 	}
 

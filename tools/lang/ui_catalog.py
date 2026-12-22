@@ -171,7 +171,12 @@ node.rank¦Grau %s/%s (+%s de evolução)¦Rang %s/%s (+%s d'évolution)¦Rang %
 node.cost¦%s de mana, %s s¦%s de mana, %s s¦%s Mana, %s s
 elements.active¦Ativo¦Actif¦Aktiv
 elements.mastered¦Dominado¦Maîtrisé¦Gemeistert
-elements.available¦Clique para dominar¦Cliquer pour maîtriser¦Zum Meistern anklicken
+elements.available¦Clique para escolher¦Cliquer pour choisir¦Zum Wählen anklicken
+elements.swap¦Clique para trocar¦Cliquer pour échanger¦Zum Tauschen anklicken
+elements.locked¦Sem espaço livre¦Aucun emplacement libre¦Kein freier Platz
+elements.swaps¦Trocas de elemento: %s (uma a cada 5 níveis)¦Échanges d'élément : %s (un tous les 5 niveaux)¦Elementwechsel: %s (einer alle 5 Stufen)
+elements.swap_title¦Trocar elemento?¦Échanger l'élément ?¦Element tauschen?
+elements.swap_confirm¦%s será trocado por %s. Gasta 1 das suas %s trocas.¦%s sera remplacé par %s. Cela utilise 1 de vos %s échanges.¦%s wird durch %s ersetzt. Das verbraucht 1 deiner %s Wechsel.
 soul_level¦Nível de alma¦Niveau d'âme¦Seelenstufe
 xp_cost¦Custo (níveis de XP)¦Coût (niveaux d'XP)¦Kosten (EP-Stufen)
 need_bonfire¦Suba de nível em uma Fogueira¦Montez de niveau à un feu de camp¦Steige an einem Leuchtfeuer auf
@@ -268,7 +273,7 @@ unique_revoked¦%s está disponível novamente.¦%s est de nouveau disponible.¦
 """)
 
 add('key.aptitudes.', """
-cycle_element¦Alternar elemento (Elementalista)¦Changer d'élément (Élémentaliste)¦Element wechseln (Elementarist)
+cycle_element¦Trocar elemento (Xamã); segure para a roda¦Changer d'élément (Chaman) ; maintenir pour la roue¦Element wechseln (Schamane); halten für das Rad
 ability_5¦Habilidade definitiva¦Capacité ultime¦Ultimative Fähigkeit
 ability_6¦Habilidade única¦Capacité unique¦Einzigartige Fähigkeit
 ability_7¦Habilidade característica¦Capacité signature¦Signaturfähigkeit
@@ -469,7 +474,7 @@ merchant.desc¦Comércio e astúcia: descontos, lucro extra e subornos. XP: nego
 monk¦Monge¦Moine¦Mönch
 monk.desc¦Artes marciais desarmadas: punhos de ferro, esquiva e meditação. XP: acertar com as mãos vazias.¦Arts martiaux à mains nues : poings de fer, esquive et méditation. XP : frapper à mains nues.¦Unbewaffnete Kampfkunst: Eisenfäuste, Ausweichen und Meditation. EP: Treffer mit bloßen Händen.
 elementalist¦Xamã¦Chaman¦Schamane
-elementalist.desc¦Domina até 3 de 14 elementos (nos níveis 1, 10 e 20). As habilidades mudam com o elemento ativo (tecla G).¦Maîtrise jusqu'à 3 éléments sur 14 (aux niveaux 1, 10 et 20). Les capacités changent avec l'élément actif (touche G).¦Meistert bis zu 3 von 14 Elementen (auf Stufe 1, 10 und 20). Fähigkeiten ändern sich mit dem aktiven Element (Taste G).
+elementalist.desc¦Domina até 3 dos 5 elementos (nos níveis 1, 10 e 20) e os mistura: lance com um, troque (tecla G) e lance de novo para fundi-los.¦Maîtrise jusqu'à 3 des 5 éléments (aux niveaux 1, 10 et 20) et les mélange : lancez avec l'un, changez (touche G) et relancez pour les fusionner.¦Meistert bis zu 3 der 5 Elemente (auf Stufe 1, 10 und 20) und mischt sie: Wirke mit einem, wechsle (Taste G) und wirke erneut, um sie zu verschmelzen.
 shapeshifter¦Metamorfo¦Métamorphe¦Gestaltwandler
 shapeshifter.desc¦Transforma-se em criaturas (desbloqueadas ao derrotá-las) e usa seus poderes. Outros jogadores veem você como a criatura. XP: usar transformações e poderes.¦Se transforme en créatures (débloquées en les vainquant) et utilise leurs pouvoirs. Les autres joueurs voient la créature. XP : transformations et pouvoirs.¦Verwandelt sich in Kreaturen (durch Besiegen freigeschaltet) und nutzt deren Kräfte. Andere Spieler sehen dich als diese Kreatur. EP: Verwandlungen und Kräfte nutzen.
 gunslinger¦Mago Pistoleiro¦Mage pistolero¦Revolvermagier
@@ -489,8 +494,6 @@ tamer.desc¦Fortalece animais domesticados e luta ao lado deles. XP: dano dos an
 add('element.aptitudes.', """
 fire¦Fogo¦Feu¦Feuer
 fire.desc¦Queima inimigos. Passiva: resistência ao fogo.¦Brûle les ennemis. Passif : résistance au feu.¦Verbrennt Feinde. Passiv: Feuerresistenz.
-ice¦Gelo¦Glace¦Eis
-ice.desc¦Desacelera e congela. Passiva: imunidade ao congelamento (neve fofa).¦Ralentit et gèle. Passif : immunité au gel (neige poudreuse).¦Verlangsamt und gefriert. Passiv: immun gegen Erfrieren (Pulverschnee).
 lightning¦Relâmpago¦Foudre¦Blitz
 lightning.desc¦Dano em cadeia e raios. Passiva: +3% de velocidade por grau.¦Dégâts en chaîne et éclairs. Passif : +3% de vitesse par rang.¦Kettenschaden und Blitze. Passiv: +3% Geschwindigkeit pro Rang.
 earth¦Terra¦Terre¦Erde
@@ -499,22 +502,10 @@ wind¦Vento¦Vent¦Wind
 wind.desc¦Recuo forte e levitação. Passiva: +3 blocos de queda segura por grau.¦Fort recul et lévitation. Passif : +3 blocs de chute amortie par rang.¦Starker Rückstoß und Schweben. Passiv: +3 Blöcke sichere Fallhöhe pro Rang.
 water¦Água¦Eau¦Wasser
 water.desc¦Dano curativo e curas em área. Passiva: respiração aquática (e nado rápido a partir do grau 2).¦Dégâts curatifs et soins de zone. Passif : respiration aquatique (et nage rapide dès le rang 2).¦Heilender Schaden und Flächenheilung. Passiv: Wasseratmung (und schnelles Schwimmen ab Rang 2).
-plant¦Planta¦Plante¦Pflanze
-plant.desc¦Veneno e raízes. Passiva: regeneração sobre terra, grama ou folhas.¦Poison et racines. Passif : régénération sur terre, herbe ou feuilles.¦Gift und Wurzeln. Passiv: Regeneration auf Erde, Gras oder Laub.
-magma¦Magma¦Magma¦Magma
-magma.desc¦Dano de fogo intenso com recuo. Passiva: imunidade a blocos de magma, +1 de robustez por grau.¦Lourds dégâts de feu avec recul. Passif : immunité aux blocs de magma, +1 de robustesse par rang.¦Hoher Feuerschaden mit Rückstoß. Passiv: immun gegen Magmablöcke, +1 Rüstungshärte pro Rang.
 shadow¦Sombra¦Ombre¦Schatten
 shadow.desc¦Decomposição, cegueira e invisibilidade. Passiva: visão noturna no escuro.¦Wither, cécité et invisibilité. Passif : vision nocturne dans l'obscurité.¦Ausdörrung, Blindheit und Unsichtbarkeit. Passiv: Nachtsicht im Dunkeln.
 light¦Luz¦Lumière¦Licht
 light.desc¦Dano dobrado contra mortos-vivos e marca inimigos; a explosão cura aliados. Passiva: imunidade a Cegueira e Escuridão.¦Double les dégâts aux morts-vivants et marque les ennemis ; l'explosion soigne les alliés. Passif : immunité à Cécité et Ténèbres.¦Doppelter Schaden gegen Untote und markiert Feinde; der Ausbruch heilt Verbündete. Passiv: immun gegen Blindheit und Dunkelheit.
-void¦Vazio¦Vide¦Leere
-void.desc¦Atrai inimigos. Passiva: gravidade reduzida (saltos maiores, quedas mais lentas).¦Attire les ennemis vers vous. Passif : gravité réduite (sauts plus hauts, chutes plus lentes).¦Zieht Feinde zu dir. Passiv: verringerte Schwerkraft (höhere Sprünge, langsameres Fallen).
-poison¦Veneno¦Poison¦Gift
-poison.desc¦Veneno, náusea e fraqueza. Passiva: imunidade a veneno.¦Poison, nausée et faiblesse. Passif : immunité au poison.¦Gift, Übelkeit und Schwäche. Passiv: immun gegen Gift.
-crystal¦Cristal¦Cristal¦Kristall
-crystal.desc¦Estilhaços que causam mais dano e lentidão; a explosão concede Absorção. Passiva: resistência a recuo.¦Éclats plus puissants qui ralentissent ; l'explosion vous accorde Absorption. Passif : résistance au recul.¦Splitter, die stärker treffen und verlangsamen; der Ausbruch gewährt Absorption. Passiv: Rückstoßresistenz.
-sound¦Som¦Son¦Klang
-sound.desc¦Ondas sonoras que empurram e atordoam. Passiva: ecolocalização (hostis próximos brilham a cada 4 s).¦Ondes sonores qui repoussent et étourdissent. Passif : écholocalisation (les hostiles proches brillent toutes les 4 s).¦Schallwellen, die zurückstoßen und betäuben. Passiv: Echoortung (nahe feindliche Kreaturen leuchten alle 4 s).
 """)
 
 add('', """
@@ -733,9 +724,12 @@ no_signature¦Você precisa de uma classe Mestre (com uma característica ativa)
 
 add('aptitudes.element.', """
 switched¦Elemento ativo: %s¦Élément actif : %s¦Aktives Element: %s
-not_elementalist¦Elementalista deve ser sua classe principal ou secundária.¦Élémentaliste doit être votre rôle principal ou secondaire.¦Elementarist muss deine Haupt- oder Nebenrolle sein.
+not_elementalist¦Xamã deve ser sua classe principal ou secundária.¦Chaman doit être votre rôle principal ou secondaire.¦Schamane muss deine Haupt- oder Nebenrolle sein.
 already_mastered¦Você já domina esse elemento.¦Vous maîtrisez déjà cet élément.¦Du meisterst dieses Element bereits.
 no_slot¦Você ainda não pode dominar outro elemento (níveis 1, 10 e 20).¦Vous ne pouvez pas encore maîtriser un autre élément (niveaux 1, 10 et 20).¦Du kannst noch kein weiteres Element meistern (Stufen 1, 10 und 20).
+unavailable¦Você não pode escolher esse elemento.¦Vous ne pouvez pas choisir cet élément.¦Dieses Element kannst du nicht wählen.
+no_swaps¦Você não tem mais trocas de elemento. Ganha uma a cada 5 níveis.¦Il ne vous reste aucun échange d'élément. Vous en gagnez un tous les 5 niveaux.¦Du hast keine Elementwechsel mehr. Du erhältst alle 5 Stufen einen.
+swapped¦%s trocado por %s. Trocas restantes: %s¦%s remplacé par %s. Échanges restants : %s¦%s durch %s ersetzt. Verbleibende Wechsel: %s
 """)
 
 add('aptitudes.evolve.', """
@@ -1130,30 +1124,26 @@ reaction_ready¦Troque de elemento¦Changez d'élément¦Element wechseln
 """)
 
 add('fusion.aptitudes.', """
-firestorm¦Tempestade de Fogo¦Tempête de feu¦Feuersturm
-firestorm.desc¦Fogo + Vento: a explosão incendeia e causa dano extra.¦Feu + Vent : l'explosion enflamme et inflige des dégâts supplémentaires.¦Feuer + Wind: Der Ausbruch entzündet und verursacht zusätzlichen Schaden.
-electrocution¦Eletrocussão¦Électrocution¦Stromschlag
-electrocution.desc¦Água + Relâmpago: dano extra e atordoamento de 2 s.¦Eau + Foudre : dégâts supplémentaires et étourdissement de 2 s.¦Wasser + Blitz: zusätzlicher Schaden und 2 s Betäubung.
-blizzard¦Nevasca¦Blizzard¦Schneesturm
-blizzard.desc¦Gelo + Água: congela e desacelera intensamente.¦Glace + Eau : gèle et ralentit fortement.¦Eis + Wasser: gefriert und verlangsamt stark.
-eruption¦Erupção¦Éruption¦Eruption
-eruption.desc¦Terra + Magma: lança inimigos no ar, queimando.¦Terre + Magma : projette les ennemis en l'air en les brûlant.¦Erde + Magma: schleudert Feinde brennend in die Luft.
-plague¦Praga¦Peste¦Seuche
-plague.desc¦Planta + Sombra: Veneno II e Decomposição.¦Plante + Ombre : Poison II et Wither.¦Pflanze + Schatten: Gift II und Verwesung.
-eclipse¦Eclipse¦Éclipse¦Finsternis
-eclipse.desc¦Luz + Sombra: cega inimigos e cura 4 de vida.¦Lumière + Ombre : aveugle les ennemis et vous soigne de 4.¦Licht + Schatten: blendet Feinde und heilt dich um 4.
-crystal_singularity¦Singularidade de Cristal¦Singularité de cristal¦Kristallsingularität
-crystal_singularity.desc¦Vazio + Cristal: atrai inimigos e causa dano.¦Vide + Cristal : attire les ennemis vers vous et les blesse.¦Leere + Kristall: zieht Feinde zu dir und verletzt sie.
-resonance¦Ressonância¦Résonance¦Resonanz
-resonance.desc¦Som + Vento: grande recuo e náusea.¦Son + Vent : fort recul et nausée.¦Klang + Wind: starker Rückstoß und Übelkeit.
-prism¦Prisma¦Prisme¦Prisma
-prism.desc¦Relâmpago + Cristal: raios extras nos 3 inimigos mais próximos.¦Foudre + Cristal : rayons supplémentaires sur les 3 ennemis les plus proches.¦Blitz + Kristall: zusätzliche Strahlen auf die 3 nächsten Feinde.
-thermal_shock¦Choque Térmico¦Choc thermique¦Temperaturschock
-thermal_shock.desc¦Fogo + Gelo: dano extra pela mudança súbita de temperatura.¦Feu + Glace : dégâts supplémentaires dus au changement brutal de température.¦Feuer + Eis: zusätzlicher Schaden durch den plötzlichen Temperaturwechsel.
-vapor¦Vapor¦Vapeur¦Dampf
-vapor.desc¦Fogo + Água: cegueira e lentidão em área.¦Feu + Eau : cécité et lenteur dans la zone.¦Feuer + Wasser: Blindheit und Verlangsamung im Gebiet.
-green_tide¦Maré verde¦Marée verte¦Grüne Flut
-green_tide.desc¦Água + Planta: cura e regenera os aliados próximos.¦Eau + Plante : soigne et régénère les alliés proches.¦Wasser + Pflanze: heilt und regeneriert nahe Verbündete.
+magma¦Magma¦Magma¦Magma
+magma.desc¦Fogo + Terra: queima e deixa uma poça de lava que causa dano por 3 s.¦Feu + Terre : brûle et laisse une flaque de lave qui blesse pendant 3 s.¦Feuer + Erde: verbrennt und hinterlässt 3 s lang eine Lavapfütze, die Schaden verursacht.
+caldera¦Caldeira¦Caldeira¦Caldera
+caldera.desc¦Fogo + Água: uma nuvem de vapor cega e desacelera quem estiver dentro.¦Feu + Eau : un nuage de vapeur aveugle et ralentit ceux qui s'y trouvent.¦Feuer + Wasser: Eine Dampfwolke blendet und verlangsamt alle darin.
+wildfire¦Incêndio¦Incendie¦Lauffeuer
+wildfire.desc¦Fogo + Vento: incendeia o inimigo e se espalha para até 3 próximos.¦Feu + Vent : enflamme l'ennemi et se propage à 3 autres proches.¦Feuer + Wind: entzündet den Feind und springt auf bis zu 3 nahe über.
+plasma¦Plasma¦Plasma¦Plasma
+plasma.desc¦Fogo + Relâmpago: muito mais dano a um inimigo e um pouco menos aos outros.¦Feu + Foudre : bien plus de dégâts à un ennemi, un peu moins aux autres.¦Feuer + Blitz: viel mehr Schaden an einem Feind, etwas weniger an den übrigen.
+ice¦Gelo¦Glace¦Eis
+ice.desc¦Água + Vento: congela e desacelera muito por 3 s.¦Eau + Vent : gèle et ralentit fortement pendant 3 s.¦Wasser + Wind: gefriert und verlangsamt 3 s lang stark.
+wood¦Madeira¦Bois¦Holz
+wood.desc¦Água + Terra: prende com raízes por 2 s e cura você.¦Eau + Terre : immobilise avec des racines pendant 2 s et vous soigne.¦Wasser + Erde: fesselt 2 s lang mit Wurzeln und heilt dich.
+discharge¦Descarga¦Décharge¦Entladung
+discharge.desc¦Água + Relâmpago: salta para até 3 inimigos próximos; causa mais dano aos molhados.¦Eau + Foudre : rebondit sur 3 ennemis proches ; blesse davantage les ennemis mouillés.¦Wasser + Blitz: springt auf bis zu 3 nahe Feinde über; trifft nasse Feinde härter.
+avalanche¦Avalanche¦Avalanche¦Lawine
+avalanche.desc¦Vento + Terra: arrasta os inimigos para a frente e os desacelera por 2 s.¦Vent + Terre : emporte les ennemis vers l'avant et les ralentit pendant 2 s.¦Wind + Erde: reißt Feinde nach vorn und verlangsamt sie 2 s lang.
+tempest¦Tempestade¦Tempête¦Unwetter
+tempest.desc¦Vento + Relâmpago: raios caem na área por 3 s.¦Vent + Foudre : la foudre frappe la zone pendant 3 s.¦Wind + Blitz: Blitze schlagen 3 s lang im Gebiet ein.
+magnet¦Ímã¦Aimant¦Magnet
+magnet.desc¦Terra + Relâmpago: junta os inimigos próximos em um ponto.¦Terre + Foudre : rassemble les ennemis proches en un point.¦Erde + Blitz: zieht nahe Feinde an einem Punkt zusammen.
 """)
 
 add('party.', """
