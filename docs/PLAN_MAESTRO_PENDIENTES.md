@@ -76,7 +76,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | MOB-2 | Mobs | Errante Velado: pasar el modelo de script a `.bbmodel` editable y pulir | Parcial | Codex + autor | Sí | P2 | — |
 | MOB-3 | Mobs | Escorificador de Hierro: escala, colisión y sincronía de `slam` | **Hecho** (PR #16): caja 1,4 × 2,7 y `slam` sincronizado (sin transición); probado en partida por el autor (2026-12-19) | Claude | No | P1 | IA-1 |
 | MOB-4 | Mobs | Jefes provisionales (Coloso, Guardián, Autómata y orbe) a Blockbench | Parcial | autor/Codex + Claude | Sí | P1 | — |
-| MOB-5 | Mobs | Gran Osario: capas, núcleos y clips ligados al estado (F8) | Parcial | Claude | No | P1 | — |
+| MOB-5 | Mobs | Gran Osario: capas, núcleos y clips ligados al estado (F8) | **En rama** `claude/mob5-gran-osario`: fase en el cliente, núcleos/brazos por fase, emisiva, fisuras y clips `phase_three`/`spawn`/`hurt`/`death`; falta prueba en partida | Claude | No | P1 | — |
 | MOB-6 | Mobs | Criaturas propias para Eclipse y Lluvia de brasas (hoy vanilla) | **Aprobado explorar**: lluvia de ideas con `docs/PROMPT_CHATGPT_MOBS_EVENTOS.md` | Autor + ChatGPT → Claude | Sí | P2 | IA-1 |
 | IA-1 | IA | Marco común de ataques avisados para mobs (generalizar el patrón del Osario) | **Hecho** (2026-12-09, PR #10): Custodio y Escorificador migrados; probado en partida por el autor (2026-12-19) | Claude | No | **P1** | — |
 | IA-2 | IA | Comportamiento táctico: distancia, flanqueo, retirada, coordinación de grupo | Sin hacer | Claude | No | P2 | IA-1 |
