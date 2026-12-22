@@ -2405,3 +2405,6 @@ Diseño en `docs/GEN2_APARICIONES.md`. Prueba automática: `mob/SpawnTableRulesT
    Escorificadores en los eventos y la Cripta. El Custodio del templo, el Osario campeón de la Cripta y los Errantes del
    Gran Osario siguen apareciendo.
 7. **Escala alta:** con 200 se ven claramente más en la Niebla y en la Lluvia, y los eventos no superan sus topes.
+8. **Alba:** espera al amanecer cerca de un Errante natural. A cielo abierto se queda quieto y se disuelve en almas en pocos
+   segundos, sin soltar nada. Bajo los árboles del bosque oscuro sigue moviéndose de día. Uno de la Niebla no se disuelve por el
+   alba, solo cuando acaba la Niebla.

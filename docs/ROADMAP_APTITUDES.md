@@ -10,8 +10,8 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 - Hecho: `mob/SpawnTableRules` como fuente única (natural, Niebla, Lluvia y Cripta). Osario y Errante naturales y raros
   en la Superficie, reglas de aparición en el suelo y opción `modSpawnScale`. Prueba `SpawnTableRulesTest`. Diseño en
   `docs/GEN2_APARICIONES.md`.
-- Pendiente: prueba en partida (`docs/TESTING.md`, GEN-2); decidir si el Errante natural se disuelve al alba, como dice su
-  lore.
+- Hecho después: el Errante natural se disuelve al alba bajo el cielo abierto (`FogErranteRules.dissolvesAtDawn`).
+- Pendiente: prueba en partida (`docs/TESTING.md`, GEN-2).
 
 ### MEC-2 — Debilidades y resistencias a los elementos (Claude, sin validar en partida)
 
