@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (V103 fase 3: Luz y Sombra)
+- **Luz y Sombra se pueden elegir:** una al nivel 40 del Chamán y la otra al 50, en casillas propias. Entre los dos niveles se puede cambiar una por otra
+  gastando un cambio; no se pueden cambiar por un elemento base.
+- **Evolución por uso**, como los base: Alba → Resplandor → Sol y Penumbra → Eclipse (Sombra) → Vacío, con color propio por nivel.
+- **Luz:** cada lanzamiento os cura 1 a ti y a los aliados a 6 bloques (nivel 2) e inmunidad a Ceguera y Oscuridad (nivel 3).
+- **Sombra:** +10 % de daño por la espalda (nivel 2), visión nocturna y detección a un 40 % menos de distancia (nivel 3), y +10 % de daño de noche.
+- **Cuatro fusiones:** Llama sagrada (Luz + Fuego), Agua bendita (Luz + Agua), Fosa (Sombra + Tierra) y Susurro (Sombra + Viento).
+- **Mixin nuevo** `DetectionMixin`, sobre el mismo factor de distancia que usan agacharse y la invisibilidad.
+- Sin probar en partida.
+
 ### Añadido (V103 fase 2: afinidad de los elementos del Chamán)
 - **Afinidad por uso:** cada lanzamiento que daña a un enemigo o cura a un aliado da 1 punto a su elemento (0,5 a cada base en una
   fusión). Con 150 llega al nivel 2 y con 600 al 3. Repetir el mismo objetivo rinde menos a partir de 10 lanzamientos. Se conserva al

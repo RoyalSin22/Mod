@@ -2358,6 +2358,21 @@ sueltas en el inventario y en un cofre, y un arma con Fuerza y otra runa engarza
 7. **Sinergias:** `/aptitudes synergy` muestra cuatro (Y1, Y2, Y4 e Y5) y «Sinergista» se consigue con ellas.
 8. **Registro:** sin errores por ids `aptitudes:rune_*`. El libro de recetas puede avisar una vez de recetas desconocidas.
 
+# V103 fase 3: Luz y Sombra (verificación manual, pendiente)
+
+Pruebas automáticas: `role/ElementTableTest`, `role/ElementSlotsRulesTest`, `ability/FusionRulesTest` y `mixin/DetectionTargetTest`.
+
+1. **Elegir:** antes del nivel 40, Luz y Sombra salen en J → Elementos con «Nivel 40 del rol» y el clic avisa. Al 40 eliges una; el clic en la otra
+   pide confirmación y gasta un cambio. Al 50 caben las dos. Con una casilla base llena, no se ofrece cambiar Luz por Fuego.
+2. **Pantalla:** las 7 tarjetas y la línea de ayuda se ven sin solaparse con escala de interfaz grande.
+3. **Fusiones:** Luz + Fuego contra un zombi y contra una araña; Luz + Agua con Veneno encima y apuntando a un compañero (no le daña); Sombra + Tierra
+   contra un fantasma o un vex; Sombra + Viento contra un zombi (huye) y contra un jefe (no huye). Luz + Tierra no mezcla: sale Tierra.
+4. **Pasivas (nivel 2, activo):** herido, lanza con Luz y recuperas 1; golpea por detrás con Sombra (+10 %).
+5. **Utilidad (nivel 3, aunque no esté activo):** Ceguera se quita al instante con Luz. Con Sombra ves en una cueva y un zombi te detecta más tarde
+   (de unos 35 bloques a unos 21); si ya te persigue, no te olvida.
+6. **Noche:** el Proyectil de Sombra hace un 10 % más que de día.
+7. **Mundo anterior:** quien tenía Luz o Sombra a nivel 40 o más las conserva.
+
 # V103 fase 2: afinidad del Chamán (verificación manual, pendiente)
 
 Pruebas automáticas: `role/AffinityRulesTest` y `role/ElementProgressTest`. Para no lanzar 600 veces:
@@ -2383,7 +2398,7 @@ Pruebas automáticas: `role/ElementTableTest`, `role/ElementSlotsRulesTest`, `ro
 
 1. **Mundo anterior (copia):** entra con un Chamán que tuviera Magma, Hielo o Planta: pasan a Fuego, Agua o Tierra. Con Veneno, Cristal o
    Sonido queda una casilla libre. No se pierde ningún nodo del árbol. Sal y entra: no cambia nada más.
-2. **Elegir y cambiar:** en J → Elementos solo salen los 5 base (y Luz o Sombra si ya las tenías). Con las casillas llenas, el clic en otro pide
+2. **Elegir y cambiar:** en J → Elementos salen los 5 base y, desde la fase 3, Luz y Sombra. Con las casillas llenas, el clic en otro pide
    confirmación, sustituye al activo y resta un cambio. Muere y reaparece: los cambios gastados se conservan.
 3. **Mezcla:** Proyectil de Fuego, `G` hasta Tierra y Proyectil: sale Magma, con su nombre sobre la barra. El HUD enseña antes «Fuego» y,
    al cambiar, «Magma». Pasados 4 s no hay fusión. Un Proyectil sin objetivo no gasta la carga.

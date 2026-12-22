@@ -62,7 +62,7 @@ public enum Element {
 		return "element." + Aptitudes.MOD_ID + "." + key;
 	}
 
-	/** Nombre de su evolución (Ascuas, Llamarada, Supernova…); solo existe para los elementos base. */
+	/** Nombre de su evolución (Ascuas, Llamarada, Supernova…); solo existe para los que se pueden elegir. */
 	public String levelKey(int level) {
 		return translationKey() + "." + level;
 	}

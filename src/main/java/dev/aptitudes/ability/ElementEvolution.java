@@ -27,6 +27,7 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -57,7 +58,7 @@ import java.util.UUID;
 /**
  * V103 (fase 2): afinidad por uso de los elementos del Chamán, con sus pasivas de combate (nivel 2, solo el elemento activo) y
  * su utilidad fuera de combate (nivel 3, cualquier elemento colocado). Cifras en {@link AffinityRules}; los puntos se guardan
- * en {@link ElementProgress}. Luz y Sombra no tienen afinidad hasta la fase 3.
+ * en {@link ElementProgress}. Luz y Sombra, desde la fase 3.
  *
  * <p>Cada lanzamiento da afinidad una sola vez, cuando se conocen sus elementos ({@link #onCast}) y un objetivo válido (el daño
  * o la curación que causa, quizá ticks después). El identificador de lanzamiento de {@link CombatEvents} une las dos mitades.
@@ -127,7 +128,7 @@ public final class ElementEvolution {
 
 	// ------------------------------------------------------------------ Consulta
 
-	/** Nivel (1–3) de un elemento; los que no son base se quedan en 1. */
+	/** Nivel (1–3) de un elemento; los que no se pueden elegir se quedan en 1. */
 	public static int level(ServerPlayerEntity p, Element element) {
 		return RoleManager.elementProgress(p).level(element.key());
 	}
@@ -157,6 +158,7 @@ public final class ElementEvolution {
 			case "water" -> world.hasRain(pos);
 			case "fire" -> world.getDimension().ultrawarm();
 			case "earth" -> world.getRegistryKey() == World.OVERWORLD && pos.getY() < world.getSeaLevel() && !world.isSkyVisible(pos);
+			case "shadow" -> world.isNight();
 			default -> false;
 		};
 		return favorable ? AffinityRules.ENVIRONMENT : 1;
@@ -164,7 +166,7 @@ public final class ElementEvolution {
 
 	// ------------------------------------------------------------------ Afinidad
 
-	/** Lanzamiento aceptado: anota sus elementos y activa la pasiva de Viento. */
+	/** Lanzamiento aceptado: anota sus elementos y activa las pasivas de Viento y Luz. */
 	static void onCast(ServerPlayerEntity p, Element active, @Nullable Fusion fusion) {
 		State s = state(p);
 		Cast cast = s.casts.computeIfAbsent(CombatEvents.lastCast(), id -> new Cast());
@@ -172,6 +174,11 @@ public final class ElementEvolution {
 				: ElementTable.selectable(active.key()) ? List.of(active.key()) : List.of();
 		pay(p, s, cast);
 		if (combat(p, Element.WIND)) s.windUntil = KitSupport.now(p) + AffinityRules.WIND_TICKS;
+		if (combat(p, Element.LIGHT)) {
+			for (PlayerEntity ally : Targeting.playersAround(p, AffinityRules.LIGHT_RADIUS)) {
+				if (ally.getHealth() < ally.getMaxHealth()) CombatEvents.heal(p, ally, AffinityRules.LIGHT_HEAL);
+			}
+		}
 	}
 
 	private static void reached(ServerPlayerEntity p, long id, LivingEntity target) {
@@ -192,7 +199,7 @@ public final class ElementEvolution {
 		}
 	}
 
-	/** Fija los puntos de un elemento base y avisa si sube de nivel (también lo usa {@code /roles admin affinity}). */
+	/** Fija los puntos de un elemento y avisa si sube de nivel (también lo usa {@code /roles admin affinity}). */
 	public static void setPoints(ServerPlayerEntity p, String element, double points) {
 		ElementProgress before = RoleManager.elementProgress(p);
 		ElementProgress after = before.withPoints(element, points);
@@ -241,9 +248,15 @@ public final class ElementEvolution {
 		return e.getPos().add(0, e.getHeight() / 2, 0);
 	}
 
-	/** Fuego: más daño a los objetivos ardiendo. Va dentro del tope {@code maxDamageMultiplier}. */
+	/** Fuego: más daño a los objetivos ardiendo. Sombra: por la espalda. Va dentro del tope {@code maxDamageMultiplier}. */
 	static float outgoing(ServerPlayerEntity p, LivingEntity target) {
-		return target.isOnFire() && combat(p, Element.FIRE) ? AffinityRules.FIRE_BURNING_DAMAGE : 1f;
+		if (target.isOnFire() && combat(p, Element.FIRE)) return AffinityRules.FIRE_BURNING_DAMAGE;
+		return Targeting.isBehind(p, target) && combat(p, Element.SHADOW) ? AffinityRules.SHADOW_BACK_DAMAGE : 1f;
+	}
+
+	/** Sombra: parte de la distancia normal a la que las criaturas detectan a {@code target} (la usa {@code DetectionMixin}). */
+	public static double detection(LivingEntity target) {
+		return target instanceof ServerPlayerEntity p && utility(p, Element.SHADOW) ? AffinityRules.SHADOW_DETECTION : 1;
 	}
 
 	/** Viento: media caída si aterrizas agachado. */
@@ -319,7 +332,15 @@ public final class ElementEvolution {
 			modifier(p, EntityAttributes.PLAYER_BLOCK_BREAK_SPEED, BREAK_SPEED,
 					earth && p.getMainHandStack().isIn(ItemTags.PICKAXES) ? AffinityRules.EARTH_BREAK_SPEED : 0,
 					Operation.ADD_MULTIPLIED_BASE);
+			if (utility(p, Element.LIGHT)) {
+				p.removeStatusEffect(StatusEffects.BLINDNESS);
+				p.removeStatusEffect(StatusEffects.DARKNESS);
+			}
 			if (now % 20 != 0) continue;
+			if (utility(p, Element.SHADOW) && p.getWorld().getLightLevel(p.getBlockPos()) <= AffinityRules.SHADOW_LIGHT_LEVEL) {
+				// Más de 200 ticks: por debajo, la pantalla parpadea.
+				p.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 260, 0, true, false));
+			}
 			if (utility(p, Element.WATER)) {
 				if (p.isSubmergedInWater()) p.addStatusEffect(new StatusEffectInstance(StatusEffects.WATER_BREATHING, 60, 0, true, false));
 				if (now % AffinityRules.RAIN_HEAL_TICKS == 0 && p.getHealth() < p.getMaxHealth()
