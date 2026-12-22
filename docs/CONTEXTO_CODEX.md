@@ -109,13 +109,12 @@ retematizaron (p. ej., «Talismán maldito»).
 | Pantalla de roles (árbol con zoom, arrastre y desplazamiento) | `client/screen/RolesScreen` |
 | Combos de combate (contador, bonificación y remates por categoría) | `ability/Combos` + `logic/ComboCounter`; HUD `client/hud/ComboHud` |
 | Grupos (v29): invitaciones, reparto de XP de combate/rol, aliados, apoyo y HUD | `party/PartyState`, `party/PartyManager`, `party/PartyRules`, `ability/Targeting`, `client/screen/PartyScreen`, `client/hud/PartyHud` |
-| Runas para armas de rol (v32) | `rune/RuneSocketing`, `rune/RuneRules`, NBT persistente en `ItemStack.CUSTOM_DATA` |
+| Runas (v32, v35) | **Retiradas**. Solo queda `item/LegacyRunes` y `LegacyRuneRules` para convertir mundos antiguos |
 | Jefes propios en estructuras (v33) | `boss/BossManager`, `BossKind`, `BossRules`; etiquetas persistentes, barra de campeón existente y mejora de armas con núcleos |
 | Eclipse, evento del mundo (v34) | `event/EclipseManager`, `EclipseRules` (puro, con pruebas), `EclipseState`; cliente `ClientEclipse`, `hud/EclipseHud`, mixins `Eclipse*Mixin` con `require = 0` y sin `@Shadow`; diseño en `docs/V34_ECLIPSE.md` |
 | Nivel 50 y Sendas exclusivas (v46) | `role/PathRules` (puro, con prueba), `RoleTree.deeper/nodeLocked/prerequisiteMet` (nodos nuevos al final de la lista), árbol unificado de `screen/RolesScreen` (v67); textos con `tools/lang/gen_path_lang.py`; `config/ConfigMigration` |
 | Logros (v31) | `achievement/Achievement` (catálogo puro, con prueba), `achievement/Achievements` (`grant`, `checkState` al entrar); avances en `data/aptitudes/advancement/aptitudes/`, generados por `tools/advancements/gen_advancements.py` |
 | Contratos del gremio (v30) | `contract/ContractRules` (puro), `ContractData`, `ContractManager`, `ContractTargets`; tablón `aptitudes:contract_board`; pantalla `ContractBoardScreen` |
-| Runas+ (v35) | `rune/RuneSocketing`: 8 runas, extracción con Mayús + clic en la Mesa del gremio (`UseBlockCallback`), esperas en memoria; valores en la configuración (`rune*`) |
 | Fabricación en la Mesa del gremio (armaduras de rol) | `world/GuildCrafting` (tipo `aptitudes:guild_crafting`), `GuildShapedRecipe`, `GuildDeskScreenHandler`, `GuildDeskBlock`; cliente `GuildDeskScreen` |
 | Configuración validada al cargar | `config/AptitudesConfig.validated` |
 | Texturas de armas y objetos (generadas) | `tools/textures/gen_items.py` |
@@ -178,7 +177,7 @@ de armaduras, colisión de las transformaciones, Mesa del gremio, atributos −3
   `souls/SoulsMathTest`, `logic/AttributeScalingTest`, `logic/XpDiminishingTest`,
   `logic/PlacedBlockLogTest`, `ability/CooldownBookTest`, `world/TemporaryBlockScheduleTest`,
   `role/RoleRulesTest`, `role/LoadoutCodecTest`, `role/EvolutionPointsTest`, `morph/MorphSizeRulesTest`, `logic/ComboCounterTest`, `data/ProgressRulesTest`,
-  `rune/RuneRulesTest`, `boss/BossRulesTest`, `event/EclipseRulesTest`, `rune/RuneBalanceTest`, `logic/PlacedBlockPersistenceTest`,
+  `boss/BossRulesTest`, `event/EclipseRulesTest`, `logic/PlacedBlockPersistenceTest`,
   `config/ConfigFieldRulesTest`, `event/WorldEventRulesTest`, `party/PartyRulesTest`, `contract/ContractRulesTest`,
   `achievement/AchievementCatalogTest`, `event/SoulFogRulesTest`, `event/StrongEventRulesTest`, `role/PathRulesTest`, `config/ConfigMigrationTest`, `role/KeystoneRulesTest`, `config/AptitudesConfigValidationTest`.
 - Puedes escribir pruebas en JUnit 5 o JUnit 4; ambos funcionan.

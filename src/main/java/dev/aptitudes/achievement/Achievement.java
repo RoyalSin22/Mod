@@ -7,7 +7,8 @@ package dev.aptitudes.achievement;
  * servidor desde el sistema correspondiente ({@link Achievements#grant}).
  *
  * <p>El id de cada logro forma parte del progreso guardado del jugador (advancements/*.json del mundo):
- * <b>no se renombran ni se borran</b>; se añaden al final.</p>
+ * <b>no se renombran ni se borran</b>; se añaden al final. Única excepción: {@code socket_rune}, retirado junto con
+ * las runas; el juego descarta solo el progreso de un avance que ya no existe.</p>
  */
 public enum Achievement {
 	ROOT("root", null, Frame.TASK, "aptitudes:guide_book"),
@@ -18,8 +19,7 @@ public enum Achievement {
 	EVOLVE_MASTER("evolve_master", CHOOSE_ROLE, Frame.GOAL, "aptitudes:mastery_emblem"),
 	EVOLVE_ULTIMATE("evolve_ultimate", EVOLVE_MASTER, Frame.CHALLENGE, "aptitudes:ultimate_core"),
 	SKILL_MASTERY("skill_mastery", ROOT, Frame.GOAL, "minecraft:diamond_pickaxe"),
-	SOCKET_RUNE("socket_rune", ROOT, Frame.TASK, "aptitudes:rune_force"),
-	SLAY_BOSS("slay_boss", SOCKET_RUNE, Frame.GOAL, "aptitudes:tower_core"),
+	SLAY_BOSS("slay_boss", ROOT, Frame.GOAL, "aptitudes:tower_core"),
 	SLAY_HERALD("slay_herald", SLAY_BOSS, Frame.CHALLENGE, "aptitudes:eclipse_core"),
 	SURVIVE_SOUL_FOG("survive_soul_fog", ROOT, Frame.TASK, "minecraft:soul_lantern"),
 	SURVIVE_EMBER_RAIN("survive_ember_rain", SURVIVE_SOUL_FOG, Frame.TASK, "minecraft:magma_block"),
@@ -34,7 +34,7 @@ public enum Achievement {
 	LIFE_VESSEL("life_vessel", TEMPLE_OPENED, Frame.GOAL, "aptitudes:life_vessel"),
 	/** v67: descubrir todas las criaturas del bestiario (al menos una muerte de cada una). */
 	BESTIARY_COMPLETE("bestiary_complete", ROOT, Frame.GOAL, "minecraft:enchanted_book"),
-	/** v65 C5: activar las 5 sinergias en una sesión (Y1-Y5). */
+	/** v65 C5: activar todas las sinergias en una sesión (Y1, Y2, Y4 e Y5). */
 	SYNERGIST("synergist", ROOT, Frame.GOAL, "aptitudes:mastery_emblem"),
 	/** C3 (E7, «Quien llama a la noche»): convocar un Eclipse con el Astrolabio del Ocaso o el Damnorath. */
 	ECLIPSE_CALLER("eclipse_caller", SURVIVE_ECLIPSE, Frame.GOAL, "aptitudes:sunset_astrolabe"),

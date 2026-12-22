@@ -8,7 +8,7 @@ Sistema RPG con tres capas que se combinan:
 - **20 roles** (clases) en **5 categorías**. Eliges uno **principal** y uno **secundario**; ambos conservan su progreso, árbol de talentos, habilidades equipables y evoluciones. Nivel máximo inicial 50, una senda exclusiva por rol y una piedra angular al final.
 - **Evolución de roles**: Base → **Maestro** → **Definitivo** (nivel + prueba + ítem), con títulos propios, una **habilidad característica** al llegar a Maestro (tecla `Z`) y una **definitiva** al llegar a Definitivo (tecla `R`).
 - **16 habilidades legendarias** (tecla `H`; se eligen en el árbol de talentos): la exclusividad por servidor es opcional y está desactivada por defecto.
-- **Armas, la Armadura Ascendida, accesorios, runas y cuatro pociones propias**, con recetas consultables en el grimorio.
+- **Armas, la Armadura Ascendida, accesorios y cuatro pociones propias**, con recetas consultables en el grimorio.
 - **Templo del Custodio** subterráneo en desierto y badlands: cisterna, alas en espiral, prueba de combate, guardián, cámaras de metal y Vasos de vida (+1 corazón permanente, hasta 5). Plano en [`docs/V89_REDISENO_TEMPLO.md`](docs/V89_REDISENO_TEMPLO.md).
 - **Fortaleza de las Tres Torres**: barbacana, murallas rotas, dos torres de vigilancia y Torre del Mariscal con el Coloso;
   botín de exploración y cámara final. Plano en [`docs/V88_REDISENO_ESTRUCTURAS.md`](docs/V88_REDISENO_ESTRUCTURAS.md).
@@ -894,7 +894,7 @@ de jugador dentro de un hueco pequeño, el jugador puede asfixiarse como en vani
 - Tests: `PlayerProgress`/`ProgressRules` son puros y testeables con JUnit; para la integración, Fabric GameTest.
 - HUD opcional con una barra de XP de la última habilidad entrenada.
 
-**v32 (rama local):** cuatro runas engarzables en armas de rol, con dos ranuras persistentes y recetas en la Mesa del gremio. Ver `docs/BALANCE.md` y `docs/ROADMAP_APTITUDES.md`.
+**v32 (retirada después, ver `CHANGELOG.md`):** cuatro runas engarzables en armas de rol, con dos ranuras persistentes y recetas en la Mesa del gremio. Ver `docs/BALANCE.md` y `docs/ROADMAP_APTITUDES.md`.
 
 Tres jefes tienen fases propias en torres, santuarios y campamentos. Sus núcleos mejoran armas
 de evolución desde la Mesa del gremio. En la fase final, el Centinela marca un círculo, el Oráculo
@@ -906,7 +906,7 @@ Consulta el [balance de los jefes](docs/BALANCE.md#jefes-propios-v33-y-v56).
 campeones y el Heraldo del Eclipse a mediodía. Recompensas: Fragmentos, Núcleo y Runa del Eclipse. Comando
 `/aptitudes eclipse`. Ver `docs/V34_ECLIPSE.md`, `docs/BALANCE.md` y `docs/CONFIGURATION.md`.
 
-**v35 — Runas+:** runas de Escarcha, Trueno y Guardia; quitar la última runa en la Mesa del gremio
+**v35 — Runas+ (retirada después):** runas de Escarcha, Trueno y Guardia; quitar la última runa en la Mesa del gremio
 (Mayús + clic derecho, cuesta esmeraldas y la runa se pierde) y valores de las runas configurables.
 
 **v36:** el registro anti-granjas de bloques colocados se guarda con cada mundo: reiniciar el servidor ya no

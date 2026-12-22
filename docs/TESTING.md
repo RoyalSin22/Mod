@@ -1653,7 +1653,7 @@ Protocolo detallado, con comandos y resultados esperados para la v15–v19: [PLA
 15. En el Nether, sobornar a un piglin (Soborno) → deja de atacar en menos de medio segundo. Con el
     camuflaje del Cambiaformas, los piglins brutos y hoglins no te persiguen.
 
-# v32 — runas de armas (verificación manual)
+# v32 — runas de armas (OBSOLETA: sistema retirado)
 
 1. Fabrica las cuatro runas en la Mesa del gremio; verifica que no se fabriquen en mesa de trabajo.
 2. Sostén un arma de rol y una runa en manos opuestas, usa la Mesa del gremio y confirma consumo y mensaje de ranura.
@@ -1687,7 +1687,7 @@ Protocolo detallado, con comandos y resultados esperados para la v15–v19: [PLA
 9. Mayús + O → «Cielo del Eclipse» desactivado: cielo normal, pero viñeta y ceniza visibles.
 10. Dificultad Pacífica: hay cielo y avisos, pero no aparecen criaturas ni Heraldo.
 
-# v35 — Runas+ (verificación manual)
+# v35 — Runas+ (OBSOLETA: sistema retirado)
 
 1. Fabrica Escarcha, Trueno y Guardia en la Mesa del gremio; no se fabrican en la mesa de trabajo.
 2. Escarcha: el objetivo queda con Lentitud II 3 s y salen copos de nieve.
@@ -2229,3 +2229,19 @@ aptitudes:escorificador_hierro` y F3 + B para ver las cajas de colisión.
 4. **Techos:** bajo un techo de 2 bloques no puede pasar; con 3 bloques sí. Ya no atraviesa visualmente el techo.
 5. **Nether:** sigue apareciendo de forma natural (menos en cuevas bajas). En la Lluvia de brasas aparece igual que antes.
 6. **Élite:** un Escorificador élite (más grande) tiene una caja proporcional y no se queda atascado al aparecer.
+
+# Retirada de las runas (verificación manual, pendiente)
+
+Prueba automática: `item/LegacyRuneRulesTest` y `ability/SynergyMaskTest`. Usa una **copia** de un mundo anterior que tenga runas
+sueltas en el inventario y en un cofre, y un arma con Fuerza y otra runa engarzadas.
+
+1. **Runas sueltas:** al cargar, cada runa del inventario y del cofre es un Fragmento de alma, con la misma cantidad.
+2. **Arma engarzada:** a los 5 s como máximo recibes 2 fragmentos y un aviso en el chat. El tooltip vuelve al daño y la velocidad
+   normales, ya no muestra ranuras, y conserva nombre, desgaste, encantamientos, núcleos y reforja. Sal y entra: no se repite.
+3. **Arma en un cofre:** se limpia al sacarla a tu inventario.
+4. **Mesa del gremio:** con un arma en la mano se abre la fabricación; no hay recetas de runas ni en el grimorio ni en la Mesa.
+5. **Contrato de forja:** avanza al fabricar un arma, un accesorio o una herramienta en la Mesa; no avanza con el grimorio
+   ni con materiales.
+6. **Logros:** «Azote de lo salvaje» (jefe) cuelga de la raíz y no hay hueco en la pestaña.
+7. **Sinergias:** `/aptitudes synergy` muestra cuatro (Y1, Y2, Y4 e Y5) y «Sinergista» se consigue con ellas.
+8. **Registro:** sin errores por ids `aptitudes:rune_*`. El libro de recetas puede avisar una vez de recetas desconocidas.

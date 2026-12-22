@@ -87,7 +87,7 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.souls.SoulsManager.register();
 		ProgressManager.registerLifecycleEvents();
 		RoleManager.registerLifecycleEvents();
-		dev.aptitudes.rune.RuneSocketing.register();
+		dev.aptitudes.item.LegacyRunes.register(); // runas retiradas: conversión de mundos anteriores
 		dev.aptitudes.event.EclipseManager.register();
 		dev.aptitudes.event.WorldEventManager.register();
 		dev.aptitudes.event.Expeditions.register(); // F5

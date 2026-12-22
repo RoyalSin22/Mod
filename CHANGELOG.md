@@ -5,6 +5,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Retirado (sistema de runas, por decisión del autor)
+- **Fuera del mod:** las 8 runas con sus recetas, texturas y modelos, el engarce en la Mesa del gremio, dos sonidos, 17 opciones
+  `rune*` y el logro «Forjador de runas» (el logro del jefe pasa a colgar de la raíz). Quedan 22 logros.
+- **Mundos anteriores** (`item/LegacyRunes`, reglas puras en `LegacyRuneRules`): los ids `rune_*` son alias de registro del
+  Fragmento de alma, así que las runas guardadas en inventarios y cofres se convierten al cargar. Las armas engarzadas
+  pierden los datos y los modificadores al pasar por el inventario y devuelven un fragmento por runa.
+- **Sinergia Y3 (elementos ↔ runas) y `synergyBonusY3Damage`:** eliminadas. «Sinergista» pide ahora las cuatro restantes.
+- **Cambiado, contrato «Forja en la Mesa del gremio»:** solo avanzaba con runas desde que V80 quitó las armaduras de rol. Ahora
+  cuenta cualquier equipo no apilable fabricado en la Mesa, salvo el grimorio.
+- **Balance:** las armas de rol pierden esos efectos sin compensación (`docs/BALANCE.md`). Sin probar en partida.
+
 ### Corregido (textos desactualizados del grimorio y del Chamán)
 - **Chamán:** la descripción decía «hasta 3 de 9 elementos»; la pantalla de roles ofrece los **14** (v14). Corregido en los
   11 idiomas. La tabla de elementos del `README.md` añade Luz, Vacío, Veneno, Cristal y Sonido, leídos de

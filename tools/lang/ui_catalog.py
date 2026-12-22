@@ -412,35 +412,11 @@ role_weapon.role¦Arma de classe: %s¦Arme de rôle : %s¦Rollenwaffe: %s
 role_weapon.blade_master¦Com a classe ativa: corte colorido e +3 de recurso por golpe.¦Avec le rôle actif : balayage coloré et +3 de ressource par coup.¦Mit aktiver Rolle: farbiger Schwung und +3 Ressource pro Treffer.
 role_weapon.focus¦Clique direito: disparo de %s de dano (%s de mana). Requer a classe ativa.¦Clic droit : tir à %s dégâts (%s de mana). Nécessite le rôle actif.¦Rechtsklick: Schuss mit %s Schaden (%s Mana). Erfordert die aktive Rolle.
 role_weapon.needs_role¦Você precisa de %s como classe principal ou secundária.¦%s doit être votre rôle principal ou secondaire.¦Du benötigst %s als Haupt- oder Nebenrolle.
-rune_flame¦Runa da Chama¦Rune de flamme¦Flammenrune
-rune_leech¦Runa de Roubo de Vida¦Rune de vol de vie¦Lebensraubrune
-rune_swift¦Runa da Agilidade¦Rune de vélocité¦Flinkheitsrune
-rune_force¦Runa da Força¦Rune de force¦Kraftrune
-rune.flame¦Chama¦Flamme¦Flamme
-rune.leech¦Roubo de vida¦Vol de vie¦Lebensraub
-rune.swift¦Agilidade¦Vélocité¦Flinkheit
-rune.force¦Força¦Force¦Kraft
-rune.flame.desc¦Ao acertar: queima o alvo por %s s.¦À l'impact : brûle la cible pendant %s s.¦Bei Treffer: Verbrennt das Ziel für %s s.
-rune.leech.desc¦Ao acertar: restaura %s de vida (%s s de recarga).¦À l'impact : rend %s de santé (recharge de %s s).¦Bei Treffer: Stellt %s Leben wieder her (%s s Abklingzeit).
-rune.swift.desc¦+%s%% de velocidade de ataque; focos: %s ticks a menos de recarga.¦+%s%% de vitesse d'attaque ; focaliseurs : %s ticks de recharge en moins.¦+%s%% Angriffsgeschwindigkeit; Fokusse: %s Ticks kürzere Abklingzeit.
-rune.force.desc¦+%s de dano.¦+%s dégâts.¦+%s Schaden.
 tower_core¦Núcleo do Sentinela da Torre¦Noyau de la Sentinelle de la tour¦Kern des Turmwächters
 shrine_sigil¦Sigilo do Oráculo do Santuário¦Sceau de l'Oracle du sanctuaire¦Siegel des Schreinorakels
 warlord_medallion¦Medalhão do Campeão do Acampamento¦Médaillon du Champion du camp¦Medaillon des Lagerchampions
 eclipse_fragment¦Fragmento do Eclipse¦Fragment d'éclipse¦Finsternissplitter
 eclipse_core¦Núcleo do Eclipse¦Noyau d'éclipse¦Finsterniskern
-rune_eclipse¦Runa do Eclipse¦Rune d'éclipse¦Finsternisrune
-rune.eclipse¦Eclipse¦Éclipse¦Finsternis
-rune.eclipse.desc¦+%s%% de dano contra elites, campeões e chefes.¦+%s%% de dégâts contre les élites, champions et boss.¦+%s%% Schaden gegen Elitegegner, Champions und Bosse.
-rune_frost¦Runa da Geada¦Rune de givre¦Frostrune
-rune_thunder¦Runa do Trovão¦Rune de tonnerre¦Donnerrune
-rune_guard¦Runa da Guarda¦Rune de garde¦Wachtrune
-rune.frost¦Geada¦Givre¦Frost
-rune.thunder¦Trovão¦Tonnerre¦Donner
-rune.guard¦Guarda¦Garde¦Wache
-rune.frost.desc¦Ao acertar: Lentidão %s por %s s.¦À l'impact : Lenteur %s pendant %s s.¦Bei Treffer: Langsamkeit %s für %s s.
-rune.thunder.desc¦Ao acertar: %s%% de chance de uma descarga atingir %s monstros próximos (%s de dano; %s s de recarga).¦À l'impact : %s%% de chance qu'une décharge saute sur %s monstres proches (%s dégâts ; recharge de %s s).¦Bei Treffer: %s%% Chance auf eine Entladung, die auf %s nahe Monster überspringt (%s Schaden; %s s Abklingzeit).
-rune.guard.desc¦Ao acertar: +%s de absorção (máx. %s; %s s de recarga).¦À l'impact : +%s d'absorption (max %s ; recharge de %s s).¦Bei Treffer: +%s Absorption (max. %s; %s s Abklingzeit).
 herb_petals¦Pétalas de Ervas¦Pétales d'herbes¦Kräuterblütenblätter
 resonador_del_umbral¦Damnorath¦Damnorath¦Damnorath
 resonador_del_umbral.tooltip¦Embrião da ruína. Uma relíquia de poder antigo. Sua vibração invoca o próprio Eclipse.¦Embryon de la ruine. Une relique d'un pouvoir ancien. Sa vibration invoque l'Éclipse elle-même.¦Embryo des Untergangs. Ein Relikt uralter Macht. Seine Schwingung ruft die Sonnenfinsternis selbst herbei.
@@ -1281,8 +1257,6 @@ evolve_ultimate.title¦Além da Maestria¦Au-delà de la maîtrise¦Jenseits der
 evolve_ultimate.description¦Evolua uma classe para Definitivo¦Faites évoluer un rôle au stade Ultime¦Entwickle eine Rolle zu Ultimativ
 skill_mastery.title¦Ofício de uma Vida¦Métier d'une vie¦Lebenswerk
 skill_mastery.description¦Alcance o nível 50 em qualquer habilidade¦Atteignez le niveau 50 dans une compétence¦Erreiche Stufe 50 in einer Fertigkeit
-socket_rune.title¦Ferreiro de Runas¦Forgerune¦Runenschmied
-socket_rune.description¦Engaste uma runa em uma arma de classe na Mesa da Guilda¦Sertissez une rune dans une arme de rôle à la Table de guilde¦Setze eine Rune am Gildentisch in eine Rollenwaffe ein
 slay_boss.title¦Flagelo dos Ermos¦Fléau des terres sauvages¦Schrecken der Wildnis
 slay_boss.description¦Derrote um chefe de torre, santuário ou acampamento¦Vainquez un boss de tour, de sanctuaire ou de camp¦Besiege einen Turm-, Schrein- oder Lagerboss
 slay_herald.title¦Amanhecer Após a Escuridão¦Aube après les ténèbres¦Morgen nach der Dunkelheit
@@ -1308,18 +1282,10 @@ summon_eclipse.description¦Convoque o Eclipse usando o Astrolábio do Crepúscu
 add('aptitudes.', """
 accessory.phoenix¦O Amuleto da Fênix traz você de volta à vida!¦L'Amulette du phénix vous ramène à la vie !¦Das Amulett des Phönix bringt dich ins Leben zurück!
 fusion.triggered¦Fusão: %s!¦Fusion : %s !¦Fusion: %s!
+legacy_runes.refund¦As runas foram retiradas do mod: você recebe %s Fragmento(s) de Alma pelas que estavam em suas armas.¦Les runes ont été retirées du mod : vous recevez %s Fragment(s) d'âme pour celles de vos armes.¦Runen wurden aus der Mod entfernt: Du erhältst %s Seelensplitter für die Runen in deinen Waffen.
 weapon.unlocked¦Arma desbloqueada: %s¦Arme débloquée : %s¦Waffe freigeschaltet: %s
 weapon.locked¦Você ainda não alcançou essa evolução com esta classe ativa.¦Vous n'avez pas encore atteint cette évolution avec ce rôle actif.¦Du hast diese Entwicklung mit dieser aktiven Rolle noch nicht erreicht.
 weapon.already¦Você já possui essa arma (inventário ou baú do Ender).¦Vous possédez déjà cette arme (inventaire ou coffre de l'Ender).¦Du besitzt diese Waffe bereits (Inventar oder Endertruhe).
-rune.sockets¦Runas: %s/%s¦Runes : %s/%s¦Runen: %s/%s
-rune.hint¦Leve a arma e uma runa à Mesa da Guilda para engastar.¦Apportez l'arme et une rune à la Table de guilde pour la sertir.¦Bringe die Waffe und eine Rune zum Gildentisch, um sie einzusetzen.
-rune.socketed¦%s engastada no espaço %s/%s.¦%s sertie dans l'emplacement %s/%s.¦%s in Platz %s/%s eingesetzt.
-rune.full¦Os dois espaços desta arma já estão ocupados.¦Les deux emplacements de cette arme sont déjà remplis.¦Beide Sockel dieser Waffe sind bereits belegt.
-rune.duplicate¦Esta arma já possui essa runa.¦Cette arme possède déjà cette rune.¦Diese Waffe enthält diese Rune bereits.
-rune.none¦Esta arma não possui runas.¦Cette arme n'a aucune rune.¦Diese Waffe enthält keine Runen.
-rune.remove_cost¦Você precisa de %s esmeraldas para remover uma runa.¦Il faut %s émeraudes pour retirer une rune.¦Du benötigst %s Smaragde, um eine Rune zu entfernen.
-rune.removed¦Você removeu %s por %s esmeraldas. A runa foi perdida.¦Vous avez retiré %s pour %s émeraudes. La rune est perdue.¦Du hast %s für %s Smaragde entfernt. Die Rune ist verloren.
-rune.remove_hint¦Shift + clique direito na Mesa da Guilda (outra mão vazia): remove a última runa por esmeraldas.¦Maj + clic droit sur la Table de guilde (autre main vide) : retire la dernière rune contre des émeraudes.¦Umschalt + Rechtsklick auf den Gildentisch (andere Hand leer): Entfernt die letzte Rune gegen Smaragde.
 config.no_permission¦Somente um operador pode alterar a configuração do servidor.¦Seul un opérateur peut modifier la configuration du serveur.¦Nur ein Operator kann die Serverkonfiguration ändern.
 config.unknown¦Opção desconhecida: %s¦Option inconnue : %s¦Unbekannte Option: %s
 config.invalid¦Valor inválido para %s: "%s"¦Valeur invalide pour %s : "%s"¦Ungültiger Wert für %s: "%s"
@@ -1415,8 +1381,6 @@ eclipse_start¦O sol se apaga¦Le soleil s'efface¦Die Sonne verblasst
 eclipse_totality¦Totalidade do Eclipse¦Totalité de l'Éclipse¦Totale Finsternis
 herald_spawn¦O Arauto chega¦Le Héraut arrive¦Der Herold erscheint
 combo_finisher¦Finalização de combo¦Coup final de combo¦Komboabschluss
-rune_socket¦Runa engastada¦Rune sertie¦Rune eingesetzt
-rune_remove¦Runa removida¦Rune retirée¦Rune entfernt
 ui_metal_select¦Clique metálico¦Clic métallique¦Metallklick
 ui_metal_unlock¦Desbloqueio metálico¦Déverrouillage métallique¦Metallfreischaltung
 ui_metal_denied¦Metal bloqueado¦Métal verrouillé¦Metall gesperrt
@@ -1726,7 +1690,7 @@ advancement.aptitudes.life_vessel.description¦Use um Vaso de vida.¦Utilisez un
 advancement.aptitudes.bestiary_complete.title¦Cronista¦Chroniqueur¦Chronist
 advancement.aptitudes.bestiary_complete.description¦Descubra todas as criaturas do bestiário.¦Découvrez toutes les créatures du bestiaire.¦Entdecke alle Kreaturen des Bestiariums.
 advancement.aptitudes.synergist.title¦Sinergista¦Synergiste¦Synergetiker
-advancement.aptitudes.synergist.description¦Ative as cinco sinergias (Y1-Y5) em uma única sessão.¦Activez les cinq synergies (Y1-Y5) en une seule session.¦Aktiviere alle fünf Synergien (Y1-Y5) in einer einzigen Sitzung.
+advancement.aptitudes.synergist.description¦Ative as quatro sinergias (Y1, Y2, Y4 e Y5) em uma única sessão.¦Activez les quatre synergies (Y1, Y2, Y4 et Y5) en une seule session.¦Aktiviere alle vier Synergien (Y1, Y2, Y4 und Y5) in einer einzigen Sitzung.
 advancement.aptitudes.eclipse_caller.title¦Quem chama a noite¦Celui qui appelle la nuit¦Wer die Nacht ruft
 advancement.aptitudes.eclipse_caller.description¦Convoque um Eclipse com o Astrolábio do Crepúsculo ou Damnorath.¦Invoquez une Éclipse avec l'Astrolabe du Crépuscule ou Damnorath.¦Beschwöre eine Sonnenfinsternis mit dem Astrolabium der Abenddämmerung oder dem Damnorath.
 synergy.aptitudes.disabled¦As sinergias estão desativadas neste servidor.¦Les synergies sont désactivées sur ce serveur.¦Synergien sind auf diesem Server deaktiviert.
@@ -1734,7 +1698,6 @@ synergy.aptitudes.status¦Sinergias ativadas nesta sessão: %s/%s¦Synergies act
 synergy.aptitudes.line¦%s · %s: %s¦%s · %s : %s¦%s · %s: %s
 synergy.aptitudes.name.1¦Trilha ↔ Habilidades¦Voie ↔ Capacités¦Pfad ↔ Fähigkeiten
 synergy.aptitudes.name.2¦Ressonância de grupo¦Résonance de groupe¦Gruppenresonanz
-synergy.aptitudes.name.3¦Elementos ↔ Runas¦Éléments ↔ Runes¦Elemente ↔ Runen
 synergy.aptitudes.name.4¦Armadura ↔ Trilha¦Armure ↔ Voie¦Rüstung ↔ Pfad
 synergy.aptitudes.name.5¦Combos ↔ Pedras angulares¦Combos ↔ Clés de voûte¦Kombos ↔ Schlusssteine
 synergy.aptitudes.seen¦ativa¦active¦aktiv

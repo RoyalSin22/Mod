@@ -382,23 +382,17 @@ chapter('guild', ('Aldeão da guilda', 'Villageois de guilde', 'Gildendorfbewohn
 
 Conforme o nível, vende: Fragmentos de Alma, Frascos de Estus e de Éter, materiais de classe, Vales de Arsenal, Oferendas de Renovação, Emblemas de Maestria e Núcleos Definitivos. Compra couro e ossos.
 
-Faça a Mesa da Guilda na bancada. Use a Mesa da Guilda para as demais receitas de Aptitudes.
-
-RUNAS: segure uma arma de classe em uma mão e uma runa na outra e use a Mesa da Guilda para engastar (duas por arma, diferentes). Há Chama, Roubo de Vida, Agilidade, Força, Geada, Trovão, Guarda e Eclipse. Para remover a última: Shift + clique direito na Mesa, com a arma na mão e a outra vazia; custa esmeraldas e a runa é perdida.""",
+Faça a Mesa da Guilda na bancada. Use a Mesa da Guilda para as demais receitas de Aptitudes.""",
     """Placez une Table de guilde près d'un villageois sans métier pour en faire un Maître de guilde. Consultez la recette réelle dans le grimoire.
 
 Selon son niveau, il vend : Fragments d'âme, Fioles d'Estus et d'éther, matériaux de rôle, Bons d'armurerie, Offrandes de renouveau, Emblèmes de maîtrise et Noyaux ultimes. Il achète du cuir et des os.
 
-Fabriquez la Table de guilde à l’établi. Utilisez-la pour les autres recettes d’Aptitudes.
-
-RUNES : tenez une arme de rôle dans une main et une rune dans l'autre, puis utilisez la Table de guilde pour la sertir (deux différentes par arme). Il existe Flamme, Vol de vie, Vélocité, Force, Givre, Tonnerre, Garde et Éclipse. Pour retirer la dernière : Maj + clic droit sur la Table avec l'arme en main et l'autre main vide ; cela coûte des émeraudes et la rune est perdue.""",
+Fabriquez la Table de guilde à l’établi. Utilisez-la pour les autres recettes d’Aptitudes.""",
     """Stelle einen Gildentisch neben einen arbeitslosen Dorfbewohner, damit er Gildenmeister wird. Das tatsächliche Rezept findest du im Grimoire.
 
 Je nach Stufe verkauft er: Seelensplitter, Estus- und Ätherflakons, Rollenmaterialien, Rüstkammergutscheine, Opfergaben der Erneuerung, Meisterschaftsembleme und Ultimative Kerne. Er kauft Leder und Knochen.
 
-Baue den Gildentisch an der Werkbank. Nutze ihn für die übrigen Rezepte von Aptitudes.
-
-RUNEN: Halte eine Rollenwaffe in einer Hand und eine Rune in der anderen und nutze den Gildentisch zum Einsetzen (zwei verschiedene pro Waffe). Es gibt Flamme, Lebensraub, Flinkheit, Kraft, Frost, Donner, Wache und Finsternis. Letzte Rune entfernen: Umschalt + Rechtsklick auf den Tisch mit der Waffe in der Hand und leerer anderer Hand; kostet Smaragde und die Rune geht verloren."""))
+Baue den Gildentisch an der Werkbank. Nutze ihn für die übrigen Rezepte von Aptitudes."""))
 
 chapter('recipes', ('Receitas', 'Recettes', 'Rezepte'), (
     """Este capítulo mostra o catálogo de receitas lidas do jogo. Busque um item e clique nele para ver os ingredientes, a disposição e a bancada necessária.
@@ -539,13 +533,13 @@ Legion: +1 maximaler Diener; deine Diener heilen dich um 10%% ihres verursachten
 Klicke im Kapitel Pfade des Grimoires auf eine Rolle, um ihre drei Pfade mit Symbolen, Stufen und Schlüsselstein zu sehen."""))
 
 chapter('achievements', ('Conquistas', 'Succès', 'Fortschritte'), (
-    """Abra os progressos do Minecraft e selecione a aba «Aptitudes». São 20 conquistas, concedidas automaticamente pelo servidor quando os requisitos são cumpridos. Passe o mouse sobre um progresso para ler o objetivo.
+    """Abra os progressos do Minecraft e selecione a aba «Aptitudes». São 22 conquistas, concedidas automaticamente pelo servidor quando os requisitos são cumpridos. Passe o mouse sobre um progresso para ler o objetivo.
 
 FOGUEIRA E PROGRESSÃO:
 Descansar em uma Fogueira; atingir nível de alma 10; escolher uma classe; evoluir para Mestre e depois Definitivo; atingir nível 50 em uma habilidade por uso.
 
 COMBATE E EQUIPAMENTO:
-Executar uma finalização de combo; engastar uma runa; derrotar um chefe próprio e o Arauto do Eclipse. O golpe após uma sequência de cinco golpes realiza a finalização.
+Executar uma finalização de combo; derrotar um chefe próprio e o Arauto do Eclipse. O golpe após uma sequência de cinco golpes realiza a finalização.
 
 EVENTOS:
 Concluir uma Névoa das Almas, uma Chuva de Brasas e um Eclipse; cada evento tem sua conquista. No Eclipse, chegar ao fim sem morrer.
@@ -557,13 +551,13 @@ TEMPLOS E BESTIÁRIO:
 Abrir o Relicário de um templo com sua chave; usar um Vaso de vida; descobrir todas as criaturas do bestiário.
 
 Ao entrar, o servidor verifica conquistas baseadas no estado salvo: classe, evolução, nível de alma, habilidades e contratos. Mundos antigos podem concedê-las sem repetir esse progresso. Conquistas de ação exigem realizar a ação; conquistas já concedidas não se duplicam.""",
-    """Ouvrez les progrès de Minecraft et sélectionnez l'onglet «Aptitudes». Il contient 20 succès, accordés automatiquement par le serveur lorsque leurs conditions sont remplies. Survolez un progrès pour lire son objectif.
+    """Ouvrez les progrès de Minecraft et sélectionnez l'onglet «Aptitudes». Il contient 22 succès, accordés automatiquement par le serveur lorsque leurs conditions sont remplies. Survolez un progrès pour lire son objectif.
 
 FEU ET PROGRESSION :
 Se reposer à un feu de camp ; atteindre le niveau d'âme 10 ; choisir un rôle ; évoluer aux stades Maître puis Ultime ; atteindre le niveau 50 dans une compétence d'usage.
 
 COMBAT ET ÉQUIPEMENT :
-Réussir un coup final de combo ; sertir une rune ; vaincre un boss du mod et le Héraut de l'Éclipse. Le coup suivant une chaîne de cinq réalise le coup final.
+Réussir un coup final de combo ; vaincre un boss du mod et le Héraut de l'Éclipse. Le coup suivant une chaîne de cinq réalise le coup final.
 
 ÉVÉNEMENTS :
 Terminer une Brume des âmes, une Pluie de braises et une Éclipse ; chaque événement a son succès. Pour l'Éclipse, atteindre la fin sans mourir.
@@ -575,13 +569,13 @@ TEMPLES ET BESTIAIRE :
 Ouvrir le Reliquaire d'un temple avec sa clé ; utiliser un Vase de vie ; découvrir toutes les créatures du bestiaire.
 
 À la connexion, le serveur vérifie les succès fondés sur l'état sauvegardé : rôle, évolution, niveau d'âme, compétences et contrats. Les anciens mondes peuvent les accorder sans refaire cette progression. Les succès d'action demandent l'action ; ceux déjà obtenus ne sont pas dupliqués.""",
-    """Öffne die Minecraft-Fortschritte und wähle den Reiter «Aptitudes». Er enthält 20 Fortschritte, die der Server bei erfüllten Voraussetzungen automatisch vergibt. Fahre über einen Fortschritt, um sein Ziel zu lesen.
+    """Öffne die Minecraft-Fortschritte und wähle den Reiter «Aptitudes». Er enthält 22 Fortschritte, die der Server bei erfüllten Voraussetzungen automatisch vergibt. Fahre über einen Fortschritt, um sein Ziel zu lesen.
 
 LEUCHTFEUER UND FORTSCHRITT:
 An einem Leuchtfeuer rasten; Seelenstufe 10 erreichen; eine Rolle wählen; zum Meister und dann zu Ultimativ entwickeln; Stufe 50 in einer Nutzungsfertigkeit erreichen.
 
 KAMPF UND AUSRÜSTUNG:
-Komboabschluss ausführen; Rune einsetzen; einen eigenen Mod-Boss und den Herold der Finsternis besiegen. Der Treffer nach einer Folge von fünf Treffern löst den Abschluss aus.
+Komboabschluss ausführen; einen eigenen Mod-Boss und den Herold der Finsternis besiegen. Der Treffer nach einer Folge von fünf Treffern löst den Abschluss aus.
 
 EREIGNISSE:
 Seelennebel, Glutregen und Finsternis abschließen; jedes Ereignis hat einen eigenen Fortschritt. Bei der Finsternis das Ende ohne Tod erreichen.
@@ -604,7 +598,7 @@ Recuo, horas 9–12: as ondas param.
 
 As criaturas têm mais vida, dano e, por padrão, +4 de armadura. Podem vestir cota de malha na Penumbra, ferro na Totalidade e diamante se forem campeões. A Totalidade acrescenta mais 25%% de vida e dano, e esqueletos wither entram nas ondas. As criaturas se dissolvem ao fim do evento.
 
-Elites, campeões e o Arauto deixam Fragmentos do Eclipse. O Arauto deixa o Núcleo do Eclipse, que melhora armas de evolução na Mesa da Guilda. A Runa do Eclipse concede, por padrão, +15%% de dano contra elites e chefes. Chegar ao fim sem morrer concede XP de classe e Combate.
+Elites, campeões e o Arauto deixam Fragmentos do Eclipse. O Arauto deixa o Núcleo do Eclipse, que melhora armas de evolução na Mesa da Guilda. Chegar ao fim sem morrer concede XP de classe e Combate.
 
 NÉVOA DAS ALMAS (um dia inteiro por padrão): neblina cinza e só mortos-vivos: zumbis, esqueletos e variantes. Conforme o bioma, afogados e esqueletos pantanosos perto da água, zumbis-múmia em climas quentes ou errantes nos frios. Deixam Fragmentos de Alma; não aparecem phantoms.
 
@@ -620,7 +614,7 @@ Retrait, heures 9–12 : les vagues s'arrêtent.
 
 Les créatures ont plus de santé, de dégâts et, par défaut, +4 d'armure. Elles peuvent porter des mailles en Pénombre, du fer en Totalité et du diamant pour les champions. La Totalité ajoute encore 25%% de santé et de dégâts ; des wither squelettes rejoignent les vagues. Les créatures se dissolvent à la fin.
 
-Élites, champions et Héraut lâchent des Fragments d'éclipse. Le Héraut donne le Noyau d'éclipse, qui améliore les armes d'évolution à la Table de guilde. La Rune d'éclipse donne par défaut +15%% de dégâts contre élites et boss. Atteindre la fin sans mourir accorde de l'XP de rôle et de Combat.
+Élites, champions et Héraut lâchent des Fragments d'éclipse. Le Héraut donne le Noyau d'éclipse, qui améliore les armes d'évolution à la Table de guilde. Atteindre la fin sans mourir accorde de l'XP de rôle et de Combat.
 
 BRUME DES ÂMES (une journée entière par défaut) : brouillard gris et seulement des morts-vivants : zombies, squelettes et variantes. Selon le biome, noyés et embourbés près de l'eau, zombies momifiés en climat chaud ou vagabonds en climat froid. Ils lâchent des Fragments d'âme ; aucun phantom n'apparaît.
 
@@ -636,7 +630,7 @@ Rückzug, Stunde 9–12: Die Wellen enden.
 
 Kreaturen haben mehr Leben, Schaden und standardmäßig +4 Rüstung. Im Halbschatten können sie Kettenrüstung tragen, in der Totalität Eisen und als Champions Diamant. Die Totalität fügt weitere 25%% Leben und Schaden hinzu; Witherskelette verstärken die Wellen. Am Ende lösen sich die Kreaturen auf.
 
-Elitegegner, Champions und Herold lassen Finsternissplitter fallen. Der Herold gibt den Finsterniskern, der Entwicklungswaffen am Gildentisch verbessert. Die Finsternisrune gibt standardmäßig +15%% Schaden gegen Elitegegner und Bosse. Wer das Ende ohne Tod erreicht, erhält Rollen- und Nahkampf-EP.
+Elitegegner, Champions und Herold lassen Finsternissplitter fallen. Der Herold gibt den Finsterniskern, der Entwicklungswaffen am Gildentisch verbessert. Wer das Ende ohne Tod erreicht, erhält Rollen- und Nahkampf-EP.
 
 SEELENNEBEL (standardmäßig ein ganzer Tag): Grauer Nebel und nur Untote: Zombies, Skelette und Varianten. Je nach Biom Ertrunkene und Sumpfskelette am Wasser, Wüstenzombies in warmem oder Eiswanderer in kaltem Klima. Sie lassen Seelensplitter fallen; keine Phantome erscheinen.
 

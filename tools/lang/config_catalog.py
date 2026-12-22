@@ -146,23 +146,6 @@ keystoneTempestCooldownSeconds¦Tempestade: recarga em segundos.¦Tempête : rec
 keystoneTempestChance¦Tempestade: chance em golpes diretos sem crítico.¦Tempête : probabilité sur les coups directs sans critique.¦Sturm: Chance bei direkten Treffern ohne Kritischen.
 keystoneSanctuaryHeal¦Santuário: vida curada (raio 8).¦Sanctuaire : santé soignée (rayon 8).¦Zuflucht: geheiltes Leben (Radius 8).
 keystoneSanctuaryIntervalSeconds¦Santuário: segundos entre curas.¦Sanctuaire : secondes entre deux soins.¦Zuflucht: Sekunden zwischen den Heilungen.
-runeFlameSeconds¦Segundos de fogo da runa da Chama.¦Secondes de feu de la rune de flamme.¦Sekunden Feuer der Flammenrune.
-runeLeechAmount¦Vida devolvida pelo Roubo de Vida.¦Santé rendue par le Vol de vie.¦Vom Lebensraub zurückgegebenes Leben.
-runeLeechCooldownSeconds¦Recarga do Roubo de Vida em segundos.¦Recharge du Vol de vie en secondes.¦Abklingzeit des Lebensraubs in Sekunden.
-runeSwiftAttackSpeed¦Velocidade de ataque da Agilidade (ao engastar).¦Vitesse d’attaque de la Vélocité (une fois sertie).¦Angriffsgeschwindigkeit der Flinkheit (beim Einsetzen).
-runeSwiftFocusTicks¦Ticks a menos de recarga dos focos com Agilidade (mínimo 4 ticks).¦Ticks en moins de recharge des focalisateurs avec Vélocité (minimum 4 ticks).¦Ticks weniger Abklingzeit bei Foki mit Flinkheit (mindestens 4 Ticks).
-runeForceDamage¦Dano da Força (ao engastar no corpo a corpo; a cada disparo nos focos).¦Dégâts de la Force (une fois sertie en mêlée ; à chaque tir pour les focalisateurs).¦Schaden der Kraft (beim Einsetzen im Nahkampf; bei jedem Schuss in Foki).
-runeEclipseBonus¦Dano extra da runa do Eclipse contra elites, campeões e chefes.¦Dégâts supplémentaires de la rune d’éclipse contre les élites, champions et boss.¦Zusätzlicher Schaden der Finsternisrune gegen Eliten, Champions und Bosse.
-runeFrostSeconds¦Segundos de Lentidão da Geada.¦Secondes de Lenteur du Givre.¦Sekunden Langsamkeit des Frosts.
-runeFrostLevel¦Nível de Lentidão da Geada (0 é I, 1 é II).¦Niveau de Lenteur du Givre (0 correspond à I, 1 à II).¦Langsamkeitsstufe des Frosts (0 ist I, 1 ist II).
-runeThunderChance¦Chance de descarga do Trovão.¦Probabilité de décharge du Tonnerre.¦Chance auf eine Entladung des Donners.
-runeThunderDamage¦Dano da descarga do Trovão a cada alvo extra.¦Dégâts de la décharge du Tonnerre à chaque cible supplémentaire.¦Schaden der Donnerentladung an jedem zusätzlichen Ziel.
-runeThunderTargets¦Monstros para os quais a descarga do Trovão salta (4 blocos).¦Monstres sur lesquels la décharge du Tonnerre rebondit (4 blocs).¦Monster, auf die die Donnerentladung überspringt (4 Blöcke).
-runeThunderCooldownSeconds¦Segundos entre descargas do Trovão.¦Secondes entre deux décharges du Tonnerre.¦Sekunden zwischen Donnerentladungen.
-runeGuardAbsorption¦Absorção que a Guarda dá ao golpear.¦Absorption que la Garde donne en frappant.¦Absorption, die die Wacht beim Treffen gibt.
-runeGuardMaxAbsorption¦Teto de absorção da Guarda (não reduz uma absorção maior).¦Plafond d’absorption de la Garde (ne réduit pas une absorption plus grande).¦Absorptionsobergrenze der Wacht (senkt keine größere Absorption).
-runeGuardCooldownSeconds¦Recarga da Guarda em segundos.¦Recharge de la Garde en secondes.¦Abklingzeit der Wacht in Sekunden.
-runeRemovalEmeraldCost¦Esmeraldas para remover a última runa (grátis no Criativo).¦Émeraudes pour retirer la dernière rune (gratuit en Créatif).¦Smaragde, um die letzte Rune zu entfernen (im Kreativmodus kostenlos).
 masterBonusPoints¦Pontos de árvore extras ao evoluir uma classe para Mestre.¦Points d’arbre supplémentaires en faisant évoluer une classe au stade Maître.¦Zusätzliche Baumpunkte, wenn sich eine Klasse zum Meister entwickelt.
 ultimateBonusPoints¦Pontos de árvore extras ao evoluir uma classe para Definitivo.¦Points d’arbre supplémentaires en faisant évoluer une classe au stade Ultime.¦Zusätzliche Baumpunkte, wenn sich eine Klasse zu Ultimativ entwickelt.
 roleChangeCooldownMinutes¦Minutos de espera para trocar de classe principal de novo (0: nenhum).¦Minutes d’attente avant de changer de nouveau de classe principale (0 : aucune).¦Wartezeit in Minuten, bevor die Hauptklasse erneut gewechselt werden kann (0: keine).
@@ -246,7 +229,6 @@ synergyBonusY1Radius¦Y1: multiplicador de raio quando a trilha corresponde à h
 synergyBonusY1Damage¦Y1: multiplicador de dano quando a trilha corresponde à habilidade.¦Y1: multiplicateur de dégâts lorsque la voie correspond à la capacité.¦Y1: Schadenmultiplikator, wenn der Pfad der Fähigkeit entspricht.
 synergyBonusY1Energy¦Y1: multiplicador de custo de energia quando a trilha potencia eficiência.¦Y1: multiplicateur de coût énergétique lorsque la voie potentialise lefficacité.¦Y1: Energiekostenmultiplikator, wenn der Pfad die Effizienz erhöht.
 synergyBonusY2Xp¦Y2: multiplicador de XP quando o grupo compartilha a mesma pedra angular.¦Y2: multiplicateur dXP lorsque le groupe partage la même pierre dangulaire.¦Y2: XP-Multiplikator, wenn die Gruppe denselben Eckstein teilt.
-synergyBonusY3Damage¦Y3: multiplicador de dano de fusão quando a runa corresponde ao elemento.¦Y3: multiplicateur de dégâts de fusion lorsque la rune correspond à lélément.¦Y3: Fusionsschadenmultiplikator, wenn die Rune dem Element entspricht.
 synergyBonusY4Defense¦Y4: multiplicador de defesa quando a armadura corresponde à trilha.¦Y4: multiplicateur de défense lorsque larmure correspond à la voie.¦Y4: Verteidigungsmultiplikator, wenn die Rüstung dem Pfad entspricht.
 synergyY5KeystoneCooldownSeconds¦Y5: espera em segundos entre disparos de pedra angular em finalizadores.¦Y5: délai en secondes entre les déclenchements de pierre dangulaire en finales.¦Y5: Wartezeit in Sekunden zwischen Ecksteinauslösungen bei Finishern.
 """)

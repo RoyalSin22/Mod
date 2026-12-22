@@ -511,7 +511,7 @@ registro en memoria con tope de 100 000 posiciones por mundo (FIFO).
   liberar con `/unique revoke <legendaria>` los que sobren.
 - Clases grandes (`RolesScreen` 850 líneas, `NewRoles` 900): dividir solo cuando se toquen por otro motivo.
 
-### v32 — Runas para armas (implementado en rama local)
+### v32 — Runas para armas (RETIRADO)
 - Cuatro runas fabricables en la Mesa del gremio y engarzables al hacer clic en la mesa con un arma de rol en una mano y una runa en la otra.
 - Dos ranuras persistentes por arma; una runa de cada tipo como máximo. Efectos: Fuego (ignición 3 s), Robo de vida (1 salud/4 s), Aceleración (+10 % ataque; focos −2 ticks) y Fuerza (+1 daño).
 - Prueba pura: `rune/RuneRulesTest`. Build y pruebas pendientes.
@@ -537,7 +537,7 @@ registro en memoria con tope de 100 000 posiciones por mundo (FIFO).
 - Integrado con grupos (v29), contratos (v30) y logros (v31); «Templado en la
   Hoguera» (trofeos ganados en combate), más adelante.
 
-### v35 — Runas+
+### v35 — Runas+ (RETIRADO)
 - Tres runas nuevas al final de `RuneKind`: Escarcha (Lentitud), Trueno (descarga en cadena a monstruos) y
   Guardia (absorción). Recetas en la Mesa del gremio; texturas generadas con `gen_items.py`.
 - Quitar la última runa: Mayús + clic derecho en la Mesa del gremio con el arma en la mano y la otra vacía

@@ -29,18 +29,6 @@
       "aptitudes:combo_finisher"
     ]
   },
-  "rune_socket": {
-    "subtitle": "subtitles.aptitudes.rune_socket",
-    "sounds": [
-      "aptitudes:rune_socket"
-    ]
-  },
-  "rune_remove": {
-    "subtitle": "subtitles.aptitudes.rune_remove",
-    "sounds": [
-      "aptitudes:rune_remove"
-    ]
-  },
   "keystone_carnage": {
     "subtitle": "subtitles.aptitudes.keystone_carnage",
     "sounds": [

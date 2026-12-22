@@ -55,7 +55,6 @@ public class AptitudesClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
 			AlchemyTooltips.adjust(stack, context, lines);
-			if (dev.aptitudes.rune.RuneSocketing.eligible(stack)) dev.aptitudes.rune.RuneSocketing.appendTooltip(stack, lines, ClientServerConfig.get());
 			dev.aptitudes.boss.BossManager.appendTooltip(stack, lines);
 			ForgeWeapons.appendTooltip(stack, lines);
 			if (stack.getItem() instanceof dev.aptitudes.boss.BossCoreItem) lines.add(net.minecraft.text.Text.translatable("boss.aptitudes.core_hint"));
