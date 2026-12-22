@@ -5,8 +5,10 @@ import dev.aptitudes.client.ClientConfig;
 import dev.aptitudes.client.hud.ClientFx;
 import dev.aptitudes.logic.FxIds;
 import dev.aptitudes.logic.FxMath;
+import dev.aptitudes.logic.ParticleBudgetRules;
 import dev.aptitudes.network.FxEventPayload;
 import dev.aptitudes.network.ScreenFxPayload;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -25,6 +27,8 @@ import net.minecraft.util.math.Vec3d;
  */
 public final class FxClient {
 	private static int failures;
+	/** OPT-3: presupuesto común de partículas de todos los efectos del mod. */
+	private static final ParticleBudgetRules BUDGET = new ParticleBudgetRules(ParticleBudgetRules.DEFAULT_PER_SECOND);
 
 	private FxClient() {
 	}
@@ -36,6 +40,15 @@ public final class FxClient {
 		StanceClient.register();
 		FxDebugCommand.register();
 		ClientPlayNetworking.registerGlobalReceiver(FxEventPayload.ID, (payload, context) -> onEvent(payload));
+		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			BUDGET.setPerSecond(ClientConfig.get().fxParticleBudget);
+			BUDGET.tick();
+		});
+	}
+
+	/** OPT-3: estado del presupuesto para {@code /aptfx budget}. */
+	public static ParticleBudgetRules budget() {
+		return BUDGET;
 	}
 
 	public static void clear() {
@@ -147,17 +160,20 @@ public final class FxClient {
 
 	/** Cantidad de partículas tras aplicar intensidad y ajuste de partículas. */
 	public static int n(int base) {
-		return FxMath.scaledCount(base, intensity(), particleFactor());
+		// OPT-3: con el presupuesto por debajo de la mitad, cada efecto nuevo pone menos partículas en vez de cortarse a medias.
+		return FxMath.scaledCount(base, (float) (intensity() * BUDGET.countFactor()), particleFactor());
 	}
 
 	// ------------------------------------------------------------------ Partículas
 
 	public static Particle spawn(ParticleEffect effect, double x, double y, double z, double vx, double vy, double vz) {
+		if (!BUDGET.tryTake(ParticleBudgetRules.COST_PARTICLE)) return null; // OPT-3: los llamadores ya aceptan null
 		return MinecraftClient.getInstance().particleManager.addParticle(effect, x, y, z, vx, vy, vz);
 	}
 
 	public static void chunk(ClientWorld world, BlockState state, double x, double y, double z, double vx, double vy, double vz,
 							 float scale, int life, float gravity, float bounce) {
+		if (!BUDGET.tryTake(ParticleBudgetRules.COST_CHUNK)) return; // OPT-3: los trozos de bloque cuestan más
 		MinecraftClient.getInstance().particleManager.addParticle(
 				new ChunkParticle(world, x, y, z, vx, vy, vz, state, scale, life, gravity, bounce));
 	}

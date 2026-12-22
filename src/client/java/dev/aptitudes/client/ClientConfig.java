@@ -22,6 +22,11 @@ public final class ClientConfig {
 	public boolean screenEffects = true;
 	/** V77: intensidad de los efectos de batalla (partículas, cámara y pantalla): 0 los apaga, 1 es lo normal, hasta 1,5. */
 	public float fxIntensity = 1.0f;
+	/**
+	 * OPT-3: partículas por segundo que pueden dibujar los efectos de batalla del mod (0 = sin límite). Con el cubo por debajo de la
+	 * mitad los efectos adelgazan y, vacío, se descartan las que no caben. No afecta a las partículas de vanilla ni a las del servidor.
+	 */
+	public int fxParticleBudget = dev.aptitudes.logic.ParticleBudgetRules.DEFAULT_PER_SECOND;
 	/** V78: animaciones del cuerpo del jugador en los efectos de batalla (Player Animation Library). Boolean permite recuperar un null escrito a mano. */
 	public Boolean playerAnimations = true;
 	/** V98: posturas de combate (piloto: Bersérker, Lancero, Monje y Mago) mientras se sostiene su arma y hay combate. Requiere {@link #playerAnimations}. */
@@ -90,6 +95,8 @@ public final class ClientConfig {
 		if (config.hudAnimations == null) config.hudAnimations = true;
 		config.hudPreset = config.preset().id();
 		config.fxIntensity = Float.isFinite(config.fxIntensity) ? Math.clamp(config.fxIntensity, 0f, 1.5f) : 1.0f;
+		config.fxParticleBudget = config.fxParticleBudget < 0 ? dev.aptitudes.logic.ParticleBudgetRules.DEFAULT_PER_SECOND
+				: dev.aptitudes.logic.ParticleBudgetRules.validated(config.fxParticleBudget);
 		config.guideBookmarks = dev.aptitudes.guide.GuideRules.sanitizeBookmarks(config.guideBookmarks);
 		config.hudScale = AbilityHudLayout.validatedScale(config.hudScale);
 		config.hudOffsetX = Math.clamp(config.hudOffsetX, -4096, 4096);
