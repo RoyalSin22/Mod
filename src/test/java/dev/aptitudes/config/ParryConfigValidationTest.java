@@ -54,7 +54,9 @@ class ParryConfigValidationTest {
 		assertTrue(c.parryPvp);
 		c.parryLateTicks = Integer.MAX_VALUE;
 		assertEquals(dev.aptitudes.logic.ParryRules.MAX_LATE_TICKS, AptitudesConfig.validated(c).parryLateTicks);
-		c.parryLateTicks = -7;
+		c.parryLateTicks = -7; // negativo: vuelve al valor por defecto (regla general de validated)
+		assertEquals(4, AptitudesConfig.validated(c).parryLateTicks);
+		c.parryLateTicks = 0; // 0 = sin parada tardía: es válido
 		assertEquals(0, AptitudesConfig.validated(c).parryLateTicks);
 	}
 }

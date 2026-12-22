@@ -1158,6 +1158,23 @@ def parry_riposte(rng):
     return fade_out(normalize(whoosh + hit + crack, 0.86), 0.08)
 
 
+def charge_ready(rng):
+    """Golpe cargado listo (INT-2): un tintineo metálico breve que sube, como un filo que se tensa."""
+    t = t_axis(0.35)
+    ring = _bell(t, 1180, [(1.0, 0.7), (2.1, 0.35)], 0.12) * 0.6
+    rise = np.sin(2 * np.pi * (520 + 700 * np.minimum(t / 0.15, 1.0)) * t) * env(t, 0.01, 0.08) * 0.3
+    return fade_out(normalize(ring + rise, 0.6), 0.06)
+
+
+def charged_strike(rng):
+    """Golpe cargado (INT-2): impacto grave y pesado con un crujido y una cola de aire."""
+    t = t_axis(0.6)
+    boom = np.sin(2 * np.pi * (95 * np.exp(-t * 16) + 40) * t) * env(t, 0.001, 0.16) * 1.0
+    crunch = _soft_air(rng, len(t), 400, 3000) * env(t, 0.0008, 0.07) * 0.7
+    air = _soft_air(rng, len(t), 1500, 6000) * env(t, 0.02, 0.18) * 0.25
+    return fade_out(normalize(boom + crunch + air, 0.88), 0.1)
+
+
 def feedback_denied(rng):
     """Recurso insuficiente: dos golpecitos sordos y discretos."""
     t = t_axis(0.25)
@@ -1420,6 +1437,8 @@ SOUNDS = {
     'feedback_denied': feedback_denied,
     'parry_perfect': parry_perfect,
     'parry_riposte': parry_riposte,
+    'charge_ready': charge_ready,
+    'charged_strike': charged_strike,
     'grand_berserker': grand_berserker,
     'grand_elementalist': grand_elementalist,
     'grand_shapeshifter': grand_shapeshifter,

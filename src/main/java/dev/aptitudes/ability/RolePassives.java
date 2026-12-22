@@ -277,6 +277,7 @@ public final class RolePassives {
 		multiplier *= synergyDamage;
 		multiplier *= Signatures.markMultiplier(target, player); // Asesino: Marca de muerte
 		if (direct) multiplier *= Parry.finisherMultiplier(player, target, source); // C7 · S3 / INT-2: golpe de gracia, dentro del tope
+		if (direct) multiplier *= ChargedStrikes.multiplier(player, target, source); // INT-2 fase B: golpe cargado, dentro del tope
 		float result = PathEffects.outgoing(player, target, direct, amount * multiplier); // Sendas
 		// Tope del multiplicador combinado del mod (rol + set + mecánica + marca + críticos): evita remates
 		// de ×30 al apilar todas las fuentes. 0 = sin tope. Ver docs/BALANCE.md.

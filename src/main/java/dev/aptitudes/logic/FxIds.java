@@ -138,8 +138,12 @@ public final class FxIds {
 	public static final int PARRY = 71;
 	/** Golpe de gracia tras una parada (INT-2, fase A) en el punto de impacto, ligado a quien lo asesta; {@code dx,dy,dz} = su mirada. */
 	public static final int RIPOSTE = 72;
+	/** Golpe cargado listo (INT-2, fase B) en quien carga; {@code dx,dy,dz} = su mirada. */
+	public static final int CHARGE_READY = 73;
+	/** Golpe cargado (INT-2, fase B) en el punto de impacto, ligado a quien lo da; {@code dx,dy,dz} = su mirada. */
+	public static final int CHARGED_STRIKE = 74;
 	/** Mayor id válido; el cliente descarta lo desconocido. */
-	public static final int MAX = 72;
+	public static final int MAX = 74;
 
 	private FxIds() {
 	}

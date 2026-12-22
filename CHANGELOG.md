@@ -5,6 +5,22 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (INT-2, combate avanzado, fase B: golpe cargado, 2026-12-22; decisiones del autor)
+- **Golpe cargado sin tecla nueva.** Quieto (o agachado) `chargedStrikeTicks` (20) ticks con un arma cuerpo a cuerpo, una lanza o un arma de evolución
+  cuerpo a cuerpo, el siguiente golpe con el ataque totalmente recargado hace +35 % de daño (`chargedStrikeBonus`, dentro del tope combinado), quita 15 de
+  postura extra a élites y campeones y **rompe 5 s el escudo** de un jugador que bloquea (solo si el fuego amigo del grupo o el PvP del servidor permiten
+  el daño). Moverse, soltar el arma o recibir daño descarga el golpe. Lo calcula todo el servidor (`ability/ChargedStrikes`, `logic/ChargeRules`, puro):
+  no hay tecla ni paquete del cliente.
+- **Señales:** destello ámbar en la mano y tintineo (solo para quien carga) al estar listo (`FxIds.CHARGE_READY`, 73); gesto PAL `charged_strike`
+  (en `combat.json`), onda de polvo, chispas y sacudida al golpear (`FxIds.CHARGED_STRIKE`, 74, cliente `fx/ChargeClientFx`); sonidos `charge_ready` y
+  `charged_strike` con subtítulos en los 10 idiomas; aviso «¡Golpe cargado!».
+- Pruebas: `logic/ChargeRulesTest` (6) y `config/ChargedStrikeConfigValidationTest` (3). **Sin probar en partida.**
+
+### Corregido (INT-2, 2026-12-22)
+- El CI de `a6b8ca5` fallaba en dos pruebas: varias descripciones de configuración pasaban de 150 caracteres (`ConfigTooltipRulesTest`) y la prueba de
+  `parryLateTicks` esperaba 0 para un valor negativo, cuando la regla general de `validated` lo devuelve al valor por defecto (4). Textos acortados y prueba
+  corregida.
+
 ### Añadido (INT-2, parada tardía y parada en PvP, 2026-12-09; decisiones del autor)
 - **Parada tardía:** un bloqueo hasta `parryLateTicks` (4) ticks después de la ventana perfecta no aturde ni quita postura, pero abre un golpe de
   gracia con la mitad del extra (×1,25 con el valor por defecto). Aviso «¡Parada tardía!», chispas plateadas más pequeñas y sonido más grave.

@@ -1874,6 +1874,8 @@ subtitles.aptitudes.feedback_heal¦A cura faz efeito¦Un soin fait effet¦Eine H
 subtitles.aptitudes.feedback_denied¦Falta energia¦Pas assez d'énergie¦Nicht genug Energie
 subtitles.aptitudes.parry_perfect¦Aparo perfeito¦Parade parfaite¦Perfekte Parade
 subtitles.aptitudes.parry_riposte¦Golpe de misericórdia¦Coup de grâce¦Gnadenstoß
+subtitles.aptitudes.charge_ready¦Uma arma se carrega¦Une arme se charge¦Eine Waffe lädt sich auf
+subtitles.aptitudes.charged_strike¦Um golpe carregado acerta¦Un coup chargé frappe¦Ein aufgeladener Schlag trifft
 subtitles.aptitudes.grand_berserker¦O rugido de um berserker sacode o ar¦Le rugissement d'un berserker secoue l'air¦Das Brüllen eines Berserkers erschüttert die Luft
 subtitles.aptitudes.grand_elementalist¦Os elementos convergem¦Les éléments convergent¦Die Elemente vereinen sich
 subtitles.aptitudes.grand_shapeshifter¦Carne e osso se transformam¦La chair et l'os changent¦Fleisch und Knochen wandeln sich
@@ -1972,6 +1974,10 @@ add('parry.aptitudes.', """
 success¦Aparada!¦Parade !¦Parade!
 finisher¦Golpe de misericórdia!¦Coup de grâce !¦Gnadenstoß!
 late¦Aparada tardia!¦Parade tardive !¦Späte Parade!
+""")
+
+add('charge.aptitudes.', """
+strike¦Golpe carregado!¦Coup chargé !¦Aufgeladener Schlag!
 """)
 
 add('message.aptitudes.', """

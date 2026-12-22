@@ -2044,7 +2044,20 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
     pequeñas, el zombi **no** queda inmóvil y el siguiente golpe hace ×1,25. Con `parryLateTicks = 0` ese bloqueo es un bloqueo normal.
 12. PvP: dos jugadores en el mismo grupo con fuego amigo desactivado no pueden pararse (el golpe ni llega). El líder activa el fuego amigo: al parar
     el golpe del otro, este queda frenado 1 s, sin poder golpear cuerpo a cuerpo, y el golpe de gracia multiplica. Con `parryPvp = false`, nada.
-13. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
+13. `parryEnabled = false`: nada de lo anterior ocurre.
+
+# INT-2 · Fase B — Golpe cargado (verificación manual, pendiente)
+
+1. Con una espada, quédate quieto 1 s: destello ámbar en la mano y un tintineo que solo oyes tú. Golpea con el ataque recargado: aviso «¡Golpe cargado!»,
+   gesto pesado (F5), onda de polvo, chispas y sacudida; el daño es ×1,35 (dentro del tope `maxDamageMultiplier`).
+2. Muévete o recibe daño antes de golpear: la carga se pierde (sin aviso al golpear). Agachado y andando, la carga no se pierde.
+3. Golpea sin esperar a que se recargue el ataque (clics rápidos): no es golpe cargado aunque estuvieras cargado; la carga sigue hasta el primer golpe pleno.
+4. Repite con un hacha, una lanza, un tridente, una maza, las vendas del monje y un arma de evolución cuerpo a cuerpo: todas cargan. Un foco de evolución,
+   un arco o la mano vacía no cargan.
+5. Contra un élite: el golpe cargado le quita más postura (dos o tres seguidos la rompen).
+6. PvP: un jugador bloquea con escudo y le das un golpe cargado con el fuego amigo del grupo activado: su escudo queda en espera 5 s y el golpe entra. Con
+   el fuego amigo desactivado no pasa nada (ni se rompe el escudo).
+7. `chargedStrikeEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
 
 # C7 · S5 — Mensajes en el suelo (verificación manual, pendiente)
 

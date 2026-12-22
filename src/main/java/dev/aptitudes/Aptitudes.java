@@ -68,6 +68,7 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.mob.NewMobs.register();
 		dev.aptitudes.boss.GuardTracker.register();
 		dev.aptitudes.ability.Parry.register(); // C7 · S3
+		dev.aptitudes.ability.ChargedStrikes.register(); // INT-2 fase B
 		dev.aptitudes.message.GroundMessages.register(); // C7 · S5
 		dev.aptitudes.echo.DeathEchoes.register(); // C7 · S6
 		dev.aptitudes.ability.Taunts.register();

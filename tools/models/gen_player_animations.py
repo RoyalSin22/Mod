@@ -44,7 +44,7 @@ IMPACT_TICKS = {"berserker_rage": 4, "berserker_war_cry": 8, "berserker_slam": 3
                 "hunter_mark": 3, "hunter_trap": 3, "hunter_volley": 4, "hunter_falcon": 4, "bard_song": 4, "bard_dissonance": 3, "warlock_curse": 3, "warlock_bolt": 3, "warlock_imps": 5, "warlock_doom": 4, "tamer_command": 4, "tamer_stampede": 3,
                 "elementalist_bolt": 3, "elementalist_burst": 4,
                 "grand_signature": 5, "grand_ultimate": 8, "evolved_cast": 3,
-                "parry_deflect": 2, "parry_riposte": 1}
+                "parry_deflect": 2, "parry_riposte": 1, "charged_strike": 1}
 
 
 def kf(vec, easing=OUT):
@@ -768,6 +768,18 @@ def build_combat():
         "torso": bone(rot={0: [4, 10, 0], 0.05: ([14, -16, 0], SMASH), 0.16: ([14, -16, 0], HOLD), 0.50: (NEUTRAL, SOFT)}),
         "head": bone(rot={0: NEUTRAL, 0.05: ([8, -6, 0], BACK), 0.16: ([8, -6, 0], HOLD), 0.50: (NEUTRAL, SOFT)}),
         "body": bone(pos={0: NEUTRAL, 0.05: ([0, -1.0, 0], SMASH), 0.16: ([0, -1.0, 0], HOLD), 0.50: (NEUTRAL, SOFT)}),
+    })
+    # ---- Golpe cargado (0,6 s): el golpe ya ha salido; el brazo termina el arco de arriba abajo (tick 1), el cuerpo se hunde con el
+    # peso y se recoge despacio.
+    heavy_r = {0: [-150, 0, 20], 0.05: ([-20, 0, 6], SMASH), 0.20: ([-20, 0, 6], HOLD), 0.60: (NEUTRAL, SOFT)}
+    anims["charged_strike"] = animation(False, {
+        "right_arm": bone(rot=heavy_r),
+        "left_arm": bone(rot={0: [-40, 0, -14], 0.05: ([12, 0, -18], SMASH), 0.20: ([12, 0, -18], HOLD), 0.60: (NEUTRAL, SOFT)}),
+        "torso": bone(rot={0: [-10, 0, 0], 0.05: ([24, 0, 0], SMASH), 0.20: ([24, 0, 0], HOLD), 0.60: (NEUTRAL, SOFT)}),
+        "head": bone(rot={0: [-8, 0, 0], 0.05: ([14, 0, 0], BACK), 0.20: ([14, 0, 0], HOLD), 0.60: (NEUTRAL, SOFT)}),
+        "body": bone(pos={0: NEUTRAL, 0.05: ([0, -2.2, 0], SMASH), 0.20: ([0, -2.2, 0], HOLD), 0.60: (NEUTRAL, SOFT)}),
+        "right_leg": bone(rot={0: NEUTRAL, 0.05: ([-16, 0, 6], SMASH), 0.20: ([-16, 0, 6], HOLD), 0.60: (NEUTRAL, SOFT)}),
+        "left_leg": bone(rot={0: NEUTRAL, 0.05: ([14, 0, -6], SMASH), 0.20: ([14, 0, -6], HOLD), 0.60: (NEUTRAL, SOFT)}),
     })
     return {"format_version": "1.8.0", "animations": anims}
 

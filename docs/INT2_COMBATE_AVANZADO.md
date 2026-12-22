@@ -124,7 +124,7 @@ animaciones generadas (nunca JSON a mano); ningún mixin nuevo salvo necesidad d
 
 ### Fase A — Parada legible (consolidar S3 + animación propia)
 
-> **Estado (2026-12-09): implementada salvo el clip GeckoLib `stagger` (pasa a la fase D, con IA-1) y la parada tardía `LATE` (A3).** Gestos `parry_deflect`/`parry_riposte` en `combat.json`, `FxIds.PARRY`/`RIPOSTE` (71–72) con `client/fx/ParryClientFx`, sonidos
+> **Estado (2026-12-09): implementada salvo el clip GeckoLib `stagger` (pasa a la fase D, con IA-1). La parada tardía y la parada en PvP se añadieron después (decisiones A3 y A4).** Gestos `parry_deflect`/`parry_riposte` en `combat.json`, `FxIds.PARRY`/`RIPOSTE` (71–72) con `client/fx/ParryClientFx`, sonidos
 > `parry_perfect`/`parry_riposte` y anulación del golpe cuerpo a cuerpo de la criatura aturdida. Sin probar en partida.
 
 **Mecánica.** La parada de `main` con las piezas 1–4 de §1.5. Además, un **resultado graduado** sin cambiar la ventana:
@@ -153,6 +153,10 @@ Postura en élites hace la parada más fuerte contra ellos que hoy (25 de 60 de 
 tardía: **sí** (`parryLateTicks`, hecho). (A4) PvP: **sí, según el fuego amigo que decide el líder del grupo** (`parryPvp`, hecho).
 
 ### Fase B — Golpe cargado
+
+> **Estado (2026-12-22): implementada** (`logic/ChargeRules`, `ability/ChargedStrikes`, `FxIds.CHARGE_READY`/`CHARGED_STRIKE` 73–74,
+> gesto `charged_strike`, sonidos `charge_ready`/`charged_strike`, opciones `chargedStrike*`). La carga se deduce del jugador quieto o agachado con
+> el arma; no depende de la postura visual V98 (es solo del cliente). Sin probar en partida.
 
 **Mecánica.** Mantener el clic de ataque no existe en vanilla para cuerpo a cuerpo, así que se propone **sin entrada nueva**: un
 golpe dado con el ataque totalmente cargado (`getAttackCooldownProgress == 1`) tras **quedarse quieto o agachado** `N` ticks con

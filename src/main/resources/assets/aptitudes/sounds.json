@@ -587,6 +587,18 @@
       "aptitudes:parry_riposte"
     ]
   },
+  "charge_ready": {
+    "subtitle": "subtitles.aptitudes.charge_ready",
+    "sounds": [
+      "aptitudes:charge_ready"
+    ]
+  },
+  "charged_strike": {
+    "subtitle": "subtitles.aptitudes.charged_strike",
+    "sounds": [
+      "aptitudes:charged_strike"
+    ]
+  },
   "grand_berserker": {
     "subtitle": "subtitles.aptitudes.grand_berserker",
     "sounds": [

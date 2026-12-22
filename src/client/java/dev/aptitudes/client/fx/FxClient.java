@@ -127,6 +127,8 @@ public final class FxClient {
 			case FxIds.EVOLVED -> EvolvedClientFx.cast(world, p);
 			case FxIds.PARRY -> ParryClientFx.parry(world, p);
 			case FxIds.RIPOSTE -> ParryClientFx.riposte(world, p);
+			case FxIds.CHARGE_READY -> ChargeClientFx.ready(world, p);
+			case FxIds.CHARGED_STRIKE -> ChargeClientFx.strike(world, p);
 			default -> { }
 		}
 	}
