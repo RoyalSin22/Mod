@@ -66,7 +66,9 @@ todas las tiradas de −5 a 104.
 
 - **Balance:** más Osarios y Errantes en la Superficie, de noche. Son raros, pero en un mundo nuevo se verán antes de la
   primera Niebla. Si molesta, `modSpawnScale` lo baja, y a 0 quedan como antes salvo el Escorificador natural.
-- **Lore del Errante:** su texto dice que «el alba lo disuelve», pero un Errante natural no desaparece al amanecer. Pendiente
-  de decidir si debe hacerlo.
+- **Errante al alba (hecho tras GEN-2):** un Errante natural se disuelve cuando es de día y está bajo el cielo abierto, como
+  dice su lore. Usa la misma retirada que al cerrarse la Niebla, sin botín ni experiencia, y un desfase de 1 a 6 s por Errante.
+  Bajo el dosel del bosque oscuro, en cuevas o en la Cripta no le da el sol y sigue. Los de la Niebla tienen su propia retirada
+  y los del Gran Osario los retira su jefe (`FogErranteRules.dissolvesAtDawn`, prueba `ErranteDawnRulesTest`).
 - **Escorificador:** al tener por fin regla de aparición, sale solo en el suelo. Puede verse algo menos que antes en el
   Nether, porque ya no aparece en el aire.
