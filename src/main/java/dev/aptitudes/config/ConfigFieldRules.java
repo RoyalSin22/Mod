@@ -30,6 +30,7 @@ public final class ConfigFieldRules {
 			int mod = f.getModifiers();
 			if (Modifier.isStatic(mod) || Modifier.isFinal(mod) || !supported(f.getType())) continue;
 			if (f.getName().equals("configRevision")) continue; // v46: interno (migraciones), no se edita
+			if (f.getName().equals("roleChangeCooldownMinutes")) continue; // MEM-1: obsoleta, no la lee nadie; el campo sigue por compatibilidad
 			out.add(f);
 		}
 		return out;

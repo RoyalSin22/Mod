@@ -4470,7 +4470,6 @@
   "config.aptitudes.field.runeRemovalEmeraldCost": "Emeralds to remove the last rune (free in Creative).",
   "config.aptitudes.field.masterBonusPoints": "Extra tree points when a role evolves to Master.",
   "config.aptitudes.field.ultimateBonusPoints": "Extra tree points when a role evolves to Ultimate.",
-  "config.aptitudes.field.roleChangeCooldownMinutes": "Minutes you must wait before changing your main role again (0: none).",
   "config.aptitudes.field.attributeScaling": "How attributes scale: LINEAR, SOFTCAP or SATURATING.",
   "config.aptitudes.field.maxDamageMultiplier": "Global cap on the total damage multiplier stacked from all sources.",
   "config.aptitudes.field.attributeSoftCapFirst": "SOFTCAP: attribute points after which returns shrink.",

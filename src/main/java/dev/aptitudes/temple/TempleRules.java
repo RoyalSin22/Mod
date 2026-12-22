@@ -16,16 +16,6 @@ public final class TempleRules {
 
 	private TempleRules() {}
 
-	public static int leverCount(int ring) {
-		return clampRing(ring) >= 2 ? MAX_LEVERS : MIN_LEVERS;
-	}
-
-	/** Anillos 0–I: sin placas; II–III: tres; IV–V: cuatro. */
-	public static int plateCount(int ring) {
-		int r = clampRing(ring);
-		return r <= 1 ? 0 : r <= 3 ? 3 : MAX_PLATES;
-	}
-
 	/**
 	 * Patrón objetivo a partir de bits aleatorios: nunca todas encendidas ni todas apagadas (si no, el puzle se
 	 * resolvería solo o tirando de todas).
