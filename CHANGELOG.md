@@ -10,10 +10,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   en cada región de 32×32 chunks se sortean 16 candidatos (el 0 es el chunk designado de siempre, así que un mundo empezado no cambia donde ya había
   desierto; todos respetan el margen de 3 chunks del templo de 7×7) y gana el primero cuyo centro y esquinas de la huella son bioma árido. Sin ninguno,
   la región queda sin templo. Los biomas se reconocen por id de vanilla y por las etiquetas `c:is_desert`, `c:is_badlands` y `minecraft:is_badlands`,
-  también en `DesertTempleFeature` (V89), así que los de otros mods cuentan en ambos sitios. `StructureSearch` (`/aptitudes locate`) calcula el mismo
-  chunk sin generar regiones inútiles. En mundos de bioma único (superplano) se usa la regla antigua. Opción `custodianTempleAridOnly` (por defecto `true`;
+  también en `DesertTempleFeature` (V89), así que los de otros mods cuentan en ambos sitios. En mundos de bioma único (superplano) se usa la regla antigua. Opción `custodianTempleAridOnly` (por defecto `true`;
   `false` = regla anterior). Solo afecta a chunks sin generar. **Sin probar en un mundo:** conviene `/aptitudes locate custodian_temple` en varias
   semillas. Plan en `docs/PLAN_ESTRUCTURAS.md`.
+### Corregido (INT-3, `/aptitudes locate` sin generación síncrona, 2026-12-22)
+- `locate custodian_temple` y `locate three_towers` consultan solo el índice de estructuras ya generadas. Antes la búsqueda generaba
+  el chunk designado de cada región desde el hilo del servidor; cada chunk de estas estructuras (49 y 64 chunks de huella, con su
+  validación del terreno) podía bloquear el tick mucho más que el presupuesto de 25 ms y congelar el servidor. `StructureSearch.start`
+  rechaza ahora esos tipos. `tower`, `bonfire_shrine` y `camp` conservan la búsqueda activa. Corrección de Codex
+  (`codex/locate-estructuras`, 128eb6f), revisada e integrada sin su encargo visual de la V91, que ya está superado.
 
 ### Añadido (MEC-1, postura y puntos débiles de los mobs del mod)
 - **Postura** en el Osario Quebrado, el Errante Velado, el Custodio y el Escorificador: cada golpe le quita tanta postura

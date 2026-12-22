@@ -63,6 +63,8 @@ public final class StructureSearch {
 	/** Empieza (o sustituye) la búsqueda de {@code owner}. */
 	public static void start(String owner, ServerWorld world, String kind, int px, int pz, Consumer<StructureLocateRules.Hit> onFound,
 							 IntConsumer onFail, IntConsumer onProgress) {
+		if (!StructureLocateRules.searchable(kind))
+			throw new IllegalArgumentException("La búsqueda activa no está permitida para " + kind);
 		JOBS.put(owner, new Job(world, kind, px, pz, onFound, onFail, onProgress));
 	}
 
@@ -77,12 +79,8 @@ public final class StructureSearch {
 					int[] d = job.cells[job.next++];
 					if (job.regionSize > 0) {
 						// Un solo chunk por región: el designado, donde se intenta colocar la estructura.
-						int[] chunk = "custodian_temple".equals(job.kind)
-								// E2: el chunk de origen depende del bioma; una región sin desierto no tiene que generar nada.
-								? AridBiomeProbe.regionChunk(job.world.getSeed(), job.kind, job.cx + d[0], job.cz + d[1], job.regionSize,
-										job.world.getChunkManager().getChunkGenerator().getBiomeSource(), job.world.getChunkManager().getNoiseConfig().getMultiNoiseSampler())
-								: StructureLocateRules.designatedChunk(job.world.getSeed(), job.kind, job.cx + d[0], job.cz + d[1], job.regionSize);
-						if (chunk != null) job.world.getChunk(chunk[0], chunk[1]);
+						int[] chunk = StructureLocateRules.designatedChunk(job.world.getSeed(), job.kind, job.cx + d[0], job.cz + d[1], job.regionSize);
+						job.world.getChunk(chunk[0], chunk[1]);
 					} else {
 						job.world.getChunk(job.cx + d[0], job.cz + d[1]); // genera el chunk si no existía
 					}

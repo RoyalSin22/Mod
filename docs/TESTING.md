@@ -203,8 +203,19 @@ coordenadas para teletransportarte. `/aptitudes place custodian_temple` genera u
 generadas antes de la V77 no están indexadas: los templos del Custodio «hondos» solo existen en terreno nuevo (chunks generados con la
 V70 o posterior); en un mundo ya explorado usa `place` o viaja a terreno sin explorar. Rareza natural: desde la V77 el templo del Custodio se coloca
 en una cuadrícula de regiones de 32×32 chunks (un chunk designado por región, determinista con la semilla); si ese chunk cae en
-agua o en terreno con más de 4 bloques de desnivel, esa región se queda sin templo. `locate` busca región a región (un chunk
-generado por región) y puede tardar decenas de segundos en un ordenador lento; muestra el progreso.
+agua o en terreno con más de 4 bloques de desnivel, esa región se queda sin templo. **Desde INT-3**, `locate custodian_temple` y `locate three_towers` solo consultan el índice de
+estructuras ya generadas y no fuerzan chunks (antes, un solo chunk de una estructura de 49 o 64 chunks podía congelar el servidor
+varios segundos); en terreno sin explorar responden «Aún no hay … registrado» y sugieren `place`. `tower`, `bonfire_shrine` y
+`camp` conservan la búsqueda activa región a región, que muestra el progreso.
+
+### INT-3 — Localizar sin generación síncrona (verificación manual, pendiente)
+
+`StructureLocateRulesTest` y `ThreeTowersResourcesTest` comprueban que el templo y la fortaleza no entran en la búsqueda activa.
+En partida, con `/debug start` o el F3 a la vista:
+1. Mundo nuevo, sin explorar: `/aptitudes locate custodian_temple` y `/aptitudes locate three_towers` responden **al momento** con
+   «Aún no hay … registrado», sin bajón de MSPT ni chunks nuevos alrededor.
+2. Tras `/aptitudes place three_towers` (o explorando hasta generar una), `locate three_towers` da sus coordenadas y se pueden pulsar.
+3. `/aptitudes locate camp` sigue buscando en anillos con mensajes de progreso, sin congelar el servidor.
 
 ## V76 — Arte de las armas de evolución
 
@@ -2352,7 +2363,7 @@ Diseño en `docs/MEC1_POSTURA.md`. Prueba automática: `mob/MobPostureRulesTest`
 
 Con operador, en mundos nuevos (la regla solo afecta a chunks sin generar).
 
-1. En 3 semillas distintas: `/aptitudes locate custodian_temple` desde el origen. Todo templo hallado debe estar en desierto o badlands (o variantes de mods). Anota cuántos aparecen en un radio de 3000 bloques y compáralo con la opción desactivada (punto 4): debe ser similar o algo menor.
+1. En 3 semillas distintas: explora (o vuela con la vista alejada) y usa `/aptitudes locate custodian_temple`, que solo ve los templos ya generados. Todo templo hallado debe estar en desierto o badlands (o variantes de mods). Anota cuántos aparecen en un radio de 3000 bloques y compáralo con la opción desactivada (punto 4): debe ser similar o algo menor.
 2. Región sin ningún bioma árido (por ejemplo, la zona de un océano o taiga extensa): no debe haber templo en esa región. Es lo esperado.
 3. Un mismo desierto grande: solo un templo por región de 32×32 chunks (≈512 bloques de lado), nunca dos pegados.
 4. `custodianTempleAridOnly = false` en un mundo nuevo: vuelve la regla antigua (cualquier bioma, un chunk fijo por región).

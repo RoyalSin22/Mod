@@ -61,13 +61,6 @@ final class AridBiomeProbe {
 		return aridOnly(kind) && !fixedBiome(source);
 	}
 
-	/** Chunk de origen del templo de la región, con la regla árida o con la antigua según la configuración y el mundo. */
-	static int[] regionChunk(long seed, String kind, int rx, int rz, int size, BiomeSource source, MultiNoiseUtil.MultiNoiseSampler sampler) {
-		return applies(kind, source)
-				? AridPlacementRules.winner(seed, kind, rx, rz, size, of(source, sampler))
-				: StructureLocateRules.designatedChunk(seed, kind, rx, rz, size);
-	}
-
 	/** Origen en bloques del templo que cubre este chunk, o {@code null}. */
 	static int[] templeOrigin(long seed, int chunkX, int chunkZ, BiomeSource source, MultiNoiseUtil.MultiNoiseSampler sampler) {
 		if (!applies("custodian_temple", source)) return StructureLocateRules.templeOrigin(seed, chunkX, chunkZ);
