@@ -85,7 +85,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | MEC-2 | Mecánicas | Reacciones a los 14 elementos (debilidades y resistencias por criatura) | **En rama** `claude/mec2-afinidades`: 8 criaturas con 2 debilidades y 2 resistencias (±25 %), visibles en el bestiario, opción `elementAffinities` activada; falta prueba en partida | Claude | No | P3 | MEC-1 |
 | ANI-1 | Animaciones | Animaciones del cuerpo del jugador para los 19 roles restantes | **Hecho** (llegó con INT-1): `player_animations/` tiene los 20 roles, más `combat`, `grand` y `stance`; falta prueba en partida | Codex (datos) + Claude (ganchos) | No | P2 | INT-1 |
 | ANI-2 | Animaciones | Clips de mobs: muerte, aturdido, aviso por ataque | Parcial: el tambaleo (`stagger`) del Escorificador está encargado (`docs/PROMPT_BLOCKBENCH_MCP_TAMBALEO.md`) y el del Custodio va en su rediseño; el código ya lo dispara al marcar `*_STAGGER_READY` | Codex + autor | No | P2 | MOB-* |
-| EST-1 | Estilos de pelea | Posturas de combate (piloto de 4 roles en la rama) a los 20 roles | Parcial **en `main`** (V98): posturas solo para los 4 roles piloto (Bersérker, Lancero, Monje, Mago); faltan 16 | Claude | No | P2 | INT-1 |
+| EST-1 | Estilos de pelea | Posturas de combate (piloto de 4 roles en la rama) a los 20 roles | **En rama** `claude/est1-posturas` (2026-12-22): 15 posturas nuevas en seis plantillas (el Chamán espera a V103), también con el arma de Maestro, y mecánica por plantilla aprobada por el autor (`stanceMechanics`); falta prueba en partida (`docs/EST1_POSTURAS.md`) | Claude | No | P2 | INT-1 |
 | EST-2 | Estilos de pelea | Estamina y rodar (C7 · S4) | **Aplazado por el autor** | — | — | — | Autor |
 | UI-1 | Menús | Kit de arte en Reforja, frascos, contratos, grupo, configuración, Mesa y editor del HUD | Sin hacer | Codex | Sí | P2 | — |
 | UI-2 | Menús | Limpieza del grimorio y arte de las Crónicas | Parcial | Codex | Sí | P2 | — |
@@ -96,7 +96,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | STR-2 | Estructuras | Mazmorra de las Cuatro Llaves «como tal» | Sin hacer | Claude | Sí (concepto) | P3 | STR-1 |
 | STR-3 | Estructuras | Cripta en templos antiguos y regeneración de templos | Decisión | Claude | No | P3 | Autor |
 | GEN-1 | Generación | Medir frecuencia y coste de generación en varias semillas | Sin hacer | Codex (herramienta) + autor | No | P1 | INT-3 |
-| GEN-2 | Generación | Tablas de aparición de mobs del mod por bioma, evento y estructura | Parcial | Claude | No | P2 | MOB-* |
+| GEN-2 | Generación | Tablas de aparición de mobs del mod por bioma, evento y estructura | **En rama** `claude/gen2-apariciones`: tabla única `mob/SpawnTableRules`, Osario y Errante naturales raros, reglas de aparición y opción `modSpawnScale`; falta prueba en partida | Claude | No | P2 | MOB-* |
 | OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | **En `main`** (2026-12-09, PR #11 y #13): `util/SessionCleanup`, severidad alta, media y baja; falta prueba en partida (`docs/TESTING.md`) | Claude | No | **P1** | — |
 | OPT-2 | Optimización | Medir con spark (R4): 5–10 jugadores y eventos activos | Sin hacer | Autor + Claude | No | P1 | — |
 | OPT-3 | Optimización | Presupuesto de partículas y efectos en cliente | Sin hacer | Claude | No | P2 | INT-1 |

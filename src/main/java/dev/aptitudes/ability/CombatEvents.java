@@ -116,6 +116,8 @@ public final class CombatEvents {
 	 * @return la curación efectiva (puntos de vida que subieron de verdad)
 	 */
 	public static double heal(ServerPlayerEntity healer, LivingEntity target, float amount) {
+		// EST-1: la postura de Apoyo cura más.
+		amount = (float) (amount * StanceMechanics.multiplier(healer, dev.aptitudes.logic.StanceRules.Stat.HEALING));
 		float before = target.getHealth();
 		target.heal(amount);
 		double effective = dev.aptitudes.logic.ImpactFeedbackRules.effectiveHeal(before, target.getMaxHealth(), amount);

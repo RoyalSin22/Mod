@@ -13,6 +13,29 @@ public final class EmberMobRules {
 
 	private EmberMobRules() {}
 
+	/** GEN-2: peso de una criatura con la escala {@code modSpawnScale} (solo cambia el Escorificador, que es del mod). */
+	public static int weight(EmberMob mob, int scale) {
+		return mob == EmberMob.ESCORIFICADOR ? dev.aptitudes.mob.SpawnTableRules.scaled(weight(mob), scale) : weight(mob);
+	}
+
+	/** GEN-2: suma de pesos con la escala dada; la tirada va de 0 a {@code total(scale) - 1}. */
+	public static int total(int scale) {
+		int sum = 0;
+		for (EmberMob mob : EmberMob.values()) sum += weight(mob, scale);
+		return sum;
+	}
+
+	/** GEN-2: criatura elegida con una tirada de 0 a {@code total(scale) - 1} (fuera de rango se ajusta). */
+	public static EmberMob choose(int roll, int scale) {
+		int r = Math.max(0, Math.min(total(scale) - 1, roll));
+		int acc = 0;
+		for (EmberMob mob : EmberMob.values()) {
+			acc += weight(mob, scale);
+			if (r < acc) return mob;
+		}
+		return EmberMob.ZOMBIFIED_PIGLIN;
+	}
+
 	/** Criatura elegida con una tirada de 0 a 99 (fuera de rango se ajusta). */
 	public static EmberMob choose(int roll) {
 		int r = Math.max(0, Math.min(99, roll));
@@ -34,7 +57,7 @@ public final class EmberMobRules {
 			case GHAST -> 10;
 			case MAGMA_CUBE -> 15;
 			case WITHER_SKELETON -> 10;
-			case ESCORIFICADOR -> 10; // v65
+			case ESCORIFICADOR -> dev.aptitudes.mob.SpawnTableRules.EMBER_ESCORIFICADOR_WEIGHT; // v65; GEN-2: tabla única
 		};
 	}
 }
