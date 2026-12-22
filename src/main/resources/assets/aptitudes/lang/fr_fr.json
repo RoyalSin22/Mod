@@ -4539,6 +4539,7 @@
   "config.aptitudes.field.combatChains": "Enchaînements : le coup de grâce compte double dans le combo, un combo élevé charge le coup plus vite et la parade remplit la ressource du rôle.",
   "config.aptitudes.field.stanceMechanics": "Postures : avec l’arme de ton rôle principal en main, avantage et contrepartie en combat et un effet hors combat.",
   "config.aptitudes.field.threeTowersEnabled": "Permet la génération des Trois Tours Seigneuriales (donjon de surface, plus fréquent que le Temple du Gardien). N’affecte que les chunks non générés.",
+  "config.aptitudes.field.custodianTempleAridOnly": "Le Temple du Gardien ne se génère que dans le désert et les badlands. Désactivé : n’importe quel biome. N’affecte que les nouveaux chunks.",
   "config.aptitudes.field.deathEchoesEnabled": "À sa mort, un écho avec la tête du joueur rejoue ses 5 dernières secondes tant que quelqu’un est proche. Désactivé par défaut : il fait apparaître des entités.",
   "config.aptitudes.field.deathEchoLifetimeSeconds": "Secondes avant qu’un écho ne disparaisse.",
   "config.aptitudes.field.deathEchoMaxActive": "Échos actifs en même temps sur le serveur ; au-delà, le plus ancien est retiré.",

@@ -18,7 +18,6 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.StructureWorldAccess;
-import net.minecraft.world.biome.BiomeKeys;
 import net.minecraft.world.gen.chunk.ChunkGenerator;
 import net.minecraft.world.gen.feature.DefaultFeatureConfig;
 import net.minecraft.world.gen.feature.Feature;
@@ -38,12 +37,12 @@ public final class DesertTempleFeature extends Feature<DefaultFeatureConfig> {
 	private static final String[] LOOT = {"custodian_copper", "custodian_iron", "custodian_gold", "custodian_diamond"};
 
 	public DesertTempleFeature(Codec<DefaultFeatureConfig> codec) { super(codec); }
-	public static void init() { ServerLifecycleEvents.SERVER_STOPPED.register(server -> SITES.clear()); }
+	public static void init() { ServerLifecycleEvents.SERVER_STOPPED.register(server -> { SITES.clear(); AridBiomeProbe.clearCache(); }); }
 
 	@Override public boolean generate(FeatureContext<DefaultFeatureConfig> context) {
 		StructureWorldAccess world = context.getWorld();
 		int cx=context.getOrigin().getX()>>4, cz=context.getOrigin().getZ()>>4;
-		int[] xz=StructureLocateRules.templeOrigin(world.getSeed(),cx,cz);
+		int[] xz=AridBiomeProbe.templeOrigin(world.getSeed(),cx,cz,context.getGenerator().getBiomeSource(),world.toServerWorld().getChunkManager().getNoiseConfig().getMultiNoiseSampler());
 		if (xz==null) return false;
 		Site site=site(world.toServerWorld(),context.getGenerator(),xz[0],xz[1]);
 		if (!site.valid) return false;
@@ -95,9 +94,8 @@ public final class DesertTempleFeature extends Feature<DefaultFeatureConfig> {
 		for(int bx=(x+DesertTempleLayout.MIN)>>2;bx<=(x+DesertTempleLayout.MAX)>>2;bx++) {
 			for(int bz=(z+DesertTempleLayout.MIN)>>2;bz<=(z+DesertTempleLayout.MAX)>>2;bz++) {
 				var biome=generator.getBiomeSource().getBiome(bx,16,bz,noise.getMultiNoiseSampler());
-				if (biome.matchesKey(BiomeKeys.BADLANDS) || biome.matchesKey(BiomeKeys.ERODED_BADLANDS)
-						|| biome.matchesKey(BiomeKeys.WOODED_BADLANDS)) red=true;
-				else if (!biome.matchesKey(BiomeKeys.DESERT)) return new Site(false,0,false,false);
+				if (!AridBiomeProbe.isArid(biome)) return new Site(false,0,false,false);
+				if (AridBiomeProbe.isBadlands(biome)) red=true;
 			}
 		}
 		int min=Integer.MAX_VALUE,max=Integer.MIN_VALUE;

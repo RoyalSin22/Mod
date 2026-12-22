@@ -2378,6 +2378,19 @@ Diseño en `docs/MEC1_POSTURA.md`. Prueba automática: `mob/MobPostureRulesTest`
 7. **Élite:** un Custodio élite sigue con su postura de élite (5 s) y no se aturde dos veces.
 8. **Opción:** con `mobPosture` en `false` no hay chispas ni aturdimiento.
 
+# E2 — Templo del Custodio solo en biomas áridos (verificación manual, pendiente)
+
+Con operador, en mundos nuevos (la regla solo afecta a chunks sin generar).
+
+1. En 3 semillas distintas: explora (o vuela con la vista alejada) y usa `/aptitudes locate custodian_temple`, que solo ve los templos ya generados. Todo templo hallado debe estar en desierto o badlands (o variantes de mods). Anota cuántos aparecen en un radio de 3000 bloques y compáralo con la opción desactivada (punto 4): debe ser similar o algo menor.
+2. Región sin ningún bioma árido (por ejemplo, la zona de un océano o taiga extensa): no debe haber templo en esa región. Es lo esperado.
+3. Un mismo desierto grande: solo un templo por región de 32×32 chunks (≈512 bloques de lado), nunca dos pegados.
+4. `custodianTempleAridOnly = false` en un mundo nuevo: vuelve la regla antigua (cualquier bioma, un chunk fijo por región).
+5. Mundo superplano o de bioma único: con la opción activada se usa la regla antigua (no se queda sin templos).
+6. Con un mod de biomas (Terralith u otro): sus desiertos y badlands, etiquetados como `c:is_desert` o `c:is_badlands`, también reciben templo.
+7. `/aptitudes place custodian_temple` sigue funcionando en cualquier bioma (es una orden de operador).
+8. Terreno inadecuado (pendiente, agua): si el sitio del chunk ganador no es apto (V89 comprueba la huella entera) la región se queda sin templo (limitación conocida, no hay segundo intento).
+
 # MEC-2 — Debilidades y resistencias a los elementos (verificación manual, pendiente)
 
 Diseño en `docs/MEC2_AFINIDADES.md`. Prueba automática: `mob/ElementAffinityRulesTest`. Con un Elementalista (en el juego se llama «Chamán») que
