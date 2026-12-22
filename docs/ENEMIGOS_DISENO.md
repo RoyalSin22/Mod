@@ -46,13 +46,14 @@ otro enemigo o para las marcas con partículas.
 
 ### Escorificador de Hierro (Lluvia de brasas, criatura nueva)
 
-- **Tamaño:** 3,25 bloques de altura visual. Caja de colisión de 1,0 × 1,8 bloques.
+- **Tamaño:** 3,25 bloques de altura visual. Caja de colisión de 1,4 × 2,7 bloques (MOB-3; antes 1,0 × 1,8, que dejaba
+  fuera el pecho y la cabeza). Detalle en `docs/MOB3_ESCORIFICADOR.md`.
 - **Piezas:** torso encorvado con horno de cinco barras, puños articulados y chimenea hueca detrás del hombro derecho.
 - **Recursos (v65):** modelo de 22 huesos y 128 cubos, textura de 256×256 y clips `idle`, `walk` y `slam`. El
   editable está en `tools/models/blockbench/escorificador_hierro.bbmodel`.
 - Aparece de forma natural en el Nether y en la Lluvia de brasas (peso 10 de 100).
-- **Pendiente en partida:** escala, colisión y sincronización de `slam`. El código intenta aplicar el daño en el
-  tick de disparo del clip. La pose visual de impacto está a 0,50 s en Blockbench.
+- **Combate (IA-1 y MOB-3):** ataque avisado `slam`; el daño cae en el tick 10, el mismo de la pose de impacto (0,50 s), y el
+  controlador de acciones no tiene transición para no retrasar el clip. Falta comprobarlo en partida.
 
 ### Descartado
 

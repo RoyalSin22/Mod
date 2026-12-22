@@ -5,6 +5,36 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (texto del Cráneo del Gran Osario)
+- La descripción decía «Aún no tiene ningún uso», pero desde V69 es ingrediente de la **Llave del Velo**. Ahora lo dice en los
+  11 idiomas; las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py`.
+
+### Corregido (MOB-3, Escorificador de Hierro)
+- **Caja de colisión de 1,4 × 2,7 bloques** (antes 1,0 × 1,8). El pecho, el horno y la cabeza quedaban fuera y no recibían golpes
+  ni flechas. El tamaño visual (3,25 bloques con la chimenea) no cambia. Medidas en `mob/EscorificadorRules`.
+- **Sincronía de los golpes avisados:** el controlador de acciones de GeckoLib tenía 2 ticks de transición que retrasaban el clip
+  respecto al daño del servidor. Ahora es 0 en el Escorificador y en el Custodio (`TelegraphedMob.ACTION_TRANSITION_TICKS`).
+- Prueba `mob/EscorificadorResourcesTest` (caja frente al modelo y tick de impacto de `slam` frente a la animación). Diseño en
+  `docs/MOB3_ESCORIFICADOR.md`. En el Nether aparecerá algo menos en cuevas bajas (necesita 3 bloques de hueco). Probado en partida por el autor (2026-12-19).
+
+### Añadido (MOB-1, combate propio del Custodio de las Cuatro Llaves)
+- **Tres ataques avisados** sobre el marco de IA-1, con cifras en `mob/CustodioRules` (puro, `CustodioRulesTest`):
+  *Barrido de placas* (cono de 70° y 3,5 bloques, de cerca), *Pulso del núcleo* (anillo de 2 a 5 bloques; pegarse a él lo
+  esquiva) y *Sello en el suelo* (círculo de 2 bloques bajo el objetivo con 1 s de aviso, a distancia). Avisos con partículas
+  y sonidos vanilla. Diseño en `docs/MOB1_CUSTODIO.md`.
+- **Dos animaciones nuevas** del Custodio (`core_pulse`, `ground_seal`) generadas con `tools/models/gen_mob_models.py`.
+- **Marco IA-1:** forma `MARK` (círculo fijado bajo el objetivo) y aviso continuo `telegraphHold`.
+- **Opción `custodioHealthBonus`** (0–200 %, por defecto 0): vida extra al aparecer. Textos en los cinco idiomas.
+- **Balance:** daño base sin cambios; el Custodio gana un ataque a distancia. Probado en partida por el autor (2026-12-19).
+
+### Cambiado (crónica del Eclipse con el Astrolabio, 2026-12-09)
+- **La crónica del Eclipse** (`event.eclipse_chronicle`, EVENT-003) se anota ahora con las dos convocatorias: Damnorath y Astrolabio del Ocaso.
+  La entrada del sacrificio («La llama consumió la reliquia») sigue exigiendo el Damnorath. La crónica tiene fuente propia,
+  `LoreRules.LORE_ECLIPSE_WITNESSED` (`eclipse_witnessed_lore`); `unlocksOnEclipseStart` la concede en ambos casos. El comando y el
+  calendario siguen sin desbloquear nada al empezar.
+- **Migración al entrar** (`LoreRules.migrateOnJoin`, gancho en `LoreManager`): quien ya tenía la crónica por el sacrificio recibe el id nuevo
+  y no la pierde. Prueba `guide/EclipseChronicleRulesTest`; `LoreRulesTest` y `LoreFlowTest` ajustadas al nuevo comportamiento.
+
 ### Cambiado (V93, campamentos)
 - Los cuatro campamentos tienen perímetros abiertos y plantas distintas: plaza radial,
   fortín con vigía, camino entre carros y terraza escalonada con pabellón.
@@ -43,7 +73,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   incluida la del contrato con los `.animation.json`. Diseño en `docs/IA_MOBS_DISENO.md`. El Osario no cambia.
 - **Corregido:** el Custodio no reproducía ninguna animación (pedía `idle` y su JSON tiene `animation.custodio_cuatro_llaves.idle`).
 - **Balance:** daño por golpe sin cambios (×1,0); el daño por segundo teórico baja ~50 % (Escorificador) y ~60 % (Custodio) porque ahora avisan y se
-  recuperan. **Sin probar en partida** (guion en `docs/TESTING.md`).
+  recuperan. Probado en partida por el autor (2026-12-19).
 
 ### Corregido (OPT-1, limpieza de memoria del servidor, 2026-12-08)
 - **Registro común `util/SessionCleanup`** (puro, `SessionCleanupTest`) y su enlace `SessionCleanupHooks` (desconexión, descarga y muerte de criaturas,

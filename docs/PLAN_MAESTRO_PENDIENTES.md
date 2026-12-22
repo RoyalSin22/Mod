@@ -72,13 +72,13 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | INT-2 | Otros chats | `claude/c7-combate-avanzado`: segunda implementación de Parada y Mensajes en el suelo (duplica lo de `main`). El autor pide un **combate avanzado con animaciones y mecánicas** | **En curso** (rama `claude/int2-combate-avanzado`): comparación y fase A hechas; pendiente la decisión A3 (parada tardía) y el CI de la fase A | Claude | No | **P0** | — |
 | INT-3 | Otros chats | `codex/locate-estructuras`: evita generación síncrona al localizar | En rama | Claude revisa, Codex corrige | No | P1 | — |
 | INT-4 | Otros chats | `claude/practical-feynman-id8op1`: 4 documentos de diseño de torre y campamentos | En rama | Claude | No | P3 | — |
-| MOB-1 | Mobs | Custodio de las Cuatro Llaves: modelo de Blockbench, ataques propios y bono de vida | Parcial | Claude (código) + autor/Codex (modelo) | Sí | P1 | IA-1 |
+| MOB-1 | Mobs | Custodio de las Cuatro Llaves: modelo de Blockbench, ataques propios y bono de vida | **Hecho** (PR #14): ataques propios y `custodioHealthBonus`; rediseño visual por ChatGPT con `docs/PROMPT_CHATGPT_REDISENO_CUSTODIO.md`; probado en partida por el autor (2026-12-19) | Claude (código) + autor/Codex (modelo) | Sí | P1 | IA-1 |
 | MOB-2 | Mobs | Errante Velado: pasar el modelo de script a `.bbmodel` editable y pulir | Parcial | Codex + autor | Sí | P2 | — |
-| MOB-3 | Mobs | Escorificador de Hierro: escala, colisión y sincronía de `slam` | Parcial | Claude | No | P1 | IA-1 |
+| MOB-3 | Mobs | Escorificador de Hierro: escala, colisión y sincronía de `slam` | **Hecho** (PR #16): caja 1,4 × 2,7 y `slam` sincronizado (sin transición); probado en partida por el autor (2026-12-19) | Claude | No | P1 | IA-1 |
 | MOB-4 | Mobs | Jefes provisionales (Coloso, Guardián, Autómata y orbe) a Blockbench | Parcial | autor/Codex + Claude | Sí | P1 | — |
 | MOB-5 | Mobs | Gran Osario: capas, núcleos y clips ligados al estado (F8) | Parcial | Claude | No | P1 | — |
 | MOB-6 | Mobs | Criaturas propias para Eclipse y Lluvia de brasas (hoy vanilla) | **Aprobado explorar**: lluvia de ideas con `docs/PROMPT_CHATGPT_MOBS_EVENTOS.md` | Autor + ChatGPT → Claude | Sí | P2 | IA-1 |
-| IA-1 | IA | Marco común de ataques avisados para mobs (generalizar el patrón del Osario) | **En `main`** (2026-12-09, PR #10): Custodio y Escorificador migrados; falta prueba en partida (`docs/TESTING.md`) | Claude | No | **P1** | — |
+| IA-1 | IA | Marco común de ataques avisados para mobs (generalizar el patrón del Osario) | **Hecho** (2026-12-09, PR #10): Custodio y Escorificador migrados; probado en partida por el autor (2026-12-19) | Claude | No | **P1** | — |
 | IA-2 | IA | Comportamiento táctico: distancia, flanqueo, retirada, coordinación de grupo | Sin hacer | Claude | No | P2 | IA-1 |
 | IA-3 | IA | Coste de la IA: frecuencia de objetivos y pathfinding con muchos mobs | Sin hacer | Claude | No | P2 | OPT-2 |
 | MEC-1 | Mecánicas | Postura/guardia y puntos débiles en mobs normales (hoy en élites y jefes) | Sin hacer | Claude | No | P2 | IA-1 |
@@ -97,7 +97,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | STR-3 | Estructuras | Cripta en templos antiguos y regeneración de templos | Decisión | Claude | No | P3 | Autor |
 | GEN-1 | Generación | Medir frecuencia y coste de generación en varias semillas | Sin hacer | Codex (herramienta) + autor | No | P1 | INT-3 |
 | GEN-2 | Generación | Tablas de aparición de mobs del mod por bioma, evento y estructura | Parcial | Claude | No | P2 | MOB-* |
-| OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | **En `main`** (2026-12-09, PR #11): `util/SessionCleanup`, severidad alta, media y baja; falta prueba en partida (`docs/TESTING.md`) | Claude | No | **P1** | — |
+| OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | **En `main`** (2026-12-09, PR #11 y #13): `util/SessionCleanup`, severidad alta, media y baja; falta prueba en partida (`docs/TESTING.md`) | Claude | No | **P1** | — |
 | OPT-2 | Optimización | Medir con spark (R4): 5–10 jugadores y eventos activos | Sin hacer | Autor + Claude | No | P1 | — |
 | OPT-3 | Optimización | Presupuesto de partículas y efectos en cliente | Sin hacer | Claude | No | P2 | INT-1 |
 | MEM-1 | Liberar memoria | Código y recursos sin usar o a medio implementar, y peso del repositorio (definición del autor) | **Fase 1 hecha** (2026-12-08): métodos sin llamadas y texturas `_hd` borrados; quedan reglas probadas sin conectar y peso del repositorio (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §1.1 y §1.3) | Claude + Codex | No | P1 | — |

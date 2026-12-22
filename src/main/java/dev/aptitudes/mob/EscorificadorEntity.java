@@ -86,7 +86,7 @@ public class EscorificadorEntity extends HostileEntity implements GeoEntity, Tel
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
 		controllers.add(new AnimationController<>(this, "move", 5,
 				state -> state.setAndContinue(state.isMoving() ? WALK : IDLE)));
-		AnimationController<EscorificadorEntity> actions = new AnimationController<>(this, "action", 2,
+		AnimationController<EscorificadorEntity> actions = new AnimationController<>(this, "action", ACTION_TRANSITION_TICKS,
 				state -> PlayState.STOP);
 		for (TelegraphedMove move : MobMoves.ESCORIFICADOR) actions.triggerableAnim(move.clip(), RawAnimation.begin().thenPlay(move.clip()));
 		controllers.add(actions);
