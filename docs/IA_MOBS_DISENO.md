@@ -1,6 +1,6 @@
 # IA-1 — Marco común de ataques avisados para mobs normales (diseño)
 
-**Estado:** aprobado por el autor el 2026-12-08 con `triggerAnim` (pregunta 1). Fase 2 integrada en `main` (PR #10). Probado en partida por el autor el 2026-12-19.
+**Estado:** aprobado por el autor el 2026-12-08 con `triggerAnim` (pregunta 1). Fase 2 integrada en `main` (PR #10). Probado en partida por el autor el 2026-12-19. Las tácticas (rodear, flanquear, distancia preferida) llegan en IA-2: `docs/IA2_TACTICA.md`.
 **Ficha:** `docs/PLAN_MAESTRO_PENDIENTES.md`, sección «IA — Rediseño de la IA de los mobs».
 **Rama:** `claude/ia1-ataques-avisados`.
 **Alcance del código (fase 2):** `mob/ai/**` (nuevo), `mob/CustodioEntity`, `mob/EscorificadorEntity`, pruebas y documentación.

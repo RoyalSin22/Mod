@@ -17,6 +17,11 @@ public interface TelegraphedMob {
 	 */
 	int ACTION_TRANSITION_TICKS = 0;
 
+	/** IA-2: perfil táctico (rodear, flanquear, distancia preferida). Por defecto, ninguno: el comportamiento de IA-1. */
+	default TacticsRules.Profile tactics() {
+		return TacticsRules.Profile.NONE;
+	}
+
 	/** Repertorio; el orden decide los empates de peso. */
 	List<TelegraphedMove> telegraphedMoves();
 

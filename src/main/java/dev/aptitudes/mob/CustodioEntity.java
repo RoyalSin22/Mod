@@ -90,6 +90,11 @@ public class CustodioEntity extends HostileEntity implements GeoEntity, Telegrap
 	}
 
 	@Override
+	public dev.aptitudes.mob.ai.TacticsRules.Profile tactics() {
+		return CustodioRules.TACTICS;
+	}
+
+	@Override
 	public List<TelegraphedMove> telegraphedMoves() {
 		return CustodioRules.MOVES;
 	}

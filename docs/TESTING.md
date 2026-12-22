@@ -2318,3 +2318,16 @@ Diseño en `docs/MOB5_GRAN_OSARIO.md`. Prueba automática: `boss/GreatOssuaryVis
 7. **Recarga:** sal y vuelve a entrar al mundo con un jefe en fase III: sigue en fase III, con brazos y fisuras, y no repite
    la entrada.
 8. **Invisibilidad:** con Invisibilidad, las fisuras desaparecen con el jefe.
+
+# IA-2 — Tácticas del Custodio y del Escorificador (verificación manual, pendiente)
+
+Diseño en `docs/IA2_TACTICA.md`. Prueba automática: `mob/ai/TacticsRulesTest`. En superviviente, en un llano.
+
+1. **Rodear:** invoca 4 Escorificadores (`/summon aptitudes:escorificador_hierro`). Dos te atacan; los otros dos te dan
+   vueltas a unos 4 bloques, cada uno en su sentido, y cambian de sentido de vez en cuando. Antes se quedaban quietos a un paso.
+2. **Relevo:** mata a uno de los que atacan: uno de los que rodean entra a atacar.
+3. **Flanqueo:** con 2 Escorificadores delante, el segundo se coloca a tu costado y no detrás del primero.
+4. **Distancia del Custodio:** acércate a un Custodio con el Sello listo: retrocede mirándote hasta unos 6 bloques y lanza
+   el Sello. Con el Sello en espera, se te acerca para el Barrido o el Pulso.
+5. **Opción:** con `mobTactics` en `false` (pantalla de configuración), vuelven a quedarse plantados a un paso y van en línea recta.
+6. **Terreno:** en un pasillo de 2 bloques de ancho no se atascan contra las paredes al intentar rodear.

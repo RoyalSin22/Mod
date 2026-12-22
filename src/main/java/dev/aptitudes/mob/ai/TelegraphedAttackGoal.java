@@ -1,9 +1,11 @@
 package dev.aptitudes.mob.ai;
 
+import dev.aptitudes.Aptitudes;
 import dev.aptitudes.ability.AbilityState;
 import dev.aptitudes.boss.AttackTags;
 import dev.aptitudes.logic.ParryRules;
 import dev.aptitudes.util.SessionCleanup;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageType;
@@ -36,6 +38,10 @@ import java.util.WeakHashMap;
  * IA-1: goal común de ataques avisados para mobs normales. Estados acercarse → aviso → golpe → recuperación, con el
  * reloj del servidor ({@link AttackClock}); el daño solo cae en la ventana activa y una vez por objetivo; los turnos de
  * grupo van por {@link AttackTokenRules}. Diseño en {@code docs/IA_MOBS_DISENO.md}.
+ *
+ * <p>IA-2: con {@code mobTactics} activada, el perfil del mob ({@link TelegraphedMob#tactics()}) decide cómo se mueve
+ * fuera del ataque: rodea al objetivo si su turno está lleno, se acerca por un costado si otro ya lo ataca y guarda su
+ * franja de distancia cuando tiene listo un ataque a distancia. Reglas en {@link TacticsRules}.</p>
  */
 public final class TelegraphedAttackGoal<T extends MobEntity & TelegraphedMob> extends Goal {
 	private static final Map<ServerWorld, AttackTokenRules> TOKENS = new WeakHashMap<>();
@@ -189,9 +195,79 @@ public final class TelegraphedAttackGoal<T extends MobEntity & TelegraphedMob> e
 		}
 		if (now >= repathAt) {
 			repathAt = now + REPATH_TICKS;
-			if (seen && distance <= standDistance) mob.getNavigation().stop();
-			else mob.getNavigation().startMovingTo(target, speed);
+			reposition(world, target, distance, seen, now);
 		}
+	}
+
+	/** Movimiento fuera del ataque: el de IA-1, o el táctico de IA-2 si el perfil y la opción lo permiten. */
+	private void reposition(ServerWorld world, LivingEntity target, double distance, boolean seen, long now) {
+		TacticsRules.Profile profile = Aptitudes.config().mobTactics ? mob.tactics() : TacticsRules.Profile.NONE;
+		double scale = mob.getScale();
+		double bearing = TacticsRules.bearing(target.getX(), target.getZ(), mob.getX(), mob.getZ());
+		if (profile.circles() && turnFull(world, target, now)) {
+			int side = TacticsRules.orbitSide(mob.getUuid().getMostSignificantBits(), now);
+			moveAround(target, TacticsRules.orbitBearing(bearing, side), TacticsRules.orbitRadius(standDistance) * scale);
+			repathAt = now + TacticsRules.ORBIT_REPATH;
+			return;
+		}
+		switch (TacticsRules.spacing(profile, distance, rangedReady(profile, now))) {
+			case BACK_OFF -> {
+				moveAround(target, bearing, TacticsRules.keepTarget(profile) * scale);
+				return;
+			}
+			case HOLD -> {
+				if (seen) {
+					mob.getNavigation().stop();
+					return;
+				}
+			}
+			case APPROACH -> {
+			}
+		}
+		if (seen && distance <= standDistance) {
+			mob.getNavigation().stop();
+			return;
+		}
+		Double other = profile.flanks() ? otherAttackerBearing(world, target, now) : null;
+		if (other != null && TacticsRules.needsFlank(bearing, other)) {
+			moveAround(target, TacticsRules.flankBearing(bearing, other), standDistance * scale);
+			return;
+		}
+		mob.getNavigation().startMovingTo(target, speed);
+	}
+
+	/** Camina hasta el punto a {@code radius} bloques del objetivo en el ángulo dado (visto desde el objetivo). */
+	private void moveAround(LivingEntity target, double bearing, double radius) {
+		double[] offset = TacticsRules.offset(bearing, radius);
+		mob.getNavigation().startMovingTo(target.getX() + offset[0], target.getY(), target.getZ() + offset[1], speed);
+	}
+
+	/** El turno de este jugador está lleno (solo los jugadores tienen turnos). */
+	private boolean turnFull(ServerWorld world, LivingEntity target, long now) {
+		if (!(target instanceof PlayerEntity)) return false;
+		AttackTokenRules tokens = TOKENS.get(world);
+		return tokens != null && tokens.used(target.getUuid(), now) >= tokens.capacity();
+	}
+
+	/** El ataque a distancia del perfil está fuera de espera. */
+	private boolean rangedReady(TacticsRules.Profile profile, long now) {
+		if (!profile.keepsDistance()) return false;
+		return now >= globalReadyAt && now >= readyAt.getOrDefault(profile.rangedMove(), 0L);
+	}
+
+	/** Ángulo (visto desde el objetivo) de otro mob que ya tiene turno sobre él, o null si no hay ninguno. */
+	private Double otherAttackerBearing(ServerWorld world, LivingEntity target, long now) {
+		if (!(target instanceof PlayerEntity)) return null;
+		AttackTokenRules tokens = TOKENS.get(world);
+		if (tokens == null) return null;
+		for (UUID holder : tokens.holders(target.getUuid(), now)) {
+			if (holder.equals(mob.getUuid())) continue;
+			Entity other = world.getEntity(holder);
+			if (other != null && other.isAlive()) {
+				return TacticsRules.bearing(target.getX(), target.getZ(), other.getX(), other.getZ());
+			}
+		}
+		return null;
 	}
 
 	private boolean begin(ServerWorld world, LivingEntity target, TelegraphedMove move, long now, float yaw) {
@@ -199,8 +275,13 @@ public final class TelegraphedAttackGoal<T extends MobEntity & TelegraphedMob> e
 			var tokens = TOKENS.computeIfAbsent(world, ignored -> new AttackTokenRules(AttackTokenRules.DEFAULT_CAPACITY));
 			long expires = now + move.timing().duration() + AttackTokenRules.LEASE_MARGIN;
 			if (!tokens.acquire(target.getUuid(), mob.getUuid(), move.reach().cost(), now, expires)) {
-				// Sin turno: espera a un paso de distancia en lugar de amontonarse.
 				retryAt = now + NO_TOKEN_RETRY;
+				// IA-2: con tácticas, el turno lleno se resuelve rodeando (reposition) en el mismo tick.
+				if (Aptitudes.config().mobTactics && mob.tactics().circles()) {
+					repathAt = now;
+					return false;
+				}
+				// Sin turno: espera a un paso de distancia en lugar de amontonarse.
 				Vec3d away = mob.getPos().subtract(target.getPos()).multiply(1, 0, 1);
 				if (away.horizontalLengthSquared() > 1e-6) {
 					Vec3d stand = target.getPos().add(away.normalize().multiply((standDistance + 1.5) * mob.getScale()));

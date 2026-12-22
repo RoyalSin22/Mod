@@ -4489,6 +4489,7 @@
   "config.aptitudes.field.flaskUpgradeMaxRank": "Höchster Rang, den man am Leuchtfeuer für eine Flasche kaufen kann. 0 deaktiviert Käufe.",
   "config.aptitudes.field.lifeVesselMax": "Lebensgefäße, die pro Spieler zählen (je +1 Herz). 0 deaktiviert die Nutzung.",
   "config.aptitudes.field.custodioHealthBonus": "Zusätzliches Leben des Wächters der vier Schlüssel, in Prozent seines Grundlebens (0–200). Gilt für neu erscheinende.",
+  "config.aptitudes.field.mobTactics": "Wächter und Eisenschlacker umkreisen dich, während sie warten, flankieren dich, und der Wächter hält Abstand, wenn sein Siegel bereit ist.",
   "config.aptitudes.field.primaryAffinityBonus": "Bonus, wenn ein Attribut zu deiner Hauptklasse passt.",
   "config.aptitudes.field.secondaryAffinityBonus": "Bonus, wenn ein Attribut zu einer Nebenklasse passt.",
   "config.aptitudes.field.soulsBloodstain": "Wenn du stirbst, bleiben deine EP in einem zurückholbaren Fleck dort, wo du gefallen bist.",

@@ -64,6 +64,13 @@ public final class CustodioRules {
 	/** Repertorio; el orden decide los empates de peso. */
 	public static final List<TelegraphedMove> MOVES = List.of(PLATE_SWEEP, CORE_PULSE, GROUND_SEAL);
 
+	/**
+	 * IA-2: rodea al esperar turno, flanquea y, con el Sello listo, se queda entre 4,5 y 7,5 bloques (dentro de su
+	 * alcance de 3 a 10 y fuera del Barrido del jugador) en vez de pegarse.
+	 */
+	public static final dev.aptitudes.mob.ai.TacticsRules.Profile TACTICS =
+			new dev.aptitudes.mob.ai.TacticsRules.Profile(true, true, GROUND_SEAL.id(), 4.5, 7.5);
+
 	/** Vida extra configurable ({@code custodioHealthBonus}), en porcentaje de la vida base. */
 	public static final int HEALTH_BONUS_DEFAULT = 0;
 	public static final int HEALTH_BONUS_MAX = 200;

@@ -4489,6 +4489,7 @@
   "config.aptitudes.field.flaskUpgradeMaxRank": "Highest rank you can buy at the Bonfire for a flask. 0 disables purchases.",
   "config.aptitudes.field.lifeVesselMax": "Life vessels that count per player (+1 heart each). 0 disables their use.",
   "config.aptitudes.field.custodioHealthBonus": "Extra health for the Custodian of the Four Keys, as a percentage of its base health (0–200). Applies to new spawns.",
+  "config.aptitudes.field.mobTactics": "Custodian and Iron Slagger circle you while waiting their turn, flank you, and the Custodian keeps its distance when its Seal is ready.",
   "config.aptitudes.field.primaryAffinityBonus": "Bonus when an attribute matches your main role.",
   "config.aptitudes.field.secondaryAffinityBonus": "Bonus when an attribute matches a secondary role.",
   "config.aptitudes.field.soulsBloodstain": "When you die, your XP stays in a recoverable stain where you fell.",
