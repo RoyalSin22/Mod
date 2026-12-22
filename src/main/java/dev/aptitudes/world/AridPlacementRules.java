@@ -82,6 +82,12 @@ public final class AridPlacementRules {
 		return null;
 	}
 
+	/** Origen (en bloques) del templo de este ganador si su huella cubre el chunk, o {@code null} (también sin ganador). */
+	public static int[] originOf(int[] winner, int chunkX, int chunkZ) {
+		if (winner == null || Math.abs(chunkX - winner[0]) > REACH || Math.abs(chunkZ - winner[1]) > REACH) return null;
+		return new int[] {winner[0] << 4, winner[1] << 4};
+	}
+
 	/**
 	 * Origen (en bloques) del templo cuya huella cubre este chunk, o {@code null}. Descarta sin consultar biomas los chunks que no están
 	 * a {@link #REACH} chunks de ningún candidato (la inmensa mayoría).
@@ -95,8 +101,6 @@ public final class AridPlacementRules {
 			near = Math.abs(chunkX - c[0]) <= REACH && Math.abs(chunkZ - c[1]) <= REACH;
 		}
 		if (!near) return null;
-		int[] w = winner(seed, kind, rx, rz, size, probe);
-		if (w == null || Math.abs(chunkX - w[0]) > REACH || Math.abs(chunkZ - w[1]) > REACH) return null;
-		return new int[] {w[0] << 4, w[1] << 4};
+		return originOf(winner(seed, kind, rx, rz, size, probe), chunkX, chunkZ);
 	}
 }

@@ -43,7 +43,8 @@ public final class RegionGridPlacement extends AbstractConditionalPlacementModif
 	protected boolean shouldPlace(FeaturePlacementContext context, Random random, BlockPos pos) {
 		if ("three_towers".equals(kind)) return StructureLocateRules.fortressOrigin(context.getWorld().getSeed(), pos.getX() >> 4, pos.getZ() >> 4) != null;
 		if ("custodian_temple".equals(kind)) {
-			// E2: el origen del templo lo decide el bioma (primer candidato árido de la región); sin la regla, el chunk designado de siempre.
+			// E2: con "biome_rule": "arid" (y la opción activada) el origen lo decide el bioma; si no, el chunk designado de siempre.
+			if (!RULE_ARID.equals(biomeRule)) return StructureLocateRules.templeOrigin(context.getWorld().getSeed(), pos.getX() >> 4, pos.getZ() >> 4) != null;
 			var source = context.getChunkGenerator().getBiomeSource();
 			var sampler = context.getWorld().toServerWorld().getChunkManager().getNoiseConfig().getMultiNoiseSampler();
 			return AridBiomeProbe.templeOrigin(context.getWorld().getSeed(), pos.getX() >> 4, pos.getZ() >> 4, source, sampler) != null;

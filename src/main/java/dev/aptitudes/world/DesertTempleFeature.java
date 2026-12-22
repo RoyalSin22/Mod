@@ -37,7 +37,7 @@ public final class DesertTempleFeature extends Feature<DefaultFeatureConfig> {
 	private static final String[] LOOT = {"custodian_copper", "custodian_iron", "custodian_gold", "custodian_diamond"};
 
 	public DesertTempleFeature(Codec<DefaultFeatureConfig> codec) { super(codec); }
-	public static void init() { ServerLifecycleEvents.SERVER_STOPPED.register(server -> SITES.clear()); }
+	public static void init() { ServerLifecycleEvents.SERVER_STOPPED.register(server -> { SITES.clear(); AridBiomeProbe.clearCache(); }); }
 
 	@Override public boolean generate(FeatureContext<DefaultFeatureConfig> context) {
 		StructureWorldAccess world = context.getWorld();

@@ -115,6 +115,15 @@ class AridPlacementRulesTest {
 	}
 
 	@Test
+	void originOfAnyWinnerCoversExactlyItsFootprint() {
+		int[] w = {100, 200};
+		assertArrayEquals(new int[] {100 << 4, 200 << 4}, AridPlacementRules.originOf(w, 100 + AridPlacementRules.REACH, 200 - AridPlacementRules.REACH));
+		assertNull(AridPlacementRules.originOf(w, 100 + AridPlacementRules.REACH + 1, 200));
+		assertNull(AridPlacementRules.originOf(w, 100, 200 - AridPlacementRules.REACH - 1));
+		assertNull(AridPlacementRules.originOf(null, 100, 200), "región sin ganador");
+	}
+
+	@Test
 	void chunksFarFromEveryCandidateNeverConsultTheBiome() {
 		BiomeProbe boom = (x, z) -> {
 			throw new AssertionError("consultó el bioma lejos de los candidatos");

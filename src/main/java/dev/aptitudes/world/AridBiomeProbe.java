@@ -61,11 +61,29 @@ final class AridBiomeProbe {
 		return aridOnly(kind) && !fixedBiome(source);
 	}
 
+	/** Ganador de cada región ya calculado (la colocación corre en varios hilos de generación). {@code NO_WINNER} = región sin chunk apto. */
+	private static final int[] NO_WINNER = new int[0];
+	private record RegionKey(long seed, int rx, int rz) {}
+	private static final java.util.Map<RegionKey, int[]> WINNERS = new java.util.concurrent.ConcurrentHashMap<>();
+
+	/** Vacía la caché de ganadores (al parar el servidor: otro mundo con la misma semilla puede tener otros biomas). */
+	static void clearCache() {
+		WINNERS.clear();
+	}
+
 	/** Origen en bloques del templo que cubre este chunk, o {@code null}. */
 	static int[] templeOrigin(long seed, int chunkX, int chunkZ, BiomeSource source, MultiNoiseUtil.MultiNoiseSampler sampler) {
 		if (!applies("custodian_temple", source)) return StructureLocateRules.templeOrigin(seed, chunkX, chunkZ);
-		return AridPlacementRules.templeOrigin(seed, "custodian_temple", chunkX, chunkZ, StructureLocateRules.regionSize("custodian_temple"),
-				of(source, sampler));
+		int size = StructureLocateRules.regionSize("custodian_temple");
+		RegionKey key = new RegionKey(seed, StructureLocateRules.regionOf(chunkX, size), StructureLocateRules.regionOf(chunkZ, size));
+		int[] winner = WINNERS.get(key);
+		if (winner == null) {
+			if (WINNERS.size() > 512) WINNERS.clear();
+			int[] found = AridPlacementRules.winner(seed, "custodian_temple", key.rx(), key.rz(), size, of(source, sampler));
+			winner = found == null ? NO_WINNER : found;
+			WINNERS.put(key, winner);
+		}
+		return winner == NO_WINNER ? null : AridPlacementRules.originOf(winner, chunkX, chunkZ);
 	}
 
 	static AridPlacementRules.BiomeProbe of(BiomeSource source, MultiNoiseUtil.MultiNoiseSampler sampler) {
