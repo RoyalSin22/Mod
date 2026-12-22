@@ -81,7 +81,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | IA-1 | IA | Marco común de ataques avisados para mobs (generalizar el patrón del Osario) | **Hecho** (2026-12-09, PR #10): Custodio y Escorificador migrados; probado en partida por el autor (2026-12-19) | Claude | No | **P1** | — |
 | IA-2 | IA | Comportamiento táctico: distancia, flanqueo, retirada, coordinación de grupo | **En `main`** (PR #24): rodear, flanquear y distancia preferida en Custodio y Escorificador, opción `mobTactics`; sin retirada (decisión del autor); falta prueba en partida | Claude | No | P2 | IA-1 |
 | IA-3 | IA | Coste de la IA: frecuencia de objetivos y pathfinding con muchos mobs | Sin hacer | Claude | No | P2 | OPT-2 |
-| MEC-1 | Mecánicas | Postura/guardia y puntos débiles en mobs normales (hoy en élites y jefes) | **En `main`** (PR #25): postura y un punto débil en los 4 mobs del mod, opción `mobPosture` activada; falta prueba en partida | Claude | No | P2 | IA-1 |
+| MEC-1 | Mecánicas | Postura/guardia y puntos débiles en mobs normales (hoy en élites y jefes) | **En `main`** (PR #25): postura y un punto débil en los 4 mobs del mod, opción `mobPosture` activada; el punto débil sale en el bestiario (PR #30); falta prueba en partida | Claude | No | P2 | IA-1 |
 | MEC-2 | Mecánicas | Reacciones a los 14 elementos (debilidades y resistencias por criatura) | **En `main`**: 8 criaturas con 2 debilidades y 2 resistencias (±25 %), visibles en el bestiario, opción `elementAffinities` activada; falta prueba en partida | Claude | No | P3 | MEC-1 |
 | ANI-1 | Animaciones | Animaciones del cuerpo del jugador para los 19 roles restantes | **Hecho** (llegó con INT-1): `player_animations/` tiene los 20 roles, más `combat`, `grand` y `stance`; falta prueba en partida | Codex (datos) + Claude (ganchos) | No | P2 | INT-1 |
 | ANI-2 | Animaciones | Clips de mobs: muerte, aturdido, aviso por ataque | Parcial: el tambaleo (`stagger`) del Escorificador está encargado (`docs/PROMPT_BLOCKBENCH_MCP_TAMBALEO.md`) y el del Custodio va en su rediseño; el código ya lo dispara al marcar `*_STAGGER_READY` | Codex + autor | No | P2 | MOB-* |
@@ -104,7 +104,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | LOR-1 | Lore | Cerrar decisiones abiertas D-07, D-08, D-09, D-10, D-11, D-13, D-15, D-16, D-23, D-30 | **Hecho** (2026-12-08): el autor aceptó todas las recomendaciones; código de D-13 y textos de D-07/D-10 aplicados | Claude propone | No | P2 | Autor |
 | LOR-2 | Lore | Lore de las estructuras V88–V91 (Mariscal, figuras sin rostro, campamentos) y entradas de Crónicas | **Hecho** (PR #15, integrada 2026-12-22): 3 entradas nuevas, 12 idiomas, pruebas; textos y traducciones pt/fr/de pendientes de revisión del autor y de un hablante nativo | Claude | No | P2 | STR-1 |
 | LOR-3 | Lore | Textos de las Tres Torres (encargo de Codex sin entregar) | Sin hacer. Puede solaparse con el Mariscal de LOR-2: el autor decide cuál texto se usa | Codex | No | P2 | — |
-| DET-1 | Detalles | Documentación desfasada y contradicciones | Sin hacer | Claude | No | P3 | INT-* |
+| DET-1 | Detalles | Documentación desfasada y contradicciones | **Hecho** (2026-12-22): puntos 1–6 de la tabla DET; política de Git de `AGENTS.md` y `CONTEXTO_CODEX.md` igualada a la práctica (commit en la rama de la tarea; push, PR y merge con autorización), lista de pruebas de Codex remitida a `AGENTS.md` §6 | Claude | No | P3 | INT-* |
 | DET-2 | Detalles | Aviso de 60 s antes del Eclipse convocado (F6) y obtención del Astrolabio (D5) | Sin hacer / Decisión | Claude | No | P3 | Autor |
 | ART-1…5 | Arte y sonido | Iconos F2–F7, iconos de objetos, aldeano, efectos, sonidos y créditos | Encargos escritos | ChatGPT + Codex | Sí | P2–P3 | — |
 | QA-1 | Pruebas | Ronda en partida de todo lo «sin validar» | Sin hacer | Autor | Capturas | **P1** | INT-1, INT-2 |
@@ -480,12 +480,12 @@ Sin linajes, razas, pactos ni herencias.
 
 | # | Qué | Dónde |
 |---|---|---|
-| 1 | `AGENTS.md` §4 nombra la rama `claude/v63d-correcciones`; §7 lista SOFTCAP como pendiente (ya es el defecto) | `AGENTS.md` |
-| 2 | Comentario de `attributeScaling` dice LINEAR por defecto; el respaldo ante valor inválido es LINEAR | `config/AptitudesConfig` (~351, ~551) |
-| 3 | `docs/CONTEXTO_CODEX.md` §4, §6 y §8 desfasados (commits, 3 bits, armaduras de rol, lista de pruebas) | `docs/CONTEXTO_CODEX.md` |
-| 4 | «Pendiente: las 80 piezas de armadura» (borradas en V80) | `docs/ROADMAP_APTITUDES.md` v22 |
-| 5 | `README.md` dice que la caja de colisión de la transformación es la del jugador (contradice v26) | `README.md` |
-| 6 | `PENDIENTES.md` §2 da por resueltos los textos del Astrolabio y §5 dice que `EclipseSummoningRules` sigue en inglés: verificar | `event/EclipseSummoningRules` |
+| 1 | `AGENTS.md` §4 nombra la rama `claude/v63d-correcciones`; §7 lista SOFTCAP como pendiente (ya es el defecto) | `AGENTS.md` · **Hecho: regla de Git nueva (sin rama fija) y §7 al día.** |
+| 2 | Comentario de `attributeScaling` dice LINEAR por defecto; el respaldo ante valor inválido es LINEAR | `config/AptitudesConfig` (~351, ~551) · **Hecho en CFG-2: comentario y respaldo dicen LINEAR.** |
+| 3 | `docs/CONTEXTO_CODEX.md` §4, §6 y §8 desfasados (commits, 3 bits, armaduras de rol, lista de pruebas) | `docs/CONTEXTO_CODEX.md` · **Hecho: §4 (Git), §6 (4 bits, Mesa), §8 (remite a `AGENTS.md` §6), §10 y repositorio.** |
+| 4 | «Pendiente: las 80 piezas de armadura» (borradas en V80) | `docs/ROADMAP_APTITUDES.md` v22 · **Hecho.** |
+| 5 | `README.md` dice que la caja de colisión de la transformación es la del jugador (contradice v26) | `README.md` · **Hecho.** |
+| 6 | `PENDIENTES.md` §2 da por resueltos los textos del Astrolabio y §5 dice que `EclipseSummoningRules` sigue en inglés: verificar | `event/EclipseSummoningRules` · **Hecho: no hay texto fijo; `PENDIENTES.md` §5 corregido.** |
 | 7 | Aviso de 60 s con campana antes del Eclipse convocado (F6) | `event/EclipseManager` |
 | 8 | Obtención del Astrolabio: receta en la Mesa frente a botín raro o trueque (D5) — **decisión** | `docs/IDEAS_v47_v55.md` §2b |
 
