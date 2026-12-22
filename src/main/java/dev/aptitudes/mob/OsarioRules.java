@@ -6,7 +6,7 @@ package dev.aptitudes.mob;
  */
 public final class OsarioRules {
 	/** Porcentaje de las apariciones de la Niebla que son Osarios. Provisional. */
-	public static final int PERCENT = 10;
+	public static final int PERCENT = SpawnTableRules.FOG_OSARIO_PERCENT; // GEN-2: cifra en la tabla única
 
 	private OsarioRules() {}
 
