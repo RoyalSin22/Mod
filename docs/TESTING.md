@@ -2439,6 +2439,9 @@ Diseño en `docs/MEC1_POSTURA.md`. Prueba automática: `mob/MobPostureRulesTest`
 6. **Inmunidad:** justo después del aturdimiento no se puede volver a romper durante 8 s.
 7. **Élite:** un Custodio élite sigue con su postura de élite (5 s) y no se aturde dos veces.
 8. **Opción:** con `mobPosture` en `false` no hay chispas ni aturdimiento.
+9. **Bestiario:** tras 5 muertes de Escorificador, la primera línea de Consejos dice «Punto débil: chimenea, por la espalda»,
+   en dorado, y el consejo sigue debajo. Lo mismo en Custodio, Osario y Errante; el Gran Osario no la tiene. Con
+   `mobPosture` en `false` la línea desaparece. Prueba automática: `mob/WeakPointBestiaryTest`.
 
 # E2 — Templo del Custodio solo en biomas áridos (verificación manual, pendiente)
 
