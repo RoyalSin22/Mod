@@ -268,6 +268,15 @@ config.category.world¦Mundo¦Monde¦Welt
 config.category.bosses¦Chefes¦Boss¦Bosse
 config.category.interface¦Interface¦Interface¦Oberfläche
 config.category.performance¦Desempenho¦Performances¦Leistung
+config.profile.button¦Perfil…¦Profil…¦Profil…
+config.profile.title¦Perfis de dificuldade¦Profils de difficulté¦Schwierigkeitsprofile
+config.profile.hint¦Só estas opções mudam; o resto fica igual.¦Seules ces options changent ; le reste ne bouge pas.¦Nur diese Optionen ändern sich; der Rest bleibt gleich.
+config.profile.current¦Atual¦Actuel¦Aktuell
+config.profile.casual¦Casual¦Détente¦Entspannt
+config.profile.normal¦Normal¦Normal¦Normal
+config.profile.souls¦Souls¦Souls¦Souls
+config.profile.confirm_title¦Aplicar o perfil %s?¦Appliquer le profil %s ?¦Profil %s anwenden?
+config.profile.confirm¦Altera a configuração do servidor para todos os jogadores. Depois você ainda pode editar cada opção.¦Modifie la configuration du serveur pour tous les joueurs. Vous pourrez encore modifier chaque option ensuite.¦Ändert die Serverkonfiguration für alle Spieler. Danach kannst du jede Option weiterhin anpassen.
 hud.tutorial¦Tutorial¦Tutoriel¦Tutorial
 """)
 
@@ -1326,6 +1335,7 @@ config.no_permission¦Somente um operador pode alterar a configuração do servi
 config.unknown¦Opção desconhecida: %s¦Option inconnue : %s¦Unbekannte Option: %s
 config.invalid¦Valor inválido para %s: "%s"¦Valeur invalide pour %s : "%s"¦Ungültiger Wert für %s: "%s"
 config.changed¦Configuração: %s = %s¦Configuration : %s = %s¦Konfiguration: %s = %s
+config.profile_applied¦Perfil aplicado: %s¦Profil appliqué : %s¦Profil angewendet: %s
 """)
 
 add('elite.aptitudes.', """

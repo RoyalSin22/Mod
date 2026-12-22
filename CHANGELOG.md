@@ -5,6 +5,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (CFG-1 fase 2, perfiles de dificultad)
+- Botón **Perfil…** en la pantalla de configuración (solo operadores): compara el valor actual con Casual, Normal y Souls y, tras
+  confirmar, el servidor aplica de una vez 10 opciones de dificultad (XP base de habilidades y roles, pérdida al morir, élites,
+  Eclipse, Amenaza, parada tardía y reinicio propio). Normal son exactamente los valores por defecto; nada se sale de los límites
+  (`ConfigProfileRulesTest`). El resto de la configuración no cambia y no se cambia ningún valor por defecto. **Sin probar en partida.**
+
 ### Añadido (EST-1, postura del Chamán, 2026-12-22)
 - Con el rediseño V103 ya en `main` (su arma sigue siendo el orbe elemental), el Chamán tiene postura de **Foco arcano**: orbe a la altura del pecho
   entre las dos manos (`stance_elementalist`) y la mecánica de esa plantilla (+10 % de energía y −2 de armadura en combate; +25 % de energía fuera
