@@ -593,6 +593,8 @@ public final class EclipseManager {
 		EclipseState state = EclipseState.get(world);
 		if (state.active || WorldEventManager.active(server)) return false; // v41: un evento a la vez
 		start(server, world, state, true, EclipseRules.dayOf(world.getTimeOfDay()));
+		// 2026-12-22: el comando convoca el Eclipse como el Astrolabio: anota la crónica, no el sacrificio.
+		for (ServerPlayerEntity p : world.getPlayers()) dev.aptitudes.guide.LoreManager.unlocksOnEclipseStart(p, false);
 		return true;
 	}
 
