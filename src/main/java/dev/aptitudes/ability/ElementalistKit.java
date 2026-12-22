@@ -300,7 +300,9 @@ public final class ElementalistKit {
 				KitSupport.effect(e, StatusEffects.SLOWNESS, 30, 2);
 			}
 		}
-		if (dealt > 0) e.damage(magic, dealt);
+		final float hit = dealt;
+		// MEC-2: el daño del elemento se ajusta a la afinidad de la víctima.
+		if (hit > 0) dev.aptitudes.mob.ElementAffinity.during(element, () -> e.damage(magic, hit));
 		Targeting.burst(p.getServerWorld(), element.particle(), e, 6, 0.3);
 	}
 

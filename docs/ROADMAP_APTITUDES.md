@@ -5,6 +5,13 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### MEC-2 — Debilidades y resistencias a los elementos (Claude, sin validar en partida)
+
+- Hecho: tabla de ocho criaturas (2 débiles, 2 resistencias, ±25 %), ámbito de elemento en proyectil, estallido, fusiones y
+  nodos del Elementalista, líneas en la carta del bestiario y opción `elementAffinities`. Prueba `ElementAffinityRulesTest`.
+  Diseño en `docs/MEC2_AFINIDADES.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, MEC-2).
+
 ### MEC-1 — Postura y puntos débiles de los mobs del mod (Claude, sin validar en partida)
 
 - Hecho: postura en Osario, Errante, Custodio y Escorificador (2 s de aturdimiento y golpe de gracia), un punto débil por

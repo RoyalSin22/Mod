@@ -279,6 +279,7 @@ public final class RolePassives {
 		if (direct) multiplier *= Parry.finisherMultiplier(player, target, source); // C7 · S3 / INT-2: golpe de gracia, dentro del tope
 		if (direct) multiplier *= ChargedStrikes.multiplier(player, target, source); // INT-2 fase B: golpe cargado, dentro del tope
 		multiplier *= dev.aptitudes.mob.MobPosture.weakPointMultiplier(player, target, source); // MEC-1: punto débil (también flechas), dentro del tope
+		multiplier *= dev.aptitudes.mob.ElementAffinity.multiplier(target); // MEC-2: debilidad o resistencia al elemento del golpe, dentro del tope
 		float result = PathEffects.outgoing(player, target, direct, amount * multiplier); // Sendas
 		// Tope del multiplicador combinado del mod (rol + set + mecánica + marca + críticos): evita remates
 		// de ×30 al apilar todas las fuentes. 0 = sin tope. Ver docs/BALANCE.md.

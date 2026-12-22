@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (MEC-2, debilidades y resistencias a los elementos)
+- **Ocho criaturas** (Custodio, Escorificador, Osario, Errante, Gran Osario, Coloso, Guardián y Autómata) tienen dos
+  elementos débiles (+25 % de daño, dentro del tope) y dos que resisten (−25 %). Ejemplos: el Rayo hiere más a los
+  constructos y el Fuego menos al Escorificador. Tabla en `mob/ElementAffinityRules` (`ElementAffinityRulesTest`).
+- Vale para el proyectil y el estallido de elementos (Elementalista, también desde sus firmas y definitivas), las fusiones (la media
+  de sus dos elementos) y el efecto por elemento de los nodos del Elementalista.
+- **Bestiario:** la carta muestra «Débil a» y «Resiste» con las estadísticas; el bloque pasa a 4 líneas.
+- Opción `elementAffinities` (activada). El Veneno, retirado, no aparece en la tabla. Diseño en `docs/MEC2_AFINIDADES.md`.
+  **Sin probar en partida.**
+
 ### Añadido (MEC-1, postura y puntos débiles de los mobs del mod)
 - **Postura** en el Osario Quebrado, el Errante Velado, el Custodio y el Escorificador: cada golpe le quita tanta postura
   como daño hace. Al vaciarse se queda aturdido 2 s y el jugador que la rompió tiene el golpe de gracia de la parada;

@@ -81,65 +81,69 @@ public enum ElementFusions {
 
 		for (ElementFusions f : values()) {
 			if (!f.involves(active) || !f.unlocked(mastered)) continue;
-			switch (f) {
-				case FIRESTORM -> hostiles.forEach(e -> {
-					e.setOnFireFor(4);
-					e.damage(source, (2 + r) * runeBonus);
-				});
-				case ELECTROCUTION -> hostiles.forEach(e -> {
-					e.damage(source, (3 + r) * runeBonus);
-					e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 40, 4)); // aturdido
-				});
-				case BLIZZARD -> hostiles.forEach(e -> {
-					e.setFrozenTicks(e.getMinFreezeDamageTicks() + 100);
-					e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 100, 2));
-				});
-				case ERUPTION -> hostiles.forEach(e -> {
-					e.addVelocity(0, 0.8, 0);
-					e.velocityModified = true;
-					e.setOnFireFor(3);
-				});
-				case PLAGUE -> hostiles.forEach(e -> {
-					e.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 120, 1));
-					e.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, 60, 0));
-				});
-				case VAPOR -> hostiles.forEach(e -> {
-					e.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 80, 0));
-					e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 60, 1));
-				});
-				case GREEN_TIDE -> {
-					p.heal(2 + r);
-					p.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 60, 0));
-					for (ServerPlayerEntity ally : world.getEntitiesByClass(ServerPlayerEntity.class,
-							p.getBoundingBox().expand(6), other -> other != p)) {
-						ally.heal(2 + r);
-						ally.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 60, 0));
+			// MEC-2: el daño de la fusión se ajusta a la afinidad de cada víctima con sus dos elementos (la media).
+			dev.aptitudes.mob.ElementAffinity.during(f.a, f.b, () -> {
+				switch (f) {
+					case FIRESTORM -> hostiles.forEach(e -> {
+						e.setOnFireFor(4);
+						e.damage(source, (2 + r) * runeBonus);
+					});
+					case ELECTROCUTION -> hostiles.forEach(e -> {
+						e.damage(source, (3 + r) * runeBonus);
+						e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 40, 4)); // aturdido
+					});
+					case BLIZZARD -> hostiles.forEach(e -> {
+						e.setFrozenTicks(e.getMinFreezeDamageTicks() + 100);
+						e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 100, 2));
+					});
+					case ERUPTION -> hostiles.forEach(e -> {
+						e.addVelocity(0, 0.8, 0);
+						e.velocityModified = true;
+						e.setOnFireFor(3);
+					});
+					case PLAGUE -> hostiles.forEach(e -> {
+						e.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 120, 1));
+						e.addStatusEffect(new StatusEffectInstance(StatusEffects.WITHER, 60, 0));
+					});
+					case VAPOR -> hostiles.forEach(e -> {
+						e.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 80, 0));
+						e.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 60, 1));
+					});
+					case GREEN_TIDE -> {
+						p.heal(2 + r);
+						p.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 60, 0));
+						for (ServerPlayerEntity ally : world.getEntitiesByClass(ServerPlayerEntity.class,
+								p.getBoundingBox().expand(6), other -> other != p)) {
+							ally.heal(2 + r);
+							ally.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 60, 0));
+						}
 					}
+					case ECLIPSE -> {
+						hostiles.forEach(e -> e.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 100, 0)));
+						p.heal(4);
+					}
+					case CRYSTAL_SINGULARITY -> hostiles.forEach(e -> {
+						Vec3d pull = p.getPos().subtract(e.getPos()).normalize().multiply(1.2);
+						e.addVelocity(pull.x, 0.1, pull.z);
+						e.velocityModified = true;
+						e.damage(source, 4 * runeBonus);
+					});
+					case RESONANCE -> hostiles.forEach(e -> {
+						e.takeKnockback(2.5, p.getX() - e.getX(), p.getZ() - e.getZ());
+						e.addStatusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 120, 0));
+					});
+					case PRISM -> hostiles.stream().sorted(Comparator.comparingDouble(p::squaredDistanceTo)).limit(3)
+							.forEach(e -> {
+								Targeting.particleLine(world, ParticleTypes.GLOW, p.getEyePos(), e.getEyePos());
+								e.damage(source, (4 + r) * runeBonus);
+							});
+					case THERMAL_SHOCK -> hostiles.forEach(e -> {
+						e.damage(source, (3 + r) * runeBonus);
+						world.spawnParticles(ParticleTypes.CLOUD, e.getX(), e.getBodyY(0.6), e.getZ(), 8, 0.3, 0.3, 0.3, 0.02);
+					});
 				}
-				case ECLIPSE -> {
-					hostiles.forEach(e -> e.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 100, 0)));
-					p.heal(4);
-				}
-				case CRYSTAL_SINGULARITY -> hostiles.forEach(e -> {
-					Vec3d pull = p.getPos().subtract(e.getPos()).normalize().multiply(1.2);
-					e.addVelocity(pull.x, 0.1, pull.z);
-					e.velocityModified = true;
-					e.damage(source, 4 * runeBonus);
-				});
-				case RESONANCE -> hostiles.forEach(e -> {
-					e.takeKnockback(2.5, p.getX() - e.getX(), p.getZ() - e.getZ());
-					e.addStatusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 120, 0));
-				});
-				case PRISM -> hostiles.stream().sorted(Comparator.comparingDouble(p::squaredDistanceTo)).limit(3)
-						.forEach(e -> {
-							Targeting.particleLine(world, ParticleTypes.GLOW, p.getEyePos(), e.getEyePos());
-							e.damage(source, (4 + r) * runeBonus);
-						});
-				case THERMAL_SHOCK -> hostiles.forEach(e -> {
-					e.damage(source, (3 + r) * runeBonus);
-					world.spawnParticles(ParticleTypes.CLOUD, e.getX(), e.getBodyY(0.6), e.getZ(), 8, 0.3, 0.3, 0.3, 0.02);
-				});
-			}
+				return true;
+			});
 			// Aviso y efecto visual de la fusión (mezcla de los dos colores)
 			ParticleFx.ring(world, p.getPos().add(0, 0.2, 0), 3.5, ParticleFx.dust(f.a.color(), 1.3f), 28);
 			ParticleFx.ring(world, p.getPos().add(0, 0.6, 0), 3.0, ParticleFx.dust(f.b.color(), 1.3f), 24);

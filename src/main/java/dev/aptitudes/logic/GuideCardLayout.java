@@ -11,7 +11,7 @@ public final class GuideCardLayout {
 	public static final int MIN_PORTRAIT_WIDTH = 60;
 	public static final int MAX_PORTRAIT_WIDTH = 84;
 	/** Líneas reservadas para estadísticas y debilidades. */
-	public static final int STATS_LINES = 3;
+	public static final int STATS_LINES = 4;
 
 	private GuideCardLayout() {
 	}
