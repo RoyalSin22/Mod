@@ -79,7 +79,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | MOB-5 | Mobs | Gran Osario: capas, núcleos y clips ligados al estado (F8) | **En rama** `claude/mob5-gran-osario`: fase en el cliente, núcleos/brazos por fase, emisiva, fisuras y clips `phase_three`/`spawn`/`hurt`/`death`; falta prueba en partida | Claude | No | P1 | — |
 | MOB-6 | Mobs | Criaturas propias para Eclipse y Lluvia de brasas (hoy vanilla) | **Aprobado explorar**: lluvia de ideas con `docs/PROMPT_CHATGPT_MOBS_EVENTOS.md` | Autor + ChatGPT → Claude | Sí | P2 | IA-1 |
 | IA-1 | IA | Marco común de ataques avisados para mobs (generalizar el patrón del Osario) | **Hecho** (2026-12-09, PR #10): Custodio y Escorificador migrados; probado en partida por el autor (2026-12-19) | Claude | No | **P1** | — |
-| IA-2 | IA | Comportamiento táctico: distancia, flanqueo, retirada, coordinación de grupo | Sin hacer | Claude | No | P2 | IA-1 |
+| IA-2 | IA | Comportamiento táctico: distancia, flanqueo, retirada, coordinación de grupo | **En rama** `claude/ia2-tactica`: rodear, flanquear y distancia preferida en Custodio y Escorificador, opción `mobTactics`; sin retirada (decisión del autor); falta prueba en partida | Claude | No | P2 | IA-1 |
 | IA-3 | IA | Coste de la IA: frecuencia de objetivos y pathfinding con muchos mobs | Sin hacer | Claude | No | P2 | OPT-2 |
 | MEC-1 | Mecánicas | Postura/guardia y puntos débiles en mobs normales (hoy en élites y jefes) | Sin hacer | Claude | No | P2 | IA-1 |
 | MEC-2 | Mecánicas | Reacciones a los 14 elementos (debilidades y resistencias por criatura) | Sin hacer | Claude | No | P3 | MEC-1 |

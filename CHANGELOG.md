@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (IA-2, tácticas del Custodio y del Escorificador)
+- **Rodear:** si ya hay 2 atacantes sobre el jugador, el resto le da vueltas a unos 4 bloques (cada uno hacia su lado,
+  cambiando cada 4 s) en vez de quedarse plantado a un paso.
+- **Flanquear:** el segundo atacante se coloca a un costado del primero (70°) en lugar de detrás de él.
+- **Distancia preferida:** con el Sello listo, el Custodio se queda entre 4,5 y 7,5 bloques; si te acercas, retrocede
+  mirándote.
+- Opción `mobTactics` (activada); desactivada, vuelven al comportamiento de IA-1. Reglas puras en `mob/ai/TacticsRules`
+  (`TacticsRulesTest`); `AttackTokenRules.holders`. Diseño en `docs/IA2_TACTICA.md`. Sin cambios de daño, vida ni esperas.
+  **Sin probar en partida.**
+
 ### Añadido (INT-2, combate avanzado, fase B: golpe cargado, 2026-12-22; decisiones del autor)
 - **Golpe cargado sin tecla nueva.** Quieto (o agachado) `chargedStrikeTicks` (20) ticks con un arma cuerpo a cuerpo, una lanza o un arma de evolución
   cuerpo a cuerpo, el siguiente golpe con el ataque totalmente recargado hace +35 % de daño (`chargedStrikeBonus`, dentro del tope combinado), quita 15 de

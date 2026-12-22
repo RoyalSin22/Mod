@@ -5,6 +5,12 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### IA-2 — Tácticas del Custodio y del Escorificador (Claude, sin validar en partida)
+
+- Hecho: rodear al esperar turno, flanquear y distancia preferida del Custodio con el Sello listo; opción `mobTactics`.
+  Prueba `TacticsRulesTest`. Diseño en `docs/IA2_TACTICA.md`. La retirada con poca vida se descartó (decisión del autor).
+- Pendiente: prueba en partida (`docs/TESTING.md`, IA-2).
+
 ### MOB-5 — Gran Osario según su fase (Claude, sin validar en partida)
 
 - Hecho: fase sincronizada al cliente, núcleos y brazos de fase III ocultos hasta su fase, máscara emisiva, fisuras de la fase

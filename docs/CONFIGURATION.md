@@ -51,6 +51,7 @@ Los chunks nuevos intentan generar el **Templo del Custodio** (`aptitudes:custod
 |---|---:|---|---|
 | `lifeVesselMax` | 5 | 0–20 | Vasos de vida que cuentan por jugador (+1 corazón cada uno). 0 desactiva su uso. Si se rebaja, los vasos ya usados se conservan pero solo cuentan hasta el nuevo tope. |
 | `custodioHealthBonus` | 0 | 0–200 | MOB-1: vida extra del Custodio de las Cuatro Llaves, en porcentaje de su vida base (80). Se aplica al aparecer; los Custodios que ya existen no cambian. El guardián del templo suma después su bono por anillo. |
+| `mobTactics` | true | — | IA-2: los mobs del marco de ataques avisados (Custodio y Escorificador) rodean al jugador mientras esperan turno, lo flanquean si otro ya lo ataca y el Custodio guarda 4,5–7,5 bloques cuando tiene listo el Sello. Desactivada, van derechos a por el jugador como en IA-1. Diseño en `docs/IA2_TACTICA.md`. |
 
 ## Frascos (v60)
 

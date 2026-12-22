@@ -35,4 +35,9 @@ public final class MobMoves {
 			new Hit(1.0, .6, .2));
 
 	public static final List<TelegraphedMove> ESCORIFICADOR = List.of(ESCORIFICADOR_SLAM);
+
+	/** IA-2: el Escorificador rodea y flanquea; no tiene ataque a distancia, así que siempre cierra. */
+	public static final TacticsRules.Profile ESCORIFICADOR_TACTICS = new TacticsRules.Profile(true, true, null, 0, 0);
+	/** IA-2: perfil del Custodio (vive en {@link CustodioRules}). */
+	public static final TacticsRules.Profile CUSTODIO_TACTICS = CustodioRules.TACTICS;
 }

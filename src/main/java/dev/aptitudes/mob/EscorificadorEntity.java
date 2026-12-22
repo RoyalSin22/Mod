@@ -57,6 +57,11 @@ public class EscorificadorEntity extends HostileEntity implements GeoEntity, Tel
 	}
 
 	@Override
+	public dev.aptitudes.mob.ai.TacticsRules.Profile tactics() {
+		return MobMoves.ESCORIFICADOR_TACTICS;
+	}
+
+	@Override
 	public List<TelegraphedMove> telegraphedMoves() {
 		return MobMoves.ESCORIFICADOR;
 	}

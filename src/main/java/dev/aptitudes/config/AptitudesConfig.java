@@ -403,6 +403,8 @@ public class AptitudesConfig {
 	public int lifeVesselMax = dev.aptitudes.temple.VesselRules.DEFAULT_MAX;
 	/** MOB-1: vida extra del Custodio de las Cuatro Llaves, en porcentaje de su vida base (0–200). */
 	public int custodioHealthBonus = dev.aptitudes.mob.CustodioRules.HEALTH_BONUS_DEFAULT;
+	/** IA-2: los mobs del marco de ataques avisados rodean al esperar turno, flanquean y guardan su distancia preferida. */
+	public boolean mobTactics = true;
 	/** Bonificación de los atributos afines del rol principal / secundario (0.5 = +50 %). */
 	public double primaryAffinityBonus = 0.5;
 	public double secondaryAffinityBonus = 0.25;
