@@ -64,7 +64,6 @@ public class RoleFocusItem extends Item {
 		double cost = 8;
 		if (!AbilityManager.tryConsume(player, cost)) return TypedActionResult.fail(stack);
 		int cooldown = 12;
-		cooldown = Math.max(4, cooldown - dev.aptitudes.rune.RuneSocketing.focusCooldownReduction(stack)); // v35: configurable
 		player.getItemCooldownManager().set(this, cooldown);
 
 		LivingEntity target = Targeting.raycastLiving(player, 32);
@@ -80,7 +79,6 @@ public class RoleFocusItem extends Item {
 
 		if (target != null) {
 			float damage = 7f + data.level(role) * 0.2f
-					+ dev.aptitudes.rune.RuneSocketing.damageBonus(stack)
 					+ (float) dev.aptitudes.boss.BossManager.damageBonus(stack);
 			boolean hostile = Targeting.isHostileTo(player, target);
 			boolean accepted = target.damage(player.getDamageSources().indirectMagic(player, player), damage);

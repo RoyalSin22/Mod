@@ -121,9 +121,9 @@ NAMES = {
               'Iluminación', 'Cuerpo de diamante', 'Golpe vital', 'Mil palmas', 'Meditación'],
              ['Swift Fist', 'Lotus', 'Chi', 'Shock Palm', 'Wind Step',
               'Enlightenment', 'Diamond Body', 'Vital Strike', 'Thousand Palms', 'Meditation']),
-    'elementalist': (['Catalizador', 'Conductor', 'Ignición', 'Prisma elemental', 'Tormenta',
+    'elementalist': (['Catalizador', 'Conductor', 'Ignición', 'Prisma elemental', 'Furia elemental',
                       'Avatar', 'Resonancia', 'Núcleo elemental', 'Cataclismo', 'Ojo del huracán'],
-                     ['Catalyst', 'Conduit', 'Ignition', 'Elemental Prism', 'Tempest',
+                     ['Catalyst', 'Conduit', 'Ignition', 'Elemental Prism', 'Elemental Fury',
                       'Avatar', 'Resonance', 'Elemental Core', 'Cataclysm', 'Eye of the Storm']),
     'shapeshifter': (['Mimetismo', 'Depredador', 'Piel cambiante', 'Zarpa fantasma', 'Rugido',
                       'Forma perfecta', 'Camaleón', 'Quimera', 'Manada espectral', 'Desgarro'],
@@ -170,7 +170,7 @@ necromancer¦Legião/Dreno/Praga/Erguer os caídos/Nuvem pestilenta/Senhor da mo
 druid¦Pelagem grossa/Instinto/Garras/Golpe de garra/Luar/Espírito selvagem/Casca antiga/Sarças/Estampida/Fúria da natureza¦Fourrure épaisse/Instinct/Griffes/Coup de griffe/Clair de lune/Esprit sauvage/Écorce ancienne/Ronces/Ruée/Colère de la nature¦Dickes Fell/Instinkt/Klauen/Prankenhieb/Mondlicht/Wilder Geist/Alte Rinde/Brombeerranken/Stampede/Naturzorn
 merchant¦Fortuna/Barganha/Bolsa funda/Chuva de ouro/Guarda-costas/Monopólio/Mercenário/Seguro/Golpe de sorte/Escudo de moedas¦Fortune/Marchandage/Bourse profonde/Pluie d'or/Garde du corps/Monopole/Mercenaire/Assurance/Coup de chance/Bouclier de pièces¦Glück/Feilschen/Tiefer Geldbeutel/Goldregen/Leibwächter/Monopol/Söldner/Versicherung/Glückstreffer/Münzschild
 monk¦Punho veloz/Lótus/Chi/Palma de choque/Passo do vento/Iluminação/Corpo de diamante/Golpe vital/Mil palmas/Meditação¦Poing vif/Lotus/Chi/Paume de choc/Pas du vent/Illumination/Corps de diamant/Frappe vitale/Mille paumes/Méditation¦Flinke Faust/Lotus/Chi/Schockhand/Windschritt/Erleuchtung/Diamantkörper/Lebensschlag/Tausend Handflächen/Meditation
-elementalist¦Catalisador/Condutor/Ignição/Prisma elemental/Tempestade/Avatar/Ressonância/Núcleo elemental/Cataclismo/Olho do furacão¦Catalyseur/Conducteur/Ignition/Prisme élémentaire/Tempête/Avatar/Résonance/Noyau élémentaire/Cataclysme/Œil du cyclone¦Katalysator/Leiter/Entzündung/Elementarprisma/Sturm/Avatar/Resonanz/Elementarkern/Kataklysmus/Auge des Sturms
+elementalist¦Catalisador/Condutor/Ignição/Prisma elemental/Fúria elemental/Avatar/Ressonância/Núcleo elemental/Cataclismo/Olho do furacão¦Catalyseur/Conducteur/Ignition/Prisme élémentaire/Fureur élémentaire/Avatar/Résonance/Noyau élémentaire/Cataclysme/Œil du cyclone¦Katalysator/Leiter/Entzündung/Elementarprisma/Elementarwut/Avatar/Resonanz/Elementarkern/Kataklysmus/Auge des Sturms
 shapeshifter¦Mimetismo/Predador/Pele mutável/Garra fantasma/Rugido/Forma perfeita/Camaleão/Quimera/Matilha espectral/Dilacerar¦Mimétisme/Prédateur/Peau changeante/Griffe fantôme/Rugissement/Forme parfaite/Caméléon/Chimère/Meute spectrale/Lacération¦Mimikry/Raubtier/Wandelhaut/Geisterklaue/Brüllen/Vollkommene Gestalt/Chamäleon/Chimäre/Geisterrudel/Zerreißen
 gunslinger¦Gatilho rápido/Olho de falcão/Rolar/Rajada/Disparo perfurante/Ás das pistolas/Fora da lei/Munição arcana/Chuva de balas/Disparo final¦Détente rapide/Œil de faucon/Roulade/Rafale/Tir perforant/As des pistolets/Hors-la-loi/Munitions arcaniques/Pluie de balles/Tir final¦Schneller Abzug/Falkenauge/Rollen/Salve/Durchschlagender Schuss/Pistolenass/Gesetzloser/Arkane Munition/Kugelregen/Letzter Schuss
 weapon_summoner¦Arsenal/Fio rúnico/Bastião/Lâminas gêmeas/Escudo de espadas/Forja eterna/Lâmina rúnica/Armadura viva/Tempestade de espadas/Lança de luz¦Arsenal/Tranchant runique/Bastion/Lames jumelles/Bouclier d'épées/Forge éternelle/Lame runique/Armure vivante/Tempête d'épées/Lance de lumière¦Arsenal/Runenschneide/Bastion/Zwillingsklingen/Schwertschild/Ewige Schmiede/Runenklinge/Lebendige Rüstung/Schwertsturm/Lichtspeer

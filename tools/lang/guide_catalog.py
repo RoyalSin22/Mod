@@ -49,7 +49,7 @@ N / M: ativas da classe secundária.
 Z: habilidade característica (Mestre).
 R: definitiva (estágio Definitivo).
 H: habilidade lendária.
-G: trocar elemento (Elementalista).
+G: trocar elemento (Xamã); segure para a roda.
 Y: acessórios.
 O: alternar HUD; Shift + O: ajustes do HUD.
 Na árvore: arraste para mover, roda para zoom, C para centralizar. Se a janela não couber (escala de interface grande), use a roda fora da árvore ou PgUp/PgDn para rolar.
@@ -63,7 +63,7 @@ N / M : capacités actives du rôle secondaire.
 Z : capacité signature (Maître).
 R : ultime (stade Ultime).
 H : capacité légendaire.
-G : changer d'élément (Élémentaliste).
+G : changer d'élément (Chaman) ; maintenir pour la roue.
 Y : accessoires.
 O : afficher/masquer l'ATH ; Maj + O : réglages de l'ATH.
 Dans l'arbre : glisser pour déplacer, molette pour zoomer, C pour centrer. Si la fenêtre dépasse l'écran (grande échelle d'interface), défilez avec la molette hors de l'arbre ou Page préc./suiv.
@@ -77,7 +77,7 @@ N / M: aktive Fähigkeiten der Nebenrolle.
 Z: Signaturfähigkeit (Meister).
 R: ultimative Fähigkeit (Stufe Ultimativ).
 H: legendäre Fähigkeit.
-G: Element wechseln (Elementarist).
+G: Element wechseln (Schamane); halten für das Rad.
 Y: Accessoires.
 O: HUD umschalten; Umschalt + O: HUD-Einstellungen.
 Im Baum: Ziehen zum Verschieben, Mausrad zum Zoomen, C zum Zentrieren. Passt das Fenster nicht (große GUI-Skalierung), scrolle mit dem Mausrad außerhalb des Baums oder Bild auf/ab.
@@ -263,22 +263,49 @@ Si vous la perdez, sélectionnez-la dans l'arbre et appuyez sur Réclamer (seule
 
 Verlierst du die Waffe, wähle sie im Baum und drücke Abholen (nur wenn sie nicht schon im Inventar oder in der Endertruhe liegt)."""))
 
-chapter('elements', ('Elementalista', 'Élémentaliste', 'Elementarist'), (
-    """O Elementalista domina até 3 elementos (nos níveis 1, 10 e 20) entre 14: Fogo, Gelo, Relâmpago, Terra, Vento, Água, Planta, Magma, Sombra, Luz, Vazio, Veneno, Cristal e Som. A escolha é permanente. G alterna o elemento ativo.
+chapter('elements', ('Xamã', 'Chaman', 'Schamane'), (
+    """O Xamã domina até 3 dos 5 elementos base (nos níveis 1, 10 e 20): Fogo, Água, Vento, Relâmpago e Terra. A cada 5 níveis você ganha uma troca para substituir um elemento por outro (J → Elementos).
 
-FUSÕES: ao dominar os dois elementos de um par e lançar Explosão Elemental com um deles ativo, a fusão é adicionada:
-Fogo+Vento: Tempestade de Fogo · Água+Relâmpago: Eletrocussão · Gelo+Água: Nevasca · Terra+Magma: Erupção · Planta+Veneno: Praga · Luz+Sombra: Eclipse · Vazio+Cristal: Singularidade de Cristal · Som+Vento: Ressonância · Relâmpago+Cristal: Prisma · Fogo+Gelo: Choque Térmico.
-Na vista de elementos (J → Elementos), cada elemento mostra suas fusões.""",
-    """L'Élémentaliste maîtrise jusqu'à 3 éléments (aux niveaux 1, 10 et 20) parmi 14 : Feu, Glace, Foudre, Terre, Vent, Eau, Plante, Magma, Ombre, Lumière, Vide, Poison, Cristal et Son. Le choix est permanent. G change l'élément actif.
+G alterna o elemento ativo; segure para abrir a roda e escolher um.
 
-FUSIONS : si vous maîtrisez les deux éléments d'une paire et lancez l'Explosion élémentaire avec l'un d'eux actif, la fusion s'ajoute :
-Feu+Vent : Tempête de feu · Eau+Foudre : Électrocution · Glace+Eau : Blizzard · Terre+Magma : Éruption · Plante+Poison : Peste · Lumière+Ombre : Éclipse · Vide+Cristal : Singularité de cristal · Son+Vent : Résonance · Foudre+Cristal : Prisme · Feu+Glace : Choc thermique.
-Dans la vue des éléments (J → Éléments), chaque élément indique ses fusions.""",
-    """Der Elementarist meistert bis zu 3 Elemente (auf Stufe 1, 10 und 20) aus 14: Feuer, Eis, Blitz, Erde, Wind, Wasser, Pflanze, Magma, Schatten, Licht, Leere, Gift, Kristall und Klang. Die Wahl ist dauerhaft. G wechselt das aktive Element.
+MISTURA: ao lançar uma habilidade elemental, o elemento fica carregado por 4 s. Troque de elemento e lance Projétil, Explosão, Rajada ou Lança: ela sai como a fusão dos dois. O HUD mostra o que está carregado.
+Fogo+Terra: Magma · Fogo+Água: Caldeira · Fogo+Vento: Incêndio · Fogo+Relâmpago: Plasma · Água+Vento: Gelo · Água+Terra: Madeira · Água+Relâmpago: Descarga · Vento+Terra: Avalanche · Vento+Relâmpago: Tempestade · Terra+Relâmpago: Ímã.
 
-FUSIONEN: Meisterst du beide Elemente eines Paares und wirkst den Elementarausbruch mit einem davon aktiv, kommt die Fusion hinzu:
-Feuer+Wind: Feuersturm · Wasser+Blitz: Stromschlag · Eis+Wasser: Schneesturm · Erde+Magma: Eruption · Pflanze+Gift: Seuche · Licht+Schatten: Finsternis · Leere+Kristall: Kristallsingularität · Klang+Wind: Resonanz · Blitz+Kristall: Prisma · Feuer+Eis: Temperaturschock.
-In der Elementansicht (J → Elemente) zeigt jedes Element seine Fusionen."""))
+VANTAGEM: Fogo > Vento > Relâmpago > Terra > Água > Fogo. Você causa 20%% mais dano às criaturas do elemento fraco e 15%% menos às do forte.
+
+EVOLUÇÃO: causar dano a inimigos com um elemento (ou curar um aliado) aumenta a afinidade dele. Com 150 chega ao nível 2 e ganha uma passiva de combate que funciona com o elemento ativo; com 600, o nível 3 acrescenta uma utilidade que funciona sempre. Uma fusão dá metade a cada base, e repetir o mesmo alvo rende cada vez menos. Veja em J → Elementos.
+
+AMBIENTE: +10%% de dano para Água na chuva, Fogo no Nether e Terra no subterrâneo.
+
+Luz e Sombra ainda não podem ser escolhidos; se você já os tinha, mantém-nos a partir dos níveis 40 e 50.""",
+    """Le Chaman maîtrise jusqu'à 3 des 5 éléments de base (aux niveaux 1, 10 et 20) : Feu, Eau, Vent, Foudre et Terre. Tous les 5 niveaux, vous gagnez un échange pour remplacer un élément par un autre (J → Éléments).
+
+G change l'élément actif ; maintenez-la pour ouvrir la roue et en choisir un.
+
+MÉLANGE : quand vous lancez une capacité élémentaire, son élément reste chargé pendant 4 s. Changez d'élément et lancez Trait, Explosion, Barrage ou Lance : elle sort comme la fusion des deux. L'affichage montre ce qui est chargé.
+Feu+Terre : Magma · Feu+Eau : Caldeira · Feu+Vent : Incendie · Feu+Foudre : Plasma · Eau+Vent : Glace · Eau+Terre : Bois · Eau+Foudre : Décharge · Vent+Terre : Avalanche · Vent+Foudre : Tempête · Terre+Foudre : Aimant.
+
+AVANTAGE : Feu > Vent > Foudre > Terre > Eau > Feu. Vous infligez 20%% de dégâts en plus aux créatures de l'élément faible et 15%% de moins à celles du fort.
+
+ÉVOLUTION : blesser des ennemis avec un élément (ou soigner un allié) augmente son affinité. À 150, il atteint le niveau 2 et gagne un passif de combat qui agit quand l'élément est actif ; à 600, le niveau 3 ajoute une utilité permanente. Une fusion donne la moitié à chaque base, et répéter la même cible rapporte de moins en moins. Tout est visible dans J → Éléments.
+
+ENVIRONNEMENT : +10%% de dégâts pour l'Eau sous la pluie, le Feu dans le Nether et la Terre sous terre.
+
+Lumière et Ombre ne peuvent pas encore être choisis ; si vous les aviez déjà, vous les gardez dès les niveaux 40 et 50.""",
+    """Der Schamane meistert bis zu 3 der 5 Grundelemente (auf Stufe 1, 10 und 20): Feuer, Wasser, Wind, Blitz und Erde. Alle 5 Stufen erhältst du einen Wechsel, um ein Element durch ein anderes zu ersetzen (J → Elemente).
+
+G wechselt das aktive Element; halte die Taste, um das Rad zu öffnen und eines zu wählen.
+
+MISCHEN: Wirkst du eine Elementarfähigkeit, bleibt ihr Element 4 s lang geladen. Wechsle das Element und wirke Geschoss, Ausbruch, Salve oder Lanze: Sie erscheint als Fusion beider. Das HUD zeigt, was geladen ist.
+Feuer+Erde: Magma · Feuer+Wasser: Caldera · Feuer+Wind: Lauffeuer · Feuer+Blitz: Plasma · Wasser+Wind: Eis · Wasser+Erde: Holz · Wasser+Blitz: Entladung · Wind+Erde: Lawine · Wind+Blitz: Unwetter · Erde+Blitz: Magnet.
+
+VORTEIL: Feuer > Wind > Blitz > Erde > Wasser > Feuer. Du verursachst 20%% mehr Schaden an Kreaturen des schwächeren Elements und 15%% weniger an denen des stärkeren.
+
+ENTWICKLUNG: Verletzt du Gegner mit einem Element (oder heilst einen Verbündeten), steigt seine Affinität. Bei 150 erreicht es Stufe 2 und erhält eine Kampfpassive, die bei aktivem Element wirkt; bei 600 bringt Stufe 3 einen Nutzen, der immer wirkt. Eine Fusion gibt jeder Basis die Hälfte, und dasselbe Ziel bringt immer weniger. Du siehst es unter J → Elemente.
+
+UMGEBUNG: +10%% Schaden für Wasser im Regen, Feuer im Nether und Erde unter Tage.
+
+Licht und Schatten sind noch nicht wählbar; hattest du sie schon, behältst du sie ab Stufe 40 und 50."""))
 
 chapter('armor', ('Armadura Ascendida', 'Armure ascendée', 'Aufgestiegene Rüstung'), (
     """Existe um único conjunto de 4 peças: a Armadura Ascendida, uma melhora da netherita. Para fabricá-la, use a MESA DE FERRARIA: Modelo de Ascensão + peça de netherita + Coração de Campeão (uma peça por vez).
@@ -382,23 +409,17 @@ chapter('guild', ('Aldeão da guilda', 'Villageois de guilde', 'Gildendorfbewohn
 
 Conforme o nível, vende: Fragmentos de Alma, Frascos de Estus e de Éter, materiais de classe, Vales de Arsenal, Oferendas de Renovação, Emblemas de Maestria e Núcleos Definitivos. Compra couro e ossos.
 
-Faça a Mesa da Guilda na bancada. Use a Mesa da Guilda para as demais receitas de Aptitudes.
-
-RUNAS: segure uma arma de classe em uma mão e uma runa na outra e use a Mesa da Guilda para engastar (duas por arma, diferentes). Há Chama, Roubo de Vida, Agilidade, Força, Geada, Trovão, Guarda e Eclipse. Para remover a última: Shift + clique direito na Mesa, com a arma na mão e a outra vazia; custa esmeraldas e a runa é perdida.""",
+Faça a Mesa da Guilda na bancada. Use a Mesa da Guilda para as demais receitas de Aptitudes.""",
     """Placez une Table de guilde près d'un villageois sans métier pour en faire un Maître de guilde. Consultez la recette réelle dans le grimoire.
 
 Selon son niveau, il vend : Fragments d'âme, Fioles d'Estus et d'éther, matériaux de rôle, Bons d'armurerie, Offrandes de renouveau, Emblèmes de maîtrise et Noyaux ultimes. Il achète du cuir et des os.
 
-Fabriquez la Table de guilde à l’établi. Utilisez-la pour les autres recettes d’Aptitudes.
-
-RUNES : tenez une arme de rôle dans une main et une rune dans l'autre, puis utilisez la Table de guilde pour la sertir (deux différentes par arme). Il existe Flamme, Vol de vie, Vélocité, Force, Givre, Tonnerre, Garde et Éclipse. Pour retirer la dernière : Maj + clic droit sur la Table avec l'arme en main et l'autre main vide ; cela coûte des émeraudes et la rune est perdue.""",
+Fabriquez la Table de guilde à l’établi. Utilisez-la pour les autres recettes d’Aptitudes.""",
     """Stelle einen Gildentisch neben einen arbeitslosen Dorfbewohner, damit er Gildenmeister wird. Das tatsächliche Rezept findest du im Grimoire.
 
 Je nach Stufe verkauft er: Seelensplitter, Estus- und Ätherflakons, Rollenmaterialien, Rüstkammergutscheine, Opfergaben der Erneuerung, Meisterschaftsembleme und Ultimative Kerne. Er kauft Leder und Knochen.
 
-Baue den Gildentisch an der Werkbank. Nutze ihn für die übrigen Rezepte von Aptitudes.
-
-RUNEN: Halte eine Rollenwaffe in einer Hand und eine Rune in der anderen und nutze den Gildentisch zum Einsetzen (zwei verschiedene pro Waffe). Es gibt Flamme, Lebensraub, Flinkheit, Kraft, Frost, Donner, Wache und Finsternis. Letzte Rune entfernen: Umschalt + Rechtsklick auf den Tisch mit der Waffe in der Hand und leerer anderer Hand; kostet Smaragde und die Rune geht verloren."""))
+Baue den Gildentisch an der Werkbank. Nutze ihn für die übrigen Rezepte von Aptitudes."""))
 
 chapter('recipes', ('Receitas', 'Recettes', 'Rezepte'), (
     """Este capítulo mostra o catálogo de receitas lidas do jogo. Busque um item e clique nele para ver os ingredientes, a disposição e a bancada necessária.
@@ -539,13 +560,13 @@ Legion: +1 maximaler Diener; deine Diener heilen dich um 10%% ihres verursachten
 Klicke im Kapitel Pfade des Grimoires auf eine Rolle, um ihre drei Pfade mit Symbolen, Stufen und Schlüsselstein zu sehen."""))
 
 chapter('achievements', ('Conquistas', 'Succès', 'Fortschritte'), (
-    """Abra os progressos do Minecraft e selecione a aba «Aptitudes». São 20 conquistas, concedidas automaticamente pelo servidor quando os requisitos são cumpridos. Passe o mouse sobre um progresso para ler o objetivo.
+    """Abra os progressos do Minecraft e selecione a aba «Aptitudes». São 22 conquistas, concedidas automaticamente pelo servidor quando os requisitos são cumpridos. Passe o mouse sobre um progresso para ler o objetivo.
 
 FOGUEIRA E PROGRESSÃO:
 Descansar em uma Fogueira; atingir nível de alma 10; escolher uma classe; evoluir para Mestre e depois Definitivo; atingir nível 50 em uma habilidade por uso.
 
 COMBATE E EQUIPAMENTO:
-Executar uma finalização de combo; engastar uma runa; derrotar um chefe próprio e o Arauto do Eclipse. O golpe após uma sequência de cinco golpes realiza a finalização.
+Executar uma finalização de combo; derrotar um chefe próprio e o Arauto do Eclipse. O golpe após uma sequência de cinco golpes realiza a finalização.
 
 EVENTOS:
 Concluir uma Névoa das Almas, uma Chuva de Brasas e um Eclipse; cada evento tem sua conquista. No Eclipse, chegar ao fim sem morrer.
@@ -557,13 +578,13 @@ TEMPLOS E BESTIÁRIO:
 Abrir o Relicário de um templo com sua chave; usar um Vaso de vida; descobrir todas as criaturas do bestiário.
 
 Ao entrar, o servidor verifica conquistas baseadas no estado salvo: classe, evolução, nível de alma, habilidades e contratos. Mundos antigos podem concedê-las sem repetir esse progresso. Conquistas de ação exigem realizar a ação; conquistas já concedidas não se duplicam.""",
-    """Ouvrez les progrès de Minecraft et sélectionnez l'onglet «Aptitudes». Il contient 20 succès, accordés automatiquement par le serveur lorsque leurs conditions sont remplies. Survolez un progrès pour lire son objectif.
+    """Ouvrez les progrès de Minecraft et sélectionnez l'onglet «Aptitudes». Il contient 22 succès, accordés automatiquement par le serveur lorsque leurs conditions sont remplies. Survolez un progrès pour lire son objectif.
 
 FEU ET PROGRESSION :
 Se reposer à un feu de camp ; atteindre le niveau d'âme 10 ; choisir un rôle ; évoluer aux stades Maître puis Ultime ; atteindre le niveau 50 dans une compétence d'usage.
 
 COMBAT ET ÉQUIPEMENT :
-Réussir un coup final de combo ; sertir une rune ; vaincre un boss du mod et le Héraut de l'Éclipse. Le coup suivant une chaîne de cinq réalise le coup final.
+Réussir un coup final de combo ; vaincre un boss du mod et le Héraut de l'Éclipse. Le coup suivant une chaîne de cinq réalise le coup final.
 
 ÉVÉNEMENTS :
 Terminer une Brume des âmes, une Pluie de braises et une Éclipse ; chaque événement a son succès. Pour l'Éclipse, atteindre la fin sans mourir.
@@ -575,13 +596,13 @@ TEMPLES ET BESTIAIRE :
 Ouvrir le Reliquaire d'un temple avec sa clé ; utiliser un Vase de vie ; découvrir toutes les créatures du bestiaire.
 
 À la connexion, le serveur vérifie les succès fondés sur l'état sauvegardé : rôle, évolution, niveau d'âme, compétences et contrats. Les anciens mondes peuvent les accorder sans refaire cette progression. Les succès d'action demandent l'action ; ceux déjà obtenus ne sont pas dupliqués.""",
-    """Öffne die Minecraft-Fortschritte und wähle den Reiter «Aptitudes». Er enthält 20 Fortschritte, die der Server bei erfüllten Voraussetzungen automatisch vergibt. Fahre über einen Fortschritt, um sein Ziel zu lesen.
+    """Öffne die Minecraft-Fortschritte und wähle den Reiter «Aptitudes». Er enthält 22 Fortschritte, die der Server bei erfüllten Voraussetzungen automatisch vergibt. Fahre über einen Fortschritt, um sein Ziel zu lesen.
 
 LEUCHTFEUER UND FORTSCHRITT:
 An einem Leuchtfeuer rasten; Seelenstufe 10 erreichen; eine Rolle wählen; zum Meister und dann zu Ultimativ entwickeln; Stufe 50 in einer Nutzungsfertigkeit erreichen.
 
 KAMPF UND AUSRÜSTUNG:
-Komboabschluss ausführen; Rune einsetzen; einen eigenen Mod-Boss und den Herold der Finsternis besiegen. Der Treffer nach einer Folge von fünf Treffern löst den Abschluss aus.
+Komboabschluss ausführen; einen eigenen Mod-Boss und den Herold der Finsternis besiegen. Der Treffer nach einer Folge von fünf Treffern löst den Abschluss aus.
 
 EREIGNISSE:
 Seelennebel, Glutregen und Finsternis abschließen; jedes Ereignis hat einen eigenen Fortschritt. Bei der Finsternis das Ende ohne Tod erreichen.
@@ -604,7 +625,7 @@ Recuo, horas 9–12: as ondas param.
 
 As criaturas têm mais vida, dano e, por padrão, +4 de armadura. Podem vestir cota de malha na Penumbra, ferro na Totalidade e diamante se forem campeões. A Totalidade acrescenta mais 25%% de vida e dano, e esqueletos wither entram nas ondas. As criaturas se dissolvem ao fim do evento.
 
-Elites, campeões e o Arauto deixam Fragmentos do Eclipse. O Arauto deixa o Núcleo do Eclipse, que melhora armas de evolução na Mesa da Guilda. A Runa do Eclipse concede, por padrão, +15%% de dano contra elites e chefes. Chegar ao fim sem morrer concede XP de classe e Combate.
+Elites, campeões e o Arauto deixam Fragmentos do Eclipse. O Arauto deixa o Núcleo do Eclipse, que melhora armas de evolução na Mesa da Guilda. Chegar ao fim sem morrer concede XP de classe e Combate.
 
 NÉVOA DAS ALMAS (um dia inteiro por padrão): neblina cinza e só mortos-vivos: zumbis, esqueletos e variantes. Conforme o bioma, afogados e esqueletos pantanosos perto da água, zumbis-múmia em climas quentes ou errantes nos frios. Deixam Fragmentos de Alma; não aparecem phantoms.
 
@@ -620,7 +641,7 @@ Retrait, heures 9–12 : les vagues s'arrêtent.
 
 Les créatures ont plus de santé, de dégâts et, par défaut, +4 d'armure. Elles peuvent porter des mailles en Pénombre, du fer en Totalité et du diamant pour les champions. La Totalité ajoute encore 25%% de santé et de dégâts ; des wither squelettes rejoignent les vagues. Les créatures se dissolvent à la fin.
 
-Élites, champions et Héraut lâchent des Fragments d'éclipse. Le Héraut donne le Noyau d'éclipse, qui améliore les armes d'évolution à la Table de guilde. La Rune d'éclipse donne par défaut +15%% de dégâts contre élites et boss. Atteindre la fin sans mourir accorde de l'XP de rôle et de Combat.
+Élites, champions et Héraut lâchent des Fragments d'éclipse. Le Héraut donne le Noyau d'éclipse, qui améliore les armes d'évolution à la Table de guilde. Atteindre la fin sans mourir accorde de l'XP de rôle et de Combat.
 
 BRUME DES ÂMES (une journée entière par défaut) : brouillard gris et seulement des morts-vivants : zombies, squelettes et variantes. Selon le biome, noyés et embourbés près de l'eau, zombies momifiés en climat chaud ou vagabonds en climat froid. Ils lâchent des Fragments d'âme ; aucun phantom n'apparaît.
 
@@ -636,7 +657,7 @@ Rückzug, Stunde 9–12: Die Wellen enden.
 
 Kreaturen haben mehr Leben, Schaden und standardmäßig +4 Rüstung. Im Halbschatten können sie Kettenrüstung tragen, in der Totalität Eisen und als Champions Diamant. Die Totalität fügt weitere 25%% Leben und Schaden hinzu; Witherskelette verstärken die Wellen. Am Ende lösen sich die Kreaturen auf.
 
-Elitegegner, Champions und Herold lassen Finsternissplitter fallen. Der Herold gibt den Finsterniskern, der Entwicklungswaffen am Gildentisch verbessert. Die Finsternisrune gibt standardmäßig +15%% Schaden gegen Elitegegner und Bosse. Wer das Ende ohne Tod erreicht, erhält Rollen- und Nahkampf-EP.
+Elitegegner, Champions und Herold lassen Finsternissplitter fallen. Der Herold gibt den Finsterniskern, der Entwicklungswaffen am Gildentisch verbessert. Wer das Ende ohne Tod erreicht, erhält Rollen- und Nahkampf-EP.
 
 SEELENNEBEL (standardmäßig ein ganzer Tag): Grauer Nebel und nur Untote: Zombies, Skelette und Varianten. Je nach Biom Ertrunkene und Sumpfskelette am Wasser, Wüstenzombies in warmem oder Eiswanderer in kaltem Klima. Sie lassen Seelensplitter fallen; keine Phantome erscheinen.
 

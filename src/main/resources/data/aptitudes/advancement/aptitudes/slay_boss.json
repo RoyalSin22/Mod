@@ -14,7 +14,7 @@
     "announce_to_chat": true,
     "hidden": false
   },
-  "parent": "aptitudes:aptitudes/socket_rune",
+  "parent": "aptitudes:aptitudes/root",
   "criteria": {
     "done": {
       "trigger": "minecraft:impossible"

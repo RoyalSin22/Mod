@@ -1,19 +1,13 @@
 package dev.aptitudes.ability;
 
-import dev.aptitudes.role.Element;
 import dev.aptitudes.role.PathRules;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleManager;
-import dev.aptitudes.rune.RuneKind;
-import dev.aptitudes.rune.RuneSocketing;
-import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 
-import java.util.HashMap;
-import java.util.Map;
-
 /**
- * v65 (C5 Y1+Y2+Y3+Y4): Sinergias entre sendas, activas, runas y armaduras.
+ * v65 (C5 Y1+Y2+Y4+Y5): Sinergias entre sendas, activas, grupo, armaduras y combos. La Y3 (elementos y runas) se retiró
+ * con las runas; las demás conservan su número.
  *
  * <p>Puro: reglas de bonificación sin invocar APIs de Minecraft directamente. Los cálculos se validan
  * con JUnit.</p>
@@ -29,21 +23,6 @@ public final class SynergyRules {
 	}
 
 	private SynergyRules() {
-	}
-
-	// Mapeo: runa (id) → elemento que potencia (lazy initialized)
-	private static Map<String, Element> RUNE_ELEMENT_MAP;
-
-	private static Map<String, Element> getRuneElementMap() {
-		if (RUNE_ELEMENT_MAP == null) {
-			RUNE_ELEMENT_MAP = new HashMap<>();
-			// v65 (C5 Y3): Mapeo de runas a elementos para sinergia
-			RUNE_ELEMENT_MAP.put("flame", Element.FIRE);
-			RUNE_ELEMENT_MAP.put("frost", Element.ICE);
-			RUNE_ELEMENT_MAP.put("thunder", Element.LIGHTNING);
-			// Runas sin elemento específico: LEECH, SWIFT, FORCE, ECLIPSE, GUARD
-		}
-		return RUNE_ELEMENT_MAP;
 	}
 
 	// =====================================================================
@@ -98,55 +77,6 @@ public final class SynergyRules {
 		// Defensivo: evitar NPE en tests.
 		if (player == null || role == null) return 1.0f;
 		return PathSynergyRules.energyCostBonus(player, role);
-	}
-
-	// =====================================================================
-	// Y3: Elementos ↔ Runas
-	// =====================================================================
-
-	/**
-	 * Bonificador de fusión si una runa del mismo elemento potencia el activo (v65 C5 Y3).
-	 * Ejemplo: Elementalista usa FIRE + tiene runa FLAME → +20% daño de fusión.
-	 *
-	 * @param player Elementalista
-	 * @param activeElement Elemento activo de la habilidad
-	 * @param weapon Arma con runas insertadas
-	 * @return Multiplicador: 1.20 (fusión potenciada) o 1.0 (sin sinergia)
-	 */
-	public static float elementRuneSynergyBonus(ServerPlayerEntity player, Element activeElement, ItemStack weapon) {
-		if (!dev.aptitudes.Aptitudes.config().enableSynergies || player == null || activeElement == null || weapon == null || weapon.isEmpty()) {
-			return 1.0f;
-		}
-
-		return checkElementRuneMatch(activeElement, weapon) ? (float) dev.aptitudes.Aptitudes.config().synergyBonusY3Damage : 1.0f;
-	}
-
-	/**
-	 * Verificar si el arma tiene una runa que coincida con el elemento activo.
-	 */
-	private static boolean checkElementRuneMatch(Element activeElement, ItemStack weapon) {
-		try {
-			// Obtener runas del arma.
-			var runeIds = RuneSocketing.runes(weapon);
-			if (runeIds.isEmpty()) return false;
-
-			// Obtener el mapeo runa → elemento.
-			var runeElementMap = getRuneElementMap();
-
-			// Buscar coincidencia.
-			for (String runeId : runeIds) {
-				Element runeElement = runeElementMap.get(runeId);
-				if (runeElement != null && runeElement == activeElement) {
-					return true; // Encontró coincidencia.
-				}
-			}
-
-			return false;
-		} catch (RuntimeException e) {
-			// C1: antes se tragaba en silencio y la sinergia dejaba de aplicarse sin que nadie lo supiera.
-			logOnce("Y3 (elementos y runas)", e);
-			return false;
-		}
 	}
 
 	// =====================================================================

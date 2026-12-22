@@ -34,8 +34,7 @@ Usa **siempre el nombre que ve el jugador** (columna 1). El id interno solo sirv
 
 - **Rol principal y secundario**: el secundario gana XP con un multiplicador propio. Si los dos son de la **misma categoría**,
   hay un bono de XP por especialización. Hay 190 parejas posibles.
-- **Sinergias existentes** (cinco familias): senda ↔ activas (radio, daño y coste), resonancia de grupo, elementos ↔ runas
-  (llama, escarcha, trueno), armadura ↔ senda y combos ↔ piedras angulares. También hay **10 fusiones elementales**.
+- **Sinergias existentes** (cuatro familias): senda ↔ activas (radio, daño y coste), resonancia de grupo, armadura ↔ senda y combos ↔ piedras angulares. También hay **10 fusiones elementales**.
 - **Sendas** S1–S7 por rol, con bifurcación en S5 y una **piedra angular** en S7. Evoluciones **Maestro** y **Definitivo**.
 - **Maestría**: la XP que sobra al máximo da bonos pequeños (tope inicial +10 %).
 - **Combos** con contador y remates. **Parada y contraataque** con escudo: guardia perfecta → aturdimiento y golpe ×1,5.

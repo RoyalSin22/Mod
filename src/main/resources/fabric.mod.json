@@ -3,7 +3,7 @@
 	"id": "aptitudes",
 	"version": "${version}",
 	"name": "Aptitudes",
-	"description": "RPG de habilidades que suben con el uso, atributos estilo Souls en la Hoguera, 20 roles con árboles y evoluciones, combos, runas, jefes y el Eclipse. / RPG skills that level up with use, Souls-style attributes, 20 roles, combos, runes, bosses and the Eclipse.",
+	"description": "RPG de habilidades que suben con el uso, atributos estilo Souls en la Hoguera, 20 roles con árboles y evoluciones, combos, jefes y el Eclipse. / RPG skills that level up with use, Souls-style attributes, 20 roles, combos, bosses and the Eclipse.",
 	"authors": [
 		"RoyalSin22"
 	],

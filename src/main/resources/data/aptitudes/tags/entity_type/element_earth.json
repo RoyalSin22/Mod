@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:silverfish",
+    "minecraft:cave_spider",
+    "minecraft:husk",
+    "minecraft:ravager",
+    "minecraft:warden"
+  ]
+}

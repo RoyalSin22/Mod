@@ -104,12 +104,11 @@ public class GuideScreen extends Screen {
 					() -> List.of(ModItems.SOUL_SHARD, ModItems.SOUL_PICKAXE, ModItems.SOUL_AXE, ModItems.SOUL_SHOVEL, ModItems.SOUL_HOE)),
 			chapter("accessories", Items.GOLD_INGOT, () -> List.copyOf(ModItems.ACCESSORIES.values())),
 			chapter("elites", ModItems.ELITE_ESSENCE, () -> List.of(ModItems.ELITE_ESSENCE, ModItems.CHAMPION_HEART, ModItems.TOWER_CORE, ModItems.SHRINE_SIGIL, ModItems.WARLORD_MEDALLION)),
-			chapter("eclipse", ModItems.ECLIPSE_FRAGMENT, () -> List.of(ModItems.ECLIPSE_FRAGMENT, ModItems.ECLIPSE_CORE, ModItems.RUNE_ECLIPSE)),
+			chapter("eclipse", ModItems.ECLIPSE_FRAGMENT, () -> List.of(ModItems.ECLIPSE_FRAGMENT, ModItems.ECLIPSE_CORE)),
 			chapter("structures", Items.SPAWNER, () -> List.of(Items.CHEST, Items.SPAWNER)),
 			chapter("contracts", dev.aptitudes.block.ModBlocks.CONTRACT_BOARD_ITEM, () -> List.of(dev.aptitudes.block.ModBlocks.CONTRACT_BOARD_ITEM)),
 			chapter("guild", dev.aptitudes.world.GuildVillagers.GUILD_DESK_ITEM,
-					() -> List.of(dev.aptitudes.world.GuildVillagers.GUILD_DESK_ITEM, ModItems.GUILD_SEAL, ModItems.ARMORY_VOUCHER, ModItems.RUNE_FLAME, ModItems.RUNE_LEECH, ModItems.RUNE_SWIFT, ModItems.RUNE_FORCE,
-						ModItems.RUNE_FROST, ModItems.RUNE_THUNDER, ModItems.RUNE_GUARD)),
+					() -> List.of(dev.aptitudes.world.GuildVillagers.GUILD_DESK_ITEM, ModItems.GUILD_SEAL, ModItems.ARMORY_VOUCHER)),
 			chapter(RECIPES_CHAPTER, Items.CRAFTING_TABLE, List::of),
 			chapter("drops", Items.ZOMBIE_HEAD, () -> List.of(Items.ZOMBIE_HEAD, Items.SKELETON_SKULL, ModItems.ELITE_ESSENCE)),
 			chapter("paths", Items.NETHER_STAR, List::of),
@@ -893,7 +892,7 @@ public class GuideScreen extends Screen {
 		var text = Text.empty();
 		for (int i = 0; i < ids.size(); i++) {
 			if (i > 0) text.append(", ");
-			text.append(Text.translatable("element.aptitudes." + ids.get(i)));
+			text.append(Text.translatable(dev.aptitudes.mob.ElementAffinityRules.nameKey(ids.get(i))));
 		}
 		return text;
 	}

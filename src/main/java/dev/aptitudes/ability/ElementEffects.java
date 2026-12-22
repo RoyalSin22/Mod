@@ -3,7 +3,7 @@ package dev.aptitudes.ability;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.logic.AttributeApplier;
 import dev.aptitudes.role.Element;
-import dev.aptitudes.role.ElementRules;
+import dev.aptitudes.role.Fusion;
 import dev.aptitudes.role.RoleData;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.EntityType;
@@ -18,13 +18,9 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.registry.tag.EntityTypeTags;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.particle.ParticleTypes;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.Vec3d;
 import org.jetbrains.annotations.Nullable;
 
@@ -32,7 +28,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Comportamiento de cada elemento en los cuatro nodos del Elementalista:
+ * Comportamiento de cada elemento en los cuatro nodos del Chamán (las fusiones, en {@link ElementFusions}):
  * <ul>
  *   <li><b>Proyectil</b> (activa A): impacto a distancia con el efecto del elemento.</li>
  *   <li><b>Estallido</b> (activa B): efecto en área alrededor del jugador.</li>
@@ -47,28 +43,30 @@ public final class ElementEffects {
 	// ------------------------------------------------------------- Proyectil
 
 	public static boolean bolt(ServerPlayerEntity p, Element element, int r) {
-		Element formed = form(p, element);
-		// MEC-2: el daño del proyectil se ajusta a la afinidad de cada víctima con este elemento.
-		return dev.aptitudes.mob.ElementAffinity.during(formed, () -> boltFormed(p, formed, r));
+		// MEC-2: cada golpe se ajusta a la afinidad de la víctima con este elemento.
+		return dev.aptitudes.mob.ElementAffinity.during(element, () -> bolt(p, element, null, r, true));
 	}
 
-	private static boolean boltFormed(ServerPlayerEntity p, Element element, int r) {
+	/** @param full ver {@link ElementFusions#strike}; solo importa con {@code fusion} */
+	static boolean bolt(ServerPlayerEntity p, Element element, @Nullable Fusion fusion, int r, boolean full) {
 		LivingEntity target = Targeting.raycastLiving(p, 24);
-		Vec3d end = target != null ? target.getPos().add(0, target.getHeight() / 2, 0) : Targeting.lookEnd(p, 24);
 		if (target == null) return false;
-		ElementFx.bolt(p, element, end); // V93
+		Vec3d end = target.getPos().add(0, target.getHeight() / 2, 0);
 		float damage = 5 + r;
+		if (fusion != null) {
+			ElementFx.bolt(p, ElementFusions.style(fusion), ElementEvolution.level(p, fusion), end);
+			ElementFusions.strike(p, fusion, List.of(target), target.getPos(), damage, r, full);
+			return true;
+		}
+		ElementFx.bolt(p, element, ElementEvolution.level(p, element), end); // V93
+		float base = damage;
+		damage *= ElementAdvantage.of(p, element, target);
 		DamageSource source = p.getDamageSources().indirectMagic(p, p);
 
 		switch (element) {
 			case FIRE -> {
 				target.damage(source, damage);
 				target.setOnFireFor(3 + r);
-			}
-			case ICE -> {
-				target.damage(source, damage);
-				effect(target, StatusEffects.SLOWNESS, 60, r - 1);
-				target.setFrozenTicks(target.getMinFreezeDamageTicks() + 40);
 			}
 			case LIGHTNING -> {
 				target.damage(source, damage * 1.2f);
@@ -80,7 +78,7 @@ public final class ElementEffects {
 				for (LivingEntity next : chain) {
 					Vec3d to = next.getPos().add(0, next.getHeight() / 2, 0);
 					ElementFx.arc(p, element, from, to); // V93
-					next.damage(source, damage * 0.6f);
+					next.damage(source, base * 0.6f * ElementAdvantage.of(p, element, next));
 					from = to;
 				}
 			}
@@ -98,16 +96,6 @@ public final class ElementEffects {
 				target.extinguish();
 				p.heal(1 + r);
 			}
-			case PLANT -> {
-				target.damage(source, damage * 0.8f);
-				effect(target, StatusEffects.POISON, 100, r - 1);
-			}
-			case MAGMA -> {
-				target.damage(source, damage * 1.1f);
-				target.setOnFireFor(2);
-				Vec3d dir = Targeting.horizontalFacing(p);
-				target.takeKnockback(0.5, -dir.x, -dir.z);
-			}
 			case SHADOW -> {
 				target.damage(source, damage);
 				effect(target, StatusEffects.WITHER, (2 + r) * 20, 0);
@@ -118,31 +106,6 @@ public final class ElementEffects {
 				target.damage(source, target.getType().isIn(EntityTypeTags.UNDEAD) ? damage * 2 : damage);
 				effect(target, StatusEffects.GLOWING, 100, 0);
 			}
-			case VOID -> {
-				// Atrae al objetivo hacia ti.
-				target.damage(source, damage * 1.1f);
-				Vec3d pull = p.getPos().subtract(target.getPos()).normalize().multiply(0.9 + 0.15 * r);
-				target.addVelocity(pull.x, 0.25, pull.z);
-				target.velocityModified = true;
-			}
-			case POISON -> {
-				target.damage(source, damage * 0.7f);
-				effect(target, StatusEffects.POISON, 100, r >= 3 ? 1 : 0);
-				effect(target, StatusEffects.NAUSEA, 80, 0);
-			}
-			case CRYSTAL -> {
-				// Fragmentos: más daño y ralentiza.
-				target.damage(source, damage * 1.3f);
-				effect(target, StatusEffects.SLOWNESS, 40, 1);
-			}
-			case SOUND -> {
-				// Onda sónica: empuja y aturde.
-				target.damage(source, damage * 0.9f);
-				Vec3d dir = Targeting.horizontalFacing(p);
-				target.takeKnockback(1.2 + 0.2 * r, -dir.x, -dir.z);
-				effect(target, StatusEffects.NAUSEA, 60, 0);
-				effect(target, StatusEffects.SLOWNESS, 30, 2);
-			}
 		}
 		return true;
 	}
@@ -150,26 +113,27 @@ public final class ElementEffects {
 	// ------------------------------------------------------------- Estallido
 
 	public static boolean burst(ServerPlayerEntity p, Element element, int r) {
-		Element formed = form(p, element);
-		// MEC-2: el daño del estallido se ajusta a la afinidad de cada víctima con este elemento.
-		return dev.aptitudes.mob.ElementAffinity.during(formed, () -> burstFormed(p, formed, r));
+		return dev.aptitudes.mob.ElementAffinity.during(element, () -> burst(p, element, null, r));
 	}
 
-	private static boolean burstFormed(ServerPlayerEntity p, Element element, int r) {
+	static boolean burst(ServerPlayerEntity p, Element element, @Nullable Fusion fusion, int r) {
 		ServerWorld world = p.getServerWorld();
 		double radius = 4 + r;
 		float damage = 3 + r;
 		DamageSource source = p.getDamageSources().indirectMagic(p, p);
 		List<LivingEntity> hostiles = Targeting.hostilesAround(p, radius);
-		ElementFx.burst(p, element, radius); // V93
+		if (fusion != null) {
+			ElementFx.burst(p, ElementFusions.style(fusion), ElementEvolution.level(p, fusion), radius);
+			// El Imán reúne a los enemigos delante de ti; el resto de zonas quedan donde estás.
+			Vec3d at = fusion == Fusion.MAGNET ? p.getPos().add(Targeting.horizontalFacing(p).multiply(3)) : p.getPos();
+			ElementFusions.strike(p, fusion, hostiles.stream()
+					.sorted(Comparator.comparingDouble(p::squaredDistanceTo)).toList(), at, damage, r, true);
+			return true;
+		}
+		ElementFx.burst(p, element, ElementEvolution.level(p, element), radius); // V93
 
 		switch (element) {
-			case FIRE -> hostiles.forEach(e -> { e.damage(source, damage); e.setOnFireFor(4); });
-			case ICE -> hostiles.forEach(e -> {
-				e.damage(source, damage);
-				effect(e, StatusEffects.SLOWNESS, 80, 1 + r / 2);
-				e.setFrozenTicks(e.getMinFreezeDamageTicks() + 60);
-			});
+			case FIRE -> hostiles.forEach(e -> { e.damage(source, damage * ElementAdvantage.of(p, element, e)); e.setOnFireFor(4); });
 			case LIGHTNING -> {
 				// Rayos solo visuales (no prenden fuego); el daño lo aplicamos nosotros.
 				hostiles.stream().sorted(Comparator.comparingDouble(p::squaredDistanceTo)).limit(1 + r).forEach(e -> {
@@ -179,11 +143,11 @@ public final class ElementEffects {
 						bolt.setCosmetic(true);
 						world.spawnEntity(bolt);
 					}
-					e.damage(source, damage * 1.5f);
+					e.damage(source, damage * 1.5f * ElementAdvantage.of(p, element, e));
 				});
 			}
 			case EARTH -> hostiles.forEach(e -> {
-				e.damage(source, damage);
+				e.damage(source, damage * ElementAdvantage.of(p, element, e));
 				launch(e, 0.7 + 0.1 * r);
 				effect(e, StatusEffects.SLOWNESS, 60, 1);
 			});
@@ -196,7 +160,7 @@ public final class ElementEffects {
 			}
 			case WATER -> {
 				for (PlayerEntity ally : Targeting.playersAround(p, radius)) {
-					ally.heal(2 + r);
+					CombatEvents.heal(p, ally, 2 + r);
 					ally.extinguish();
 				}
 				hostiles.forEach(e -> {
@@ -204,14 +168,6 @@ public final class ElementEffects {
 					effect(e, StatusEffects.SLOWNESS, 60, 0);
 				});
 			}
-			case PLANT -> hostiles.forEach(e -> {
-				effect(e, StatusEffects.SLOWNESS, (2 + r) * 20, 3); // raíces
-				effect(e, StatusEffects.POISON, 80, 0);
-			});
-			case MAGMA -> hostiles.forEach(e -> {
-				e.damage(source, damage * 1.3f);
-				e.setOnFireFor(3);
-			});
 			case SHADOW -> {
 				hostiles.forEach(e -> {
 					effect(e, StatusEffects.BLINDNESS, 80, 0);
@@ -221,34 +177,13 @@ public final class ElementEffects {
 				effect(p, StatusEffects.INVISIBILITY, 60, 0);
 			}
 			case LIGHT -> {
-				for (PlayerEntity ally : Targeting.playersAround(p, radius)) ally.heal(2 + r);
+				for (PlayerEntity ally : Targeting.playersAround(p, radius)) CombatEvents.heal(p, ally, 2 + r);
 				hostiles.forEach(e -> {
 					e.damage(source, e.getType().isIn(EntityTypeTags.UNDEAD) ? damage * 2 : damage);
 					effect(e, StatusEffects.GLOWING, 100, 0);
 				});
 			}
-			case VOID -> hostiles.forEach(e -> {
-				Vec3d pull = p.getPos().subtract(e.getPos()).normalize().multiply(0.8);
-				e.addVelocity(pull.x, 0.2, pull.z);
-				e.velocityModified = true;
-				e.damage(source, damage);
-				effect(e, StatusEffects.SLOWNESS, 60, 1);
-			});
-			case POISON -> hostiles.forEach(e -> {
-				effect(e, StatusEffects.POISON, 120, 1);
-				effect(e, StatusEffects.WEAKNESS, 100, 0);
-			});
-			case CRYSTAL -> {
-				hostiles.forEach(e -> e.damage(source, damage * 1.2f));
-				effect(p, StatusEffects.ABSORPTION, 200, Math.max(0, r - 1));
-			}
-			case SOUND -> hostiles.forEach(e -> {
-				e.damage(source, damage);
-				e.takeKnockback(1.8, p.getX() - e.getX(), p.getZ() - e.getZ());
-				effect(e, StatusEffects.NAUSEA, 100, 0);
-			});
 		}
-		ElementFusions.apply(p, element, r, hostiles);
 		return true;
 	}
 
@@ -263,35 +198,11 @@ public final class ElementEffects {
 				: RoleManager.activeRank(player, "elemental_dominion");
 	}
 
-	/**
-	 * Forma del elemento según su rango (v65): el Fuego evoluciona a Magma al rango {@link ElementRules#EVOLUTION_RANK}
-	 * del nodo de afinidad. Sin evolución definida devuelve el mismo elemento.
-	 */
-	static Element form(ServerPlayerEntity player, Element element) {
-		String id = ElementRules.form(element.name().toLowerCase(java.util.Locale.ROOT), passiveRank(player, element));
-		Element formed = Element.valueOf(id.toUpperCase(java.util.Locale.ROOT));
-		if (formed != element) evolutionFx(player, formed);
-		return formed;
-	}
-
-	/** Señal visible de la evolución en cada lanzamiento: anillo de lava, chispas de la forma nueva y un chasquido. */
-	private static void evolutionFx(ServerPlayerEntity player, Element formed) {
-		ServerWorld world = player.getServerWorld();
-		double x = player.getX();
-		double y = player.getBodyY(0.5);
-		double z = player.getZ();
-		for (int i = 0; i < 16; i++) {
-			double a = i * Math.PI / 8;
-			world.spawnParticles(ParticleTypes.LAVA, x + Math.cos(a) * 1.4, y, z + Math.sin(a) * 1.4, 1, 0, 0.15, 0, 0);
-		}
-		world.spawnParticles(formed.particle(), x, y, z, 14, 0.5, 0.6, 0.5, 0.06);
-		world.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_LAVA_POP, SoundCategory.PLAYERS, 1.0f, 0.8f);
-	}
-
 	private record ElementAttribute(Element element, RegistryEntry<EntityAttribute> attribute, Operation op,
 									double perRank) {
 	}
 
+	/** Magma, Vacío y Cristal ya no se dominan (V103): su rango es siempre 0 y solo sirven para quitar el modificador guardado. */
 	private static final List<ElementAttribute> ATTRIBUTES = List.of(
 			new ElementAttribute(Element.LIGHTNING, EntityAttributes.GENERIC_MOVEMENT_SPEED, Operation.ADD_MULTIPLIED_BASE, 0.03),
 			new ElementAttribute(Element.EARTH, EntityAttributes.GENERIC_ARMOR, Operation.ADD_VALUE, 1.0),
@@ -309,38 +220,20 @@ public final class ElementEffects {
 	}
 
 	/** Pasivas basadas en efectos; llamado cada segundo. */
-	public static void tick(ServerPlayerEntity p, int serverTicks) {
+	public static void tick(ServerPlayerEntity p) {
 		if (passiveRank(p, Element.FIRE) > 0) quietEffect(p, StatusEffects.FIRE_RESISTANCE, 60);
-		if (passiveRank(p, Element.ICE) > 0) p.setFrozenTicks(0);
 		int water = passiveRank(p, Element.WATER);
 		if (water > 0 && p.isSubmergedInWater()) {
 			quietEffect(p, StatusEffects.WATER_BREATHING, 60);
 			if (water >= 2) quietEffect(p, StatusEffects.DOLPHINS_GRACE, 60);
 		}
-		int plant = passiveRank(p, Element.PLANT);
-		if (plant > 0 && serverTicks % (Math.max(1, 10 - 2 * plant) * 20) == 0 && p.getHealth() < p.getMaxHealth()) {
-			var below = p.getWorld().getBlockState(p.getBlockPos().down());
-			if (below.isIn(BlockTags.DIRT) || below.isIn(BlockTags.LEAVES)) p.heal(1.0f);
-		}
 		if (passiveRank(p, Element.LIGHT) > 0) {
 			p.removeStatusEffect(StatusEffects.BLINDNESS);
 			p.removeStatusEffect(StatusEffects.DARKNESS);
 		}
-		if (passiveRank(p, Element.POISON) > 0) p.removeStatusEffect(StatusEffects.POISON);
-		int sound = passiveRank(p, Element.SOUND);
-		if (sound > 0 && serverTicks % 80 == 0) { // ecolocalización: los hostiles cercanos brillan
-			for (LivingEntity e : Targeting.hostilesAround(p, 8 + 4 * sound)) {
-				e.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 40, 0, true, false));
-			}
-		}
 		if (passiveRank(p, Element.SHADOW) > 0 && p.getWorld().getLightLevel(p.getBlockPos()) <= 7) {
 			quietEffect(p, StatusEffects.NIGHT_VISION, 260); // >200 ticks evita el parpadeo de pantalla
 		}
-	}
-
-	/** Magma: inmunidad al suelo ardiente (bloques de magma). */
-	public static boolean ignoresHotFloor(ServerPlayerEntity player) {
-		return passiveRank(player, Element.MAGMA) > 0;
 	}
 
 	// ------------------------------------------------------------ Utilidades

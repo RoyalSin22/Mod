@@ -192,8 +192,8 @@ public class GuildDeskScreenHandler extends ScreenHandler {
 			super.onTakeItem(player, stack);
 			stack.onCraftByPlayer(world, player, stack.getCount());
 			if (player.isCreative()) return;
-			// Los contratos conservan los resultados que ya contaban antes de ampliar la Mesa.
-			if (stack.getItem() instanceof dev.aptitudes.rune.RuneItem) {
+			// Contratos de forja: cuenta el equipo (no apilable). Los materiales y el grimorio, casi gratis, no.
+			if (stack.getMaxCount() == 1 && !stack.isOf(dev.aptitudes.item.ModItems.GUIDE_BOOK)) {
 				dev.aptitudes.contract.ContractManager.forge(serverPlayer);
 			}
 			GuildCrafting.onCrafted(serverPlayer);

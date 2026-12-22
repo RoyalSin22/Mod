@@ -30,14 +30,15 @@ public final class CombatEvents {
 	public static final int MAX_DEPTH = 3;
 
 	/** Habilidad en curso: quién la lanza, cuál es, si es derivada y a qué profundidad de encadenado va. */
-	public record Scope(UUID owner, String abilityId, boolean derived, int depth) {
+	/** {@code cast}: número del lanzamiento, el mismo para todo el daño que cause aunque llegue ticks después. */
+	public record Scope(UUID owner, String abilityId, boolean derived, int depth, long cast) {
 	}
 
 	/**
 	 * {@code autonomous}: el golpe lo dio una invocación o una mascota del jugador ({@code attacker} es su dueño), no el propio jugador.
 	 */
 	public record DamageEvent(ServerPlayerEntity attacker, LivingEntity victim, float amount, String abilityId, boolean derived,
-							  int depth, boolean pvp, boolean vanillaSource, boolean autonomous, int tick) {
+							  int depth, boolean pvp, boolean vanillaSource, boolean autonomous, int tick, long cast) {
 	}
 
 	public interface Listener {
@@ -57,6 +58,7 @@ public final class CombatEvents {
 
 	private static final List<Listener> LISTENERS = new ArrayList<>();
 	private static Scope current;
+	private static long casts;
 
 	private CombatEvents() {
 	}
@@ -74,8 +76,13 @@ public final class CombatEvents {
 	/** Abre el alcance de una activa lanzada por {@code owner}; devuelve el anterior para restaurarlo con {@link #restore}. */
 	public static Scope enter(ServerPlayerEntity owner, String abilityId) {
 		Scope previous = current;
-		current = new Scope(owner.getUuid(), abilityId, false, 0);
+		current = new Scope(owner.getUuid(), abilityId, false, 0, ++casts);
 		return previous;
+	}
+
+	/** Número del último lanzamiento abierto con {@link #enter} (V103). */
+	static long lastCast() {
+		return casts;
 	}
 
 	public static void restore(Scope previous) {
@@ -146,7 +153,8 @@ public final class CombatEvents {
 			String ability = scope != null ? scope.abilityId() : null;
 			int depth = scope != null ? scope.depth() : 0;
 			DamageEvent event = new DamageEvent(attacker, entity, damageTaken, ability, derived, depth,
-					entity instanceof PlayerEntity, vanilla && scope == null, autonomous, entity.getServer().getTicks());
+					entity instanceof PlayerEntity, vanilla && scope == null, autonomous, entity.getServer().getTicks(),
+					scope != null ? scope.cast() : 0);
 			dispatchDamage(event, scope);
 		});
 		// V95: política de invocaciones. Si el dueño muere, sus invocaciones se retiran; si cambia de dimensión, las que quedaron atrás.
@@ -172,7 +180,8 @@ public final class CombatEvents {
 	private static void dispatchDamage(DamageEvent event, Scope scope) {
 		Scope previous = current;
 		// Lo que causen los oyentes cuenta como derivado y un nivel más profundo.
-		current = new Scope(event.attacker().getUuid(), event.abilityId(), true, Math.min(event.depth() + 1, MAX_DEPTH + 1));
+		current = new Scope(event.attacker().getUuid(), event.abilityId(), true, Math.min(event.depth() + 1, MAX_DEPTH + 1),
+				event.cast());
 		try {
 			for (Listener l : LISTENERS) {
 				try {

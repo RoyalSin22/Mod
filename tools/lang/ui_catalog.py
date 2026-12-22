@@ -171,7 +171,17 @@ node.rank¦Grau %s/%s (+%s de evolução)¦Rang %s/%s (+%s d'évolution)¦Rang %
 node.cost¦%s de mana, %s s¦%s de mana, %s s¦%s Mana, %s s
 elements.active¦Ativo¦Actif¦Aktiv
 elements.mastered¦Dominado¦Maîtrisé¦Gemeistert
-elements.available¦Clique para dominar¦Cliquer pour maîtriser¦Zum Meistern anklicken
+elements.available¦Clique para escolher¦Cliquer pour choisir¦Zum Wählen anklicken
+elements.swap¦Clique para trocar¦Cliquer pour échanger¦Zum Tauschen anklicken
+elements.locked¦Sem espaço livre¦Aucun emplacement libre¦Kein freier Platz
+elements.swaps¦Trocas de elemento: %s (uma a cada 5 níveis)¦Échanges d'élément : %s (un tous les 5 niveaux)¦Elementwechsel: %s (einer alle 5 Stufen)
+elements.swap_title¦Trocar elemento?¦Échanger l'élément ?¦Element tauschen?
+elements.swap_confirm¦%s será trocado por %s. Gasta 1 das suas %s trocas.¦%s sera remplacé par %s. Cela utilise 1 de vos %s échanges.¦%s wird durch %s ersetzt. Das verbraucht 1 deiner %s Wechsel.
+elements.level¦%s · %s¦%s · %s¦%s · %s
+elements.affinity¦Afinidade: %s/%s (cresce com o uso)¦Affinité : %s/%s (augmente à l'usage)¦Affinität: %s/%s (steigt durch Nutzung)
+elements.affinity_max¦Afinidade no máximo¦Affinité au maximum¦Affinität auf dem Höchstwert
+elements.combat¦%s, enquanto ativo: %s¦%s, s'il est actif : %s¦%s, solange aktiv: %s
+elements.utility¦%s, sempre: %s¦%s, toujours : %s¦%s, immer: %s
 soul_level¦Nível de alma¦Niveau d'âme¦Seelenstufe
 xp_cost¦Custo (níveis de XP)¦Coût (niveaux d'XP)¦Kosten (EP-Stufen)
 need_bonfire¦Suba de nível em uma Fogueira¦Montez de niveau à un feu de camp¦Steige an einem Leuchtfeuer auf
@@ -261,6 +271,7 @@ role_same¦Essa classe já ocupa esse espaço.¦Ce rôle occupe déjà cet empla
 learned¦%s melhorado para o grau %s.¦%s amélioré au rang %s.¦%s auf Rang %s verbessert.
 cooldown_cleared¦Recarga de troca de classe removida para %s.¦Délai de changement de rôle effacé pour %s.¦Rollenwechsel-Abklingzeit für %s aufgehoben.
 settier¦%s de %s definido como %s.¦%s de %s défini à %s.¦%s von %s auf %s gesetzt.
+affinity¦Afinidade de %s de %s definida como %s.¦Affinité %s de %s définie à %s.¦%s-Affinität von %s auf %s gesetzt.
 unknown_unique¦Habilidade única desconhecida: %s¦Capacité unique inconnue : %s¦Unbekannte einzigartige Fähigkeit: %s
 unique_header¦— Habilidades únicas —¦— Capacités uniques —¦— Einzigartige Fähigkeiten —
 unique_line¦%s: %s¦%s : %s¦%s: %s
@@ -268,7 +279,7 @@ unique_revoked¦%s está disponível novamente.¦%s est de nouveau disponible.¦
 """)
 
 add('key.aptitudes.', """
-cycle_element¦Alternar elemento (Elementalista)¦Changer d'élément (Élémentaliste)¦Element wechseln (Elementarist)
+cycle_element¦Trocar elemento (Xamã); segure para a roda¦Changer d'élément (Chaman) ; maintenir pour la roue¦Element wechseln (Schamane); halten für das Rad
 ability_5¦Habilidade definitiva¦Capacité ultime¦Ultimative Fähigkeit
 ability_6¦Habilidade única¦Capacité unique¦Einzigartige Fähigkeit
 ability_7¦Habilidade característica¦Capacité signature¦Signaturfähigkeit
@@ -337,7 +348,7 @@ elemental_orb¦Orbe Elemental¦Orbe élémentaire¦Elementarkugel
 oak_staff.tooltip¦Clique direito em um bloco: fertiliza uma área de 3×3 (%s de mana).¦Clic droit sur un bloc : fertilise une zone de 3×3 (%s de mana).¦Rechtsklick auf einen Block: Düngt einen Bereich von 3×3 (%s Mana).
 guild_seal.tooltip¦Clique direito em um aldeão: reabastece as trocas (somente Mercador, recarga de 5 min).¦Clic droit sur un villageois : réapprovisionne ses échanges (Marchand uniquement, recharge de 5 min).¦Rechtsklick auf einen Dorfbewohner: Füllt seine Angebote auf (nur Händler, 5 Min. Abklingzeit).
 guild_seal.not_merchant¦Somente um Mercador ativo pode usar o selo.¦Seul un Marchand actif peut utiliser le sceau.¦Nur ein aktiver Händler kann das Siegel nutzen.
-elemental_orb.tooltip¦Clique direito: alterna para o próximo elemento dominado (como G).¦Clic droit : passe à l'élément maîtrisé suivant (comme G).¦Rechtsklick: Wechselt zum nächsten gemeisterten Element (wie G).
+elemental_orb.tooltip¦Clique direito: alterna para o próximo elemento dominado (como G). Agachado, com Relâmpago ativo no nível 3: chama a chuva.¦Clic droit : passe à l'élément maîtrisé suivant (comme G). Accroupi, avec Foudre active au niveau 3 : appelle la pluie.¦Rechtsklick: Wechselt zum nächsten gemeisterten Element (wie G). Schleichend, bei aktivem Blitz auf Stufe 3: ruft den Regen.
 mastery_emblem¦Emblema de Maestria¦Emblème de maîtrise¦Meisterschaftsemblem
 ultimate_core¦Núcleo Definitivo¦Noyau ultime¦Ultimativer Kern
 mimic_mask¦Máscara de Mil Faces¦Masque aux mille visages¦Maske der tausend Gesichter
@@ -412,35 +423,11 @@ role_weapon.role¦Arma de classe: %s¦Arme de rôle : %s¦Rollenwaffe: %s
 role_weapon.blade_master¦Com a classe ativa: corte colorido e +3 de recurso por golpe.¦Avec le rôle actif : balayage coloré et +3 de ressource par coup.¦Mit aktiver Rolle: farbiger Schwung und +3 Ressource pro Treffer.
 role_weapon.focus¦Clique direito: disparo de %s de dano (%s de mana). Requer a classe ativa.¦Clic droit : tir à %s dégâts (%s de mana). Nécessite le rôle actif.¦Rechtsklick: Schuss mit %s Schaden (%s Mana). Erfordert die aktive Rolle.
 role_weapon.needs_role¦Você precisa de %s como classe principal ou secundária.¦%s doit être votre rôle principal ou secondaire.¦Du benötigst %s als Haupt- oder Nebenrolle.
-rune_flame¦Runa da Chama¦Rune de flamme¦Flammenrune
-rune_leech¦Runa de Roubo de Vida¦Rune de vol de vie¦Lebensraubrune
-rune_swift¦Runa da Agilidade¦Rune de vélocité¦Flinkheitsrune
-rune_force¦Runa da Força¦Rune de force¦Kraftrune
-rune.flame¦Chama¦Flamme¦Flamme
-rune.leech¦Roubo de vida¦Vol de vie¦Lebensraub
-rune.swift¦Agilidade¦Vélocité¦Flinkheit
-rune.force¦Força¦Force¦Kraft
-rune.flame.desc¦Ao acertar: queima o alvo por %s s.¦À l'impact : brûle la cible pendant %s s.¦Bei Treffer: Verbrennt das Ziel für %s s.
-rune.leech.desc¦Ao acertar: restaura %s de vida (%s s de recarga).¦À l'impact : rend %s de santé (recharge de %s s).¦Bei Treffer: Stellt %s Leben wieder her (%s s Abklingzeit).
-rune.swift.desc¦+%s%% de velocidade de ataque; focos: %s ticks a menos de recarga.¦+%s%% de vitesse d'attaque ; focaliseurs : %s ticks de recharge en moins.¦+%s%% Angriffsgeschwindigkeit; Fokusse: %s Ticks kürzere Abklingzeit.
-rune.force.desc¦+%s de dano.¦+%s dégâts.¦+%s Schaden.
 tower_core¦Núcleo do Sentinela da Torre¦Noyau de la Sentinelle de la tour¦Kern des Turmwächters
 shrine_sigil¦Sigilo do Oráculo do Santuário¦Sceau de l'Oracle du sanctuaire¦Siegel des Schreinorakels
 warlord_medallion¦Medalhão do Campeão do Acampamento¦Médaillon du Champion du camp¦Medaillon des Lagerchampions
 eclipse_fragment¦Fragmento do Eclipse¦Fragment d'éclipse¦Finsternissplitter
 eclipse_core¦Núcleo do Eclipse¦Noyau d'éclipse¦Finsterniskern
-rune_eclipse¦Runa do Eclipse¦Rune d'éclipse¦Finsternisrune
-rune.eclipse¦Eclipse¦Éclipse¦Finsternis
-rune.eclipse.desc¦+%s%% de dano contra elites, campeões e chefes.¦+%s%% de dégâts contre les élites, champions et boss.¦+%s%% Schaden gegen Elitegegner, Champions und Bosse.
-rune_frost¦Runa da Geada¦Rune de givre¦Frostrune
-rune_thunder¦Runa do Trovão¦Rune de tonnerre¦Donnerrune
-rune_guard¦Runa da Guarda¦Rune de garde¦Wachtrune
-rune.frost¦Geada¦Givre¦Frost
-rune.thunder¦Trovão¦Tonnerre¦Donner
-rune.guard¦Guarda¦Garde¦Wache
-rune.frost.desc¦Ao acertar: Lentidão %s por %s s.¦À l'impact : Lenteur %s pendant %s s.¦Bei Treffer: Langsamkeit %s für %s s.
-rune.thunder.desc¦Ao acertar: %s%% de chance de uma descarga atingir %s monstros próximos (%s de dano; %s s de recarga).¦À l'impact : %s%% de chance qu'une décharge saute sur %s monstres proches (%s dégâts ; recharge de %s s).¦Bei Treffer: %s%% Chance auf eine Entladung, die auf %s nahe Monster überspringt (%s Schaden; %s s Abklingzeit).
-rune.guard.desc¦Ao acertar: +%s de absorção (máx. %s; %s s de recarga).¦À l'impact : +%s d'absorption (max %s ; recharge de %s s).¦Bei Treffer: +%s Absorption (max. %s; %s s Abklingzeit).
 herb_petals¦Pétalas de Ervas¦Pétales d'herbes¦Kräuterblütenblätter
 resonador_del_umbral¦Damnorath¦Damnorath¦Damnorath
 resonador_del_umbral.tooltip¦Embrião da ruína. Uma relíquia de poder antigo. Sua vibração invoca o próprio Eclipse.¦Embryon de la ruine. Une relique d'un pouvoir ancien. Sa vibration invoque l'Éclipse elle-même.¦Embryo des Untergangs. Ein Relikt uralter Macht. Seine Schwingung ruft die Sonnenfinsternis selbst herbei.
@@ -493,7 +480,7 @@ merchant.desc¦Comércio e astúcia: descontos, lucro extra e subornos. XP: nego
 monk¦Monge¦Moine¦Mönch
 monk.desc¦Artes marciais desarmadas: punhos de ferro, esquiva e meditação. XP: acertar com as mãos vazias.¦Arts martiaux à mains nues : poings de fer, esquive et méditation. XP : frapper à mains nues.¦Unbewaffnete Kampfkunst: Eisenfäuste, Ausweichen und Meditation. EP: Treffer mit bloßen Händen.
 elementalist¦Xamã¦Chaman¦Schamane
-elementalist.desc¦Domina até 3 de 14 elementos (nos níveis 1, 10 e 20). As habilidades mudam com o elemento ativo (tecla G).¦Maîtrise jusqu'à 3 éléments sur 14 (aux niveaux 1, 10 et 20). Les capacités changent avec l'élément actif (touche G).¦Meistert bis zu 3 von 14 Elementen (auf Stufe 1, 10 und 20). Fähigkeiten ändern sich mit dem aktiven Element (Taste G).
+elementalist.desc¦Domina até 3 dos 5 elementos (nos níveis 1, 10 e 20) e os mistura: lance com um, troque (tecla G) e lance de novo para fundi-los.¦Maîtrise jusqu'à 3 des 5 éléments (aux niveaux 1, 10 et 20) et les mélange : lancez avec l'un, changez (touche G) et relancez pour les fusionner.¦Meistert bis zu 3 der 5 Elemente (auf Stufe 1, 10 und 20) und mischt sie: Wirke mit einem, wechsle (Taste G) und wirke erneut, um sie zu verschmelzen.
 shapeshifter¦Metamorfo¦Métamorphe¦Gestaltwandler
 shapeshifter.desc¦Transforma-se em criaturas (desbloqueadas ao derrotá-las) e usa seus poderes. Outros jogadores veem você como a criatura. XP: usar transformações e poderes.¦Se transforme en créatures (débloquées en les vainquant) et utilise leurs pouvoirs. Les autres joueurs voient la créature. XP : transformations et pouvoirs.¦Verwandelt sich in Kreaturen (durch Besiegen freigeschaltet) und nutzt deren Kräfte. Andere Spieler sehen dich als diese Kreatur. EP: Verwandlungen und Kräfte nutzen.
 gunslinger¦Mago Pistoleiro¦Mage pistolero¦Revolvermagier
@@ -513,8 +500,6 @@ tamer.desc¦Fortalece animais domesticados e luta ao lado deles. XP: dano dos an
 add('element.aptitudes.', """
 fire¦Fogo¦Feu¦Feuer
 fire.desc¦Queima inimigos. Passiva: resistência ao fogo.¦Brûle les ennemis. Passif : résistance au feu.¦Verbrennt Feinde. Passiv: Feuerresistenz.
-ice¦Gelo¦Glace¦Eis
-ice.desc¦Desacelera e congela. Passiva: imunidade ao congelamento (neve fofa).¦Ralentit et gèle. Passif : immunité au gel (neige poudreuse).¦Verlangsamt und gefriert. Passiv: immun gegen Erfrieren (Pulverschnee).
 lightning¦Relâmpago¦Foudre¦Blitz
 lightning.desc¦Dano em cadeia e raios. Passiva: +3% de velocidade por grau.¦Dégâts en chaîne et éclairs. Passif : +3% de vitesse par rang.¦Kettenschaden und Blitze. Passiv: +3% Geschwindigkeit pro Rang.
 earth¦Terra¦Terre¦Erde
@@ -523,22 +508,35 @@ wind¦Vento¦Vent¦Wind
 wind.desc¦Recuo forte e levitação. Passiva: +3 blocos de queda segura por grau.¦Fort recul et lévitation. Passif : +3 blocs de chute amortie par rang.¦Starker Rückstoß und Schweben. Passiv: +3 Blöcke sichere Fallhöhe pro Rang.
 water¦Água¦Eau¦Wasser
 water.desc¦Dano curativo e curas em área. Passiva: respiração aquática (e nado rápido a partir do grau 2).¦Dégâts curatifs et soins de zone. Passif : respiration aquatique (et nage rapide dès le rang 2).¦Heilender Schaden und Flächenheilung. Passiv: Wasseratmung (und schnelles Schwimmen ab Rang 2).
-plant¦Planta¦Plante¦Pflanze
-plant.desc¦Veneno e raízes. Passiva: regeneração sobre terra, grama ou folhas.¦Poison et racines. Passif : régénération sur terre, herbe ou feuilles.¦Gift und Wurzeln. Passiv: Regeneration auf Erde, Gras oder Laub.
-magma¦Magma¦Magma¦Magma
-magma.desc¦Dano de fogo intenso com recuo. Passiva: imunidade a blocos de magma, +1 de robustez por grau.¦Lourds dégâts de feu avec recul. Passif : immunité aux blocs de magma, +1 de robustesse par rang.¦Hoher Feuerschaden mit Rückstoß. Passiv: immun gegen Magmablöcke, +1 Rüstungshärte pro Rang.
 shadow¦Sombra¦Ombre¦Schatten
 shadow.desc¦Decomposição, cegueira e invisibilidade. Passiva: visão noturna no escuro.¦Wither, cécité et invisibilité. Passif : vision nocturne dans l'obscurité.¦Ausdörrung, Blindheit und Unsichtbarkeit. Passiv: Nachtsicht im Dunkeln.
 light¦Luz¦Lumière¦Licht
 light.desc¦Dano dobrado contra mortos-vivos e marca inimigos; a explosão cura aliados. Passiva: imunidade a Cegueira e Escuridão.¦Double les dégâts aux morts-vivants et marque les ennemis ; l'explosion soigne les alliés. Passif : immunité à Cécité et Ténèbres.¦Doppelter Schaden gegen Untote und markiert Feinde; der Ausbruch heilt Verbündete. Passiv: immun gegen Blindheit und Dunkelheit.
-void¦Vazio¦Vide¦Leere
-void.desc¦Atrai inimigos. Passiva: gravidade reduzida (saltos maiores, quedas mais lentas).¦Attire les ennemis vers vous. Passif : gravité réduite (sauts plus hauts, chutes plus lentes).¦Zieht Feinde zu dir. Passiv: verringerte Schwerkraft (höhere Sprünge, langsameres Fallen).
-poison¦Veneno¦Poison¦Gift
-poison.desc¦Veneno, náusea e fraqueza. Passiva: imunidade a veneno.¦Poison, nausée et faiblesse. Passif : immunité au poison.¦Gift, Übelkeit und Schwäche. Passiv: immun gegen Gift.
-crystal¦Cristal¦Cristal¦Kristall
-crystal.desc¦Estilhaços que causam mais dano e lentidão; a explosão concede Absorção. Passiva: resistência a recuo.¦Éclats plus puissants qui ralentissent ; l'explosion vous accorde Absorption. Passif : résistance au recul.¦Splitter, die stärker treffen und verlangsamen; der Ausbruch gewährt Absorption. Passiv: Rückstoßresistenz.
-sound¦Som¦Son¦Klang
-sound.desc¦Ondas sonoras que empurram e atordoam. Passiva: ecolocalização (hostis próximos brilham a cada 4 s).¦Ondes sonores qui repoussent et étourdissent. Passif : écholocalisation (les hostiles proches brillent toutes les 4 s).¦Schallwellen, die zurückstoßen und betäuben. Passiv: Echoortung (nahe feindliche Kreaturen leuchten alle 4 s).
+fire.1¦Brasas¦Braises¦Glut
+fire.2¦Labareda¦Flambée¦Lohe
+fire.3¦Supernova¦Supernova¦Supernova
+fire.combat¦seus golpes causam 10%% a mais de dano a inimigos em chamas.¦vos coups infligent 10 %% de dégâts en plus aux ennemis en feu.¦deine Treffer verursachen 10 %% mehr Schaden an brennenden Gegnern.
+fire.utility¦20%% de chance de o minério de ferro, cobre ou ouro cair já fundido; blocos de magma e fogueiras não ferem você.¦20 %% de chances que le minerai de fer, de cuivre ou d'or tombe déjà fondu ; les blocs de magma et les feux de camp ne vous blessent pas.¦20 %% Chance, dass Eisen-, Kupfer- oder Golderz bereits geschmolzen fällt; Magmablöcke und Lagerfeuer verletzen dich nicht.
+water.1¦Maré¦Marée¦Flut
+water.2¦Maremoto¦Raz-de-marée¦Flutwelle
+water.3¦Oceano¦Océan¦Ozean
+water.combat¦acertar quando você ou o inimigo está molhado cura 1 de vida (recarga de 4 s).¦frapper quand vous ou l'ennemi êtes mouillé vous rend 1 point de vie (recharge de 4 s).¦triffst du, während du oder der Gegner nass ist, heilst du 1 Leben (4 s Abklingzeit).
+water.utility¦você respira debaixo d'água e recupera 1 de vida a cada 5 s na chuva.¦vous respirez sous l'eau et récupérez 1 point de vie toutes les 5 s sous la pluie.¦du atmest unter Wasser und erhältst im Regen alle 5 s 1 Leben zurück.
+wind.1¦Vendaval¦Bourrasque¦Sturmwind
+wind.2¦Tornado¦Tornade¦Tornado
+wind.3¦Furacão¦Ouragan¦Hurrikan
+wind.combat¦+10%% de velocidade por 3 s após lançar uma habilidade.¦+10 %% de vitesse pendant 3 s après avoir lancé une capacité.¦+10 %% Tempo für 3 s nach dem Wirken einer Fähigkeit.
+wind.utility¦+10%% de velocidade fora de combate; agache ao cair para descer devagar e sofrer metade do dano de queda.¦+10 %% de vitesse hors combat ; accroupissez-vous en tombant pour descendre lentement et subir la moitié des dégâts de chute.¦+10 %% Tempo außerhalb des Kampfes; schleiche im Fallen, um langsam zu sinken und nur halben Fallschaden zu nehmen.
+lightning.1¦Clarão¦Éclair¦Blitzschlag
+lightning.2¦Trovão¦Tonnerre¦Donner
+lightning.3¦Tempestade¦Orage¦Gewitter
+lightning.combat¦seus golpes têm 15%% de chance de saltar para outro inimigo a até 4 blocos com metade do dano.¦vos coups ont 15 %% de chances de sauter vers un autre ennemi à 4 blocs pour la moitié des dégâts.¦deine Treffer springen mit 15 %% Chance auf einen weiteren Gegner im Umkreis von 4 Blöcken über und verursachen halben Schaden.
+lightning.utility¦uma vez por dia, chame a chuva: com Relâmpago ativo, agache e use o Orbe Elemental.¦une fois par jour, appelez la pluie : avec Foudre active, accroupissez-vous et utilisez l'Orbe élémentaire.¦einmal pro Tag rufst du den Regen: Schleiche bei aktivem Blitz und benutze die Elementarkugel.
+earth.1¦Tremor¦Secousse¦Beben
+earth.2¦Terremoto¦Séisme¦Erdbeben
+earth.3¦Gaia¦Gaïa¦Gaia
+earth.combat¦+2 de armadura enquanto pisa em solo natural.¦+2 d'armure tant que vous marchez sur un sol naturel.¦+2 Rüstung, solange du auf natürlichem Boden stehst.
+earth.utility¦você minera 15%% mais rápido com a picareta, e as plantações próximas crescem um pouco antes.¦vous minez 15 %% plus vite à la pioche et les cultures proches poussent un peu plus tôt.¦du baust mit der Spitzhacke 15 %% schneller ab, und Pflanzen in der Nähe wachsen etwas früher.
 """)
 
 add('', """
@@ -757,9 +755,16 @@ no_signature¦Você precisa de uma classe Mestre (com uma característica ativa)
 
 add('aptitudes.element.', """
 switched¦Elemento ativo: %s¦Élément actif : %s¦Aktives Element: %s
-not_elementalist¦Elementalista deve ser sua classe principal ou secundária.¦Élémentaliste doit être votre rôle principal ou secondaire.¦Elementarist muss deine Haupt- oder Nebenrolle sein.
+not_elementalist¦Xamã deve ser sua classe principal ou secundária.¦Chaman doit être votre rôle principal ou secondaire.¦Schamane muss deine Haupt- oder Nebenrolle sein.
 already_mastered¦Você já domina esse elemento.¦Vous maîtrisez déjà cet élément.¦Du meisterst dieses Element bereits.
 no_slot¦Você ainda não pode dominar outro elemento (níveis 1, 10 e 20).¦Vous ne pouvez pas encore maîtriser un autre élément (niveaux 1, 10 et 20).¦Du kannst noch kein weiteres Element meistern (Stufen 1, 10 und 20).
+unavailable¦Você não pode escolher esse elemento.¦Vous ne pouvez pas choisir cet élément.¦Dieses Element kannst du nicht wählen.
+no_swaps¦Você não tem mais trocas de elemento. Ganha uma a cada 5 níveis.¦Il ne vous reste aucun échange d'élément. Vous en gagnez un tous les 5 niveaux.¦Du hast keine Elementwechsel mehr. Du erhältst alle 5 Stufen einen.
+swapped¦%s trocado por %s. Trocas restantes: %s¦%s remplacé par %s. Échanges restants : %s¦%s durch %s ersetzt. Verbleibende Wechsel: %s
+evolved¦%s evolui para %s!¦%s évolue en %s !¦%s entwickelt sich zu %s!
+rain_called¦O céu responde: começa a chover.¦Le ciel répond : il se met à pleuvoir.¦Der Himmel antwortet: Es beginnt zu regnen.
+rain_used¦Você já chamou a chuva hoje.¦Vous avez déjà appelé la pluie aujourd'hui.¦Du hast den Regen heute schon gerufen.
+rain_unavailable¦Você não pode chamar a chuva aqui agora.¦Vous ne pouvez pas appeler la pluie ici pour l'instant.¦Du kannst den Regen hier gerade nicht rufen.
 """)
 
 add('aptitudes.evolve.', """
@@ -1154,30 +1159,27 @@ reaction_ready¦Troque de elemento¦Changez d'élément¦Element wechseln
 """)
 
 add('fusion.aptitudes.', """
-firestorm¦Tempestade de Fogo¦Tempête de feu¦Feuersturm
-firestorm.desc¦Fogo + Vento: a explosão incendeia e causa dano extra.¦Feu + Vent : l'explosion enflamme et inflige des dégâts supplémentaires.¦Feuer + Wind: Der Ausbruch entzündet und verursacht zusätzlichen Schaden.
-electrocution¦Eletrocussão¦Électrocution¦Stromschlag
-electrocution.desc¦Água + Relâmpago: dano extra e atordoamento de 2 s.¦Eau + Foudre : dégâts supplémentaires et étourdissement de 2 s.¦Wasser + Blitz: zusätzlicher Schaden und 2 s Betäubung.
-blizzard¦Nevasca¦Blizzard¦Schneesturm
-blizzard.desc¦Gelo + Água: congela e desacelera intensamente.¦Glace + Eau : gèle et ralentit fortement.¦Eis + Wasser: gefriert und verlangsamt stark.
-eruption¦Erupção¦Éruption¦Eruption
-eruption.desc¦Terra + Magma: lança inimigos no ar, queimando.¦Terre + Magma : projette les ennemis en l'air en les brûlant.¦Erde + Magma: schleudert Feinde brennend in die Luft.
-plague¦Praga¦Peste¦Seuche
-plague.desc¦Planta + Sombra: Veneno II e Decomposição.¦Plante + Ombre : Poison II et Wither.¦Pflanze + Schatten: Gift II und Verwesung.
-eclipse¦Eclipse¦Éclipse¦Finsternis
-eclipse.desc¦Luz + Sombra: cega inimigos e cura 4 de vida.¦Lumière + Ombre : aveugle les ennemis et vous soigne de 4.¦Licht + Schatten: blendet Feinde und heilt dich um 4.
-crystal_singularity¦Singularidade de Cristal¦Singularité de cristal¦Kristallsingularität
-crystal_singularity.desc¦Vazio + Cristal: atrai inimigos e causa dano.¦Vide + Cristal : attire les ennemis vers vous et les blesse.¦Leere + Kristall: zieht Feinde zu dir und verletzt sie.
-resonance¦Ressonância¦Résonance¦Resonanz
-resonance.desc¦Som + Vento: grande recuo e náusea.¦Son + Vent : fort recul et nausée.¦Klang + Wind: starker Rückstoß und Übelkeit.
-prism¦Prisma¦Prisme¦Prisma
-prism.desc¦Relâmpago + Cristal: raios extras nos 3 inimigos mais próximos.¦Foudre + Cristal : rayons supplémentaires sur les 3 ennemis les plus proches.¦Blitz + Kristall: zusätzliche Strahlen auf die 3 nächsten Feinde.
-thermal_shock¦Choque Térmico¦Choc thermique¦Temperaturschock
-thermal_shock.desc¦Fogo + Gelo: dano extra pela mudança súbita de temperatura.¦Feu + Glace : dégâts supplémentaires dus au changement brutal de température.¦Feuer + Eis: zusätzlicher Schaden durch den plötzlichen Temperaturwechsel.
-vapor¦Vapor¦Vapeur¦Dampf
-vapor.desc¦Fogo + Água: cegueira e lentidão em área.¦Feu + Eau : cécité et lenteur dans la zone.¦Feuer + Wasser: Blindheit und Verlangsamung im Gebiet.
-green_tide¦Maré verde¦Marée verte¦Grüne Flut
-green_tide.desc¦Água + Planta: cura e regenera os aliados próximos.¦Eau + Plante : soigne et régénère les alliés proches.¦Wasser + Pflanze: heilt und regeneriert nahe Verbündete.
+magma¦Magma¦Magma¦Magma
+magma.3¦Vulcão¦Volcan¦Vulkan
+magma.desc¦Fogo + Terra: queima e deixa uma poça de lava que causa dano por 3 s.¦Feu + Terre : brûle et laisse une flaque de lave qui blesse pendant 3 s.¦Feuer + Erde: verbrennt und hinterlässt 3 s lang eine Lavapfütze, die Schaden verursacht.
+caldera¦Caldeira¦Caldeira¦Caldera
+caldera.desc¦Fogo + Água: uma nuvem de vapor cega e desacelera quem estiver dentro.¦Feu + Eau : un nuage de vapeur aveugle et ralentit ceux qui s'y trouvent.¦Feuer + Wasser: Eine Dampfwolke blendet und verlangsamt alle darin.
+wildfire¦Incêndio¦Incendie¦Lauffeuer
+wildfire.desc¦Fogo + Vento: incendeia o inimigo e se espalha para até 3 próximos.¦Feu + Vent : enflamme l'ennemi et se propage à 3 autres proches.¦Feuer + Wind: entzündet den Feind und springt auf bis zu 3 nahe über.
+plasma¦Plasma¦Plasma¦Plasma
+plasma.desc¦Fogo + Relâmpago: muito mais dano a um inimigo e um pouco menos aos outros.¦Feu + Foudre : bien plus de dégâts à un ennemi, un peu moins aux autres.¦Feuer + Blitz: viel mehr Schaden an einem Feind, etwas weniger an den übrigen.
+ice¦Gelo¦Glace¦Eis
+ice.desc¦Água + Vento: congela e desacelera muito por 3 s.¦Eau + Vent : gèle et ralentit fortement pendant 3 s.¦Wasser + Wind: gefriert und verlangsamt 3 s lang stark.
+wood¦Madeira¦Bois¦Holz
+wood.desc¦Água + Terra: prende com raízes por 2 s e cura você.¦Eau + Terre : immobilise avec des racines pendant 2 s et vous soigne.¦Wasser + Erde: fesselt 2 s lang mit Wurzeln und heilt dich.
+discharge¦Descarga¦Décharge¦Entladung
+discharge.desc¦Água + Relâmpago: salta para até 3 inimigos próximos; causa mais dano aos molhados.¦Eau + Foudre : rebondit sur 3 ennemis proches ; blesse davantage les ennemis mouillés.¦Wasser + Blitz: springt auf bis zu 3 nahe Feinde über; trifft nasse Feinde härter.
+avalanche¦Avalanche¦Avalanche¦Lawine
+avalanche.desc¦Vento + Terra: arrasta os inimigos para a frente e os desacelera por 2 s.¦Vent + Terre : emporte les ennemis vers l'avant et les ralentit pendant 2 s.¦Wind + Erde: reißt Feinde nach vorn und verlangsamt sie 2 s lang.
+tempest¦Tempestade¦Tempête¦Unwetter
+tempest.desc¦Vento + Relâmpago: raios caem na área por 3 s.¦Vent + Foudre : la foudre frappe la zone pendant 3 s.¦Wind + Blitz: Blitze schlagen 3 s lang im Gebiet ein.
+magnet¦Ímã¦Aimant¦Magnet
+magnet.desc¦Terra + Relâmpago: junta os inimigos próximos em um ponto.¦Terre + Foudre : rassemble les ennemis proches en un point.¦Erde + Blitz: zieht nahe Feinde an einem Punkt zusammen.
 """)
 
 add('party.', """
@@ -1281,8 +1283,6 @@ evolve_ultimate.title¦Além da Maestria¦Au-delà de la maîtrise¦Jenseits der
 evolve_ultimate.description¦Evolua uma classe para Definitivo¦Faites évoluer un rôle au stade Ultime¦Entwickle eine Rolle zu Ultimativ
 skill_mastery.title¦Ofício de uma Vida¦Métier d'une vie¦Lebenswerk
 skill_mastery.description¦Alcance o nível 50 em qualquer habilidade¦Atteignez le niveau 50 dans une compétence¦Erreiche Stufe 50 in einer Fertigkeit
-socket_rune.title¦Ferreiro de Runas¦Forgerune¦Runenschmied
-socket_rune.description¦Engaste uma runa em uma arma de classe na Mesa da Guilda¦Sertissez une rune dans une arme de rôle à la Table de guilde¦Setze eine Rune am Gildentisch in eine Rollenwaffe ein
 slay_boss.title¦Flagelo dos Ermos¦Fléau des terres sauvages¦Schrecken der Wildnis
 slay_boss.description¦Derrote um chefe de torre, santuário ou acampamento¦Vainquez un boss de tour, de sanctuaire ou de camp¦Besiege einen Turm-, Schrein- oder Lagerboss
 slay_herald.title¦Amanhecer Após a Escuridão¦Aube après les ténèbres¦Morgen nach der Dunkelheit
@@ -1308,18 +1308,10 @@ summon_eclipse.description¦Convoque o Eclipse usando o Astrolábio do Crepúscu
 add('aptitudes.', """
 accessory.phoenix¦O Amuleto da Fênix traz você de volta à vida!¦L'Amulette du phénix vous ramène à la vie !¦Das Amulett des Phönix bringt dich ins Leben zurück!
 fusion.triggered¦Fusão: %s!¦Fusion : %s !¦Fusion: %s!
+legacy_runes.refund¦As runas foram retiradas do mod: você recebe %s Fragmento(s) de Alma pelas que estavam em suas armas.¦Les runes ont été retirées du mod : vous recevez %s Fragment(s) d'âme pour celles de vos armes.¦Runen wurden aus der Mod entfernt: Du erhältst %s Seelensplitter für die Runen in deinen Waffen.
 weapon.unlocked¦Arma desbloqueada: %s¦Arme débloquée : %s¦Waffe freigeschaltet: %s
 weapon.locked¦Você ainda não alcançou essa evolução com esta classe ativa.¦Vous n'avez pas encore atteint cette évolution avec ce rôle actif.¦Du hast diese Entwicklung mit dieser aktiven Rolle noch nicht erreicht.
 weapon.already¦Você já possui essa arma (inventário ou baú do Ender).¦Vous possédez déjà cette arme (inventaire ou coffre de l'Ender).¦Du besitzt diese Waffe bereits (Inventar oder Endertruhe).
-rune.sockets¦Runas: %s/%s¦Runes : %s/%s¦Runen: %s/%s
-rune.hint¦Leve a arma e uma runa à Mesa da Guilda para engastar.¦Apportez l'arme et une rune à la Table de guilde pour la sertir.¦Bringe die Waffe und eine Rune zum Gildentisch, um sie einzusetzen.
-rune.socketed¦%s engastada no espaço %s/%s.¦%s sertie dans l'emplacement %s/%s.¦%s in Platz %s/%s eingesetzt.
-rune.full¦Os dois espaços desta arma já estão ocupados.¦Les deux emplacements de cette arme sont déjà remplis.¦Beide Sockel dieser Waffe sind bereits belegt.
-rune.duplicate¦Esta arma já possui essa runa.¦Cette arme possède déjà cette rune.¦Diese Waffe enthält diese Rune bereits.
-rune.none¦Esta arma não possui runas.¦Cette arme n'a aucune rune.¦Diese Waffe enthält keine Runen.
-rune.remove_cost¦Você precisa de %s esmeraldas para remover uma runa.¦Il faut %s émeraudes pour retirer une rune.¦Du benötigst %s Smaragde, um eine Rune zu entfernen.
-rune.removed¦Você removeu %s por %s esmeraldas. A runa foi perdida.¦Vous avez retiré %s pour %s émeraudes. La rune est perdue.¦Du hast %s für %s Smaragde entfernt. Die Rune ist verloren.
-rune.remove_hint¦Shift + clique direito na Mesa da Guilda (outra mão vazia): remove a última runa por esmeraldas.¦Maj + clic droit sur la Table de guilde (autre main vide) : retire la dernière rune contre des émeraudes.¦Umschalt + Rechtsklick auf den Gildentisch (andere Hand leer): Entfernt die letzte Rune gegen Smaragde.
 config.no_permission¦Somente um operador pode alterar a configuração do servidor.¦Seul un opérateur peut modifier la configuration du serveur.¦Nur ein Operator kann die Serverkonfiguration ändern.
 config.unknown¦Opção desconhecida: %s¦Option inconnue : %s¦Unbekannte Option: %s
 config.invalid¦Valor inválido para %s: "%s"¦Valeur invalide pour %s : "%s"¦Ungültiger Wert für %s: "%s"
@@ -1415,8 +1407,6 @@ eclipse_start¦O sol se apaga¦Le soleil s'efface¦Die Sonne verblasst
 eclipse_totality¦Totalidade do Eclipse¦Totalité de l'Éclipse¦Totale Finsternis
 herald_spawn¦O Arauto chega¦Le Héraut arrive¦Der Herold erscheint
 combo_finisher¦Finalização de combo¦Coup final de combo¦Komboabschluss
-rune_socket¦Runa engastada¦Rune sertie¦Rune eingesetzt
-rune_remove¦Runa removida¦Rune retirée¦Rune entfernt
 ui_metal_select¦Clique metálico¦Clic métallique¦Metallklick
 ui_metal_unlock¦Desbloqueio metálico¦Déverrouillage métallique¦Metallfreischaltung
 ui_metal_denied¦Metal bloqueado¦Métal verrouillé¦Metall gesperrt
@@ -1728,7 +1718,7 @@ advancement.aptitudes.life_vessel.description¦Use um Vaso de vida.¦Utilisez un
 advancement.aptitudes.bestiary_complete.title¦Cronista¦Chroniqueur¦Chronist
 advancement.aptitudes.bestiary_complete.description¦Descubra todas as criaturas do bestiário.¦Découvrez toutes les créatures du bestiaire.¦Entdecke alle Kreaturen des Bestiariums.
 advancement.aptitudes.synergist.title¦Sinergista¦Synergiste¦Synergetiker
-advancement.aptitudes.synergist.description¦Ative as cinco sinergias (Y1-Y5) em uma única sessão.¦Activez les cinq synergies (Y1-Y5) en une seule session.¦Aktiviere alle fünf Synergien (Y1-Y5) in einer einzigen Sitzung.
+advancement.aptitudes.synergist.description¦Ative as quatro sinergias (Y1, Y2, Y4 e Y5) em uma única sessão.¦Activez les quatre synergies (Y1, Y2, Y4 et Y5) en une seule session.¦Aktiviere alle vier Synergien (Y1, Y2, Y4 und Y5) in einer einzigen Sitzung.
 advancement.aptitudes.eclipse_caller.title¦Quem chama a noite¦Celui qui appelle la nuit¦Wer die Nacht ruft
 advancement.aptitudes.eclipse_caller.description¦Convoque um Eclipse com o Astrolábio do Crepúsculo ou Damnorath.¦Invoquez une Éclipse avec l'Astrolabe du Crépuscule ou Damnorath.¦Beschwöre eine Sonnenfinsternis mit dem Astrolabium der Abenddämmerung oder dem Damnorath.
 synergy.aptitudes.disabled¦As sinergias estão desativadas neste servidor.¦Les synergies sont désactivées sur ce serveur.¦Synergien sind auf diesem Server deaktiviert.
@@ -1736,7 +1726,6 @@ synergy.aptitudes.status¦Sinergias ativadas nesta sessão: %s/%s¦Synergies act
 synergy.aptitudes.line¦%s · %s: %s¦%s · %s : %s¦%s · %s: %s
 synergy.aptitudes.name.1¦Trilha ↔ Habilidades¦Voie ↔ Capacités¦Pfad ↔ Fähigkeiten
 synergy.aptitudes.name.2¦Ressonância de grupo¦Résonance de groupe¦Gruppenresonanz
-synergy.aptitudes.name.3¦Elementos ↔ Runas¦Éléments ↔ Runes¦Elemente ↔ Runen
 synergy.aptitudes.name.4¦Armadura ↔ Trilha¦Armure ↔ Voie¦Rüstung ↔ Pfad
 synergy.aptitudes.name.5¦Combos ↔ Pedras angulares¦Combos ↔ Clés de voûte¦Kombos ↔ Schlusssteine
 synergy.aptitudes.seen¦ativa¦active¦aktiv

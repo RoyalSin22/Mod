@@ -1,0 +1,175 @@
+# V103 — Chamán: elementos, evolución y mezclas (diseño aprobado; fase 1 en código)
+
+Rol `ELEMENTALIST` (el Chamán). El autor aprobó el diseño completo el 2026-12-22, incluidas las cifras marcadas **[propuesta]** y los nombres
+«Furia elemental» y «Marejada». La **fase 1 está en código** (sin probar en partida); las fases 2–4, pendientes. Las cifras viven en clases
+puras con JUnit.
+
+## 1. Idea
+
+El Chamán lleva pocos elementos base y los **mezcla al vuelo**: lanza uno, cambia de elemento y el siguiente lanzamiento sale
+como la fusión de los dos. Cada elemento evoluciona **con el uso** en tres niveles, en una sola línea sin ramas. El Éter no es
+un elemento: es la energía (maná y Frasco de Éter).
+
+## 2. Elementos base
+
+| Elemento | Nivel 1 | Nivel 2 | Nivel 3 | Disponible |
+|---|---|---|---|---|
+| Fuego | Ascuas | Llamarada | Supernova | Desde el inicio |
+| Agua | Marea | Maremoto | Océano | Desde el inicio |
+| Viento | Vendaval | Tornado | Huracán | Desde el inicio |
+| Rayo | Relámpago | Trueno | Tormenta | Desde el inicio |
+| Tierra | Temblor | Terremoto | Gea | Desde el inicio |
+| Luz | Alba | Resplandor | Sol | Nivel 40 (se elige Luz o Sombra); la otra a nivel 50 |
+| Sombra | Penumbra | Eclipse | Vacío | Igual que Luz |
+
+En pantalla, el nivel 2 de Sombra se escribe «Eclipse (Sombra)» para no confundirlo con el evento.
+
+**Casillas:** 1 al empezar, 2 a nivel 10 y 3 a nivel 20. Luz y Sombra usan casillas propias. Cambiar un elemento ya colocado gasta un
+**cambio**; se gana uno cada 5 niveles del rol. Al quitar un elemento se conserva su afinidad.
+
+## 3. Evolución por uso
+
+| Nivel | Afinidad **[propuesta]** | Qué da |
+|---|---|---|
+| 1 | 0 | Efecto base |
+| 2 | 150 | Pasiva de combate |
+| 3 | 600 | Técnica propia y utilidad completa fuera de combate |
+
+- Cada lanzamiento que **daña a una criatura hostil** (o cura a un aliado herido) da 1 punto; una fusión da 0,5 a cada base.
+- Rendimiento decreciente por objetivo repetido, con el mismo criterio que `logic/XpDiminishing`, para evitar granjas.
+- Al subir de nivel cambian el nombre, el color, la densidad de partículas y el sonido.
+
+| Elemento | Pasiva de combate (nivel 2) **[propuesta]** | Fuera de combate (nivel 3) **[propuesta]** |
+|---|---|---|
+| Fuego | Los golpes a objetivos ardiendo hacen +10 % | 20 % de fundir la mena al minarla; inmune al daño de bloques calientes |
+| Agua | Curas 1 de salud al golpear mojado (espera 4 s) | Respiración bajo el agua; regeneración lenta bajo la lluvia |
+| Viento | +10 % de velocidad 3 s tras lanzar | +10 % de velocidad fuera de combate; caída lenta al agacharte |
+| Rayo | 15 % de saltar a otro enemigo a 4 bloques | Llamar a la lluvia una vez por día de juego |
+| Tierra | +2 de armadura al pisar suelo natural | Minar piedra más rápido; los cultivos cercanos crecen algo antes |
+| Luz | Los lanzamientos curan 1 a aliados a 6 bloques | Inmune a ceguera y oscuridad |
+| Sombra | +10 % de daño por la espalda | Visión nocturna; las criaturas te detectan a menos distancia |
+
+La caída lenta de Viento **no** anula el daño por completo, para no pisar la legendaria «Señor de los Cielos».
+
+## 4. Mezcla al vuelo
+
+1. Lanzas con el elemento A: queda «cargado» durante **4 s [propuesta]** (el Proyectil tiene 3 s de espera; con 3 s justos la ventana
+   se cerraría antes de poder usarlo). «Cambio de marea» la alarga 1 s por rango.
+2. Cambias a B.
+3. El siguiente Proyectil, Estallido, Ráfaga o Lanza sale como la fusión A+B, y la carga se consume.
+
+No importa el orden. Si la pareja no tiene fusión, sale el elemento B normal. El nivel de la fusión es el **menor** de sus dos bases.
+
+| Pareja | Fusión | Efecto **[propuesta]** |
+|---|---|---|
+| Fuego + Tierra | Magma (Volcán a nivel 3) | Charco de lava breve: daño por tiempo |
+| Fuego + Agua | Caldera | Nube de vapor: ceguera y daño leve |
+| Fuego + Viento | Incendio | El fuego se propaga a 3 enemigos cercanos |
+| Fuego + Rayo | Plasma | Daño alto a un objetivo, atraviesa armadura en parte |
+| Agua + Viento | Hielo | Congela: lentitud fuerte |
+| Agua + Tierra | Madera | Raíces que inmovilizan y te curan |
+| Agua + Rayo | Descarga | Salta entre objetivos, más si están mojados |
+| Viento + Tierra | Avalancha | Empuje frontal y derribo |
+| Viento + Rayo | Tempestad | Zona breve con rayos |
+| Tierra + Rayo | Imán | Atrae a los enemigos hacia un punto |
+| Luz + Fuego | Llama sagrada | Quema con daño extra a no muertos |
+| Luz + Agua | Agua bendita | Cura en área y limpia efectos negativos |
+| Sombra + Tierra | Fosa | Hunde y ralentiza |
+| Sombra + Viento | Susurro | Miedo breve e invisibilidad corta para ti |
+
+**Supremas** (las lanza la definitiva; eliges una; bases a nivel 2 o más): Desintegración (Tierra + Fuego + Viento), Diluvio celeste (Agua +
+Rayo + Viento) y Dualidad (Luz + Sombra). Sin ninguna disponible, la definitiva actúa como ahora.
+
+## 5. Ventajas y entorno
+
+Ciclo: Fuego > Viento > Rayo > Tierra > Agua > Fuego. **+20 %** contra el débil y **−15 %** contra el fuerte. Solo se aplica a criaturas con un
+elemento asignado por etiqueta de datos (`data/aptitudes/tags/entity_type/element_*`) **[propuesta]**: blaze → Fuego, ahogado → Agua,
+breeze → Viento, etc. El resto es neutro.
+
+Entorno **+10 % [propuesta]**: Agua bajo la lluvia, Fuego en el Nether, Sombra de noche, Tierra bajo tierra.
+
+## 6. Árbol: qué cambia
+
+| Decisión | Nodos |
+|---|---|
+| Se mantienen | Proyectil, Estallido, Ráfaga, Aura, Lanza, Muro, Afinidad, Dominio, Muerte resonante, Eco, Armonía, Elementos desatados |
+| Cambian | **Tótem** y **Forma elemental** (una versión por elemento); **Reacción** (con espera, para que no esté siempre activa); **Cambio de marea** (alarga la mezcla); **Reacción en cadena** y **Fusión estable** (con cualquier fusión; la segunda con espera propia); **Guarda** (protege según el elemento activo) |
+| Nuevo | Una sola activa, **Técnica elemental**, que cambia con el elemento activo a nivel 3 (el límite es de 16 activas por rol y ya hay unas 13) |
+| Cambian de nombre | «Tormenta» (Maestro) y «Tempestad I–III» (Senda), que chocan con los nombres nuevos. **Falta elegir los nombres** |
+| Se retiran | Cristal, Sonido y Veneno como elementos, y el paso Fuego → Magma por rango |
+
+El último punto corrige un fallo visto al leer el código: con Afinidad a rango 3, el Fuego se vuelve Magma antes de buscar fusiones y pierde
+las tres suyas.
+
+**Rueda de elementos:** mantener G abre la rueda; un toque corto sigue pasando al siguiente.
+
+## 7. Mundos existentes
+
+Los elementos se guardan por nombre (`RoleData`, lista `elements`), así que se pueden convertir al cargar.
+
+| Guardado | Pasa a **[propuesta]** |
+|---|---|
+| fire, water, wind, lightning, earth | Igual |
+| magma | Fuego |
+| ice | Agua |
+| plant | Tierra |
+| light, shadow | Igual si el nivel del rol lo permite; si no, elección libre |
+| void | Sombra (misma condición) |
+| poison, crystal, sound | Elección libre |
+
+Si dos se convierten en el mismo, el repetido da una elección libre. Los nodos no cambian de id y no se pierden puntos. `active_element` es un índice
+dentro de esa lista: se recalcula después de convertir.
+
+## 8. Arquitectura
+
+| Pieza | Función |
+|---|---|
+| `role/ElementTable` (pura) | Datos: niveles, nombres, ciclo de ventaja, parejas y supremas |
+| `role/AffinityRules` (pura) | Puntos, umbrales y rendimiento decreciente |
+| `role/ElementSlotsRules` (pura) | Casillas, cambios ganados y conversión de mundos antiguos |
+| `ability/ElementMix` | Carga de mezcla por jugador, en memoria, limpiada con `SessionCleanup` |
+| `ability/ElementEffects`, `ElementFusions` | Efectos; las fusiones dejan de depender solo del Estallido |
+| Attachment nuevo `aptitudes:element_affinity` (`copyOnDeath`) | Afinidad por nombre de elemento y cambios gastados. Aparte de `RoleData`, cuyo códec tiene ya 14 de los 16 campos posibles |
+| Cliente | Rueda de elementos, indicador de mezcla y nivel en el HUD |
+
+## 9. Fases
+
+| Fase | Contenido | Se puede jugar |
+|---|---|---|
+| 1 ✔ | Tabla, casillas, conversión, mezcla al vuelo, 10 fusiones físicas, ventajas, rueda | Sí |
+| 2 ✔ | Afinidad, tres niveles, pasivas, utilidad, entorno, aspecto por nivel | Sí |
+| 3 | Luz y Sombra con sus cuatro fusiones | Sí |
+| 4 | Técnica elemental, Tótem y Forma por elemento, reacciones, supremas | Sí |
+
+### Decisiones tomadas al programar la fase 1
+
+- **Cambio de marea** conserva su bonificación de daño y además alarga la ventana.
+- **Fusión estable:** espera propia de 15 s.
+- **Fusiones y ventaja:** media de las dos bases.
+- **Criaturas por elemento:** Fuego (blaze, cubo de magma, ghast, Escorificador), Agua (ahogado, guardianes), Viento (breeze, fantasma, vex), Rayo
+  (creeper, bruja), Tierra (lepisma, araña de cueva, zombi momificado, devastador, Warden).
+- **Reiniciar el árbol** sigue liberando los elementos, como antes; no devuelve los cambios gastados.
+- **Luz y Sombra** se conservan sin fusiones hasta la fase 3.
+
+### Decisiones tomadas al programar la fase 2
+
+- **Pasiva de combate:** solo la del elemento activo, para no sumar tres a la vez. **Utilidad:** la de cualquier elemento colocado.
+- **Afinidad:** un punto por lanzamiento, no por golpe, aunque el daño llegue ticks después. El Estallido de Agua solo da afinidad si cura a
+  otro jugador herido, y el de Viento no da ninguna, porque no hace daño. No cuentan el daño derivado, las invocaciones ni los jugadores.
+- **Objetivo repetido:** 10 lanzamientos completos por criatura; después `10 / lanzamientos`, con suelo del 10 %.
+- **«Golpear mojado»:** vale si lo estás tú o si lo está el enemigo.
+- **Fundir la mena:** solo hierro, cobre y oro en bruto. Con Toque de seda no cambia nada; las menas de otros mods tampoco.
+- **Caída de Viento:** agachado bajas más despacio y recibes la mitad del daño por caída, sin anularlo.
+- **Lluvia:** agachado con el Orbe elemental, Rayo activo y a nivel 3; dura 5 minutos. Solo en el mundo normal, si no llueve ya y con
+  `doWeatherCycle` activado. **Afecta a todo el servidor.**
+- **Tierra, minar más rápido:** funciona con un pico en la mano, sea cual sea el bloque.
+- **Entorno:** el diseño no fija ninguno para Viento ni Rayo.
+- **Criaturas con tabla propia (MEC-2):** en ellas no se aplica el ciclo de ventaja, para no sumar dos bonus (`docs/MEC2_AFINIDADES.md`).
+- **Luz y Sombra:** sin afinidad, niveles ni pasivas nuevas hasta la fase 3.
+
+## 10. Riesgos
+
+- **Balance:** la mezcla añade daño sin gastar más maná. Medir con `/aptitudes telemetry` antes de tocar cifras.
+- **Conversión:** es el punto delicado; necesita pruebas JUnit con cada elemento antiguo y una copia de un mundo real.
+- **PvP:** los efectos siguen siendo solo contra criaturas, como ahora.
+- **Textos:** muchos nombres nuevos en 11 idiomas; siempre por los catálogos de `tools/lang`.

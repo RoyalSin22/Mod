@@ -5,6 +5,49 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (V103 fase 2: afinidad de los elementos del Chamán)
+- **Afinidad por uso:** cada lanzamiento que daña a un enemigo o cura a un aliado da 1 punto a su elemento (0,5 a cada base en una
+  fusión). Con 150 llega al nivel 2 y con 600 al 3. Repetir el mismo objetivo rinde menos a partir de 10 lanzamientos. Se conserva al
+  morir y al cambiar de elemento.
+- **Pasiva de combate (nivel 2, solo el elemento activo)** y **utilidad (nivel 3, cualquier elemento colocado)** para los 5 elementos base.
+  Con Rayo a nivel 3, agacharse y usar el Orbe elemental llama a la lluvia una vez por día de juego.
+- **Entorno (+10 %):** Agua bajo la lluvia, Fuego en el Nether y Tierra bajo tierra.
+- **Aspecto por nivel:** nombre, color, cantidad de partículas y sonido. El Magma a nivel 3 se llama Volcán.
+- **Comando** `/roles admin affinity <jugador> <elemento> <0-600>` para probarlo.
+- Las curas de los Estallidos de Agua y Luz pasan por `CombatEvents.heal`: ahora cuentan en la telemetría y dan la señal de curación.
+- Sin probar en partida.
+
+### Cambiado (V103 fase 1: elementos y mezclas del Chamán)
+- **Elementos:** de 14 a **5 base** (Fuego, Agua, Viento, Rayo, Tierra), con casillas a nivel 1, 10 y 20. Cada 5 niveles se gana un
+  cambio para sustituir uno por otro; antes la elección era permanente.
+- **Mezcla al vuelo:** lanza con un elemento, cambia y vuelve a lanzar antes de 4 s: Proyectil, Estallido, Ráfaga y Lanza salen como
+  la fusión de los dos. Diez fusiones nuevas sustituyen a las doce que solo se añadían al Estallido. El HUD muestra la carga.
+- **Ventaja elemental** (+20 % / −15 %) por etiquetas de datos `element_*`.
+- **Rueda de elementos** al mantener `G`; un toque sigue pasando al siguiente (ahora al soltar la tecla).
+- **Nodos:** Cambio de marea alarga además la ventana 1 s por rango; Reacción en cadena y Fusión estable valen con cualquier fusión
+  y la segunda gana 15 s de espera. «Tormenta» (Maestro) se llama «Furia elemental» y «Tempestad I–III» (Senda), «Marejada I–III».
+- **Mundos anteriores:** los elementos retirados se convierten al cargar (Magma→Fuego, Hielo→Agua, Planta→Tierra, Vacío→Sombra; el resto
+  y los repetidos quedan como elección libre). Luz y Sombra se conservan desde el nivel 40 y 50, pero aún no se pueden elegir.
+- **Corregido:** con Afinidad a rango 3 el Fuego se convertía en Magma antes de comprobar las fusiones y perdía las suyas.
+- Sin probar en partida.
+
+### Retirado (sistema de runas, por decisión del autor)
+- **Fuera del mod:** las 8 runas con sus recetas, texturas y modelos, el engarce en la Mesa del gremio, dos sonidos, 17 opciones
+  `rune*` y el logro «Forjador de runas» (el logro del jefe pasa a colgar de la raíz). Quedan 22 logros.
+- **Mundos anteriores** (`item/LegacyRunes`, reglas puras en `LegacyRuneRules`): los ids `rune_*` son alias de registro del
+  Fragmento de alma, así que las runas guardadas en inventarios y cofres se convierten al cargar. Las armas engarzadas
+  pierden los datos y los modificadores al pasar por el inventario y devuelven un fragmento por runa.
+- **Sinergia Y3 (elementos ↔ runas) y `synergyBonusY3Damage`:** eliminadas. «Sinergista» pide ahora las cuatro restantes.
+- **Cambiado, contrato «Forja en la Mesa del gremio»:** solo avanzaba con runas desde que V80 quitó las armaduras de rol. Ahora
+  cuenta cualquier equipo no apilable fabricado en la Mesa, salvo el grimorio.
+- **Balance:** las armas de rol pierden esos efectos sin compensación (`docs/BALANCE.md`). Sin probar en partida.
+
+### Cambiado (MEC-2 adaptado a los elementos de V103)
+- Hielo, Magma y Planta de la tabla pasan a ser las fusiones Hielo, Magma y Madera. Los retirados se sustituyen: Sonido por
+  Tierra (Osario, Gran Osario y Guardián), Cristal por Imán (Coloso) y Vacío por Tierra (Errante).
+- Una fusión usa su propia afinidad si la criatura la tiene; si no, la media de sus dos elementos.
+- Contra estas ocho criaturas manda esta tabla y no se suma el ciclo de ventaja elemental. Con `elementAffinities` en `false` vuelve el ciclo.
+
 ### Añadido (OPT-3, presupuesto de partículas de los efectos, 2026-12-22)
 - **Presupuesto común** para todas las partículas que dibujan los efectos de batalla del mod (los 20 roles, firmas, definitivas, piedras angulares,
   parada y golpe cargado): opción de cliente `fxParticleBudget` (2400 por segundo, margen de un segundo; 0 = sin límite). Por debajo de la mitad del

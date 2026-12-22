@@ -7,7 +7,28 @@
 - **Opción:** `elementAffinities`, activada por defecto.
 - **Visibilidad:** en la carta del bestiario, con las estadísticas (3 muertes en mobs, 1 en jefes).
 
-## 1. Tabla
+## 0. Adaptación a V103 (sustituye a la tabla del apartado 1)
+
+V103 dejó 5 elementos base, Luz, Sombra y 10 fusiones. La tabla en vigor es la de `mob/ElementAffinityRules`:
+
+| Criatura | Débil (+25 %) | Resiste (−25 %) |
+|---|---|---|
+| Custodio | Rayo, Agua | Tierra, Fuego |
+| Escorificador | Hielo (fusión), Agua | Fuego, Magma (fusión) |
+| Osario Quebrado y Gran Osario | Luz, **Tierra** | Sombra, Hielo (fusión) |
+| Errante Velado | Luz, Viento | Sombra, **Tierra** |
+| Coloso Sin Rostro | Rayo, **Imán** (fusión) | Tierra, Madera (fusión) |
+| Guardián Desmontado | **Tierra**, Rayo | Madera (fusión), Viento |
+| Autómata Antiguo | Agua, Rayo | Fuego, Viento |
+
+- **Sustitutos (en negrita, aprobados por el autor):** Sonido pasa a Tierra (el temblor quiebra los huesos y separa las piezas), Cristal a Imán y
+  Vacío a Tierra (la roca atraviesa al espíritu).
+- **Fusiones:** usan su propia afinidad; si la criatura no la tiene, la media de sus dos elementos.
+- **Sin doble bonus:** contra estas criaturas no se aplica el ciclo de ventaja de V103 (+20 % / −15 %). El entorno (+10 %) sí.
+- **Dónde se abre ahora el ámbito:** `ElementEffects.bolt` y `burst` sin fusión, `ElementFusions.hit` y `ElementalistKit.applyElement`.
+- **Por vigilar:** Rayo es débil en cuatro de las ocho criaturas; Luz aún no se puede elegir (fase 3 de V103).
+
+## 1. Tabla original (antes de V103)
 
 Regla pura en `mob/ElementAffinityRules` (JUnit: `mob/ElementAffinityRulesTest`). Los elementos que no salen son neutros.
 

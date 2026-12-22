@@ -90,7 +90,7 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.souls.SoulsManager.register();
 		ProgressManager.registerLifecycleEvents();
 		RoleManager.registerLifecycleEvents();
-		dev.aptitudes.rune.RuneSocketing.register();
+		dev.aptitudes.item.LegacyRunes.register(); // runas retiradas: conversión de mundos anteriores
 		dev.aptitudes.event.EclipseManager.register();
 		dev.aptitudes.event.WorldEventManager.register();
 		dev.aptitudes.event.Expeditions.register(); // F5
@@ -99,6 +99,7 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.ability.Keystones.register();
 		dev.aptitudes.ability.SynergyTracker.register(); // v65 C5
 		dev.aptitudes.ability.CombatEvents.register(); // V94
+		dev.aptitudes.ability.ElementEvolution.register(); // V103
 		dev.aptitudes.ability.CombatTelemetry.register(); // V94
 		dev.aptitudes.ability.ImpactFeedback.register(); // V96
 		dev.aptitudes.config.ConfigSync.register();

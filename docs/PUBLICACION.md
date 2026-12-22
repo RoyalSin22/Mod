@@ -75,7 +75,7 @@ Pesca y Encantamiento. Mejora tus atributos en la Hoguera y combina un rol princ
 - **Ayuda dentro del juego.** Un tutorial de seis pasos y un grimorio de 23 capítulos explican los sistemas.
   Ajusta el HUD con Mayús + O; los operadores pueden editar las reglas del servidor desde su pantalla.
 
-También incluye combos, runas, accesorios, élites, campeones y jefes. La exclusividad de las habilidades
+También incluye combos, accesorios, élites, campeones y jefes. La exclusividad de las habilidades
 legendarias es opcional. Disponible en inglés y español, con seis variantes regionales de español.
 La candidata de T8 añade una traducción inicial a portugués de Brasil, francés y alemán: las 3512 claves,
 con interfaz, objetos, los 23 capítulos del grimorio, nodos de rol y las 60 sendas completas. Conviene

@@ -166,7 +166,7 @@ public final class RolePassives {
 				quietEffect(player, StatusEffects.HERO_OF_THE_VILLAGE, 60, haggling - 1);
 			}
 
-			ElementEffects.tick(player, ticks);
+			ElementEffects.tick(player);
 		}
 	}
 
@@ -225,6 +225,7 @@ public final class RolePassives {
 			amount = RoleArmorSets.modifyIncoming(victim, source, amount);
 			amount = RoleMechanics.incoming(victim, source, amount);
 			amount = ExtraKits.incoming(victim, source, amount); // v67: habilidades nuevas por rol
+			amount = ElementEvolution.incoming(victim, source, amount); // V103: caída suave de Viento
 		}
 
 		// Nigromante – Drenaje vital también funciona con el daño de sus esbirros.
@@ -266,7 +267,6 @@ public final class RolePassives {
 			int edge = RoleManager.activeRank(player, "keen_edge");
 			if (edge > 0 && player.getMainHandStack().getItem() instanceof SwordItem) multiplier += 0.07f * edge;
 			multiplier += Combos.damageBonus(player, target); // v28: combo (+3 % por golpe, máx. +15 %)
-			multiplier += dev.aptitudes.rune.RuneSocketing.eclipseBonus(player, target); // v34: Runa del Eclipse
 		}
 
 		multiplier *= RoleArmorSets.outgoingMultiplier(player, target, source, direct); // Set de rol y arma de rol
@@ -275,6 +275,7 @@ public final class RolePassives {
 		float synergyDamage = AbilityManager.synergyContext(player).damageBonus();
 		if (synergyDamage > 1.0f) SynergyTracker.mark(player, 0);
 		multiplier *= synergyDamage;
+		multiplier *= ElementEvolution.outgoing(player, target); // V103: pasiva de Fuego
 		multiplier *= Signatures.markMultiplier(target, player); // Asesino: Marca de muerte
 		if (direct) multiplier *= Parry.finisherMultiplier(player, target, source); // C7 · S3 / INT-2: golpe de gracia, dentro del tope
 		if (direct) multiplier *= ChargedStrikes.multiplier(player, target, source); // INT-2 fase B: golpe cargado, dentro del tope
@@ -315,14 +316,14 @@ public final class RolePassives {
 
 	/** @return {@code false} si el golpe debe cancelarse. */
 	public static boolean allowIncomingDamage(ServerPlayerEntity player, DamageSource source, float amount) {
-		// Elementalista (Magma): inmune al suelo ardiente.
-		if (source.isOf(DamageTypes.HOT_FLOOR) && ElementEffects.ignoresHotFloor(player)) return false;
-
 		// Paladín – Bastión sagrado: ningún daño (salvo el que ignora la invulnerabilidad, p. ej. /kill o el vacío).
 		if (AbilityState.isInvulnerable(player)
 				&& !source.isIn(net.minecraft.registry.tag.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
 			return false;
 		}
+
+		// Chamán – utilidad de Fuego (V103): inmune a los bloques calientes.
+		if (ElementEvolution.ignores(player, source)) return false;
 
 		// Las invocaciones nunca dañan a jugadores (p. ej. flechas perdidas de esqueletos esbirros).
 		if (source.getAttacker() != null && AbilityState.isSummon(source.getAttacker())) return false;

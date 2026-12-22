@@ -8,7 +8,7 @@ Sistema RPG con tres capas que se combinan:
 - **20 roles** (clases) en **5 categorías**. Eliges uno **principal** y uno **secundario**; ambos conservan su progreso, árbol de talentos, habilidades equipables y evoluciones. Nivel máximo inicial 50, una senda exclusiva por rol y una piedra angular al final.
 - **Evolución de roles**: Base → **Maestro** → **Definitivo** (nivel + prueba + ítem), con títulos propios, una **habilidad característica** al llegar a Maestro (tecla `Z`) y una **definitiva** al llegar a Definitivo (tecla `R`).
 - **16 habilidades legendarias** (tecla `H`; se eligen en el árbol de talentos): la exclusividad por servidor es opcional y está desactivada por defecto.
-- **Armas, la Armadura Ascendida, accesorios, runas y cuatro pociones propias**, con recetas consultables en el grimorio.
+- **Armas, la Armadura Ascendida, accesorios y cuatro pociones propias**, con recetas consultables en el grimorio.
 - **Templo del Custodio** subterráneo en desierto y badlands: cisterna, alas en espiral, prueba de combate, guardián, cámaras de metal y Vasos de vida (+1 corazón permanente, hasta 5). Plano en [`docs/V89_REDISENO_TEMPLO.md`](docs/V89_REDISENO_TEMPLO.md).
 - **Fortaleza de las Tres Torres**: barbacana, murallas rotas, dos torres de vigilancia y Torre del Mariscal con el Coloso;
   botín de exploración y cámara final. Plano en [`docs/V88_REDISENO_ESTRUCTURAS.md`](docs/V88_REDISENO_ESTRUCTURAS.md).
@@ -220,28 +220,41 @@ Cada rango cuesta 1 punto del rol y exige 5 niveles más que el anterior. Puntos
 | Monje | Golpes a mano vacía | Puños de hierro (+daño desarmado) | Palma de chi (golpe y empujón) | Esquiva (evita ataques) | Meditación (regeneración, resistencia y energía) | Vendas de puño (mano secundaria) |
 | Elementalista | Hechizos elementales | Afinidad elemental (pasiva del elemento activo) | Proyectil elemental | Dominio elemental (pasivas de los otros elementos dominados) | Estallido elemental | Orbe elemental (cambia de elemento) |
 
-### Elementalista
+### Chamán (`elementalist`)
 
-Domina **hasta 3 de 14 elementos**: el 1.º al elegir el rol, el 2.º al nivel 10 y el 3.º al nivel 20. Se eligen en la pantalla de roles y la elección es permanente: solo se liberan reiniciando el árbol (`/roles respec elementalist`). Con `G` (o el Orbe) cambias el **elemento activo**, que determina el efecto de los nodos.
+Domina **hasta 3 de los 5 elementos base** (al nivel 1, 10 y 20). Se eligen en J → Elementos; cada 5 niveles del rol se gana **un cambio** para sustituir uno por otro. Un toque de `G` (o el Orbe) pasa al siguiente elemento; **mantener `G`** abre la rueda para elegirlo.
 
-`r` es el rango del nodo. Con el rango 3 de Afinidad, el Fuego evoluciona a Magma (`ElementRules.EVOLUTION_RANK`).
+**Afinidad (V103):** los elementos evolucionan con el uso. Con 150 puntos ganan una pasiva de combate (solo el elemento activo) y con 600 una
+utilidad que funciona siempre: por ejemplo, Fuego funde a veces la mena y Rayo llama a la lluvia una vez al día (agachado, con el Orbe elemental).
+
+**Mezcla al vuelo (V103):** una activa elemental deja su elemento cargado 4 s (más con «Cambio de marea»). Si cambias de elemento y lanzas Proyectil, Estallido, Ráfaga o Lanza dentro de esa ventana, sale como la fusión de los dos y gasta la carga. Aura, Muro y Tótem solo cargan.
+
+`r` es el rango del nodo.
 
 | Elemento | Proyectil | Estallido | Pasiva |
 |---|---|---|---|
 | Fuego | Daño + quemadura | Quema en área | Resistencia al fuego |
-| Hielo | Ralentiza y congela | Congelación en área | Inmune a la congelación |
+| Agua | Daño que te cura | Cura a los aliados y empuja | Respiración acuática (+ nado rápido desde el rango 2) |
+| Viento | Gran empuje | Empuje + levitación; te da Velocidad | +3 bloques de caída segura/rango |
 | Rayo | Daño en cadena a r enemigos | Rayos (solo visuales) sobre 1+r enemigos | +3 % de velocidad/rango |
 | Tierra | Lanza al objetivo por los aires | Lanza y ralentiza en área | +1 de armadura/rango |
-| Viento | Gran empuje | Empuje + levitación; te da Velocidad | +3 bloques de caída segura/rango |
-| Agua | Daño que te cura | Cura a los aliados y empuja | Respiración acuática (+ nado rápido desde el rango 2) |
-| Planta | Veneno | Raíces + veneno | Regeneración sobre tierra u hojas |
-| Magma | Daño alto + fuego + empuje | Daño de fuego alto | Inmune a bloques de magma, +1 de dureza/rango |
-| Sombra | Descomposición + ceguera | Ceguera y debilidad; te vuelves invisible | Visión nocturna en la oscuridad |
-| Luz | Doble daño a no muertos; el objetivo brilla | Cura 2+r a los aliados; doble daño a no muertos | Inmune a ceguera y oscuridad |
-| Vacío | +10 % de daño y atrae al objetivo | Atrae, daña y ralentiza en área | −8 % de gravedad/rango |
-| Veneno | 70 % del daño + veneno (II desde el rango 3) y náusea | Veneno II y debilidad en área | Inmune al veneno |
-| Cristal | +30 % de daño y ralentiza | +20 % de daño en área; te da absorción | +10 % de resistencia al empuje/rango |
-| Sonido | Empuje fuerte, náusea y lentitud | Daño, empuje y náusea en área | Ecolocalización: brillan los hostiles a 8+4·r bloques |
+
+| Fusión | Pareja | Efecto (× daño de la activa) |
+|---|---|---|
+| Magma | Fuego + Tierra | ×1, quema y deja un charco que daña 3 veces |
+| Caldera | Fuego + Agua | ×0,8 y nube de vapor: ceguera y lentitud |
+| Incendio | Fuego + Viento | ×1, quema 5 s y se propaga a 3 enemigos a mitad de daño |
+| Plasma | Fuego + Rayo | ×1,6 al más cercano, ×0,75 al resto |
+| Hielo | Agua + Viento | ×1, congela y Lentitud IV 3 s |
+| Madera | Agua + Tierra | ×0,8, inmoviliza 2 s y te cura 2+r |
+| Descarga | Agua + Rayo | ×1 y salta a 3 enemigos al 60 %; ×1,3 a los mojados |
+| Avalancha | Viento + Tierra | ×1, arrastra hacia delante y ralentiza 2 s |
+| Tempestad | Viento + Rayo | ×0,8 y rayos en la zona durante 3 s |
+| Imán | Tierra + Rayo | ×0,9 y junta a los enemigos en un punto |
+
+**Ventaja:** Fuego > Viento > Rayo > Tierra > Agua > Fuego: +20 % contra el débil y −15 % contra el fuerte. El elemento de cada criatura sale de las etiquetas `data/aptitudes/tags/entity_type/element_*`, ampliables con un paquete de datos; las demás son neutras. Una fusión usa la media de sus dos bases.
+
+**Mundos anteriores:** Magma pasa a Fuego, Hielo a Agua, Planta a Tierra y Vacío a Sombra; Veneno, Cristal, Sonido y los repetidos dejan la casilla libre. Luz y Sombra solo las conserva quien ya las tenía, desde el nivel 40 y 50, hasta que se puedan elegir en la fase 3.
 
 ### Nigromante: esbirros
 
@@ -510,7 +523,7 @@ Comandos: `/unique` (lista) · `/unique admin give <jugador> <habilidad>` · `/u
 - **Grimorio de Aptitudes** (libro + pepita de oro; se regala al entrar): guía con 22 capítulos desde T3.
   Incluye «Sendas y piedras angulares», con las diez plantillas y sus valores por defecto, «Logros» y
   «Eventos del mundo» actualizado. Los cuerpos se ajustan al ancho y se desplazan con la rueda.
-- **Elementalista**: 14 elementos (nuevos: Luz, Vacío, Veneno, Cristal, Sonido) y 10 **fusiones**
+- **Elementalista** (sustituido en V103): 14 elementos (nuevos: Luz, Vacío, Veneno, Cristal, Sonido) y 10 **fusiones**
   (Tormenta ígnea, Electrocución, Ventisca, Erupción, Plaga, Eclipse, Singularidad cristalina,
   Resonancia, Prisma, Choque térmico) que se añaden al Estallido si dominas los dos elementos.
 - **Armas de evolución**: al evolucionar a Maestro recibes un arma nueva del rol (hoja de diamante o foco
@@ -765,6 +778,7 @@ y tooltip). Al subir de nivel: título en pantalla, círculo rúnico de partícu
 | `/roles admin setlevel\|addxp <jugador> <rol> <n>` | OP | Nivel / XP de rol |
 | `/roles evolve <rol>` | Todos | Evolucionar a Maestro o Definitivo |
 | `/roles admin settier <jugador> <rol> <0-2>` | OP | Fijar el nivel de evolución (útil para probar) |
+| `/roles admin affinity <jugador> <elemento> <0-600>` | OP | Fijar la afinidad de un elemento del Chamán (útil para probar) |
 | `/roles admin reset\|clearcooldown <jugador>` | OP | Borrar todos los roles / quitar el enfriamiento de cambio |
 
 Las claves de habilidad y atributo van en inglés y en minúsculas (`mining`, `strength`…); el comando las autocompleta.
@@ -805,7 +819,8 @@ src/main/java/dev/aptitudes/            (común: cliente + servidor)
 │   ├── Abilities.java                  las 16 activas
 │   ├── RolePassives.java               las 16 pasivas (atributos, tick, daño)
 │   ├── Ultimates.java                  las 13 habilidades definitivas
-│   ├── ElementEffects.java             proyectil, estallido y pasivas de los 14 elementos
+│   ├── ElementEffects.java             proyectil, estallido y pasivas de los elementos
+│   ├── ElementMix.java, ElementFusions.java   mezcla al vuelo y las 10 fusiones del Chamán (V103)
 │   ├── Minions.java, MinionBrain.java  creación y comportamiento de los esbirros
 │   ├── AbilityState.java, Targeting.java   invocaciones, soborno, contraataque y selección de objetivos
 ├── item/                               ModItems + bastón/pistola, saquito, llave
@@ -894,7 +909,7 @@ de jugador dentro de un hueco pequeño, el jugador puede asfixiarse como en vani
 - Tests: `PlayerProgress`/`ProgressRules` son puros y testeables con JUnit; para la integración, Fabric GameTest.
 - HUD opcional con una barra de XP de la última habilidad entrenada.
 
-**v32 (rama local):** cuatro runas engarzables en armas de rol, con dos ranuras persistentes y recetas en la Mesa del gremio. Ver `docs/BALANCE.md` y `docs/ROADMAP_APTITUDES.md`.
+**v32 (retirada después, ver `CHANGELOG.md`):** cuatro runas engarzables en armas de rol, con dos ranuras persistentes y recetas en la Mesa del gremio. Ver `docs/BALANCE.md` y `docs/ROADMAP_APTITUDES.md`.
 
 Tres jefes tienen fases propias en torres, santuarios y campamentos. Sus núcleos mejoran armas
 de evolución desde la Mesa del gremio. En la fase final, el Centinela marca un círculo, el Oráculo
@@ -906,7 +921,7 @@ Consulta el [balance de los jefes](docs/BALANCE.md#jefes-propios-v33-y-v56).
 campeones y el Heraldo del Eclipse a mediodía. Recompensas: Fragmentos, Núcleo y Runa del Eclipse. Comando
 `/aptitudes eclipse`. Ver `docs/V34_ECLIPSE.md`, `docs/BALANCE.md` y `docs/CONFIGURATION.md`.
 
-**v35 — Runas+:** runas de Escarcha, Trueno y Guardia; quitar la última runa en la Mesa del gremio
+**v35 — Runas+ (retirada después):** runas de Escarcha, Trueno y Guardia; quitar la última runa en la Mesa del gremio
 (Mayús + clic derecho, cuesta esmeraldas y la runa se pierde) y valores de las runas configurables.
 
 **v36:** el registro anti-granjas de bloques colocados se guarda con cada mundo: reiniciar el servidor ya no
