@@ -183,7 +183,7 @@ armas de evolución con reglas propias? (B3) ¿Rompe escudos de jugadores?
 
 ### Fase C — Encadenamiento con las posturas (estilos de pelea)
 
-> **Estado (2026-12-22): implementada** con una propuesta de identidad por rol que el autor debe validar (C1, C2): cifras en `logic/ChainRules`,
+> **Estado (2026-12-22): implementada y aprobada por el autor** («Valen así», C1 y C2): cifras en `logic/ChainRules`,
 > estilo por rol principal en `ability/ChainStyles`, opción `combatChains`. Cambios respecto al plan: el remate cargado con combo alto se hizo como
 > «carga en la mitad de tiempo» y el Bersérker conserva el aturdimiento al parar y gana el doble de Furia. Sin probar en partida.
 
@@ -208,6 +208,10 @@ Puede desequilibrar los roles piloto frente a los 16 sin postura: activar por ro
 
 **Decisiones del autor.** (C1) ¿Activar solo para los 4 roles piloto hasta que EST-1 cubra los 20? (C2) ¿Qué identidad de cadena
 para cada rol piloto?
+
+**Respuesta (2026-12-22): «Valen así».** (C1) La cadena común (réplica ×2 en el combo, carga rápida con combo ≥ 3, +10 de
+recurso al parar) vale para los 20 roles; solo los 4 roles con postura llevan matiz propio. (C2) Bersérker ×2 de Furia al parar,
+Lancero golpe cargado que empuja, Monje golpe de gracia abierto un 50 % más y Mago carga un 25 % antes.
 
 ### Fase D — Respuesta de los mobs (coordinada con IA-1)
 
