@@ -4470,7 +4470,6 @@
   "config.aptitudes.field.runeRemovalEmeraldCost": "Émeraudes pour retirer la dernière rune (gratuit en Créatif).",
   "config.aptitudes.field.masterBonusPoints": "Points d’arbre supplémentaires en faisant évoluer une classe au stade Maître.",
   "config.aptitudes.field.ultimateBonusPoints": "Points d’arbre supplémentaires en faisant évoluer une classe au stade Ultime.",
-  "config.aptitudes.field.roleChangeCooldownMinutes": "Minutes d’attente avant de changer de nouveau de classe principale (0 : aucune).",
   "config.aptitudes.field.attributeScaling": "Comment les attributs évoluent : LINEAR, SOFTCAP ou SATURATING.",
   "config.aptitudes.field.maxDamageMultiplier": "Plafond global du multiplicateur de dégâts total cumulé de toutes les sources.",
   "config.aptitudes.field.attributeSoftCapFirst": "SOFTCAP : points d’attribut à partir desquels le rendement baisse.",
