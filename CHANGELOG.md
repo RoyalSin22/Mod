@@ -9,7 +9,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Parada → réplica → combo → golpe cargado** (opción `combatChains`, activada): el golpe de gracia cuenta como 2 golpes de combo (puede llevar al remate
   de combo); con 3 o más de combo el golpe cargado se carga en la mitad de tiempo; cada parada perfecta carga 10 del recurso del rol principal (los 20 roles).
 - **Matiz de los cuatro roles con postura (V98):** Bersérker, el doble de Furia al parar; Lancero, su golpe cargado empuja; Monje, el golpe de gracia queda
-  abierto un 50 % más; Mago, el golpe se le carga un 25 % antes. Propuesta mía, pendiente de que el autor la valide (preguntas C1 y C2): todas las cifras
+  abierto un 50 % más; Mago, el golpe se le carga un 25 % antes. Aprobado por el autor («Valen así», preguntas C1 y C2): todas las cifras
   están en `logic/ChainRules` (puro, `ChainRulesTest`, 5 pruebas); el estilo sale del rol principal (`ability/ChainStyles`).
 - Sin gestos ni efectos nuevos: usa los de las fases A y B. **Sin probar en partida.**
 
