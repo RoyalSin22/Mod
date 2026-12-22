@@ -13,6 +13,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   están en `logic/ChainRules` (puro, `ChainRulesTest`, 5 pruebas); el estilo sale del rol principal (`ability/ChainStyles`).
 - Sin gestos ni efectos nuevos: usa los de las fases A y B. **Sin probar en partida.**
 
+### Añadido (LOR-2, lore de las Tres Torres y los campamentos, 2026-12-16)
+- **Tres entradas nuevas en las Crónicas del Grimorio** (ahora 21): «El Mariscal de las Tres Almenas» (al vencer al Coloso),
+  «Los Vasallos sin Rostro» (al caer el primer Guardián Desmontado) y «Los Campamentos del Camino» (al vencer al campeón de un
+  campamento). Cada una tiene su id de desbloqueo en `LoreRules` (`marshal_fallen_lore`, `vassal_fallen_lore`, `camp_champion_lore`).
+- **Textos en doce idiomas** (`tools/lang/lore_catalog.py` y `lore_i18n_pt/fr/de.py`, generados con `gen_lore_lang.py`). Son borradores
+  del redactor que el autor debe revisar; los metadatos están en `tools/lore/lore_entries.json`.
+- **Coherencia:** el Mariscal es un eco atado a la armadura (D-07, D-38, D-39); no se presenta a la Conciencia controlando nada.
+
 ### Añadido (INT-2, combate avanzado, fase B: golpe cargado, 2026-12-22; decisiones del autor)
 - **Golpe cargado sin tecla nueva.** Quieto (o agachado) `chargedStrikeTicks` (20) ticks con un arma cuerpo a cuerpo, una lanza o un arma de evolución
   cuerpo a cuerpo, el siguiente golpe con el ataque totalmente recargado hace +35 % de daño (`chargedStrikeBonus`, dentro del tope combinado), quita 15 de
