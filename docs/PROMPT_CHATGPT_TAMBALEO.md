@@ -11,6 +11,9 @@ Mientras no llegue el clip, `MobMoves.ESCORIFICADOR_STAGGER_READY` y `CustodioRu
 mob no lo intenta reproducir. Al integrarlo, Claude pone el valor a `true`, y `StrikeTagsTest` comprueba entonces que el clip
 existe y dura lo que debe.
 
+> **Alternativa con Blockbench:** si tienes el MCP de Blockbench, usa `docs/PROMPT_BLOCKBENCH_MCP_TAMBALEO.md`. Trabaja sobre
+> el proyecto `.bbmodel` del Escorificador y es el camino recomendado para él.
+
 ## Contrato (lo fija el código)
 
 | Qué | Valor |
