@@ -83,6 +83,23 @@ public final class MobPostureRules {
 		}
 	}
 
+	/** Postura del mob del mod con ese id de entidad, para la carta del bestiario; null si no tiene postura. */
+	public static @Nullable Kind byEntityId(@Nullable String entityId) {
+		if (entityId == null) return null;
+		return switch (entityId) {
+			case "aptitudes:custodio_cuatro_llaves" -> Kind.CUSTODIO;
+			case "aptitudes:escorificador_hierro" -> Kind.ESCORIFICADOR;
+			case "aptitudes:osario_quebrado" -> Kind.OSARIO;
+			case "aptitudes:errante_velado" -> Kind.ERRANTE;
+			default -> null;
+		};
+	}
+
+	/** Clave de idioma de la línea «Punto débil: zona, lado» de la carta del bestiario. */
+	public static String weakPointKey(Kind kind) {
+		return "bestiary.aptitudes.weak_point." + kind.name().toLowerCase(java.util.Locale.ROOT);
+	}
+
 	/** Diferencia angular en (−180, 180]. */
 	public static double wrap(double degrees) {
 		double d = degrees % 360;
