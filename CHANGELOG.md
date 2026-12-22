@@ -5,6 +5,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (GEN-2, el alba disuelve al Errante natural)
+- Un **Errante Velado natural** se disuelve al amanecer si está bajo el cielo abierto, como dice su lore («vaga hasta que el
+  alba la disuelve»). Lo hace con el mismo efecto de almas que al cerrarse la Niebla, sin botín ni experiencia, y con un
+  pequeño desfase para que no desaparezcan todos a la vez. Bajo los árboles, en cuevas o en la Cripta sigue.
+- No cambia a los Errantes de la Niebla ni a los del Gran Osario. Regla pura `FogErranteRules.dissolvesAtDawn`
+  (`ErranteDawnRulesTest`). **Sin probar en partida.**
+
 ### Añadido (GEN-2, tabla única de apariciones de los mobs del mod)
 - **Tabla única** `mob/SpawnTableRules` (`SpawnTableRulesTest`): las apariciones naturales, la Niebla, la Lluvia de brasas y la
   Cripta leen de ahí sus cifras. Con la escala al 100 % todo aparece exactamente igual que antes, y la prueba lo comprueba
