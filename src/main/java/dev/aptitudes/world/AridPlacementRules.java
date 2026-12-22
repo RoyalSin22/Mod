@@ -44,6 +44,17 @@ public final class AridPlacementRules {
 		return Tier.OTHER;
 	}
 
+	/**
+	 * Familia de un bioma por su id y por sus etiquetas: un bioma de otro mod (Terralith, etc.) cuenta como árido si está en las etiquetas de
+	 * desierto o badlands, y como seco si está en la de sabana, aunque su id no sea el de vanilla. El árido manda sobre el seco.
+	 */
+	public static Tier tierOf(String biomeId, boolean aridTag, boolean dryTag) {
+		Tier byId = tierOf(biomeId);
+		if (byId == Tier.ARID || aridTag) return Tier.ARID;
+		if (byId == Tier.DRY || dryTag) return Tier.DRY;
+		return Tier.OTHER;
+	}
+
 	/** Consulta el bioma de un chunk (en su centro, a nivel del mar). La implementa quien conoce el mundo. */
 	@FunctionalInterface
 	public interface BiomeProbe {

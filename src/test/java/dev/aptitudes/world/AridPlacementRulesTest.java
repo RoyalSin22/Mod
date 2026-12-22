@@ -39,6 +39,16 @@ class AridPlacementRulesTest {
 	}
 
 	@Test
+	void modBiomesCountThroughTags() {
+		assertEquals(Tier.ARID, AridPlacementRules.tierOf("terralith:sandstone_valley", true, false), "etiqueta de desierto o badlands");
+		assertEquals(Tier.DRY, AridPlacementRules.tierOf("terralith:savanna_slopes", false, true), "etiqueta de sabana");
+		assertEquals(Tier.OTHER, AridPlacementRules.tierOf("terralith:alpine_grove", false, false));
+		assertEquals(Tier.ARID, AridPlacementRules.tierOf("minecraft:desert", false, false), "el id de vanilla sigue valiendo sin etiquetas");
+		assertEquals(Tier.ARID, AridPlacementRules.tierOf("minecraft:savanna", true, true), "el árido manda sobre el seco");
+		assertEquals(Tier.DRY, AridPlacementRules.tierOf("minecraft:savanna", false, false));
+	}
+
+	@Test
 	void candidatesAreInsideTheRegionAndDeterministic() {
 		for (int rx = -3; rx <= 3; rx++) {
 			for (int rz = -3; rz <= 3; rz++) {
