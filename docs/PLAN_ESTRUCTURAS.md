@@ -36,7 +36,7 @@ Flujo por fase: `prompt → entrega de ChatGPT → revisión de Claude (checklis
 | `PANTANO` | `swamp`, `mangrove_swamp` |
 | `MESA` | `badlands`, `eroded_badlands`, `wooded_badlands` |
 
-Lo decide una función pura `StructureSkinRules.skin(biomeId)` con JUnit (la implementación llegará en E1; hoy no existe).
+Lo decide una función pura `StructureSkinRules.skin(biomeId)` con JUnit (implementada y probada con `StructureSkinRulesTest`; admite etiquetas para biomas de otros mods; **aún no la usa ninguna estructura**, las paletas llegan con la entrega de diseño).
 
 ## 4. Fases
 
