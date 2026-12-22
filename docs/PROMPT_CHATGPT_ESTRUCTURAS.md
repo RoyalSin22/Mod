@@ -170,22 +170,38 @@ TAREA:
 Entrega según la plantilla §0.3; en MEDIDAS y PLANOS di «sin cambios» salvo piezas nuevas concretas; los textos van en el punto 10.
 ```
 
-## Prompt E · Narrativa ambiental y secretos (E4) — Custodio y Tres Torres
+## Prompt E · Narrativa ambiental y secretos (E4, corregido sobre V88 y V89) — Custodio y Tres Torres
+
+Corrección (2026-12-22): el prompt original partía de plantas de 31×31 que ya no existen. **Las Tres Torres son hoy una fortaleza de 128×128 (V88)** y **el Templo del Custodio un templo desértico de 112×112 (V89)**. Ambas superan el límite de 31×31 del §0.2: **para este encargo ese límite NO se aplica** porque no se diseñan plantas nuevas, solo narrativa y secretos dentro de las salas existentes. Al pegarlo, avisa a ChatGPT de ello (el prompt ya lo dice).
 
 ```
-ENCARGO E: diseña la narrativa ambiental y las salas secretas del TEMPLO DEL CUSTODIO y de LAS TRES TORRES SEÑORIALES, sin cambiar sus plantas, jefes ni flujo.
+ENCARGO E: diseña la NARRATIVA AMBIENTAL y las SALAS SECRETAS del TEMPLO DEL CUSTODIO (desértico) y de LAS TRES TORRES SEÑORIALES (fortaleza), SIN cambiar sus plantas, jefes, puertas ni flujo.
+Excepción a §0.2: aquí el límite de 31×31 NO aplica, porque no se rediseñan las plantas; usa las salas y cotas que te doy. Una sala secreta nueva debe caber dentro del volumen existente (en un muro, un hueco entre salas o un nicho de 2×2 a 4×4).
 
-DATOS:
-- Tres Torres: triángulo de tres torres de 31×31 total; dos torres vasallas (11×11, 3 plantas de combate + sala del Guardián Desmontado) y la Torre del Señor (13×13, 4 plantas + sala del Coloso Sin Rostro);
-  puerta del Señor sellada hasta vencer a los dos Guardianes; patio central; empuñaduras gigantes (guarda y pomo de espada) rematan cada torre.
-- Custodio: ver Prompt C.
+DATOS: TEMPLO DEL CUSTODIO (desierto y badlands; huella 112×112, x y z de −48 a 63, entrada por z≈62; cotas respecto a la superficie y=0)
+- Superficie: pozos de luz, obeliscos, arco roto y escalera hundida; una salida posterior CERRADA hasta vencer al Custodio.
+- Nivel 1 (suelo y −10): atrio del Autómata (subjefe), barracones, catacumbas, capilla, sala de espejos, talleres, cisterna central con puentes y miradores de vidrio.
+- Nivel 2 (suelo y −22): nave de sombras, forja y almacén, sala de pruebas (dos oleadas), cisterna con agua somera.
+- Nivel 3 (suelo y −34): santuario del Custodio, Puerta que consume el Ancla del Velo, cuatro cámaras con puerta de cobre, hierro, oro y diamante (cada una con su llave), Relicario tras el jefe.
+- Cripta opcional (suelo y −42): trampilla con Llave del Velo, tres oleadas, Osario campeón y cofre.
+- Estatuas sin rostro. Enemigos: Autómata Antiguo y Custodio de las Cuatro Llaves, husks y élites opcionales; el mod genera las criaturas después.
+- Lore que ya existe en el grimorio, «El Último Mandato» (NO lo contradigas ni lo repitas): el santuario no se construyó para dar recompensas a quien probara su fuerza, sino para impedir que se volviera a usar el conocimiento más peligroso de la Primera Era; se aseguraron los mecanismos de acceso; un Autómata recibió la orden de guardar los corredores; el Custodio se quedó junto a las cámaras interiores con las cuatro llaves; ninguna máquina debía interpretar las intenciones de los visitantes, solo obedecer; los últimos guardianes humanos desaparecieron, pero sus órdenes siguieron cumpliéndose.
+
+DATOS: LAS TRES TORRES SEÑORIALES (superficie; huella 128×128, x y z de −64 a 63, entrada sur por z=62)
+- Barbacana (entrada), muralla exterior rota con tres brechas y adarve, patio con caminos y puentes de madera.
+- Monasterio (nave arruinada y altar), estudio (biblioteca), dormitorios (literas), ala de alquimia (soporte de pociones, mesa de encantamiento).
+- Vigilancia oeste y vigilancia este: torres de tres plantas con un Guardián Desmontado en la superior; se pueden abrir en cualquier orden.
+- Torre del Mariscal: entrada sur sellada hasta vencer a los dos Guardianes; cuatro pisos y la sala del Coloso Sin Rostro (jefe final); tras él, una cámara del tesoro.
+- Lore que ya existe en el grimorio, «El Mariscal de las Tres Almenas» y «Los Vasallos Sin Rostro» (NO los contradigas ni repitas): la Vigilia custodiaba una frontera que pocos comprendían; su jefe era el Mariscal (solo se conserva el cargo, no el nombre); al caer el Primer Eclipse ordenó cerrar las puertas de la torre y nadie volvió a salir; su alma quedó unida al metal de su armadura y en la sala del trono queda «el eco de una orden que nadie se atrevió a retirar»; los vasallos son armaduras con algo dentro que no pudo marcharse y siguen cumpliendo su orden; al desmontarse caen primero el yelmo, luego el escudo y después los guanteletes.
+
 TAREA:
-1. Torres: patio con estatuas de espadachines y una fuente seca con una pista del orden; P1 armería, P2 sala de entrenamiento con maniquíes, P3 comedor congelado en el tiempo; sala del Guardián con la armadura vacía en pedestal; Torre del Señor con retratos de «mariscales anteriores» (cargos, no linajes) y trono vacío.
-2. Cada torre tiene un color de luz propio (oeste cálido, este frío, Señor púrpura/rojizo) y una antorcha-faro que se enciende al vencer a su Guardián. Indica bloques.
-3. 3 salas secretas (Custodio) y 3 (Torres) con su acceso (patrón, palanca oculta, muro falso) y su recompensa narrativa (página de lore o cofre pequeño; sin esmeraldas).
-4. 12 textos cortos (diarios, carteles, inscripciones), repartidos, con claves.
-5. 4 enemigos por estructura con un detalle narrativo (p. ej. armaduras que giran la cabeza). Solo ids existentes.
-Entrega según la plantilla §0.3.
+1. Para CADA estructura, narrativa ambiental por zona (usa los nombres de arriba): 2 detalles visuales por zona (objetos, marcas, estatuas, restos) que cuenten algo sin texto. Cada detalle debe decir en qué sala va y con qué bloques vanilla.
+2. Para CADA estructura, 6 textos cortos (diarios, carteles, inscripciones; máximo 3 frases cada uno; sin spoilers de jefes), cada uno con clave propuesta `structure.aptitudes.<temple|three_towers>.<nombre>`, la sala donde va y el SOPORTE (cartel, libro en atril, inscripción en un bloque, mapa en un marco). Los textos de las Tres Torres y los del Templo deben ser coherentes con el lore ya existente y entre sí: el Mariscal sigue sin nombre y no se habla de linajes ni pactos.
+3. 3 salas secretas por estructura, con su ACCESO (patrón de bloques, palanca oculta, muro falso, trampilla bajo una alfombra), su volumen (máximo 4×4×3), dónde cabe y su recompensa NARRATIVA (una página de lore o un cofre pequeño; sin esmeraldas, sin objetos de poder, sin armas de evolución).
+4. Luces: los colores propios que sugieras para cada zona (por ejemplo, vigilancia oeste cálida, este fría, Mariscal púrpura/rojiza) y una luz-faro que se enciende al vencer a cada Guardián. Indica bloques.
+5. 4 enemigos por estructura con un detalle narrativo (p. ej. armaduras que giran la cabeza al pasar). Solo ids existentes de la lista del §0.2.
+6. Para cada elemento indica si es PURAMENTE DECORATIVO (bloques, marcos, carteles) o NECESITA LÓGICA NUEVA del mod (p. ej. una palanca oculta que abre un muro, una luz que se enciende al vencer a un jefe), para que Claude lo implemente después.
+Entrega según la plantilla §0.3; en MEDIDAS y PLANOS di «sin cambios» salvo las salas secretas nuevas (su volumen y su sitio); los textos van en el punto 10 y los secretos en el 12.
 ```
 
 ## Prompts F · Estructuras nuevas del Overworld (E5–E8)
