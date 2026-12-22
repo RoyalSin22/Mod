@@ -110,6 +110,13 @@ jugador puede **devolver golpeándolas**; si una devuelta lo alcanza queda **atu
 - Vida 300, armadura 16, inmune al empuje. Arena: **Templo mecánico**, nave rectangular con pilares que cortan
   el rayo. Botín: Fragmentos de alma, Esencia de élite y el núcleo propio.
 
+## 4 bis. Custodio de las Cuatro Llaves (mob normal, MOB-1)
+
+No es un jefe animado: usa el marco de IA-1 (`mob/ai`), pero sus clips siguen el mismo contrato de nombres exactos.
+Claves (prefijo de `gen_mob_models.py`): `animation.custodio_cuatro_llaves.idle`, `walk`, `keys_turn` (30 t, contacto en
+t 20), `core_pulse` (30 t, contacto en t 22) y `ground_seal` (35 t, contacto en t 24). Cifras en `mob/CustodioRules` y
+diseño en `docs/MOB1_CUSTODIO.md`; la prueba `mob/ai/TelegraphedClipResourcesTest` vigila que existan y duren lo previsto.
+
 ## 5. Pendientes
 
 1. Hecho en v65: fase 3 del Guardián (`volley` 30 t y `dive` 50 t de enfriamiento) y del Autómata (dos esferas en abanico de 8° en vez de seguidas, rayo en barrido de 60°). El aviso del rayo sigue dibujando una línea y el barrido no corta por bloques sólidos.

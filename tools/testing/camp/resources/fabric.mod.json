@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "camp_validation",
+  "version": "1.0.0",
+  "name": "Camp validation",
+  "environment": "*",
+  "entrypoints": {
+    "client": ["dev.aptitudes.world.CampVisualQa"],
+    "fabric-gametest": ["dev.aptitudes.world.CampGameTests"]
+  },
+  "depends": {
+    "aptitudes": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}

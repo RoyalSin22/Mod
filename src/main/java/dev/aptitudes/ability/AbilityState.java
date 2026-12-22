@@ -41,11 +41,14 @@ public final class AbilityState {
 	private static final Map<UUID, Riposte> RIPOSTES = new HashMap<>();
 	private static final Map<UUID, Summon> SUMMONS = new HashMap<>();
 	/** mob → tick hasta el que no puede tomar como objetivo a ningún jugador. */
-	private static final Map<UUID, Integer> PACIFIED = new HashMap<>();
-	private static final List<Entity> PENDING_DISCARD = new ArrayList<>();
+	private static final Map<UUID, Integer> PACIFIED =
+			dev.aptitudes.util.SessionCleanup.global().sessionMap("ability_state.pacified", new HashMap<>());
+	private static final List<Entity> PENDING_DISCARD =
+			dev.aptitudes.util.SessionCleanup.global().sessionOnly("ability_state.pending_discard", new ArrayList<>());
 	/** Tareas diferidas (habilidades con varias fases o efectos por oleadas). */
 	private record Scheduled(int runAt, Runnable task) {}
-	private static final List<Scheduled> SCHEDULED = new ArrayList<>();
+	private static final List<Scheduled> SCHEDULED =
+			dev.aptitudes.util.SessionCleanup.global().sessionOnly("ability_state.scheduled", new ArrayList<>());
 	/** jugador → tick hasta el que no puede morir (la vida no baja de 1). */
 	private static final Map<UUID, Integer> UNDYING = new HashMap<>();
 	/** jugador → tick hasta el que ignora todo ataque de criaturas. */
@@ -229,7 +232,8 @@ public final class AbilityState {
 	/** jugador → tick hasta el que no recibe NINGÚN daño (Bastión sagrado). */
 	private static final Map<UUID, Integer> INVULNERABLE = new HashMap<>();
 	/** jugador → tick en que vuelve a estar disponible Renacer del bosque (Druida). */
-	private static final Map<UUID, Integer> FOREST_REBIRTH_READY = new HashMap<>();
+	private static final Map<UUID, Integer> FOREST_REBIRTH_READY =
+			dev.aptitudes.util.SessionCleanup.global().readyAtMap("ability_state.forest_rebirth_ready", new HashMap<>());
 
 	public static void setInvulnerable(ServerPlayerEntity player, int ticks) {
 		INVULNERABLE.put(player.getUuid(), AbilityManager.now(player) + ticks);

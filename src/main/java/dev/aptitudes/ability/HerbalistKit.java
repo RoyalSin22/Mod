@@ -43,7 +43,8 @@ public final class HerbalistKit {
 	}
 
 	/** Inmunidades de Antídoto universal: jugador → efecto → tick en que acaba. */
-	private static final Map<UUID, Map<RegistryEntry<StatusEffect>, Long>> IMMUNITY = new HashMap<>();
+	private static final Map<UUID, Map<RegistryEntry<StatusEffect>, Long>> IMMUNITY =
+			dev.aptitudes.util.SessionCleanup.global().playerMap("herbalist.immunity", new HashMap<>()); // OPT-1 (M6): también el aliado
 	private static final Map<UUID, State> STATES = new HashMap<>();
 
 	private HerbalistKit() {

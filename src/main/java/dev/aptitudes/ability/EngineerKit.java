@@ -54,7 +54,8 @@ public final class EngineerKit {
 	/** Jugador → tick en que acaba el exotraje. */
 	private static final Map<UUID, Long> EXO = new HashMap<>();
 	/** Víctimas de un artilugio → tick del golpe (Reciclaje). */
-	private static final Map<UUID, Long> GADGET_HITS = new HashMap<>();
+	private static final Map<UUID, Long> GADGET_HITS =
+			dev.aptitudes.util.SessionCleanup.global().sessionMap("engineer.gadget_hits", new HashMap<>());
 
 	private EngineerKit() {
 	}

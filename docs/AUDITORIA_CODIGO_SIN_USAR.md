@@ -33,7 +33,7 @@ nada.** Cada borrado de la fase 2 necesita el visto bueno del autor (`AGENTS.md`
 | Qué | Tamaño | Comprobación | Propuesta |
 |---|---|---|---|
 | 20 texturas `textures/item/<rol>_weapon_master_hd.png` | 77 KB | Las usaba el modelo 3D de las armas Maestro, retirado en v81; ya ningún modelo las cita. `gen_items.py` las sigue generando | Que `gen_items.py` no las escriba si no hay `<arma>_3d.json`, y borrarlas. **Ojo:** si el autor hace los modelos de Blockbench de M1, vuelven a hacer falta |
-| `textures/entity/gran_osario_quebrado_fisuras_fase3.png` | 1,4 KB | Nadie la carga | **No borrar:** es para F8 (capas del Gran Osario según la fase, pendiente) |
+| `textures/entity/gran_osario_quebrado_fisuras_fase3.png` | 1,4 KB | La carga `GreatOssuaryRenderer` en la fase III (MOB-5) | En uso |
 | 12 modelos `models/item/<arma base>_3d.json` | 77 KB | Los carga `HandheldModels` por nombre armado en tiempo de ejecución | **Falso positivo**: se usan |
 | Texturas de `gui/k_ui`, `tree_ui`, `roles_ui`, `guide_ui`, `hud/slot` (150) | ~100 KB | Rutas armadas en `KUi`, `TreeUi`, `RolesUi`, `GuideUi`, `NodeIconRenderer` | **Falso positivo**; revisar solo las piezas de `guide_ui` (portrait, ribbon, corners) que I1 pide quitar |
 | Glowmasks de entidades (4) | ~11 KB | Las carga `AutoGlowingGeoLayer` de GeckoLib por convención | **Falso positivo** |

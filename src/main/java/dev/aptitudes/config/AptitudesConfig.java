@@ -401,6 +401,8 @@ public class AptitudesConfig {
 	public int flaskUpgradeMaxRank = dev.aptitudes.souls.FlaskRules.DEFAULT_RANK_LIMIT;
 	/** v64: Vasos de vida que cuentan por jugador (+1 corazón cada uno). 0 los desactiva. */
 	public int lifeVesselMax = dev.aptitudes.temple.VesselRules.DEFAULT_MAX;
+	/** MOB-1: vida extra del Custodio de las Cuatro Llaves, en porcentaje de su vida base (0–200). */
+	public int custodioHealthBonus = dev.aptitudes.mob.CustodioRules.HEALTH_BONUS_DEFAULT;
 	/** Bonificación de los atributos afines del rol principal / secundario (0.5 = +50 %). */
 	public double primaryAffinityBonus = 0.5;
 	public double secondaryAffinityBonus = 0.25;
@@ -561,6 +563,7 @@ public class AptitudesConfig {
 		c.soulLevelsPerPoint = clamp(c.soulLevelsPerPoint, 1, 100);
 		c.flaskUpgradeMaxRank = dev.aptitudes.souls.FlaskRules.rank(c.flaskUpgradeMaxRank);
 		c.lifeVesselMax = dev.aptitudes.temple.VesselRules.limit(c.lifeVesselMax);
+		c.custodioHealthBonus = dev.aptitudes.mob.CustodioRules.healthBonus(c.custodioHealthBonus);
 		if (dev.aptitudes.logic.AttributeScaling.Mode.parse(c.attributeScaling) == null) {
 			Aptitudes.LOGGER.warn("[Aptitudes] Config 'attributeScaling' inválido ({}); válidos: LINEAR, SOFTCAP, SATURATION. Se usa LINEAR",
 					c.attributeScaling);

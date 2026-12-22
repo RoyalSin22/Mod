@@ -50,6 +50,7 @@ Los chunks nuevos intentan generar el **Templo del Custodio** (`aptitudes:custod
 | Campo | Defecto | Dominio | Descripción |
 |---|---:|---|---|
 | `lifeVesselMax` | 5 | 0–20 | Vasos de vida que cuentan por jugador (+1 corazón cada uno). 0 desactiva su uso. Si se rebaja, los vasos ya usados se conservan pero solo cuentan hasta el nuevo tope. |
+| `custodioHealthBonus` | 0 | 0–200 | MOB-1: vida extra del Custodio de las Cuatro Llaves, en porcentaje de su vida base (80). Se aplica al aparecer; los Custodios que ya existen no cambian. El guardián del templo suma después su bono por anillo. |
 
 ## Frascos (v60)
 
