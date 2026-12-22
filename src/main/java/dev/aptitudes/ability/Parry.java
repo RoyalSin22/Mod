@@ -118,6 +118,19 @@ public final class Parry {
 	}
 
 	/**
+	 * MEC-1: al romper la postura de un mob del mod ({@code mob/MobPosture}), el jugador que la rompió tiene el mismo golpe
+	 * de gracia que tras una parada perfecta, y el mob queda anotado como aturdido (sus golpes cuerpo a cuerpo no llegan y
+	 * una parada no lo vuelve a aturdir encima). Sin efecto si la parada está desactivada.
+	 */
+	public static void openPostureBreak(ServerPlayerEntity player, LivingEntity target, int stunTicks) {
+		AptitudesConfig cfg = Aptitudes.config();
+		if (!cfg.parryEnabled || !(player.getWorld() instanceof ServerWorld world) || world.getServer() == null) return;
+		int now = world.getServer().getTicks();
+		BOOK.markStunned(target.getUuid(), now, stunTicks);
+		BOOK.open(target.getUuid(), player.getUuid(), ParryRules.expiresAt(now, Math.max(stunTicks, cfg.parryFinisherTicks)), false);
+	}
+
+	/**
 	 * Golpe de gracia: si {@code attacker} acaba de parar a {@code target} y lo golpea directamente a tiempo, devuelve el
 	 * multiplicador configurado (la mitad del extra tras una parada tardía) y gasta la ventana; si no, 1.
 	 * {@code RolePassives.modifyOutgoingDamage} lo multiplica dentro del multiplicador combinado, así que el tope

@@ -410,6 +410,8 @@ public class AptitudesConfig {
 	public int custodioHealthBonus = dev.aptitudes.mob.CustodioRules.HEALTH_BONUS_DEFAULT;
 	/** IA-2: los mobs del marco de ataques avisados rodean al esperar turno, flanquean y guardan su distancia preferida. */
 	public boolean mobTactics = true;
+	/** MEC-1: postura y punto débil del Osario, el Errante, el Custodio y el Escorificador. */
+	public boolean mobPosture = true;
 	/** Bonificación de los atributos afines del rol principal / secundario (0.5 = +50 %). */
 	public double primaryAffinityBonus = 0.5;
 	public double secondaryAffinityBonus = 0.25;

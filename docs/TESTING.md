@@ -2331,3 +2331,19 @@ Diseño en `docs/IA2_TACTICA.md`. Prueba automática: `mob/ai/TacticsRulesTest`.
    el Sello. Con el Sello en espera, se te acerca para el Barrido o el Pulso.
 5. **Opción:** con `mobTactics` en `false` (pantalla de configuración), vuelven a quedarse plantados a un paso y van en línea recta.
 6. **Terreno:** en un pasillo de 2 bloques de ancho no se atascan contra las paredes al intentar rodear.
+
+# MEC-1 — Postura y puntos débiles (verificación manual, pendiente)
+
+Diseño en `docs/MEC1_POSTURA.md`. Prueba automática: `mob/MobPostureRulesTest`. En superviviente, con espada de hierro.
+
+1. **Custodio de frente:** golpéale en el núcleo del pecho (apunta a la mitad del torso) y comprueba que saltan chispas.
+   En pocos golpes se tambalea 2 s y tu siguiente golpe es un golpe de gracia (mensaje y efecto de la parada).
+2. **Custodio por detrás:** a la misma altura pero por la espalda no hay chispas y tarda más en romperse.
+3. **Escorificador:** las chispas solo salen al darle en la chimenea o la parte alta de la espalda. Al romperse corta el
+   golpe aplastante que estuviera preparando.
+4. **Osario y Errante:** núcleo del Osario de frente y cabeza del Errante desde cualquier lado. Al romperse se quedan
+   quietos 2 s y luego siguen. Un Errante que se retira con la Niebla no vuelve a moverse.
+5. **Flechas:** una flecha al punto débil también da chispas.
+6. **Inmunidad:** justo después del aturdimiento no se puede volver a romper durante 8 s.
+7. **Élite:** un Custodio élite sigue con su postura de élite (5 s) y no se aturde dos veces.
+8. **Opción:** con `mobPosture` en `false` no hay chispas ni aturdimiento.

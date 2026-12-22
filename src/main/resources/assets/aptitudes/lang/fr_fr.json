@@ -4490,6 +4490,7 @@
   "config.aptitudes.field.lifeVesselMax": "Fioles de vie comptées par joueur (+1 cœur chacune). 0 désactive leur usage.",
   "config.aptitudes.field.custodioHealthBonus": "Santé supplémentaire du Gardien des Quatre Clés, en pourcentage de sa santé de base (0–200). S’applique aux nouvelles apparitions.",
   "config.aptitudes.field.mobTactics": "Le Gardien et le Scorificateur de fer tournent autour de vous en attendant leur tour, vous prennent de flanc ; le Gardien garde ses distances.",
+  "config.aptitudes.field.mobPosture": "Ossuaire, Errant, Gardien et Scorificateur ont une posture : brisée, ils sont étourdis 2 s et exposés. Leur point faible en retire le double.",
   "config.aptitudes.field.primaryAffinityBonus": "Bonus quand un attribut correspond à votre classe principale.",
   "config.aptitudes.field.secondaryAffinityBonus": "Bonus quand un attribut correspond à une classe secondaire.",
   "config.aptitudes.field.soulsBloodstain": "En mourant, votre XP reste dans une tache récupérable là où vous êtes tombé.",
