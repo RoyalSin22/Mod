@@ -301,6 +301,7 @@ public final class TowersControllerBlockEntity extends BlockEntity {
 				lordId = null;
 			}
 		}
+		if (role != Role.LORD) for (ServerPlayerEntity p : nearby(world, RANGE)) dev.aptitudes.guide.LoreManager.unlocksOnVassalFallen(p); // LOR-2
 		if (role == Role.LORD) {
 			finish(world);
 		} else if (TowersFlowRules.lordDoorOpen(west, east) && !doorOpen) {
@@ -339,6 +340,7 @@ public final class TowersControllerBlockEntity extends BlockEntity {
 			if (world.getBlockEntity(at) instanceof LootableContainerBlockEntity container) container.setLootTable(REWARD, world.random.nextLong());
 		}
 		for (ServerPlayerEntity p : players) Achievements.grant(p, Achievement.THREE_TOWERS);
+		for (ServerPlayerEntity p : players) dev.aptitudes.guide.LoreManager.unlocksOnColossusFallen(p); // LOR-2
 		world.playSound(null, pos, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 1.0f, 1.0f);
 		tell(players, "towers.aptitudes.colossus_down", Formatting.GOLD);
 	}

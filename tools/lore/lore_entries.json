@@ -592,6 +592,75 @@
         "A-07"
       ],
       "notes": ""
+    },
+    {
+      "id": "lore.tower.marshal",
+      "alias": "TORRES-001",
+      "kind": "lore",
+      "category": "Tres Torres y campamentos",
+      "text_status": "provisional",
+      "reveal": "alta",
+      "depends_on": [],
+      "unlock": {
+        "intent": "Cae el Coloso de las Tres Torres (el Mariscal, D-38/D-39)",
+        "verification": "existing_hook",
+        "hook": "TowersControllerBlockEntity.finish"
+      },
+      "related": {
+        "events": [],
+        "name_es": "El Mariscal de las Tres Almenas",
+        "name_en": "The Marshal of the Three Battlements"
+      },
+      "applied_corrections": [
+        "LOR-2"
+      ],
+      "notes": "Eco atado al metal (D-07); no es la Conciencia actuando."
+    },
+    {
+      "id": "lore.tower.faceless_vassals",
+      "alias": "TORRES-002",
+      "kind": "lore",
+      "category": "Tres Torres y campamentos",
+      "text_status": "provisional",
+      "reveal": "media",
+      "depends_on": [],
+      "unlock": {
+        "intent": "Cae el primer Guardián Desmontado de las Tres Torres (D-38)",
+        "verification": "existing_hook",
+        "hook": "TowersControllerBlockEntity.bossDefeated (VASSAL_*)"
+      },
+      "related": {
+        "events": [],
+        "name_es": "Los Vasallos sin Rostro",
+        "name_en": "The Faceless Vassals"
+      },
+      "applied_corrections": [
+        "LOR-2"
+      ],
+      "notes": "Figuras sin rostro: el texto habla de los guardianes; las figuras de muro y calcita del patio son decorado sin gancho."
+    },
+    {
+      "id": "lore.camp.raiders",
+      "alias": "CAMPOS-001",
+      "kind": "lore",
+      "category": "Tres Torres y campamentos",
+      "text_status": "provisional",
+      "reveal": "media",
+      "depends_on": [],
+      "unlock": {
+        "intent": "Cae el campeón de un campamento de la ruta (V90)",
+        "verification": "existing_hook",
+        "hook": "GrimoireManager.onKill (CAMP_CHAMPION)"
+      },
+      "related": {
+        "events": [],
+        "name_es": "Los Campamentos del Camino",
+        "name_en": "The Roadside Camps"
+      },
+      "applied_corrections": [
+        "LOR-2"
+      ],
+      "notes": ""
     }
   ]
 }

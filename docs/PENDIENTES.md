@@ -134,7 +134,7 @@ salvo lo marcado «(sin verificar)»**:
 | # | Qué | Origen |
 |---|---|---|
 | F6 | Aviso de 60 s con campana antes del Eclipse convocado: el diseño del Astrolabio lo pedía y hoy empieza al instante | `docs/IDEAS_v47_v55.md` §2b |
-| F8 | Gran Osario: el cliente debe conectar capas, visibilidad de núcleos y brazos, postura y clips exclusivos al estado de juego | `docs/V85_GRAN_OSARIO_MEDIDAS.md`, `client/render/BossRenderers` |
+| F8 | **Hecho en MOB-5** (`docs/MOB5_GRAN_OSARIO.md`): capas, visibilidad de núcleos y brazos y clips exclusivos ligados a la fase; la postura ya lanzaba `stun` | `docs/V85_GRAN_OSARIO_MEDIDAS.md`, `client/render/BossRenderers` |
 | F10 | Armadura Ascendida: revisión de cifras y, si se quiere, modelo 3D propio (opcional) | `docs/V80_ARMADURA_ASCENDIDA.md` |
 | F11 | Texturas de Codex de los jefes (`codex/texturas-jefes`, no está en el remoto) y revisar el CI de GitHub en `main` (sin verificar) | `docs/ROADMAP_APTITUDES.md` |
 | A2–A7 | Arte pendiente: modelos 3D (hacha de Bersérker, armas Maestro y base, Hoguera, bloques funcionales, jefes con GeckoLib), ≈70 iconos de objetos que no son armas, texturas del aldeano del gremio y del mob de la Niebla, efectos de estado y partículas, limpieza del Grimorio (23 ilustraciones sin usar), pantallas sin kit (Reforja, frascos, contratos, grupo, configuración), iconos F2–F7, arte de las Crónicas y del bestiario, y procedencia/créditos del arte de IA | `docs/PROMPTS_REDISENO.md` (A1–A3, I1–I4, M1–M6, Q4–Q5), `CREDITS.md` |

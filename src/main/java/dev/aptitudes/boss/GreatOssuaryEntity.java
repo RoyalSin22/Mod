@@ -16,6 +16,9 @@ import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.boss.BossBar;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.HostileEntity;
@@ -38,6 +41,10 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -59,6 +66,11 @@ import java.util.UUID;
 public class GreatOssuaryEntity extends AnimatedBossEntity {
 	/** Etiqueta de los Errantes que invoca: no dan botín de la Niebla ni XP, y el jefe los cuenta. */
 	public static final String ADD_TAG = Aptitudes.MOD_ID + ".boss_add";
+	/** MOB-5: controlador de la sacudida al recibir daño (solo el hueso {@code shock}, no corta los ataques). */
+	public static final String SHOCK_CONTROLLER = "shock";
+	/** MOB-5: fase visible en el cliente (núcleos, brazos y fisuras). La fase real vive en el servidor. */
+	private static final TrackedData<Integer> VISUAL_PHASE = DataTracker.registerData(
+			GreatOssuaryEntity.class, TrackedDataHandlerRegistry.INTEGER);
 
 	static final Move RAKE = new Move("rake", 1, 0, 4.5, 16, 30, 3, AttackTags.of(AttackTags.Tag.PARRYABLE));
 	static final Move MIST_RING = new Move("mist_ring", 1, 0, 6, 28, 70, 2, AttackTags.of(AttackTags.Tag.GROUND));
@@ -80,10 +92,27 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 	private final Set<UUID> adds = new HashSet<>();
 	/** Daño que cada jugador le ha hecho (decide quién recibe el trofeo). */
 	private final Map<UUID, Float> credit = new LinkedHashMap<>();
+	/** Si ya se lanzó la entrada en escena. Un jefe cargado de disco ya la hizo. */
+	private boolean spawnPlayed;
+	/** Hasta cuándo (tiempo del mundo) dura la entrada: ni anda ni ataca. */
+	private long spawnUntil;
+	/** Última sacudida, para no reiniciarla con cada golpe. */
+	private long lastHurtClip = Long.MIN_VALUE / 2;
 
 	public GreatOssuaryEntity(EntityType<? extends HostileEntity> type, World world) {
 		super(type, world, BossBar.Color.PURPLE);
 		this.experiencePoints = 250;
+	}
+
+	@Override
+	protected void initDataTracker(DataTracker.Builder builder) {
+		super.initDataTracker(builder);
+		builder.add(VISUAL_PHASE, 1);
+	}
+
+	/** Fase que dibuja el cliente (1–3). */
+	public int visualPhase() {
+		return GreatOssuaryVisualRules.clampPhase(getDataTracker().get(VISUAL_PHASE));
 	}
 
 	public static DefaultAttributeContainer.Builder createAttributes() {
@@ -140,6 +169,11 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 		if (getWorld() instanceof ServerWorld && source.getAttacker() instanceof ServerPlayerEntity player) {
 			float dealt = before - getHealth();
 			if (dealt > 0) credit.merge(player.getUuid(), dealt, Float::sum);
+		}
+		if (getWorld() instanceof ServerWorld world && before > getHealth() && isAlive()
+				&& GreatOssuaryVisualRules.hurtReady(world.getTime(), lastHurtClip)) {
+			lastHurtClip = world.getTime();
+			triggerAnim(SHOCK_CONTROLLER, GreatOssuaryVisualRules.HURT_CLIP);
 		}
 		return result;
 	}
@@ -273,7 +307,15 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 	@Override
 	protected void mobTick() {
 		super.mobTick();
-		if (!(getWorld() instanceof ServerWorld world) || fogSession == null || world.getTime() % 20 != 0) return;
+		if (!(getWorld() instanceof ServerWorld world)) return;
+		if (getDataTracker().get(VISUAL_PHASE) != phase()) getDataTracker().set(VISUAL_PHASE, phase());
+		if (!spawnPlayed && age >= GreatOssuaryVisualRules.SPAWN_TRIGGER_AGE) {
+			spawnPlayed = true;
+			spawnUntil = world.getTime() + GreatOssuaryVisualRules.SPAWN_TICKS;
+			triggerAnim(ACTION_CONTROLLER, GreatOssuaryVisualRules.SPAWN_CLIP);
+		}
+		if (rising(world)) getNavigation().stop();
+		if (fogSession == null || world.getTime() % 20 != 0) return;
 		long closed = WorldEventManager.fogClosedAt(world, fogSession);
 		AptitudesConfig cfg = Aptitudes.config();
 		if (OsarioBossRules.shouldDissolve(world.getTime(), closed, cfg.osarioBossLingerTicks)) dissolve(world);
@@ -298,10 +340,26 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 		adds.clear();
 	}
 
+	/** Mientras dura la entrada en escena. */
+	private boolean rising(ServerWorld world) {
+		return world.getTime() < spawnUntil;
+	}
+
+	@Override
+	protected boolean canStartAttack(LivingEntity target) {
+		return !(getWorld() instanceof ServerWorld world && rising(world)) && super.canStartAttack(target);
+	}
+
+	@Override
+	protected String phaseClip(int newPhase) {
+		return GreatOssuaryVisualRules.phaseClip(newPhase);
+	}
+
 	@Override
 	public void onDeath(DamageSource source) {
 		super.onDeath(source);
 		if (getWorld() instanceof ServerWorld world) {
+			triggerAnim(ACTION_CONTROLLER, GreatOssuaryVisualRules.DEATH_CLIP);
 			rewardPlayers(world);
 			dismissAdds(world);
 		}
@@ -356,6 +414,8 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 	@Override
 	public void readCustomDataFromNbt(NbtCompound nbt) {
 		super.readCustomDataFromNbt(nbt);
+		spawnPlayed = true;
+		getDataTracker().set(VISUAL_PHASE, phase());
 		fogSession = nbt.containsUuid(NBT_SESSION) ? nbt.getUuid(NBT_SESSION) : null;
 		adds.clear();
 		for (NbtElement element : nbt.getList(NBT_ADDS, NbtElement.INT_ARRAY_TYPE)) {
@@ -394,6 +454,25 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 		BlockHitResult hit = world.raycast(new RaycastContext(from, to, RaycastContext.ShapeType.COLLIDER,
 				RaycastContext.FluidHandling.NONE, this));
 		return hit.getType() == HitResult.Type.MISS ? LASH_LENGTH : hit.getPos().distanceTo(from);
+	}
+
+	// ------------------------------------------------------------------------------------------------ Cliente
+
+	/** Como la base, más la entrada, la fase III, la muerte y un controlador aparte para la sacudida. */
+	@Override
+	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+		controllers.add(new AnimationController<>(this, MOVE_CONTROLLER, 5,
+				state -> state.setAndContinue(state.isMoving() ? WALK : IDLE)));
+		AnimationController<GreatOssuaryEntity> actions = new AnimationController<>(this, ACTION_CONTROLLER, 2, state -> PlayState.STOP);
+		registerActionAnimations(actions);
+		actions.triggerableAnim("phase_three", RawAnimation.begin().thenPlay("phase_three"));
+		actions.triggerableAnim(GreatOssuaryVisualRules.SPAWN_CLIP, RawAnimation.begin().thenPlay(GreatOssuaryVisualRules.SPAWN_CLIP));
+		actions.triggerableAnim(GreatOssuaryVisualRules.DEATH_CLIP,
+				RawAnimation.begin().thenPlayAndHold(GreatOssuaryVisualRules.DEATH_CLIP));
+		controllers.add(actions);
+		AnimationController<GreatOssuaryEntity> shock = new AnimationController<>(this, SHOCK_CONTROLLER, 0, state -> PlayState.STOP);
+		shock.triggerableAnim(GreatOssuaryVisualRules.HURT_CLIP, RawAnimation.begin().thenPlay(GreatOssuaryVisualRules.HURT_CLIP));
+		controllers.add(shock);
 	}
 
 	@Override

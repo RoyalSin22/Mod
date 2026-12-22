@@ -102,6 +102,21 @@ public final class LoreManager {
 		unlockAll(player, LoreRules.unlocksOnEclipseSurvived(id -> isUnlocked(player, id)));
 	}
 
+	/** LOR-2: vencer al Coloso de las Tres Torres. */
+	public static void unlocksOnColossusFallen(ServerPlayerEntity player) {
+		unlockAll(player, LoreRules.unlocksOnColossusFallen());
+	}
+
+	/** LOR-2: caer un Guardián Desmontado de las Tres Torres. */
+	public static void unlocksOnVassalFallen(ServerPlayerEntity player) {
+		unlockAll(player, LoreRules.unlocksOnVassalFallen());
+	}
+
+	/** LOR-2: vencer al campeón de un campamento. */
+	public static void unlocksOnCampChampionDefeated(ServerPlayerEntity player) {
+		unlockAll(player, LoreRules.unlocksOnCampChampionDefeated());
+	}
+
 	/** Retorna True si un lore está desbloqueado para el jugador. */
 	public static boolean isUnlocked(ServerPlayerEntity player, String loreId) {
 		LoreState state = player.getAttachedOrCreate(ModAttachments.LORE);

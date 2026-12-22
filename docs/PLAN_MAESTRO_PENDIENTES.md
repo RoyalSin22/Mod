@@ -76,7 +76,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | MOB-2 | Mobs | Errante Velado: pasar el modelo de script a `.bbmodel` editable y pulir | Parcial | Codex + autor | Sí | P2 | — |
 | MOB-3 | Mobs | Escorificador de Hierro: escala, colisión y sincronía de `slam` | **Hecho** (PR #16): caja 1,4 × 2,7 y `slam` sincronizado (sin transición); probado en partida por el autor (2026-12-19) | Claude | No | P1 | IA-1 |
 | MOB-4 | Mobs | Jefes provisionales (Coloso, Guardián, Autómata y orbe) a Blockbench | Parcial | autor/Codex + Claude | Sí | P1 | — |
-| MOB-5 | Mobs | Gran Osario: capas, núcleos y clips ligados al estado (F8) | Parcial | Claude | No | P1 | — |
+| MOB-5 | Mobs | Gran Osario: capas, núcleos y clips ligados al estado (F8) | **En rama** `claude/mob5-gran-osario`: fase en el cliente, núcleos/brazos por fase, emisiva, fisuras y clips `phase_three`/`spawn`/`hurt`/`death`; falta prueba en partida | Claude | No | P1 | — |
 | MOB-6 | Mobs | Criaturas propias para Eclipse y Lluvia de brasas (hoy vanilla) | **Aprobado explorar**: lluvia de ideas con `docs/PROMPT_CHATGPT_MOBS_EVENTOS.md` | Autor + ChatGPT → Claude | Sí | P2 | IA-1 |
 | IA-1 | IA | Marco común de ataques avisados para mobs (generalizar el patrón del Osario) | **Hecho** (2026-12-09, PR #10): Custodio y Escorificador migrados; probado en partida por el autor (2026-12-19) | Claude | No | **P1** | — |
 | IA-2 | IA | Comportamiento táctico: distancia, flanqueo, retirada, coordinación de grupo | Sin hacer | Claude | No | P2 | IA-1 |
@@ -102,7 +102,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | OPT-3 | Optimización | Presupuesto de partículas y efectos en cliente | Sin hacer | Claude | No | P2 | INT-1 |
 | MEM-1 | Liberar memoria | Código y recursos sin usar o a medio implementar, y peso del repositorio (definición del autor) | **Fase 1 hecha** (2026-12-08): métodos sin llamadas y texturas `_hd` borrados; quedan reglas probadas sin conectar y peso del repositorio (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §1.1 y §1.3) | Claude + Codex | No | P1 | — |
 | LOR-1 | Lore | Cerrar decisiones abiertas D-07, D-08, D-09, D-10, D-11, D-13, D-15, D-16, D-23, D-30 | **Hecho** (2026-12-08): el autor aceptó todas las recomendaciones; código de D-13 y textos de D-07/D-10 aplicados | Claude propone | No | P2 | Autor |
-| LOR-2 | Lore | Lore de las estructuras V88–V91 (Mariscal, figuras sin rostro, campamentos) y entradas de Crónicas | Sin hacer | Claude | No | P2 | STR-1 |
+| LOR-2 | Lore | Lore de las estructuras V88–V91 (Mariscal, figuras sin rostro, campamentos) y entradas de Crónicas | En rama (`claude/lor-2-cronicas-estructuras`): 3 entradas, 12 idiomas, pruebas; textos pendientes de revisión del autor | Claude | No | P2 | STR-1 |
 | LOR-3 | Lore | Textos de las Tres Torres (encargo de Codex sin entregar) | Sin hacer | Codex | No | P2 | — |
 | DET-1 | Detalles | Documentación desfasada y contradicciones | Sin hacer | Claude | No | P3 | INT-* |
 | DET-2 | Detalles | Aviso de 60 s antes del Eclipse convocado (F6) y obtención del Astrolabio (D5) | Sin hacer / Decisión | Claude | No | P3 | Autor |

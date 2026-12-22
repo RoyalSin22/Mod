@@ -13,6 +13,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   están en `logic/ChainRules` (puro, `ChainRulesTest`, 5 pruebas); el estilo sale del rol principal (`ability/ChainStyles`).
 - Sin gestos ni efectos nuevos: usa los de las fases A y B. **Sin probar en partida.**
 
+### Añadido (LOR-2, lore de las Tres Torres y los campamentos, 2026-12-16)
+- **Tres entradas nuevas en las Crónicas del Grimorio** (ahora 21): «El Mariscal de las Tres Almenas» (al vencer al Coloso),
+  «Los Vasallos sin Rostro» (al caer el primer Guardián Desmontado) y «Los Campamentos del Camino» (al vencer al campeón de un
+  campamento). Cada una tiene su id de desbloqueo en `LoreRules` (`marshal_fallen_lore`, `vassal_fallen_lore`, `camp_champion_lore`).
+- **Textos en doce idiomas** (`tools/lang/lore_catalog.py` y `lore_i18n_pt/fr/de.py`, generados con `gen_lore_lang.py`). Son borradores
+  del redactor que el autor debe revisar; los metadatos están en `tools/lore/lore_entries.json`.
+- **Coherencia:** el Mariscal es un eco atado a la armadura (D-07, D-38, D-39); no se presenta a la Conciencia controlando nada.
+
 ### Añadido (INT-2, combate avanzado, fase B: golpe cargado, 2026-12-22; decisiones del autor)
 - **Golpe cargado sin tecla nueva.** Quieto (o agachado) `chargedStrikeTicks` (20) ticks con un arma cuerpo a cuerpo, una lanza o un arma de evolución
   cuerpo a cuerpo, el siguiente golpe con el ataque totalmente recargado hace +35 % de daño (`chargedStrikeBonus`, dentro del tope combinado), quita 15 de
@@ -24,10 +32,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   `charged_strike` con subtítulos en los 10 idiomas; aviso «¡Golpe cargado!».
 - Pruebas: `logic/ChargeRulesTest` (6) y `config/ChargedStrikeConfigValidationTest` (3). **Sin probar en partida.**
 
-### Corregido (INT-2, 2026-12-22)
-- El CI de `a6b8ca5` fallaba en dos pruebas: varias descripciones de configuración pasaban de 150 caracteres (`ConfigTooltipRulesTest`) y la prueba de
-  `parryLateTicks` esperaba 0 para un valor negativo, cuando la regla general de `validated` lo devuelve al valor por defecto (4). Textos acortados y prueba
-  corregida.
+### Añadido (MOB-5, el Gran Osario según su fase)
+- **Núcleos y brazos por fase:** en la fase I solo late el cristal del pecho; la II enciende el izquierdo y la III el derecho,
+  los dos brazos que brotan de las masas y las **fisuras verdes**. Antes se veía todo desde el principio. Regla pura en
+  `boss/GreatOssuaryVisualRules` (`GreatOssuaryVisualRulesTest`, que recalcula los 297/298/315 cubos de V85 contra el modelo).
+- **Brillo:** los cristales usan por fin la máscara emisiva (`gran_osario_quebrado_glowmask.png`).
+- **Clips que faltaban:** la fase III lanza `phase_three` (antes repetía `phase_two`); el jefe entra en escena con `spawn`
+  (3 s quieto), se sacude con `hurt` sin cortar sus ataques y cae con `death` en vez de girar 90°.
+- La fase se sincroniza al cliente con el `DataTracker`. `AnimatedBossEntity.phaseClip` permite a cada jefe elegir su clip de
+  transición; los demás jefes no cambian. Diseño en `docs/MOB5_GRAN_OSARIO.md`. Sin cambios de balance. **Sin probar en partida.**
 
 ### Añadido (INT-2, parada tardía y parada en PvP, 2026-12-09; decisiones del autor)
 - **Parada tardía:** un bloqueo hasta `parryLateTicks` (4) ticks después de la ventana perfecta no aturde ni quita postura, pero abre un golpe de

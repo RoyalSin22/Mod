@@ -78,6 +78,7 @@ public final class GrimoireManager {
 		for (ServerPlayerEntity member : PartyManager.onlineMembers(killer)) {
 			if (member != killer && (member.getWorld() != killer.getWorld()
 					|| member.squaredDistanceTo(victim) > PARTY_RANGE * PARTY_RANGE)) continue;
+			if (BossKind.CAMP_CHAMPION.id().equals(bossKind)) LoreManager.unlocksOnCampChampionDefeated(member); // LOR-2
 			record(member, ids);
 		}
 		// onlineMembers devuelve al jugador solo si no tiene grupo; si lo tiene, ya está incluido.
