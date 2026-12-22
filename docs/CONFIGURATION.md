@@ -18,6 +18,10 @@ idioma como `config.aptitudes.field.<campo>`: **toda opción editable nueva nece
 `es_es.json` y su fila en `tools/lang/config_catalog.py` (pt/fr/de)** (la prueba `ConfigTooltipRulesTest` falla si falta) y sin signos de porcentaje; las tablas de este documento
 siguen siendo la referencia con límites y notas.
 
+**Categorías (CFG-1):** el botón «Categoría» de la pantalla (abajo a la izquierda; Mayús + clic va hacia atrás) filtra por
+Progresión, Combate, Roles, Eventos, Mundo, Jefes, Interfaz o Rendimiento, y se combina con la búsqueda. La tabla está en
+`config/ConfigCategoryRules`: **toda opción nueva necesita también su categoría allí** (`ConfigCategoryRulesTest` falla si falta).
+
 ## Asalto del Eclipse (v47)
 
 | Campo del servidor | Defecto | Límites | Descripción |
