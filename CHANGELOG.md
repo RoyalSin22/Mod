@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (MEC-2, debilidades y resistencias a los elementos)
+- **Ocho criaturas** (Custodio, Escorificador, Osario, Errante, Gran Osario, Coloso, Guardián y Autómata) tienen dos
+  elementos débiles (+25 % de daño, dentro del tope) y dos que resisten (−25 %). Ejemplos: el Rayo hiere más a los
+  constructos y el Fuego menos al Escorificador. Tabla en `mob/ElementAffinityRules` (`ElementAffinityRulesTest`).
+- Vale para el proyectil y el estallido de elementos (Elementalista, también desde sus firmas y definitivas), las fusiones (la media
+  de sus dos elementos) y el efecto por elemento de los nodos del Elementalista.
+- **Bestiario:** la carta muestra «Débil a» y «Resiste» con las estadísticas; el bloque pasa a 4 líneas.
+- Opción `elementAffinities` (activada). El Veneno, retirado, no aparece en la tabla. Diseño en `docs/MEC2_AFINIDADES.md`.
+  **Sin probar en partida.**
+
 ### Corregido (INT-3, `/aptitudes locate` sin generación síncrona, 2026-12-22)
 - `locate custodian_temple` y `locate three_towers` consultan solo el índice de estructuras ya generadas. Antes la búsqueda generaba
   el chunk designado de cada región desde el hilo del servidor; cada chunk de estas estructuras (49 y 64 chunks de huella, con su
