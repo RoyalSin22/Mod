@@ -129,6 +129,29 @@ public class ErranteEntity extends HostileEntity implements GeoEntity {
 		dataTracker.set(ACTION, action == Action.NONE ? 0L : (now << ACTION_BITS) | action.ordinal());
 	}
 
+	/**
+	 * GEN-2: un Errante natural se disuelve al alba bajo el cielo abierto, como dice su lore, con la misma retirada que al
+	 * cerrarse la Niebla (sin botín ni XP). Va en {@code tick()} porque la retirada para la IA y {@code mobTick} deja de
+	 * llamarse. Los de la Niebla los retira {@code WorldEventManager}; los del Gran Osario, su jefe.
+	 */
+	@Override
+	public void tick() {
+		super.tick();
+		if (!(getWorld() instanceof ServerWorld world) || !isAlive() || isRemoved()) return;
+		long now = world.getTime();
+		boolean eventOwned = fogSession != null || getCommandTags().contains(WorldEventManager.TAG);
+		if (isRetiring()) {
+			if (dev.aptitudes.event.FogErranteRules.selfRetires(eventOwned) && now >= retireAt) finishFogRetirement(world);
+			return;
+		}
+		if (now % 20 != 0) return;
+		boolean bossAdd = getCommandTags().contains(dev.aptitudes.boss.GreatOssuaryEntity.ADD_TAG);
+		boolean sky = world.isSkyVisible(net.minecraft.util.math.BlockPos.ofFloored(getX(), getEyeY(), getZ()));
+		if (dev.aptitudes.event.FogErranteRules.dissolvesAtDawn(eventOwned, bossAdd, false, world.isDay(), sky)) {
+			beginFogRetirement(dev.aptitudes.event.FogErranteRules.dawnRemovalAt(getUuid(), now));
+		}
+	}
+
 	@Override
 	protected void mobTick() {
 		super.mobTick();
