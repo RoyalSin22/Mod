@@ -172,7 +172,7 @@ hoguera (ya existen en parte). Reminiscencia de jefes queda pendiente hasta cerr
 
 ## Roles renombrados (decisiones aprobadas por el autor)
 
-Ids nuevos y mapeo aprobados; la tabla está en `role/RoleMigrationRules` con pruebas.
+Ids nuevos y mapeo aprobados. La tabla estaba en `role/RoleMigrationRules`, que nunca se conectó al juego (los roles conservan sus ids) y se borró en MEM-1 (2026-12-22).
 
 | Antiguo | Nuevo (id) | Nombre | Función aprobada |
 |---|---|---|---|

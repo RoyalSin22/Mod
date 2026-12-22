@@ -4470,7 +4470,6 @@
   "config.aptitudes.field.runeRemovalEmeraldCost": "Esmeraldas para remover a última runa (grátis no Criativo).",
   "config.aptitudes.field.masterBonusPoints": "Pontos de árvore extras ao evoluir uma classe para Mestre.",
   "config.aptitudes.field.ultimateBonusPoints": "Pontos de árvore extras ao evoluir uma classe para Definitivo.",
-  "config.aptitudes.field.roleChangeCooldownMinutes": "Minutos de espera para trocar de classe principal de novo (0: nenhum).",
   "config.aptitudes.field.attributeScaling": "Como os atributos escalam: LINEAR, SOFTCAP ou SATURATING.",
   "config.aptitudes.field.maxDamageMultiplier": "Teto global do multiplicador de dano total acumulado de todas as fontes.",
   "config.aptitudes.field.attributeSoftCapFirst": "SOFTCAP: pontos de atributo a partir dos quais o rendimento cai.",

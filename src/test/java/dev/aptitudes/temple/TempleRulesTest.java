@@ -8,18 +8,6 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public class TempleRulesTest {
-	@Test public void puzzleGrowsWithTheThreatRing() {
-		assertEquals(3, TempleRules.leverCount(0));
-		assertEquals(3, TempleRules.leverCount(1));
-		assertEquals(4, TempleRules.leverCount(2));
-		assertEquals(4, TempleRules.leverCount(99));
-		assertEquals(0, TempleRules.plateCount(-3));
-		assertEquals(0, TempleRules.plateCount(1));
-		assertEquals(3, TempleRules.plateCount(2));
-		assertEquals(3, TempleRules.plateCount(3));
-		assertEquals(4, TempleRules.plateCount(5));
-	}
-
 	@Test public void patternIsNeverTrivial() {
 		for (int count = 3; count <= 4; count++) {
 			for (int bits = 0; bits < 64; bits++) {

@@ -245,7 +245,7 @@ su forma normal de juego.
 |---|---|---|
 | `eliteChance` | 0.08 | Probabilidad de élite (el 10 % de ellas, campeón). 0 desactiva. |
 | `roleChangeRequiresRitual` | true | Sustituir un rol exige quemar una Ofrenda de renacimiento en una Hoguera. |
-| `roleChangeCooldownMinutes` | 0 | Obsoleto (ya no se usa). |
+| `roleChangeCooldownMinutes` | 0 | Obsoleto (ya no se usa; desde MEM-1 no sale en la pantalla de configuración, el campo sigue para no romper los `aptitudes.json` existentes). |
 | `maxPointsPerAttribute` | 99 | Puntos máximos por atributo. |
 | `soulLevelsPerPoint` | 3 | Niveles de alma por punto de atributo. Rango [1, 100]. |
 | `levelCostBase/Divisor/Max` | 1 / 6 / 10 | Coste en XP de cada nivel de alma: `min(Max, Base + nivel/Divisor)`. Rangos: Base [0, 10 000], Divisor [1, 100 000], Max [1, 10 000]. |
