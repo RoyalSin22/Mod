@@ -12,7 +12,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   por región (misma rareza base). El modificador `aptitudes:region_grid` admite `"biome_rule": "arid"` (solo lo usa `custodian_temple.json`), y
   `StructureSearch` (`/aptitudes locate`) calcula el mismo chunk ganador sin generar regiones inútiles. Los biomas de otros mods también cuentan: se
   reconocen por las etiquetas `c:is_desert`, `c:is_badlands`, `minecraft:is_badlands` (árido) y `c:is_savanna`, `minecraft:is_savanna` (respaldo), además del id de
-  vanilla. Opción `custodianTempleAridOnly`
+  vanilla. En mundos de bioma único (superplano) se usa la regla antigua. Opción `custodianTempleAridOnly`
   (por defecto `true`; `false` = regla anterior). Solo afecta a chunks sin generar. **Sin probar en un mundo:** conviene comprobar
   `/aptitudes locate custodian_temple` en varias semillas. Plan en `docs/PLAN_ESTRUCTURAS.md`.
 

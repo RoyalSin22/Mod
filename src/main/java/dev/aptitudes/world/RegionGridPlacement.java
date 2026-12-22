@@ -43,7 +43,7 @@ public final class RegionGridPlacement extends AbstractConditionalPlacementModif
 	protected boolean shouldPlace(FeaturePlacementContext context, Random random, BlockPos pos) {
 		long seed = context.getWorld().getSeed();
 		int chunkX = pos.getX() >> 4, chunkZ = pos.getZ() >> 4;
-		if (RULE_ARID.equals(biomeRule) && AridBiomeProbe.aridOnly(kind)) {
+		if (RULE_ARID.equals(biomeRule) && AridBiomeProbe.aridOnly(kind) && !AridBiomeProbe.fixedBiome(context.getChunkGenerator().getBiomeSource())) {
 			// E2: solo el chunk ganador de la región (primer candidato en desierto/badlands; respaldo en sabana).
 			var world = context.getWorld().toServerWorld();
 			return AridPlacementRules.isWinner(seed, kind, chunkX, chunkZ, size, AridBiomeProbe.of(

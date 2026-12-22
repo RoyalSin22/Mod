@@ -44,6 +44,11 @@ final class AridBiomeProbe {
 		return "custodian_temple".equals(kind) && dev.aptitudes.Aptitudes.config().custodianTempleAridOnly;
 	}
 
+	/** Mundos con un único bioma (superplano, bioma fijo): la regla árida no tiene sentido y se usa la antigua. */
+	static boolean fixedBiome(BiomeSource source) {
+		return source instanceof net.minecraft.world.biome.source.FixedBiomeSource;
+	}
+
 	static AridPlacementRules.BiomeProbe of(ServerWorld world) {
 		return of(world.getChunkManager().getChunkGenerator().getBiomeSource(),
 				world.getChunkManager().getNoiseConfig().getMultiNoiseSampler());
