@@ -5,6 +5,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (OPT-3, presupuesto de partículas de los efectos, 2026-12-22)
+- **Presupuesto común** para todas las partículas que dibujan los efectos de batalla del mod (los 20 roles, firmas, definitivas, piedras angulares,
+  parada y golpe cargado): opción de cliente `fxParticleBudget` (2400 por segundo, margen de un segundo; 0 = sin límite). Por debajo de la mitad del
+  margen cada efecto nuevo pone menos partículas, hasta un 25 %, en lugar de cortarse a medias; vacío, las que no caben se descartan. Los trozos de
+  bloque cuestan 3. Se aplica en `FxClient.spawn`, `chunk` y `n`, así que cubre a todos los efectos sin tocarlos. Regla pura
+  `logic/ParticleBudgetRules` (`ParticleBudgetRulesTest`); `/aptfx budget` muestra el gasto. No toca las partículas de vanilla ni las del servidor.
+  **Sin medir en partida.**
+
 ### Añadido (EST-1, posturas de combate para los 20 roles, 2026-12-22; cifras aprobadas por el autor)
 - **15 posturas nuevas** (todos los roles salvo el Chamán, que espera a su rediseño V103), en seis plantillas: Hoja ligera, Guardia de hoja, Arma
   pesada, Foco arcano, Tirador y Apoyo. Los cuatro pilotos de V98 entran en la suya. También salen con el arma de Maestro del rol.

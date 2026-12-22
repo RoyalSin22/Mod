@@ -35,6 +35,16 @@ public final class FxDebugCommand {
 								.executes(ctx -> {
 									PlayerAnims.stop(ctx.getSource().getPlayer());
 									return 1;
+								}))
+						// OPT-3: cuántas partículas dibujaron los efectos del mod el último segundo y cuántas se descartaron.
+						.then(ClientCommandManager.literal("budget")
+								.executes(ctx -> {
+									var b = FxClient.budget();
+									String limit = b.unlimited() ? "sin límite" : (int) b.capacity() + "/s";
+									ctx.getSource().sendFeedback(Text.literal("Partículas de efectos: " + b.lastSpent() + " gastadas, "
+											+ b.lastDropped() + " descartadas en el último segundo; presupuesto " + limit
+											+ ", quedan " + (int) b.tokens()));
+									return 1;
 								}))));
 	}
 }

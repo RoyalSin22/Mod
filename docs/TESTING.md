@@ -2158,6 +2158,15 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 4. Lancero: el golpe cargado empuja al objetivo. Monje: el golpe de gracia sigue abierto ~4,5 s (60 → 90 ticks). Mago: el golpe se carga en ~0,75 s.
 5. `combatChains = false`: el golpe de gracia cuenta 1, la carga siempre tarda `chargedStrikeTicks` y la parada no da recurso. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
 
+# OPT-3 — Presupuesto de partículas de los efectos (verificación manual, pendiente)
+
+1. Con F3 a la vista (FPS) y cuatro o cinco jugadores (o con `/aptfx anim` y habilidades seguidas), lanza definitivas y efectos grandes a la vez.
+   `/aptfx budget` muestra las partículas gastadas y descartadas en el último segundo; con 2400 el gasto no pasa de unas 2400 por segundo.
+2. Un efecto solo (una definitiva) se ve completo: con el cubo lleno no se descarta nada.
+3. Pon `fxParticleBudget` a 200 en `config/aptitudes-client.json` y repite: los efectos se ven más finos, pero no a medias (sin trozos que
+   faltan de golpe), y el FPS no cae. Con 0 no hay límite. Con −1 el valor vuelve a 2400 al cargar.
+4. Las partículas de vanilla (antorchas, lluvia, explosiones) y las que manda el servidor siguen igual con cualquier valor.
+
 # EST-1 — Posturas de combate de los 20 roles (verificación manual, pendiente)
 
 Con dos jugadores (o F5 en tercera persona), cada rol con su arma base y luego con la de Maestro:
