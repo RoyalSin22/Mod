@@ -14,9 +14,5 @@ class RuneRulesTest {
 	}
 	@Test void effectsHaveBoundedFixedValues() {
 		assertEquals(1.0f, RuneRules.damageBonus(1));
-		assertEquals(0.10, RuneRules.attackSpeedBonus(1));
-		assertEquals(1.0f, RuneRules.leechAmount());
-		assertEquals(80, RuneRules.leechCooldownTicks());
-		assertEquals(3, RuneRules.flameSeconds());
 	}
 }

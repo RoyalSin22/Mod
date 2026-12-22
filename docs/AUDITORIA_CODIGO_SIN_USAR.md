@@ -68,3 +68,23 @@ El historial de git pesa **38 MB**. Lo más pesado del árbol:
 | 2.6 | Claves de idioma sin usar | Bajo, pero con muchos falsos positivos (claves armadas en tiempo de ejecución) | Claude, con lista para revisión |
 
 Tras cada paso: `./gradlew build` y los `--check` del CI.
+
+## 4. Fase 2, 1.ª parte (2026-12-22, aprobada por el autor)
+
+Revisión contra `main` del 2026-12-22: 22 métodos públicos estáticos solo los usan sus pruebas.
+
+| Qué | Resultado |
+|---|---|
+| `roleChangeCooldownMinutes` | Fuera de la pantalla (`ConfigFieldRules.editableFields`) y sin textos en los 11 idiomas; el campo sigue |
+| `RuneRules.attackSpeedBonus`, `leechAmount`, `leechCooldownTicks`, `flameSeconds` | **Borrados** con su prueba: `RuneSocketing` lee las opciones `rune*` |
+| `TempleRules.leverCount`, `plateCount` | **Borrados** con su prueba |
+| `role/RoleMigrationRules` | **Borrado** con su prueba: el mapa de ids nunca se aplicó (los roles conservan sus ids) |
+| `gen_contract_board.py`, `paint_faceless_additions.py`, `faceless_colossus.bbmodel` | **Borrados** |
+| `StrongEventRules.eclipseWeight`, `netherWeight` | **Se quedan**: no son del calendario retirado; dejan a la prueba leer las tablas de pesos que el juego sí usa |
+| `CustodianTempleLayout.shuffledPlateOrder`, `TempleKeyRules.isOpened` | **Se quedan**: ayudan a probar el plano histórico (`build`) y `withOpened` |
+| `ParryRules.finisherDamage`, `FxMath.ringPoint`, `KScreenLayout.card`, `StructureLocateRules.pack`, `LoreRules.validLoreIds`, `AscendedRules.totalDefense` | Se quedan (ayudas de prueba) |
+| `TempleRecurrenceRules` | Se queda mientras D-35 pueda reabrirse |
+| `SynergyRules.damageModifierForPath`, `radiusModifierForPath`; `PieceBossRules.coreDamage`, `deflectedSpeed` | **Pendiente de decisión del autor**: conectar o borrar |
+
+Sigue pendiente: estudios del Osario (19 MB) y referencias (12 MB), concepto de la fortaleza (3,6 MB), `docs/historico/`
+y claves de idioma sin usar (paso 2.6).

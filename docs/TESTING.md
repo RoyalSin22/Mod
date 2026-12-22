@@ -2371,3 +2371,16 @@ Con operador, en mundos nuevos (la regla solo afecta a chunks sin generar).
 6. Con un mod de biomas (Terralith u otro): sus desiertos y badlands, etiquetados como `c:is_desert` o `c:is_badlands`, también reciben templo.
 7. `/aptitudes place custodian_temple` sigue funcionando en cualquier bioma (es una orden de operador).
 8. Terreno inadecuado (pendiente, agua): si el sitio del chunk ganador no es apto (V89 comprueba la huella entera) la región se queda sin templo (limitación conocida, no hay segundo intento).
+
+# MEC-2 — Debilidades y resistencias a los elementos (verificación manual, pendiente)
+
+Diseño en `docs/MEC2_AFINIDADES.md`. Prueba automática: `mob/ElementAffinityRulesTest`. Con un Elementalista (en el juego se llama «Chamán») que
+domine Rayo, Fuego y Agua.
+
+1. **Debilidad:** contra un Custodio, el proyectil de Rayo quita visiblemente más vida que el de Fuego (≈ +25 % frente a ≈ −25 %).
+2. **Resistencia:** contra un Escorificador, el Fuego apenas rinde y el Agua o el Hielo rinden más.
+3. **Fusión:** una fusión de una debilidad y una resistencia hace el daño de siempre.
+4. **Neutro:** contra un zombi, los tres elementos hacen el daño de siempre.
+5. **Bestiario:** tras 3 muertes de Custodio, su carta muestra «Débil a: Rayo, Agua» y «Resiste: Tierra, Fuego». En un jefe,
+   desde la primera muerte. Comprueba que la línea «Inmune al fuego» sigue visible.
+6. **Opción:** con `elementAffinities` en `false`, el daño vuelve a ser igual y las líneas desaparecen de la carta.
