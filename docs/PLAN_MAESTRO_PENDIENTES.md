@@ -102,8 +102,8 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | OPT-3 | Optimización | Presupuesto de partículas y efectos en cliente | Sin hacer | Claude | No | P2 | INT-1 |
 | MEM-1 | Liberar memoria | Código y recursos sin usar o a medio implementar, y peso del repositorio (definición del autor) | **Fase 1 hecha** (2026-12-08): métodos sin llamadas y texturas `_hd` borrados; quedan reglas probadas sin conectar y peso del repositorio (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §1.1 y §1.3) | Claude + Codex | No | P1 | — |
 | LOR-1 | Lore | Cerrar decisiones abiertas D-07, D-08, D-09, D-10, D-11, D-13, D-15, D-16, D-23, D-30 | **Hecho** (2026-12-08): el autor aceptó todas las recomendaciones; código de D-13 y textos de D-07/D-10 aplicados | Claude propone | No | P2 | Autor |
-| LOR-2 | Lore | Lore de las estructuras V88–V91 (Mariscal, figuras sin rostro, campamentos) y entradas de Crónicas | En rama (`claude/lor-2-cronicas-estructuras`): 3 entradas, 12 idiomas, pruebas; textos pendientes de revisión del autor | Claude | No | P2 | STR-1 |
-| LOR-3 | Lore | Textos de las Tres Torres (encargo de Codex sin entregar) | Sin hacer | Codex | No | P2 | — |
+| LOR-2 | Lore | Lore de las estructuras V88–V91 (Mariscal, figuras sin rostro, campamentos) y entradas de Crónicas **Hecho** (PR #15, integrada 2026-12-22): 3 entradas nuevas, 12 idiomas, pruebas; textos y traducciones pt/fr/de pendientes de revisión del autor y de un hablante nativo | Claude | No | P2 | STR-1 |
+| LOR-3 | Lore | Textos de las Tres Torres (encargo de Codex sin entregar) | Sin hacer. Puede solaparse con el Mariscal de LOR-2: el autor decide cuál texto se usa | Codex | No | P2 | — |
 | DET-1 | Detalles | Documentación desfasada y contradicciones | Sin hacer | Claude | No | P3 | INT-* |
 | DET-2 | Detalles | Aviso de 60 s antes del Eclipse convocado (F6) y obtención del Astrolabio (D5) | Sin hacer / Decisión | Claude | No | P3 | Autor |
 | ART-1…5 | Arte y sonido | Iconos F2–F7, iconos de objetos, aldeano, efectos, sonidos y créditos | Encargos escritos | ChatGPT + Codex | Sí | P2–P3 | — |
