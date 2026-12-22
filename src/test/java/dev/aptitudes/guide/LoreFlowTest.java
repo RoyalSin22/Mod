@@ -23,7 +23,8 @@ class LoreFlowTest {
 		assertEquals(3, count, "arranca con las tres entradas iniciales");
 		for (Set<String> hook : new Set[] {LoreRules.unlocksOnGuildmasterTalk("fog"), LoreRules.unlocksOnGuildmasterTalk("rain"),
 				LoreRules.unlocksOnCustodianEncounter(), LoreRules.unlocksOnDiamondChamberComplete(), LoreRules.unlocksOnEclipseStart(true),
-				LoreRules.unlocksOnEclipseEnd(), LoreRules.unlocksOnCryptCleared()}) {
+				LoreRules.unlocksOnEclipseEnd(), LoreRules.unlocksOnCryptCleared(),
+				LoreRules.unlocksOnColossusFallen(), LoreRules.unlocksOnVassalFallen(), LoreRules.unlocksOnCampChampionDefeated()}) {
 			assertFalse(hook.isEmpty());
 			state = apply(state, hook);
 			int now = LoreCatalog.unlockedCount(state::isUnlocked);

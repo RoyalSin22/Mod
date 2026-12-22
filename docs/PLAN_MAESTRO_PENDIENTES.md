@@ -69,7 +69,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | ID | Área | Qué | Estado | Ejecutor | Imágenes | Prio | Depende de |
 |---|---|---|---|---|---|---|---|
 | INT-1 | Otros chats | Integrar `claude/aptitudes-lore-audit-htenjq` (27 commits: efectos de batalla de los 20 roles, posturas, bus de combate) | **Fusionada y renumerada V92–V99** (2026-12-08, rama `claude/mod-pendientes-lista-2lldwa`); falta probar en partida | Claude | No | **P0** | — |
-| INT-2 | Otros chats | `claude/c7-combate-avanzado`: segunda implementación de Parada y Mensajes en el suelo (duplica lo de `main`). El autor pide un **combate avanzado con animaciones y mecánicas** | **En curso** (rama `claude/int2-combate-avanzado`): comparación y fase A hechas; pendiente la decisión A3 (parada tardía) y el CI de la fase A | Claude | No | **P0** | — |
+| INT-2 | Otros chats | `claude/c7-combate-avanzado`: segunda implementación de Parada y Mensajes en el suelo (duplica lo de `main`). El autor pide un **combate avanzado con animaciones y mecánicas** | **En `main`** (2026-12-22): fase A (parada legible), parada tardía y en PvP (A3), fase B (golpe cargado) y fase C (encadenamiento, `combatChains`), aprobadas por el autor; falta prueba en partida | Claude | No | **P0** | — |
 | INT-3 | Otros chats | `codex/locate-estructuras`: evita generación síncrona al localizar | En rama | Claude revisa, Codex corrige | No | P1 | — |
 | INT-4 | Otros chats | `claude/practical-feynman-id8op1`: 4 documentos de diseño de torre y campamentos | En rama | Claude | No | P3 | — |
 | MOB-1 | Mobs | Custodio de las Cuatro Llaves: modelo de Blockbench, ataques propios y bono de vida | **Hecho** (PR #14): ataques propios y `custodioHealthBonus`; rediseño visual por ChatGPT con `docs/PROMPT_CHATGPT_REDISENO_CUSTODIO.md`; probado en partida por el autor (2026-12-19) | Claude (código) + autor/Codex (modelo) | Sí | P1 | IA-1 |
@@ -102,7 +102,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | OPT-3 | Optimización | Presupuesto de partículas y efectos en cliente | Sin hacer | Claude | No | P2 | INT-1 |
 | MEM-1 | Liberar memoria | Código y recursos sin usar o a medio implementar, y peso del repositorio (definición del autor) | **Fase 1 hecha** (2026-12-08): métodos sin llamadas y texturas `_hd` borrados; quedan reglas probadas sin conectar y peso del repositorio (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §1.1 y §1.3) | Claude + Codex | No | P1 | — |
 | LOR-1 | Lore | Cerrar decisiones abiertas D-07, D-08, D-09, D-10, D-11, D-13, D-15, D-16, D-23, D-30 | **Hecho** (2026-12-08): el autor aceptó todas las recomendaciones; código de D-13 y textos de D-07/D-10 aplicados | Claude propone | No | P2 | Autor |
-| LOR-2 | Lore | Lore de las estructuras V88–V91 (Mariscal, figuras sin rostro, campamentos) y entradas de Crónicas | Sin hacer | Claude | No | P2 | STR-1 |
+| LOR-2 | Lore | Lore de las estructuras V88–V91 (Mariscal, figuras sin rostro, campamentos) y entradas de Crónicas | En rama (`claude/lor-2-cronicas-estructuras`): 3 entradas, 12 idiomas, pruebas; textos pendientes de revisión del autor | Claude | No | P2 | STR-1 |
 | LOR-3 | Lore | Textos de las Tres Torres (encargo de Codex sin entregar) | Sin hacer | Codex | No | P2 | — |
 | DET-1 | Detalles | Documentación desfasada y contradicciones | Sin hacer | Claude | No | P3 | INT-* |
 | DET-2 | Detalles | Aviso de 60 s antes del Eclipse convocado (F6) y obtención del Astrolabio (D5) | Sin hacer / Decisión | Claude | No | P3 | Autor |

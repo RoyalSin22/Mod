@@ -183,6 +183,10 @@ armas de evolución con reglas propias? (B3) ¿Rompe escudos de jugadores?
 
 ### Fase C — Encadenamiento con las posturas (estilos de pelea)
 
+> **Estado (2026-12-22): implementada y aprobada por el autor** («Valen así», C1 y C2): cifras en `logic/ChainRules`,
+> estilo por rol principal en `ability/ChainStyles`, opción `combatChains`. Cambios respecto al plan: el remate cargado con combo alto se hizo como
+> «carga en la mitad de tiempo» y el Bersérker conserva el aturdimiento al parar y gana el doble de Furia. Sin probar en partida.
+
 **Mecánica.** Unir combos, posturas, parada y golpe cargado en cadenas cortas legibles, sin teclas nuevas:
 - **Parada → réplica:** el golpe de gracia cuenta +2 en el combo (`ComboCounter`).
 - **Combo ≥ X → remate cargado:** si el combo está alto, el golpe cargado no necesita tiempo quieto completo (la mitad).
@@ -205,7 +209,17 @@ Puede desequilibrar los roles piloto frente a los 16 sin postura: activar por ro
 **Decisiones del autor.** (C1) ¿Activar solo para los 4 roles piloto hasta que EST-1 cubra los 20? (C2) ¿Qué identidad de cadena
 para cada rol piloto?
 
+**Respuesta (2026-12-22): «Valen así».** (C1) La cadena común (réplica ×2 en el combo, carga rápida con combo ≥ 3, +10 de
+recurso al parar) vale para los 20 roles; solo los 4 roles con postura llevan matiz propio. (C2) Bersérker ×2 de Furia al parar,
+Lancero golpe cargado que empuja, Monje golpe de gracia abierto un 50 % más y Mago carga un 25 % antes.
+
 ### Fase D — Respuesta de los mobs (coordinada con IA-1)
+
+> **Estado (2026-12-22): implementada, sin probar en partida.** Decisiones del autor: tocar `mob/ai` (IA-1 ya en main), avisos
+> dorado (se para) y rojo (se esquiva), etiquetas propuestas para el Custodio y el Escorificador, y el clip `stagger` lo hace
+> ChatGPT (`docs/PROMPT_CHATGPT_TAMBALEO.md`; hasta entonces el mob se queda quieto sin clip). Cambios respecto al plan: en
+> lugar de una interfaz `ParryReceiver`, el goal expone dos métodos estáticos (`strikeTags`, `stagger`) que `ability/Parry`
+> llama; los ataques `UNBLOCKABLE` usan el tipo de daño `aptitudes:unblockable_strike` (etiqueta `minecraft:bypasses_shield`).
 
 **Mecánica.** Que los mobs **respondan** a las herramientas del jugador, usando el marco `mob/ai` de IA-1 cuando exista:
 - Cada `TelegraphedMove` de IA-1 declara etiquetas de `AttackTags` (`PARRYABLE`, `HEAVY`, `UNBLOCKABLE`…): la parada consulta esas
@@ -232,6 +246,10 @@ ajustar el daño de los ataques `UNBLOCKABLE`.
 
 **Decisiones del autor.** (D1) ¿Esperar a IA-1 o adelantar la parte de etiquetas en jefes/Osario? (D2) ¿Colores del aviso (dorado
 = parable, rojo = imparable)?
+
+**Respuesta (2026-12-22).** (D1) IA-1 ya está en main: se hace sobre su marco. Los jefes animados ya paraban por etiquetas
+(`GuardRules`) y no cambian. (D2) Dorado y rojo. Etiquetas: barrido de placas `PARRYABLE`; pulso del núcleo `GROUND` (se
+bloquea, no se para); sello en el suelo `UNBLOCKABLE` + `GROUND`; golpe aplastante del Escorificador `PARRYABLE` + `HEAVY`.
 
 ### Fase E (opcional, aplazada) — Estamina y esquiva
 

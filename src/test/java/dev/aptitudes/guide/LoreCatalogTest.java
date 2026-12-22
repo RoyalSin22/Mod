@@ -25,7 +25,7 @@ class LoreCatalogTest {
 			assertTrue(e.source().equals(LoreCatalog.STARTER) || e.source().equals(LoreCatalog.NEVER)
 					|| LoreRules.isValidLoreId(e.source()), "fuente desconocida " + e.source() + " en " + e.id());
 		}
-		assertEquals(18, LoreCatalog.total());
+		assertEquals(21, LoreCatalog.total(), "LOR-2 añade tres entradas: Tres Torres y campamentos");
 	}
 
 	@Test void everyUnlockOfTheGameRevealsAtLeastOneEntry() {

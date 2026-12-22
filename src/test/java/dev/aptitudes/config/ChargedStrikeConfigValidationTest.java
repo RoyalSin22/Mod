@@ -36,4 +36,8 @@ class ChargedStrikeConfigValidationTest {
 		assertEquals(20, c.chargedStrikeTicks);
 		assertEquals(0.35, c.chargedStrikeBonus, 1e-9);
 	}
+
+	@Test void combatChainsIsOnByDefault() {
+		assertTrue(AptitudesConfig.validated(new AptitudesConfig()).combatChains);
+	}
 }

@@ -1,9 +1,11 @@
 package dev.aptitudes.logic;
 
+import dev.aptitudes.boss.AttackTags;
 import dev.aptitudes.boss.GuardRules;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -72,6 +74,32 @@ public final class ParryRules {
 
 	/** Daño de postura de una parada a un élite o campeón: el mismo que el parry contra los jefes. */
 	public static final double POSTURE_DAMAGE = GuardRules.PARRY_POSTURE_DAMAGE;
+
+	/**
+	 * INT-2 (fase D): ¿se puede parar este golpe según sus etiquetas? Sin etiquetas (o solo {@code NORMAL}) vale la regla
+	 * general; con etiquetas, solo un ataque {@code PARRYABLE} y no {@code UNBLOCKABLE} (misma regla que los jefes en
+	 * {@link GuardRules}).
+	 *
+	 * @param tags etiquetas del ataque avisado que golpeó, o {@code null} si no viene de uno
+	 */
+	public static boolean parryableStrike(Set<AttackTags.Tag> tags) {
+		if (tags == null || tags.isEmpty() || tags.equals(Set.of(AttackTags.Tag.NORMAL))) return true;
+		return AttackTags.parryable(tags);
+	}
+
+	/** INT-2 (fase D): un ataque {@code UNBLOCKABLE} atraviesa el escudo. */
+	public static boolean bypassesShield(Set<AttackTags.Tag> tags) {
+		return tags != null && !AttackTags.blockable(tags);
+	}
+
+	/** Aviso de un ataque avisado (INT-2, fase D, decisión D2): dorado se para, rojo se esquiva. */
+	public enum Cue { NONE, PARRY, DODGE }
+
+	/** Color del aviso: rojo si atraviesa el escudo, dorado si está marcado como parable, ninguno si no lleva etiquetas. */
+	public static Cue cue(Set<AttackTags.Tag> tags) {
+		if (bypassesShield(tags)) return Cue.DODGE;
+		return tags != null && AttackTags.parryable(tags) ? Cue.PARRY : Cue.NONE;
+	}
 
 	/**
 	 * ¿Se puede parar este golpe? Un golpe a distancia o de un jefe no abre parada; el de un jugador, solo si la parada en PvP está

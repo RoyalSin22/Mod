@@ -15,6 +15,38 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   (`TacticsRulesTest`); `AttackTokenRules.holders`. Diseño en `docs/IA2_TACTICA.md`. Sin cambios de daño, vida ni esperas.
   **Sin probar en partida.**
 
+### Añadido (INT-2, combate avanzado, fase D: respuesta de los mobs avisados, 2026-12-22; decisiones del autor)
+- **Etiquetas en los ataques avisados de IA-1** (`TelegraphedMove.tags`, con `AttackTags`; sin etiquetas = `NORMAL`, regla de siempre). La parada
+  consulta la etiqueta del golpe (`ParryRules.parryableStrike`): solo un ataque `PARRYABLE` se para. Custodio: barrido de placas `PARRYABLE`, pulso del
+  núcleo `GROUND` (el escudo lo bloquea, pero no se para) y sello en el suelo `UNBLOCKABLE`. Escorificador: golpe aplastante `PARRYABLE` y `HEAVY`.
+- **Imbloqueable:** un ataque `UNBLOCKABLE` atraviesa el escudo con el tipo de daño nuevo `aptitudes:unblockable_strike` (etiqueta
+  `minecraft:bypasses_shield`, mensajes de muerte en los 12 idiomas). Hay que esquivarlo.
+- **Avisos de color (D2):** durante el aviso, chispas doradas alrededor del mob si se puede parar y círculo rojo en el área si atraviesa el escudo.
+- **Al ser parado**, el mob del marco corta el ataque (espera completa), se queda quieto lo que dure el aturdimiento y reproduce su clip `stagger`. El
+  clip lo hace ChatGPT (`docs/PROMPT_CHATGPT_TAMBALEO.md`, validador `tools/models/check_stagger_clip.py`; el del Custodio va en su rediseño). Hasta
+  entonces `*_STAGGER_READY = false` y no se dispara. Nueva prueba `mob/ai/StrikeTagsTest`; `ParryRulesTest` +3. **Sin probar en partida.**
+
+### Cambiado (crónica del Eclipse con el comando, 2026-12-22)
+- `/aptitudes eclipse start` anota ahora la crónica del Eclipse (`eclipse_witnessed_lore`) a quienes están en el Overworld, igual que el
+  Astrolabio del Ocaso. No desbloquea «La llama consumió la reliquia», que sigue exigiendo el sacrificio del Damnorath. El calendario
+  rotativo retirado no lo hace (D-13).
+
+### Añadido (INT-2, combate avanzado, fase C: encadenamiento, 2026-12-22)
+- **Parada → réplica → combo → golpe cargado** (opción `combatChains`, activada): el golpe de gracia cuenta como 2 golpes de combo (puede llevar al remate
+  de combo); con 3 o más de combo el golpe cargado se carga en la mitad de tiempo; cada parada perfecta carga 10 del recurso del rol principal (los 20 roles).
+- **Matiz de los cuatro roles con postura (V98):** Bersérker, el doble de Furia al parar; Lancero, su golpe cargado empuja; Monje, el golpe de gracia queda
+  abierto un 50 % más; Mago, el golpe se le carga un 25 % antes. Aprobado por el autor («Valen así», preguntas C1 y C2): todas las cifras
+  están en `logic/ChainRules` (puro, `ChainRulesTest`, 5 pruebas); el estilo sale del rol principal (`ability/ChainStyles`).
+- Sin gestos ni efectos nuevos: usa los de las fases A y B. **Sin probar en partida.**
+
+### Añadido (LOR-2, lore de las Tres Torres y los campamentos, 2026-12-16)
+- **Tres entradas nuevas en las Crónicas del Grimorio** (ahora 21): «El Mariscal de las Tres Almenas» (al vencer al Coloso),
+  «Los Vasallos sin Rostro» (al caer el primer Guardián Desmontado) y «Los Campamentos del Camino» (al vencer al campeón de un
+  campamento). Cada una tiene su id de desbloqueo en `LoreRules` (`marshal_fallen_lore`, `vassal_fallen_lore`, `camp_champion_lore`).
+- **Textos en doce idiomas** (`tools/lang/lore_catalog.py` y `lore_i18n_pt/fr/de.py`, generados con `gen_lore_lang.py`). Son borradores
+  del redactor que el autor debe revisar; los metadatos están en `tools/lore/lore_entries.json`.
+- **Coherencia:** el Mariscal es un eco atado a la armadura (D-07, D-38, D-39); no se presenta a la Conciencia controlando nada.
+
 ### Añadido (INT-2, combate avanzado, fase B: golpe cargado, 2026-12-22; decisiones del autor)
 - **Golpe cargado sin tecla nueva.** Quieto (o agachado) `chargedStrikeTicks` (20) ticks con un arma cuerpo a cuerpo, una lanza o un arma de evolución
   cuerpo a cuerpo, el siguiente golpe con el ataque totalmente recargado hace +35 % de daño (`chargedStrikeBonus`, dentro del tope combinado), quita 15 de

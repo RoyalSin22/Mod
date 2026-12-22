@@ -71,6 +71,11 @@ public class EscorificadorEntity extends HostileEntity implements GeoEntity, Tel
 		triggerAnim("action", move.clip());
 	}
 
+	@Override
+	public void playStagger(int ticks) {
+		if (MobMoves.ESCORIFICADOR_STAGGER_READY) triggerAnim("action", MobMoves.ESCORIFICADOR_STAGGER);
+	}
+
 	/** IA-1: la rejilla «se enciende» antes del golpe (llamas y chasquido de horno). */
 	@Override
 	public void telegraphWarning(ServerWorld world, TelegraphedMove move, Vec3d front) {
@@ -94,6 +99,8 @@ public class EscorificadorEntity extends HostileEntity implements GeoEntity, Tel
 		AnimationController<EscorificadorEntity> actions = new AnimationController<>(this, "action", ACTION_TRANSITION_TICKS,
 				state -> PlayState.STOP);
 		for (TelegraphedMove move : MobMoves.ESCORIFICADOR) actions.triggerableAnim(move.clip(), RawAnimation.begin().thenPlay(move.clip()));
+		// INT-2 (fase D): el tambaleo solo se registra cuando el clip ya está en el .animation.json (lo entrega ChatGPT).
+		if (MobMoves.ESCORIFICADOR_STAGGER_READY) actions.triggerableAnim(MobMoves.ESCORIFICADOR_STAGGER, RawAnimation.begin().thenPlay(MobMoves.ESCORIFICADOR_STAGGER));
 		controllers.add(actions);
 	}
 
