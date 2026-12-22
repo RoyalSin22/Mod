@@ -875,11 +875,27 @@ public class GuideScreen extends Screen {
 						stat(attrs, EntityAttributes.GENERIC_ARMOR), stat(attrs, EntityAttributes.GENERIC_ATTACK_DAMAGE)));
 			}
 		}
+		// MEC-2: debilidades y resistencias a los elementos, justo después de las estadísticas.
+		var affinity = dev.aptitudes.mob.ElementAffinityRules.TABLE.get(entry.entity());
+		if (affinity != null && dev.aptitudes.client.ClientServerConfig.get().elementAffinities) {
+			out.add(Text.translatable("bestiary.aptitudes.affinity.weak", elementList(affinity.weak())));
+			out.add(Text.translatable("bestiary.aptitudes.affinity.resist", elementList(affinity.resist())));
+		}
 		if (type.isIn(EntityTypeTags.SENSITIVE_TO_SMITE)) out.add(Text.translatable("bestiary.aptitudes.weak.smite"));
 		if (type.isIn(EntityTypeTags.SENSITIVE_TO_BANE_OF_ARTHROPODS)) out.add(Text.translatable("bestiary.aptitudes.weak.bane"));
 		if (type.isIn(EntityTypeTags.SENSITIVE_TO_IMPALING)) out.add(Text.translatable("bestiary.aptitudes.weak.impaling"));
 		if (type.isFireImmune()) out.add(Text.translatable("bestiary.aptitudes.fire_immune"));
 		return out;
+	}
+
+	/** Nombres de elementos separados por comas («Rayo, Agua»). */
+	private static Text elementList(List<String> ids) {
+		var text = Text.empty();
+		for (int i = 0; i < ids.size(); i++) {
+			if (i > 0) text.append(", ");
+			text.append(Text.translatable("element.aptitudes." + ids.get(i)));
+		}
+		return text;
 	}
 
 	private static String stat(DefaultAttributeContainer attrs, RegistryEntry<EntityAttribute> attribute) {

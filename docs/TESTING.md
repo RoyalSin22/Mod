@@ -2358,3 +2358,16 @@ Diseño en `docs/MEC1_POSTURA.md`. Prueba automática: `mob/MobPostureRulesTest`
 6. **Inmunidad:** justo después del aturdimiento no se puede volver a romper durante 8 s.
 7. **Élite:** un Custodio élite sigue con su postura de élite (5 s) y no se aturde dos veces.
 8. **Opción:** con `mobPosture` en `false` no hay chispas ni aturdimiento.
+
+# MEC-2 — Debilidades y resistencias a los elementos (verificación manual, pendiente)
+
+Diseño en `docs/MEC2_AFINIDADES.md`. Prueba automática: `mob/ElementAffinityRulesTest`. Con un Elementalista (en el juego se llama «Chamán») que
+domine Rayo, Fuego y Agua.
+
+1. **Debilidad:** contra un Custodio, el proyectil de Rayo quita visiblemente más vida que el de Fuego (≈ +25 % frente a ≈ −25 %).
+2. **Resistencia:** contra un Escorificador, el Fuego apenas rinde y el Agua o el Hielo rinden más.
+3. **Fusión:** una fusión de una debilidad y una resistencia hace el daño de siempre.
+4. **Neutro:** contra un zombi, los tres elementos hacen el daño de siempre.
+5. **Bestiario:** tras 3 muertes de Custodio, su carta muestra «Débil a: Rayo, Agua» y «Resiste: Tierra, Fuego». En un jefe,
+   desde la primera muerte. Comprueba que la línea «Inmune al fuego» sigue visible.
+6. **Opción:** con `elementAffinities` en `false`, el daño vuelve a ser igual y las líneas desaparecen de la carta.

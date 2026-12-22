@@ -47,7 +47,12 @@ public final class ElementEffects {
 	// ------------------------------------------------------------- Proyectil
 
 	public static boolean bolt(ServerPlayerEntity p, Element element, int r) {
-		element = form(p, element);
+		Element formed = form(p, element);
+		// MEC-2: el daño del proyectil se ajusta a la afinidad de cada víctima con este elemento.
+		return dev.aptitudes.mob.ElementAffinity.during(formed, () -> boltFormed(p, formed, r));
+	}
+
+	private static boolean boltFormed(ServerPlayerEntity p, Element element, int r) {
 		LivingEntity target = Targeting.raycastLiving(p, 24);
 		Vec3d end = target != null ? target.getPos().add(0, target.getHeight() / 2, 0) : Targeting.lookEnd(p, 24);
 		if (target == null) return false;
@@ -145,7 +150,12 @@ public final class ElementEffects {
 	// ------------------------------------------------------------- Estallido
 
 	public static boolean burst(ServerPlayerEntity p, Element element, int r) {
-		element = form(p, element);
+		Element formed = form(p, element);
+		// MEC-2: el daño del estallido se ajusta a la afinidad de cada víctima con este elemento.
+		return dev.aptitudes.mob.ElementAffinity.during(formed, () -> burstFormed(p, formed, r));
+	}
+
+	private static boolean burstFormed(ServerPlayerEntity p, Element element, int r) {
 		ServerWorld world = p.getServerWorld();
 		double radius = 4 + r;
 		float damage = 3 + r;
