@@ -104,7 +104,7 @@ ENCARGO B: rediseña el SANTUARIO DE HOGUERA con cinco pieles por bioma.
 
 DATOS ACTUALES:
 - Círculo de radio 4 con suelo en ruinas (adoquín, ladrillo musgoso, ladrillo cincelado en el centro), 4 columnas rotas de altura aleatoria, una vela, un cofre con
-  Fragmentos de alma, frascos y a veces una Ofrenda de renacimiento, la Hoguera del mod (bloque de descanso y guardado) ya encendida en el centro y un jefe: el «Oráculo» (un evocador).
+  Fragmentos de alma, frascos y a veces una Ofrenda de renacimiento, la Hoguera del mod (bloque de descanso y guardado) en el centro, hoy ya encendida al generarse (la tarea 6 pide cambiarlo), y un jefe: el «Oráculo» (un evocador).
 - Es un punto de descanso: la Hoguera es una luz principal.
 
 TAREA:
