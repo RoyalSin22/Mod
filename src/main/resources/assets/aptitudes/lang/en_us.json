@@ -4509,6 +4509,7 @@
   "config.aptitudes.field.chargedStrikeTicks": "Ticks you must stay still to charge the strike.",
   "config.aptitudes.field.chargedStrikeBonus": "Extra damage of the charged strike (0.35 = 35 percent more), within the combined damage cap.",
   "config.aptitudes.field.combatChains": "Chains: a finisher counts as two combo hits, a high combo charges strikes faster and parries fill your role resource.",
+  "config.aptitudes.field.stanceMechanics": "Stances: holding your main role's weapon gives an edge and a drawback in combat and one effect out of combat.",
   "config.aptitudes.field.threeTowersEnabled": "Lets the Three Manorial Towers generate (surface dungeon, more common than the Custodian’s Temple). Only affects chunks not generated yet.",
   "config.aptitudes.field.deathEchoesEnabled": "On death, an echo with the player’s head replays their last 5 seconds while someone is nearby. Off by default: it spawns entities.",
   "config.aptitudes.field.deathEchoLifetimeSeconds": "Seconds an echo lasts before it disappears.",

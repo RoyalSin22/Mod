@@ -266,6 +266,11 @@ public class AptitudesConfig {
 	 * recurso del rol y los cuatro roles con postura tienen un matiz propio (cifras en {@code ChainRules}).
 	 */
 	public boolean combatChains = true;
+	/**
+	 * EST-1: mecánica de las posturas de combate. Con el arma del rol principal en la mano, ventaja y contrapartida en combate y un
+	 * efecto fuera de combate, por plantilla (cifras en {@code StanceRules}). Desactivada, las posturas quedan solo visuales.
+	 */
+	public boolean stanceMechanics = true;
 	// ---------- Gran Osario Quebrado, jefe de la Niebla (V68) ----------
 	/** Activa la aparición del jefe al final de la Niebla de almas. */
 	public boolean osarioBossEnabled = true;

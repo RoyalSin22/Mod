@@ -4509,6 +4509,7 @@
   "config.aptitudes.field.chargedStrikeTicks": "Ticks que hay que estar quieto para cargar el golpe.",
   "config.aptitudes.field.chargedStrikeBonus": "Daño extra del golpe cargado (0,35 = un 35 por ciento más), dentro del tope de daño combinado.",
   "config.aptitudes.field.combatChains": "Cadenas: el golpe de gracia cuenta doble en el combo, un combo alto carga antes el golpe y la parada llena el recurso del rol.",
+  "config.aptitudes.field.stanceMechanics": "Posturas: con el arma de tu rol principal en la mano, ventaja y contrapartida en combate y un efecto fuera de combate.",
   "config.aptitudes.field.threeTowersEnabled": "Permite que se generen las Tres Torres Señoriales (dungeon de superficie, más frecuente que el Templo del Custodio). Solo afecta a chunks sin generar.",
   "config.aptitudes.field.deathEchoesEnabled": "Al morir, un eco con la cabeza del jugador repite sus últimos 5 segundos mientras haya alguien cerca. Desactivado por defecto: genera entidades.",
   "config.aptitudes.field.deathEchoLifetimeSeconds": "Segundos que dura un eco antes de desaparecer.",

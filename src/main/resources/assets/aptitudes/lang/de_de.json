@@ -4509,6 +4509,7 @@
   "config.aptitudes.field.chargedStrikeTicks": "Ticks, die man stillstehen muss, um den Schlag aufzuladen.",
   "config.aptitudes.field.chargedStrikeBonus": "Zusatzschaden des aufgeladenen Schlags (0,35 = 35 Prozent mehr), innerhalb der kombinierten Schadensgrenze.",
   "config.aptitudes.field.combatChains": "Ketten: der Gnadenstoß zählt doppelt im Kombo, ein hohes Kombo lädt Schläge schneller und Paraden füllen die Rollenressource.",
+  "config.aptitudes.field.stanceMechanics": "Haltungen: mit der Waffe deiner Hauptrolle in der Hand Vorteil und Nachteil im Kampf und ein Effekt außerhalb des Kampfes.",
   "config.aptitudes.field.threeTowersEnabled": "Erlaubt die Erzeugung der Drei Herrenturme (Oberflächen-Dungeon, häufiger als der Tempel des Hüters). Betrifft nur noch nicht erzeugte Chunks.",
   "config.aptitudes.field.deathEchoesEnabled": "Beim Tod spielt ein Echo mit dem Kopf des Spielers dessen letzte 5 Sekunden ab, solange jemand in der Nähe ist. Standardmäßig aus: erzeugt Entitäten.",
   "config.aptitudes.field.deathEchoLifetimeSeconds": "Sekunden, bis ein Echo verschwindet.",
