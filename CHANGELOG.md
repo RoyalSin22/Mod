@@ -66,6 +66,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   `logic/ParticleBudgetRules` (`ParticleBudgetRulesTest`); `/aptfx budget` muestra el gasto. No toca las partículas de vanilla ni las del servidor.
   **Sin medir en partida.**
 
+### Añadido (MEC-1, el punto débil en el bestiario)
+- La carta del **Custodio, el Escorificador, el Osario y el Errante** dice dónde está su punto débil: zona y lado, sin
+  cifras («Punto débil: chimenea, por la espalda»). Es la primera línea de Consejos, en dorado, y se revela con ellos a las
+  5 muertes; el consejo ocupa una línea menos. Desaparece con `mobPosture` en `false`. Textos en los 5 idiomas.
+- Regla pura `MobPostureRules.byEntityId` y `weakPointKey` (`WeakPointBestiaryTest`). **Sin probar en partida.**
+
 ### Añadido (EST-1, posturas de combate para los 20 roles, 2026-12-22; cifras aprobadas por el autor)
 - **15 posturas nuevas** (todos los roles salvo el Chamán, que espera a su rediseño V103), en seis plantillas: Hoja ligera, Guardia de hoja, Arma
   pesada, Foco arcano, Tirador y Apoyo. Los cuatro pilotos de V98 entran en la suya. También salen con el arma de Maestro del rol.
