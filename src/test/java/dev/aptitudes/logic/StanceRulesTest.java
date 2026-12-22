@@ -47,11 +47,12 @@ class StanceRulesTest {
 
 	// EST-1
 	@Test
-	void everyRoleButTheShamanHasAStance() {
+	void everyRoleHasAStance() {
 		String[] keys = {"berserker", "mage", "assassin", "herbalist", "engineer", "lancer", "swordsman", "paladin", "necromancer",
-				"druid", "merchant", "monk", "shapeshifter", "gunslinger", "weapon_summoner", "hunter", "bard", "warlock", "tamer"};
+				"druid", "merchant", "monk", "shapeshifter", "gunslinger", "weapon_summoner", "hunter", "bard", "warlock", "tamer",
+				"elementalist"};
 		for (String key : keys) assertNotNull(StanceRules.forRole(key), key);
-		assertNull(StanceRules.forRole("elementalist"), "el Chamán espera a V103");
+		assertEquals(StanceRules.Template.ARCANE_FOCUS, StanceRules.forRole("elementalist").template(), "el Chamán, tras V103");
 		assertNull(StanceRules.forRole(null));
 		assertEquals(keys.length, StanceRules.Stance.values().length);
 	}

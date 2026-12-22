@@ -18,7 +18,7 @@ import java.util.Iterator;
 import java.util.Map;
 
 /**
- * V98: posturas de combate (EST-1: todos los roles salvo el Chamán). Cada tick recorre a los jugadores cercanos que sostienen el
+ * V98: posturas de combate (EST-1: los 20 roles). Cada tick recorre a los jugadores cercanos que sostienen el
  * arma base o de Maestro de un rol y decide con {@link StanceRules} si muestran la postura; la capa de {@link PlayerAnims} la reproduce en
  * bucle por debajo de los gestos de habilidad. Se basa en el arma y no en el rol, así que también la ven en los demás jugadores sin
  * sincronizar nada nuevo. Solo cliente: no afecta al juego.
@@ -47,7 +47,7 @@ final class StanceClient {
 		return !Boolean.FALSE.equals(c.combatStances) && !Boolean.FALSE.equals(c.playerAnimations);
 	}
 
-	/** EST-1: la postura del rol del arma (base o de Maestro); el Chamán no tiene hasta V103. */
+	/** EST-1: la postura del rol del arma (base o de Maestro). */
 	private static Stance stanceOf(Item item) {
 		Role role = RoleWeapons.roleOf(item);
 		return role == null ? null : StanceRules.forRole(role.key());

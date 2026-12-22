@@ -5,6 +5,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (EST-1, postura del Chamán, 2026-12-22)
+- Con el rediseño V103 ya en `main` (su arma sigue siendo el orbe elemental), el Chamán tiene postura de **Foco arcano**: orbe a la altura del pecho
+  entre las dos manos (`stance_elementalist`) y la mecánica de esa plantilla (+10 % de energía y −2 de armadura en combate; +25 % de energía fuera
+  de combate). Con esto los 20 roles tienen postura. **Sin probar en partida.**
+
 ### Documentación (DET-1, documentación desfasada)
 - **Política de Git** igual en `AGENTS.md` §4 y `docs/CONTEXTO_CODEX.md` §4 (decisión del autor, 2026-12-22): commit en la rama
   propia de la tarea sin pedir autorización; push, PR y merge a `main` solo con autorización expresa para esa tarea. Desaparece la
