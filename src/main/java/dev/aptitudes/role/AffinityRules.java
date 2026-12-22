@@ -4,7 +4,7 @@ import dev.aptitudes.logic.XpDiminishing;
 
 /**
  * V103 (fase 2): afinidad de los elementos del Chamán. Cada elemento base sube de nivel 1 a 3 con el uso. Puro (sin
- * Minecraft), con pruebas; lo aplica {@code ability/ElementAffinity}.
+ * Minecraft), con pruebas; lo aplica {@code ability/ElementEvolution}.
  */
 public final class AffinityRules {
 	public static final int MAX_LEVEL = 3;

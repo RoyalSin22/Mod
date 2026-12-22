@@ -1,6 +1,6 @@
 package dev.aptitudes.item;
 
-import dev.aptitudes.ability.ElementAffinity;
+import dev.aptitudes.ability.ElementEvolution;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
@@ -25,7 +25,7 @@ public class ElementalOrbItem extends Item {
 	public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
 		ItemStack stack = user.getStackInHand(hand);
 		if (!world.isClient() && user instanceof ServerPlayerEntity player) {
-			if (!player.isSneaking() || !ElementAffinity.callRain(player)) RoleManager.cycleElement(player);
+			if (!player.isSneaking() || !ElementEvolution.callRain(player)) RoleManager.cycleElement(player);
 			player.getItemCooldownManager().set(this, 10);
 		}
 		return TypedActionResult.success(stack, world.isClient());

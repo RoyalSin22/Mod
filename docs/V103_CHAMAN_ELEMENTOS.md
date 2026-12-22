@@ -164,6 +164,7 @@ dentro de esa lista: se recalcula después de convertir.
   `doWeatherCycle` activado. **Afecta a todo el servidor.**
 - **Tierra, minar más rápido:** funciona con un pico en la mano, sea cual sea el bloque.
 - **Entorno:** el diseño no fija ninguno para Viento ni Rayo.
+- **Criaturas con tabla propia (MEC-2):** en ellas no se aplica el ciclo de ventaja, para no sumar dos bonus (`docs/MEC2_AFINIDADES.md`).
 - **Luz y Sombra:** sin afinidad, niveles ni pasivas nuevas hasta la fase 3.
 
 ## 10. Riesgos

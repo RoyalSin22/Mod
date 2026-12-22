@@ -98,7 +98,7 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.ability.Keystones.register();
 		dev.aptitudes.ability.SynergyTracker.register(); // v65 C5
 		dev.aptitudes.ability.CombatEvents.register(); // V94
-		dev.aptitudes.ability.ElementAffinity.register(); // V103
+		dev.aptitudes.ability.ElementEvolution.register(); // V103
 		dev.aptitudes.ability.CombatTelemetry.register(); // V94
 		dev.aptitudes.ability.ImpactFeedback.register(); // V96
 		dev.aptitudes.config.ConfigSync.register();

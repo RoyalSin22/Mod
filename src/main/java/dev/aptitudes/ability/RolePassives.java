@@ -225,7 +225,7 @@ public final class RolePassives {
 			amount = RoleArmorSets.modifyIncoming(victim, source, amount);
 			amount = RoleMechanics.incoming(victim, source, amount);
 			amount = ExtraKits.incoming(victim, source, amount); // v67: habilidades nuevas por rol
-			amount = ElementAffinity.incoming(victim, source, amount); // V103: caída suave de Viento
+			amount = ElementEvolution.incoming(victim, source, amount); // V103: caída suave de Viento
 		}
 
 		// Nigromante – Drenaje vital también funciona con el daño de sus esbirros.
@@ -275,11 +275,12 @@ public final class RolePassives {
 		float synergyDamage = AbilityManager.synergyContext(player).damageBonus();
 		if (synergyDamage > 1.0f) SynergyTracker.mark(player, 0);
 		multiplier *= synergyDamage;
-		multiplier *= ElementAffinity.outgoing(player, target); // V103: pasiva de Fuego
+		multiplier *= ElementEvolution.outgoing(player, target); // V103: pasiva de Fuego
 		multiplier *= Signatures.markMultiplier(target, player); // Asesino: Marca de muerte
 		if (direct) multiplier *= Parry.finisherMultiplier(player, target, source); // C7 · S3 / INT-2: golpe de gracia, dentro del tope
 		if (direct) multiplier *= ChargedStrikes.multiplier(player, target, source); // INT-2 fase B: golpe cargado, dentro del tope
 		multiplier *= dev.aptitudes.mob.MobPosture.weakPointMultiplier(player, target, source); // MEC-1: punto débil (también flechas), dentro del tope
+		multiplier *= dev.aptitudes.mob.ElementAffinity.multiplier(target); // MEC-2: debilidad o resistencia al elemento del golpe, dentro del tope
 		float result = PathEffects.outgoing(player, target, direct, amount * multiplier); // Sendas
 		// Tope del multiplicador combinado del mod (rol + set + mecánica + marca + críticos): evita remates
 		// de ×30 al apilar todas las fuentes. 0 = sin tope. Ver docs/BALANCE.md.
@@ -321,7 +322,7 @@ public final class RolePassives {
 		}
 
 		// Chamán – utilidad de Fuego (V103): inmune a los bloques calientes.
-		if (ElementAffinity.ignores(player, source)) return false;
+		if (ElementEvolution.ignores(player, source)) return false;
 
 		// Las invocaciones nunca dañan a jugadores (p. ej. flechas perdidas de esqueletos esbirros).
 		if (source.getAttacker() != null && AbilityState.isSummon(source.getAttacker())) return false;

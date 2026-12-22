@@ -5,6 +5,13 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### MEC-2 — Debilidades y resistencias a los elementos (Claude, sin validar en partida)
+
+- Hecho: tabla de ocho criaturas (hasta 2 débiles y 2 resistencias, ±25 %; adaptada a los elementos de V103), ámbito de elemento en proyectil, estallido, fusiones y
+  nodos del Elementalista, líneas en la carta del bestiario y opción `elementAffinities`. Prueba `ElementAffinityRulesTest`.
+  Diseño en `docs/MEC2_AFINIDADES.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, MEC-2).
+
 ### INT-3 — Localizar estructuras grandes sin congelar el servidor (sin validar en partida)
 - `/aptitudes locate three_towers` y `custodian_temple` usan solo el índice persistente y no generan terreno al buscar; en un mundo
   sin explorar hay que explorar o usar `/aptitudes place`. Pendiente: medir en partida el tiempo del comando y el MSPT.

@@ -67,7 +67,20 @@ public enum Fusion {
 	}
 
 	public String translationKey() {
-		return "fusion.aptitudes." + name().toLowerCase(Locale.ROOT);
+		return "fusion.aptitudes." + key();
+	}
+
+	/** Id en minúsculas ({@code "magma"}, {@code "ice"}…). */
+	public String key() {
+		return name().toLowerCase(Locale.ROOT);
+	}
+
+	@Nullable
+	public static Fusion byKey(String key) {
+		for (Fusion f : values()) {
+			if (f.key().equals(key)) return f;
+		}
+		return null;
 	}
 
 	public String descriptionKey() {

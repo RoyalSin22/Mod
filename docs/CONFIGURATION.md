@@ -53,6 +53,7 @@ Los chunks nuevos intentan generar el **Templo del Custodio** (`aptitudes:custod
 | `custodioHealthBonus` | 0 | 0–200 | MOB-1: vida extra del Custodio de las Cuatro Llaves, en porcentaje de su vida base (80). Se aplica al aparecer; los Custodios que ya existen no cambian. El guardián del templo suma después su bono por anillo. |
 | `mobTactics` | true | — | IA-2: los mobs del marco de ataques avisados (Custodio y Escorificador) rodean al jugador mientras esperan turno, lo flanquean si otro ya lo ataca y el Custodio guarda 4,5–7,5 bloques cuando tiene listo el Sello. Desactivada, van derechos a por el jugador como en IA-1. Diseño en `docs/IA2_TACTICA.md`. |
 | `mobPosture` | true | — | MEC-1: el Osario Quebrado, el Errante Velado, el Custodio y el Escorificador tienen postura. Cada golpe de un jugador quita tanta como el daño, el doble en su punto débil (que además hace +25 % de daño, dentro de `maxDamageMultiplier`). Al vaciarse quedan aturdidos 2 s, con el golpe de gracia de la parada, y 8 s inmunes. Los élites y campeones conservan su propia postura. Diseño en `docs/MEC1_POSTURA.md`. |
+| `elementAffinities` | true | — | MEC-2: el Custodio, el Escorificador, el Osario, el Errante, el Gran Osario, el Coloso, el Guardián y el Autómata reciben +25 % de daño de sus elementos débiles y −25 % de los que resisten; contra ellos no se aplica el ciclo de ventaja de V103 (proyectil, estallido, fusiones y nodos del Elementalista; dentro de `maxDamageMultiplier`). La carta del bestiario lo muestra. Tabla en `docs/MEC2_AFINIDADES.md`. |
 
 ## Frascos (v60)
 

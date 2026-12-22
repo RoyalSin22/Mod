@@ -386,6 +386,8 @@ public class AptitudesConfig {
 	public boolean mobTactics = true;
 	/** MEC-1: postura y punto débil del Osario, el Errante, el Custodio y el Escorificador. */
 	public boolean mobPosture = true;
+	/** MEC-2: debilidades y resistencias de las criaturas del mod a los elementos. */
+	public boolean elementAffinities = true;
 	/** Bonificación de los atributos afines del rol principal / secundario (0.5 = +50 %). */
 	public double primaryAffinityBonus = 0.5;
 	public double secondaryAffinityBonus = 0.25;

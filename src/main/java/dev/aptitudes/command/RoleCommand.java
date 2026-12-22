@@ -5,7 +5,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import dev.aptitudes.ability.ElementAffinity;
+import dev.aptitudes.ability.ElementEvolution;
 import dev.aptitudes.role.AffinityRules;
 import dev.aptitudes.role.ElementTable;
 import dev.aptitudes.Aptitudes;
@@ -126,7 +126,7 @@ public final class RoleCommand {
 												ctx.getSource().sendError(Text.translatable("aptitudes.element.unavailable"));
 												return 0;
 											}
-											ElementAffinity.setPoints(p, element, points);
+											ElementEvolution.setPoints(p, element, points);
 											RoleManager.sync(p);
 											ctx.getSource().sendFeedback(() -> Text.translatable("aptitudes.cmd.affinity",
 													Text.translatable("element.aptitudes." + element), p.getDisplayName(), points), true);

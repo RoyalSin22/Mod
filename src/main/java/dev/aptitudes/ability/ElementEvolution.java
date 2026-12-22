@@ -62,7 +62,7 @@ import java.util.UUID;
  * <p>Cada lanzamiento da afinidad una sola vez, cuando se conocen sus elementos ({@link #onCast}) y un objetivo válido (el daño
  * o la curación que causa, quizá ticks después). El identificador de lanzamiento de {@link CombatEvents} une las dos mitades.
  */
-public final class ElementAffinity {
+public final class ElementEvolution {
 	private static final int MAX_CASTS = 16;
 	private static final int MAX_TARGETS = 64;
 	/** La pantalla se actualiza cada tantos puntos, no con cada lanzamiento. */
@@ -102,7 +102,7 @@ public final class ElementAffinity {
 	private static final Map<UUID, State> STATES =
 			SessionCleanup.global().playerMap("elementalist.affinity", new HashMap<>());
 
-	private ElementAffinity() {
+	private ElementEvolution() {
 	}
 
 	public static void register() {

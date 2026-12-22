@@ -30,8 +30,10 @@ public final class ElementAdvantage {
 	private ElementAdvantage() {
 	}
 
+	/** Elemento de la criatura, o {@code null} si es neutra o si ya tiene sus propias debilidades (MEC-2), que no se suman a estas. */
 	@Nullable
 	private static String elementOf(LivingEntity target) {
+		if (dev.aptitudes.mob.ElementAffinity.covers(target)) return null;
 		for (var entry : TAGS.entrySet()) {
 			if (target.getType().isIn(entry.getValue())) return entry.getKey();
 		}
@@ -40,11 +42,11 @@ public final class ElementAdvantage {
 
 	/** Ventaja contra {@code target} y entorno de {@code p}. */
 	public static float of(ServerPlayerEntity p, Element element, LivingEntity target) {
-		return (float) (ElementTable.multiplier(element.key(), elementOf(target)) * ElementAffinity.environment(p, element.key()));
+		return (float) (ElementTable.multiplier(element.key(), elementOf(target)) * ElementEvolution.environment(p, element.key()));
 	}
 
 	public static float of(ServerPlayerEntity p, Fusion fusion, LivingEntity target) {
-		double environment = (ElementAffinity.environment(p, fusion.first()) + ElementAffinity.environment(p, fusion.second())) / 2;
+		double environment = (ElementEvolution.environment(p, fusion.first()) + ElementEvolution.environment(p, fusion.second())) / 2;
 		return (float) (ElementTable.multiplier(fusion, elementOf(target)) * environment);
 	}
 }

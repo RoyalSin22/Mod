@@ -1626,6 +1626,8 @@ bestiary.aptitudes.boss_eclipse_herald.lore¦Ergue-se quando o sol se apaga e an
 bestiary.aptitudes.elite.lore¦Marcada por um poder que não é seu, luta com mais força que a criatura que foi.¦Marquée par un pouvoir qui n’est pas le sien, elle se bat plus fort que la créature qu’elle fut.¦Von einer fremden Macht gezeichnet, kämpft sie härter als die Kreatur, die sie einst war.
 bestiary.aptitudes.champion.lore¦A mais forte das marcadas; as outras se curvam diante dela, até na morte.¦La plus forte des marquées ; les autres s’inclinent devant elle, même dans la mort.¦Die Stärkste der Gezeichneten; die anderen beugen sich vor ihr, selbst im Tod.
 bestiary.aptitudes.weak.smite¦Vulnerável a Julgamento¦Vulnérable à Châtiment¦Anfällig für Bann
+bestiary.aptitudes.affinity.weak¦Fraco contra: %s¦Faible face à : %s¦Schwach gegen: %s
+bestiary.aptitudes.affinity.resist¦Resiste a: %s¦Résiste à : %s¦Widersteht: %s
 bestiary.aptitudes.weak.bane¦Vulnerável a Ruína dos Artrópodes¦Vulnérable à Fléau des arthropodes¦Anfällig für Nemesis der Gliederfüßer
 bestiary.aptitudes.weak.impaling¦Vulnerável a Penetração¦Vulnérable à Empalement¦Anfällig für Harpune
 bestiary.aptitudes.fire_immune¦Imune ao fogo¦Insensible au feu¦Immun gegen Feuer

@@ -43,7 +43,8 @@ public final class ElementEffects {
 	// ------------------------------------------------------------- Proyectil
 
 	public static boolean bolt(ServerPlayerEntity p, Element element, int r) {
-		return bolt(p, element, null, r, true);
+		// MEC-2: cada golpe se ajusta a la afinidad de la víctima con este elemento.
+		return dev.aptitudes.mob.ElementAffinity.during(element, () -> bolt(p, element, null, r, true));
 	}
 
 	/** @param full ver {@link ElementFusions#strike}; solo importa con {@code fusion} */
@@ -53,11 +54,11 @@ public final class ElementEffects {
 		Vec3d end = target.getPos().add(0, target.getHeight() / 2, 0);
 		float damage = 5 + r;
 		if (fusion != null) {
-			ElementFx.bolt(p, ElementFusions.style(fusion), ElementAffinity.level(p, fusion), end);
+			ElementFx.bolt(p, ElementFusions.style(fusion), ElementEvolution.level(p, fusion), end);
 			ElementFusions.strike(p, fusion, List.of(target), target.getPos(), damage, r, full);
 			return true;
 		}
-		ElementFx.bolt(p, element, ElementAffinity.level(p, element), end); // V93
+		ElementFx.bolt(p, element, ElementEvolution.level(p, element), end); // V93
 		float base = damage;
 		damage *= ElementAdvantage.of(p, element, target);
 		DamageSource source = p.getDamageSources().indirectMagic(p, p);
@@ -112,7 +113,7 @@ public final class ElementEffects {
 	// ------------------------------------------------------------- Estallido
 
 	public static boolean burst(ServerPlayerEntity p, Element element, int r) {
-		return burst(p, element, null, r);
+		return dev.aptitudes.mob.ElementAffinity.during(element, () -> burst(p, element, null, r));
 	}
 
 	static boolean burst(ServerPlayerEntity p, Element element, @Nullable Fusion fusion, int r) {
@@ -122,14 +123,14 @@ public final class ElementEffects {
 		DamageSource source = p.getDamageSources().indirectMagic(p, p);
 		List<LivingEntity> hostiles = Targeting.hostilesAround(p, radius);
 		if (fusion != null) {
-			ElementFx.burst(p, ElementFusions.style(fusion), ElementAffinity.level(p, fusion), radius);
+			ElementFx.burst(p, ElementFusions.style(fusion), ElementEvolution.level(p, fusion), radius);
 			// El Imán reúne a los enemigos delante de ti; el resto de zonas quedan donde estás.
 			Vec3d at = fusion == Fusion.MAGNET ? p.getPos().add(Targeting.horizontalFacing(p).multiply(3)) : p.getPos();
 			ElementFusions.strike(p, fusion, hostiles.stream()
 					.sorted(Comparator.comparingDouble(p::squaredDistanceTo)).toList(), at, damage, r, true);
 			return true;
 		}
-		ElementFx.burst(p, element, ElementAffinity.level(p, element), radius); // V93
+		ElementFx.burst(p, element, ElementEvolution.level(p, element), radius); // V93
 
 		switch (element) {
 			case FIRE -> hostiles.forEach(e -> { e.damage(source, damage * ElementAdvantage.of(p, element, e)); e.setOnFireFor(4); });

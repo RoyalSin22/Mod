@@ -443,7 +443,7 @@ public final class RoleManager {
 		dev.aptitudes.ability.RoleMechanics.onElementSwitch(player);
 		Element active = data.activeElement();
 		if (active != null) {
-			int level = dev.aptitudes.ability.ElementAffinity.level(player, active);
+			int level = dev.aptitudes.ability.ElementEvolution.level(player, active);
 			Text name = Text.translatable(active.translationKey());
 			if (level > 1) name = Text.translatable("screen.aptitudes.elements.level", name, Text.translatable(active.levelKey(level)));
 			player.sendMessage(Text.translatable("aptitudes.element.switched", name).withColor(active.color(level)), true);

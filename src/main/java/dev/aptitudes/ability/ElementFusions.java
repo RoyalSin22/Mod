@@ -149,7 +149,8 @@ public final class ElementFusions {
 	}
 
 	private static void hit(ServerPlayerEntity p, Fusion fusion, LivingEntity e, float damage) {
-		e.damage(KitSupport.magic(p), damage * ElementAdvantage.of(p, fusion, e));
+		// MEC-2: el golpe se ajusta a la afinidad de la víctima con la fusión.
+		dev.aptitudes.mob.ElementAffinity.during(fusion, () -> e.damage(KitSupport.magic(p), damage * ElementAdvantage.of(p, fusion, e)));
 	}
 
 	private static float wet(LivingEntity e) {
@@ -201,7 +202,7 @@ public final class ElementFusions {
 		ParticleFx.ring(world, p.getPos().add(0, 0.6, 0), 1.3, ParticleFx.dust(b.color(), 1.3f), 16);
 		world.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BLOCK_BEACON_POWER_SELECT,
 				SoundCategory.PLAYERS, 0.8f, 1.6f);
-		p.sendMessage(Text.translatable("aptitudes.fusion.triggered", Text.translatable(fusion.translationKey(ElementAffinity.level(p, fusion))))
+		p.sendMessage(Text.translatable("aptitudes.fusion.triggered", Text.translatable(fusion.translationKey(ElementEvolution.level(p, fusion))))
 				.withColor(fusion.color()), true);
 	}
 }
