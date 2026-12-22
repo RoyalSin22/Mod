@@ -50,7 +50,8 @@ public final class CryptRules {
 	public static final int MIN_SIZE_PERCENT = 25, MAX_SIZE_PERCENT = 300;
 	public static final int MIN_IDLE_SECONDS = 5, MAX_IDLE_SECONDS = 300;
 	/** Reparto de variantes (tirada 0–99): 30 % Errante, 25 % Osario y el resto no muertos vanilla. */
-	public static final int ERRANTE_PERCENT = 30, OSARIO_PERCENT = 25;
+	public static final int ERRANTE_PERCENT = dev.aptitudes.mob.SpawnTableRules.CRYPT_ERRANTE_PERCENT,
+			OSARIO_PERCENT = dev.aptitudes.mob.SpawnTableRules.CRYPT_OSARIO_PERCENT; // GEN-2: cifras en la tabla única
 
 	private CryptRules() {
 	}
@@ -159,6 +160,14 @@ public final class CryptRules {
 	/** La oleada termina cuando ya no queda nada por salir ni nada vivo. */
 	public static boolean waveCleared(int remainingToSpawn, int alive) {
 		return remainingToSpawn <= 0 && alive <= 0;
+	}
+
+	/** GEN-2: como {@link #choose(int)} con la escala {@code modSpawnScale} (100 = el reparto de siempre). */
+	public static Variant choose(int roll, int scale) {
+		int[] p = dev.aptitudes.mob.SpawnTableRules.sharedPercents(ERRANTE_PERCENT, OSARIO_PERCENT, scale);
+		int r = Math.max(0, Math.min(99, roll));
+		if (r < p[0]) return Variant.ERRANTE;
+		return r < p[0] + p[1] ? Variant.OSARIO : Variant.VANILLA;
 	}
 
 	/** Variante de una criatura de oleada para una tirada de 0 a 99 (acotada). */

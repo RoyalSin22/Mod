@@ -5,6 +5,19 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (GEN-2, tabla única de apariciones de los mobs del mod)
+- **Tabla única** `mob/SpawnTableRules` (`SpawnTableRulesTest`): las apariciones naturales, la Niebla, la Lluvia de brasas y la
+  Cripta leen de ahí sus cifras. Con la escala al 100 % todo aparece exactamente igual que antes, y la prueba lo comprueba
+  tirada a tirada.
+- **Apariciones naturales nuevas, raras:** el Osario Quebrado en la Superficie de noche (peso 3, más raro que la bruja) y el
+  Errante Velado en bosque oscuro, pantano y manglar (peso 4). No sueltan el botín de la Niebla, así que no se pueden
+  granjear sus materiales. El Custodio sigue siendo solo el guardián del templo.
+- **Reglas de aparición:** el Osario y el Errante aparecen en el suelo y a oscuras. El Escorificador natural ya no puede
+  salir en el aire o sobre lava.
+- **Opción `modSpawnScale`** (0–200, por defecto 100): escala los mobs del mod en todas esas fuentes, sin tocar guardianes
+  ni invocaciones de jefes. Las apariciones naturales piden reiniciar. Diseño en `docs/GEN2_APARICIONES.md`.
+  **Sin probar en partida.**
+
 ### Eliminado (MEM-1 fase 2, código y archivos sin usar)
 - La opción `roleChangeCooldownMinutes` ya no sale en la pantalla de configuración: no la lee nadie desde que el cambio de rol
   se hace en la Hoguera. El campo sigue en `AptitudesConfig` para que los `aptitudes.json` existentes carguen igual.
