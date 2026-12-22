@@ -16,6 +16,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   clip lo hace ChatGPT (`docs/PROMPT_CHATGPT_TAMBALEO.md`, validador `tools/models/check_stagger_clip.py`; el del Custodio va en su rediseño). Hasta
   entonces `*_STAGGER_READY = false` y no se dispara. Nueva prueba `mob/ai/StrikeTagsTest`; `ParryRulesTest` +3. **Sin probar en partida.**
 
+### Cambiado (crónica del Eclipse con el comando, 2026-12-22)
+- `/aptitudes eclipse start` anota ahora la crónica del Eclipse (`eclipse_witnessed_lore`) a quienes están en el Overworld, igual que el
+  Astrolabio del Ocaso. No desbloquea «La llama consumió la reliquia», que sigue exigiendo el sacrificio del Damnorath. El calendario
+  rotativo retirado no lo hace (D-13).
+
 ### Añadido (INT-2, combate avanzado, fase C: encadenamiento, 2026-12-22)
 - **Parada → réplica → combo → golpe cargado** (opción `combatChains`, activada): el golpe de gracia cuenta como 2 golpes de combo (puede llevar al remate
   de combo); con 3 o más de combo el golpe cargado se carga en la mitad de tiempo; cada parada perfecta carga 10 del recurso del rol principal (los 20 roles).
