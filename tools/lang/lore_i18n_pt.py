@@ -407,3 +407,39 @@ O fenômeno não é a libertação do Prisioneiro.
 
 E, enquanto os aventureiros lutam para sobreviver, algo permanece oculto por trás das fronteiras do Véu.
 """)
+
+entry('lore.tower.marshal', 'O Marechal das Três Ameias', """
+A Vigília das Três Ameias nasceu para guardar uma fronteira que poucos compreendiam.
+
+Seu chefe recebia o título de Marechal. Os registros não guardam seu nome, apenas o cargo.
+
+Quando o Primeiro Eclipse caiu sobre o mundo, o Marechal ordenou fechar as portas da torre. Ninguém voltou a sair.
+
+Sua alma não se apagou. Ficou presa ao metal de sua armadura, e ali permanece, sem uma vontade que a guie.
+
+O que aguarda na sala do trono não é um homem nem um comando. É o eco de uma ordem que ninguém ousou revogar.
+
+Quem chega até ele e o vence não liberta nada. Apenas põe fim à última guarda da Vigília.
+""")
+entry('lore.tower.faceless_vassals', 'Os Vassalos sem Rosto', """
+Nas torres da Vigília havia guardiões que nunca tiveram rosto.
+
+Eram armaduras. Dentro de cada uma ficou algo que não pôde partir quando caiu o Eclipse.
+
+Os escribas os chamavam de vassalos. Continuavam cumprindo a ordem de seu Marechal muito depois de não restar ninguém vivo para dá-la.
+
+Cada peça desmontada conserva esse hábito: primeiro o elmo, depois o escudo e por fim as manoplas.
+
+Quem viu uma cair sabe que não há expressão a ler em seus restos. Só metal, que se desmonta do mesmo modo que se montou.
+""")
+entry('lore.camp.raiders', 'Os Acampamentos da Estrada', """
+Depois da queda da Primeira Era, os que sobreviveram ao Esquecimento se reuniram em acampamentos junto às rotas.
+
+Havia caçadores, desertores, mercadores que perderam sua caravana e buscadores de relíquias.
+
+Alguns buscavam abrigo. Outros se aproveitavam do medo que o Eclipse deixou para trás.
+
+Entre eles se instalavam os cultistas do Véu, que falavam de vozes do outro lado da névoa. Poucos acreditavam neles, e menos ainda os seguiam.
+
+Cada acampamento tinha um chefe. Quem o derrotava encontrava os suprimentos que os outros tinham deixado para trás, e às vezes algo mais.
+""")
