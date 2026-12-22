@@ -64,11 +64,19 @@ public final class PostureRules {
 	 * @param now    tick actual
 	 */
 	public static Result drain(Posture p, double amount, Set<AttackTags.Tag> tags, long now) {
+		return drain(p, amount, tags, now, STUN_TICKS, IMMUNITY_TICKS);
+	}
+
+	/**
+	 * MEC-1: como {@link #drain(Posture, double, Set, long)}, con aturdimiento e inmunidad propios (los mobs normales se
+	 * aturden menos que los jefes). Valores negativos cuentan como 0.
+	 */
+	public static Result drain(Posture p, double amount, Set<AttackTags.Tag> tags, long now, int stunTicks, int immunityTicks) {
 		if (amount <= 0 || p.stunned(now) || p.immune(now)) return new Result(p, false);
 		double left = p.current() - amount * AttackTags.postureMultiplier(tags);
 		if (left > 0) return new Result(new Posture(left, p.max(), p.stunnedUntil(), p.immuneUntil()), false);
-		long stunEnd = now + STUN_TICKS;
-		Posture broken = new Posture(p.max(), p.max(), stunEnd, stunEnd + IMMUNITY_TICKS);
+		long stunEnd = now + Math.max(0, stunTicks);
+		Posture broken = new Posture(p.max(), p.max(), stunEnd, stunEnd + Math.max(0, immunityTicks));
 		return new Result(broken, true);
 	}
 

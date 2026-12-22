@@ -5,6 +5,12 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### MEC-1 — Postura y puntos débiles de los mobs del mod (Claude, sin validar en partida)
+
+- Hecho: postura en Osario, Errante, Custodio y Escorificador (2 s de aturdimiento y golpe de gracia), un punto débil por
+  mob y la opción `mobPosture`. Prueba `MobPostureRulesTest`. Diseño en `docs/MEC1_POSTURA.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, MEC-1); explicar los puntos débiles en el bestiario.
+
 ### IA-2 — Tácticas del Custodio y del Escorificador (Claude, sin validar en partida)
 
 - Hecho: rodear al esperar turno, flanquear y distancia preferida del Custodio con el Sello listo; opción `mobTactics`.
