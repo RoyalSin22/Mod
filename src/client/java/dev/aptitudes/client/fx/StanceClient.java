@@ -1,9 +1,10 @@
 package dev.aptitudes.client.fx;
 
 import dev.aptitudes.client.ClientConfig;
-import dev.aptitudes.item.ModItems;
+import dev.aptitudes.item.weapon.RoleWeapons;
 import dev.aptitudes.logic.StanceRules;
 import dev.aptitudes.logic.StanceRules.Stance;
+import dev.aptitudes.role.Role;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
@@ -17,8 +18,8 @@ import java.util.Iterator;
 import java.util.Map;
 
 /**
- * V98: posturas de combate del piloto (Bersérker, Lancero, Monje y Mago). Cada tick recorre a los jugadores cercanos que sostienen el
- * arma de uno de esos roles y decide con {@link StanceRules} si muestran la postura; la capa de {@link PlayerAnims} la reproduce en
+ * V98: posturas de combate (EST-1: todos los roles salvo el Chamán). Cada tick recorre a los jugadores cercanos que sostienen el
+ * arma base o de Maestro de un rol y decide con {@link StanceRules} si muestran la postura; la capa de {@link PlayerAnims} la reproduce en
  * bucle por debajo de los gestos de habilidad. Se basa en el arma y no en el rol, así que también la ven en los demás jugadores sin
  * sincronizar nada nuevo. Solo cliente: no afecta al juego.
  */
@@ -46,12 +47,10 @@ final class StanceClient {
 		return !Boolean.FALSE.equals(c.combatStances) && !Boolean.FALSE.equals(c.playerAnimations);
 	}
 
+	/** EST-1: la postura del rol del arma (base o de Maestro); el Chamán no tiene hasta V103. */
 	private static Stance stanceOf(Item item) {
-		if (item == ModItems.BERSERKER_AXE) return Stance.BERSERKER;
-		if (item == ModItems.SPEAR) return Stance.LANCER;
-		if (item == ModItems.HAND_WRAPS) return Stance.MONK;
-		if (item == ModItems.ARCANE_STAFF) return Stance.MAGE;
-		return null;
+		Role role = RoleWeapons.roleOf(item);
+		return role == null ? null : StanceRules.forRole(role.key());
 	}
 
 	private static void tick(ClientWorld world) {

@@ -381,9 +381,10 @@ public final class AbilityManager {
 
 	public static double regenPerSecond(ServerPlayerEntity player) {
 		int mind = dev.aptitudes.logic.ProgressManager.get(player).getAllocated(dev.aptitudes.data.PlayerAttribute.MIND);
-		return Aptitudes.config().baseEnergyRegenPerSecond + 0.05 * mind
+		return (Aptitudes.config().baseEnergyRegenPerSecond + 0.05 * mind
 				+ 0.5 * RoleManager.activeRank(player, "arcane_affinity")
-				+ 0.5 * RoleManager.activeRank(player, "battery");
+				+ 0.5 * RoleManager.activeRank(player, "battery"))
+				* StanceMechanics.multiplier(player, dev.aptitudes.logic.StanceRules.Stat.ENERGY_REGEN); // EST-1
 	}
 
 	/** Gasta energía si hay suficiente (usado por ítems como el bastón o la pistola). */

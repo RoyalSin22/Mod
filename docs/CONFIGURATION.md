@@ -447,6 +447,7 @@ desde que el evento **empieza** (provisional) y no las consumen los comandos `/a
 | `chargedStrikeTicks` | 20 | [10, 100] | Ticks quieto que tarda en cargarse el golpe. |
 | `chargedStrikeBonus` | 0.35 | [0, 1] | Daño extra del golpe cargado (0,35 = +35 %), dentro del tope combinado `maxDamageMultiplier`. |
 | `combatChains` | true | — | INT-2 (fase C): encadenamiento. El golpe de gracia cuenta como 2 golpes de combo; con 3 o más de combo el golpe cargado tarda la mitad; una parada perfecta carga 10 de recurso del rol principal. Matiz de los roles con postura: Bersérker, el doble de Furia al parar; Lancero, el golpe cargado empuja; Monje, golpe de gracia abierto un 50 % más; Mago, carga un 25 % antes. Cifras en `logic/ChainRules`. |
+| `stanceMechanics` | true | — | EST-1: mecánica de las posturas de combate. Con el arma base o de Maestro del rol principal en la mano: ventaja y contrapartida en combate y un efecto fuera de combate, por plantilla (cifras en `StanceRules`, diseño en `docs/EST1_POSTURAS.md`). Desactivada, las posturas quedan solo visuales. |
 | `osarioBossEnabled` | true | — | V68: permite que el Gran Osario Quebrado se levante hacia el final de la Niebla. |
 | `osarioBossFogPercent` | 75 | [10, 100] | V68: porcentaje de la duración de la Niebla a partir del cual aparece el jefe (una vez por sesión). |
 | `osarioBossLingerTicks` | 6000 | [0, 72000] | V68: ticks que sigue vivo tras cerrarse la Niebla antes de disolverse sin botín ni XP. 6000 = 5 minutos. |

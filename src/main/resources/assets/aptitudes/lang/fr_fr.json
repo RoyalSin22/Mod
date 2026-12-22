@@ -4537,6 +4537,7 @@
   "config.aptitudes.field.chargedStrikeTicks": "Ticks pendant lesquels il faut rester immobile pour charger le coup.",
   "config.aptitudes.field.chargedStrikeBonus": "Dégâts en plus du coup chargé (0,35 = 35 pour cent de plus), dans la limite de dégâts combinée.",
   "config.aptitudes.field.combatChains": "Enchaînements : le coup de grâce compte double dans le combo, un combo élevé charge le coup plus vite et la parade remplit la ressource du rôle.",
+  "config.aptitudes.field.stanceMechanics": "Postures : avec l’arme de ton rôle principal en main, avantage et contrepartie en combat et un effet hors combat.",
   "config.aptitudes.field.threeTowersEnabled": "Permet la génération des Trois Tours Seigneuriales (donjon de surface, plus fréquent que le Temple du Gardien). N’affecte que les chunks non générés.",
   "config.aptitudes.field.deathEchoesEnabled": "À sa mort, un écho avec la tête du joueur rejoue ses 5 dernières secondes tant que quelqu’un est proche. Désactivé par défaut : il fait apparaître des entités.",
   "config.aptitudes.field.deathEchoLifetimeSeconds": "Secondes avant qu’un écho ne disparaisse.",

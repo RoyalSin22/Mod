@@ -2158,6 +2158,25 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 4. Lancero: el golpe cargado empuja al objetivo. Monje: el golpe de gracia sigue abierto ~4,5 s (60 → 90 ticks). Mago: el golpe se carga en ~0,75 s.
 5. `combatChains = false`: el golpe de gracia cuenta 1, la carga siempre tarda `chargedStrikeTicks` y la parada no da recurso. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
 
+# EST-1 — Posturas de combate de los 20 roles (verificación manual, pendiente)
+
+Con dos jugadores (o F5 en tercera persona), cada rol con su arma base y luego con la de Maestro:
+1. Visual: junto a un zombi o tras golpear, el jugador adopta la postura de su plantilla y vuelve a la normal 3 s después; al correr, nadar o
+   usar un objeto desaparece. El Chamán no tiene postura (espera a V103). `combatStances = false` en el cliente las quita.
+2. Mecánica (F3 no muestra los atributos: usa `/attribute @s minecraft:generic.movement_speed get` y similares):
+   - Asesino con su daga junto a un hostil: velocidad de ataque ×1,08 y armadura −2; lejos de combate, agachado anda un 20 % más rápido.
+   - Lancero o Espadachín: alcance contra criaturas +0,5 (`player.entity_interaction_range`) y velocidad −5 % en combate; fuera, caer 5 bloques
+     no hace daño (+2 de caída segura).
+   - Bersérker, Paladín o Ingeniero: empuje +0,2 y armadura +1, velocidad −6 %; fuera, minado +10 %.
+   - Mago o Nigromante: la energía se llena un 10 % más rápido en combate y un 25 % fuera; armadura −2 en combate.
+   - Mago pistolero: velocidad +5 % y armadura −2 en combate; energía +10 % fuera.
+   - Herbolista o Bardo: las curaciones curan un 10 % más y el golpe cuerpo a cuerpo hace un 5 % menos en combate; fuera, suerte +1.
+3. Con el arma de **otro** rol (no el principal) solo sale la postura visual, sin mecánica. Al soltar el arma o cambiar de rol principal, los
+   atributos vuelven a su valor (`/attribute … modifier` no lista ningún `aptitudes:stance/*`).
+4. Sal del mundo en plena postura y vuelve a entrar: no queda ningún modificador `aptitudes:stance/*` de la sesión anterior. Muere en postura
+   y reaparece: igual.
+5. `stanceMechanics = false`: nada de lo anterior cambia los atributos; las posturas siguen viéndose.
+
 # INT-2 · Fase D — Respuesta de los mobs avisados (verificación manual, pendiente)
 
 Invoca un Custodio de las Cuatro Llaves y un Escorificador de Hierro (`/summon aptitudes:custodio_cuatro_llaves`,

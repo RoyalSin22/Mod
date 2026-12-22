@@ -116,6 +116,11 @@ public enum Role {
 		return translationKey() + ".desc";
 	}
 
+	/** Arma base del rol (la misma que su icono). */
+	public Item weapon() {
+		return icon.get();
+	}
+
 	public ItemStack iconStack() {
 		return new ItemStack(icon.get());
 	}

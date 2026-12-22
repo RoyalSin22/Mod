@@ -4537,6 +4537,7 @@
   "config.aptitudes.field.chargedStrikeTicks": "Ticks que é preciso ficar parado para carregar o golpe.",
   "config.aptitudes.field.chargedStrikeBonus": "Dano extra do golpe carregado (0,35 = 35 por cento a mais), dentro do limite de dano combinado.",
   "config.aptitudes.field.combatChains": "Cadeias: o golpe de misericórdia conta em dobro no combo, um combo alto carrega antes o golpe e a aparada enche o recurso do papel.",
+  "config.aptitudes.field.stanceMechanics": "Posturas: com a arma do teu papel principal na mão, vantagem e contrapartida em combate e um efeito fora de combate.",
   "config.aptitudes.field.threeTowersEnabled": "Permite que as Três Torres Senhoriais sejam geradas (dungeon de superfície, mais frequente que o Templo do Custódio). Só afeta chunks ainda não gerados.",
   "config.aptitudes.field.deathEchoesEnabled": "Ao morrer, um eco com a cabeça do jogador repete seus últimos 5 segundos enquanto houver alguém por perto. Desativado por padrão: gera entidades.",
   "config.aptitudes.field.deathEchoLifetimeSeconds": "Segundos que um eco dura antes de desaparecer.",
