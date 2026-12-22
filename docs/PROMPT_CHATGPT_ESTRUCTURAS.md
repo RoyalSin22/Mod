@@ -87,7 +87,8 @@ DATOS ACTUALES (ya implementados; no los rediseñes):
 - Siete TIPOS de ocupantes, cada uno con tela, utilería, enemigos y botín propios: cazadores, brujos, bandidos, mercaderes asaltados, desertores, cultistas del Velo y buscadores de reliquias.
 - Materiales por bioma ya hechos: llanura, abedul, taiga, nieve, sabana, jungla, pantano, desierto y badlands (cambian madera, piedra y suelo).
 - Grupo de 4, 6 u 8 miembros más un capitán según el anillo de Amenaza; centinelas que dan la alarma; un cofre oculto bajo una baldosa de lana amarilla; hoguera de campamento como luz principal.
-- Lore que ya existe en el grimorio: «tras la caída de la Primera Era, quienes sobrevivieron al Olvido…» (campamentos de camino). No lo repitas; complétalo.
+- Lore que ya existe en el grimorio, «Los campamentos de camino» (NO lo contradigas ni lo repitas): tras la caída de la Primera Era, quienes sobrevivieron al «Olvido» se reunieron en campamentos junto a las rutas; había cazadores, desertores, mercaderes que perdieron su caravana y buscadores de reliquias; algunos buscaban refugio y otros se aprovechaban del miedo que dejó el Eclipse; entre ellos se instalaban los cultistas del Velo, que hablaban de voces al otro lado de la niebla («pocos les creían, y menos los seguían»); cada campamento tenía un jefe, y quien lo derrotaba encontraba las provisiones que los demás habían dejado atrás y a veces algo más.
+  Lo que NO existe todavía: ningún vínculo con la Vigilia de las Tres Almenas ni textos dentro del campamento. Esa es tu tarea. Los brujos y los bandidos no aparecen en ese texto: tendrás que situarlos tú sin contradecirlo. Término propio del mundo: «el Olvido».
 
 TAREA:
 1. Alinéalo con la Vigilia de las Tres Almenas: son «los que llegaron después del Primer Eclipse». Para CADA uno de los 7 tipos: un diario o cartel de 3 frases máximo (clave propuesta `structure.aptitudes.camp.<tipo>.<nombre>`) y un detalle visual que lo relacione con una atalaya de la Vigilia (estandarte roto, escudo con tres almenas, un mapa del paso…). Indica DÓNDE va dentro del plano (zona, no coordenadas).
@@ -153,7 +154,10 @@ DATOS ACTUALES (ya implementados; no los rediseñes):
 - Estado de daño 0–2 por semilla (intacta, gastada, muy dañada): abre huecos altos en murallas y muros sin quitar escalera, puerta ni suelo.
 - Enemigos: élites con armadura visible por piso (más y mejores según el anillo de Amenaza); campeón adicional en el patio desde el anillo II.
 - Materiales por anillo y bioma ya hechos. Botín: tablas `tower_floor`, `tower_upper` y `tower_top`; no se tocan.
-- Lore que ya existe en el grimorio: «El Mariscal de las Tres Almenas» y «Los Vasallos Sin Rostro». No lo repitas; enlázalo.
+- Lore que ya existe en el grimorio (NO lo contradigas ni lo repitas; esas dos entradas hablan de las Tres Torres Señoriales, no de esta torre):
+  · «El Mariscal de las Tres Almenas»: la Vigilia nació para custodiar una frontera que pocos comprendían; su jefe era el Mariscal (solo se conserva el cargo, no el nombre); al caer el Primer Eclipse ordenó cerrar las puertas de la torre y nadie volvió a salir; su alma quedó unida al metal de su armadura y en la sala del trono queda «el eco de una orden que nadie se atrevió a retirar».
+  · «Los Vasallos Sin Rostro»: armaduras con algo dentro que no pudo marcharse; los escribas los llamaban vasallos y seguían cumpliendo la orden del Mariscal; al desmontarse caen primero el yelmo, luego el escudo y después los guanteletes.
+  Lo que NO existe todavía: ningún texto sobre esta torre menor (la atalaya) ni sobre su relación con las Tres Torres. Esa es tu tarea: una atalaya avanzada de la Vigilia cuyo destino sea coherente con «nadie volvió a salir» (p. ej. su guarnición quedó aislada o cumplió la orden hasta el final), sin dar un nombre al Mariscal ni explicar de más la sala del trono.
 
 TAREA:
 1. Reinterpreta cada nivel como parte de la Vigilia: patio y caseta (puesto de control), sótano (calabozo y bodega), P0 a P4 y azotea (faro de señales apagado). Para cada uno, 2 detalles narrativos (objetos, marcas, cadáveres, estandartes con tres almenas) y dónde van dentro del plano existente.
