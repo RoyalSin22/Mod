@@ -493,7 +493,7 @@ merchant.desc¦Comércio e astúcia: descontos, lucro extra e subornos. XP: nego
 monk¦Monge¦Moine¦Mönch
 monk.desc¦Artes marciais desarmadas: punhos de ferro, esquiva e meditação. XP: acertar com as mãos vazias.¦Arts martiaux à mains nues : poings de fer, esquive et méditation. XP : frapper à mains nues.¦Unbewaffnete Kampfkunst: Eisenfäuste, Ausweichen und Meditation. EP: Treffer mit bloßen Händen.
 elementalist¦Xamã¦Chaman¦Schamane
-elementalist.desc¦Domina até 3 de 9 elementos (nos níveis 1, 10 e 20). As habilidades mudam com o elemento ativo (tecla G).¦Maîtrise jusqu'à 3 éléments sur 9 (aux niveaux 1, 10 et 20). Les capacités changent avec l'élément actif (touche G).¦Meistert bis zu 3 von 9 Elementen (auf Stufe 1, 10 und 20). Fähigkeiten ändern sich mit dem aktiven Element (Taste G).
+elementalist.desc¦Domina até 3 de 14 elementos (nos níveis 1, 10 e 20). As habilidades mudam com o elemento ativo (tecla G).¦Maîtrise jusqu'à 3 éléments sur 14 (aux niveaux 1, 10 et 20). Les capacités changent avec l'élément actif (touche G).¦Meistert bis zu 3 von 14 Elementen (auf Stufe 1, 10 und 20). Fähigkeiten ändern sich mit dem aktiven Element (Taste G).
 shapeshifter¦Metamorfo¦Métamorphe¦Gestaltwandler
 shapeshifter.desc¦Transforma-se em criaturas (desbloqueadas ao derrotá-las) e usa seus poderes. Outros jogadores veem você como a criatura. XP: usar transformações e poderes.¦Se transforme en créatures (débloquées en les vainquant) et utilise leurs pouvoirs. Les autres joueurs voient la créature. XP : transformations et pouvoirs.¦Verwandelt sich in Kreaturen (durch Besiegen freigeschaltet) und nutzt deren Kräfte. Andere Spieler sehen dich als diese Kreatur. EP: Verwandlungen und Kräfte nutzen.
 gunslinger¦Mago Pistoleiro¦Mage pistolero¦Revolvermagier
