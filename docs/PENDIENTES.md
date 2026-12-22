@@ -81,7 +81,7 @@ en la Niebla, y la Fase 6 del Osario Quebrado (V84).
 |---|---|---|
 | pt_br / fr_fr / de_de | Cubren las 3512 claves por generadores; **revisión visual y con hablantes nativos pendiente**; no se presentan como revisadas | `README.md` (Limitaciones), `docs/ROADMAP_APTITUDES.md` (v45, v61, v67), `docs/TESTING.md` (~1018, ~1077) |
 | Variantes `es_*` | Copias idénticas de `es_es`; sin adaptación regional | `AGENTS.md` §5, `README.md` |
-| Textos fijos fuera de los JSON | `EclipseSummoningRules` (inglés) | ver §2 |
+| ~~Textos fijos fuera de los JSON~~ | **Resuelto** (DET-1, 2026-12-22): `EclipseSummoningRules` no tiene textos y los mensajes de convocatoria son claves de idioma | ver §2 |
 | Tooltips de configuración (192 opciones) en pt/fr/de | Revisión nativa pendiente | `tools/lang/config_catalog.py` |
 | Traducciones nativas | **Aplazadas por decisión del autor** (no hay hablantes) | `docs/PLAN_AVANCE.md` |
 
@@ -94,7 +94,7 @@ en la Niebla, y la Fase 6 del Osario Quebrado (V84).
 | ¿Se vuelven a subir los pesos de eventos o se migra la configuración? | Valor por defecto cambiado a 0 en `240484f` | `config/AptitudesConfig` |
 | **Jugador solo y sin permisos:** no puede usar el Astrolabio (ni operador ni líder de un grupo). ¿Se permite al jugador único, o se obliga a crear grupo? ¿Debe el Damnorath pedir permiso en multijugador, como el Astrolabio? Hoy no | `docs/PLAN_CLAUDE.md` (E1), `event/EclipseSummoningRules` |
 | C1 y C7: ¿se hacen, se reprograman o se descartan? | C7 reutiliza el número «v67», ya ocupado por el árbol unificado | `docs/PLAN_CLAUDE.md` |
-| `attributeScaling = SOFTCAP` por defecto | Decisión del autor tras probar | `AGENTS.md` §7 |
+| `attributeScaling = SOFTCAP` por defecto | Decisión del autor tras probar | `AGENTS.md` §7 · **Resuelto en CFG-2: LINEAR por defecto (autor, 2026-12-08).** |
 | Balance de los multiplicadores de C5 (1,20 / 1,15 / 0,90 / 1,15 / 1,20 / 1,10) | Tras validar en partida | `docs/C5_PENDIENTES.md` |
 | D-07 papel del Coloso · D-08 Sellos y llaves · D-09 Eclipses posteriores · D-11 nombre del Damnorath | Abiertas en el lore | `docs/lore/DECISIONES_PENDIENTES.md` |
 | D-13, D-15, D-16 quién recibe los desbloqueos de lore; dónde viven las crónicas; definiciones de «primer encuentro» | Abiertas | `docs/lore/DECISIONES_PENDIENTES.md` |
@@ -119,10 +119,10 @@ en la Niebla, y la Fase 6 del Osario Quebrado (V84).
 
 | Dónde | Problema |
 |---|---|
-| `docs/CONTEXTO_CODEX.md` §4 frente a `AGENTS.md` §4 | CONTEXTO exige autorización por cada commit; AGENTS permite commit y push a la rama de trabajo sin pedirla. Manda `AGENTS.md`, pero el otro no está actualizado |
-| `docs/CONTEXTO_CODEX.md` §6, §8 | Describe 8 activas por rol con 3 bits (`LoadoutCodec` va a 4 bits, hasta 16), «armaduras de rol» (sustituidas en V80) y una lista de pruebas muy anterior a las 133 clases actuales |
-| `AGENTS.md` §4 | Nombra la rama `claude/v63d-correcciones`; la rama de esta sesión es otra. Conviene actualizarlo cuando el autor decida |
-| `AGENTS.md` §7 | «Siguiente: v42–v45» y «T4–T6 ✔» usan una numeración distinta de las tandas T1–T7 de la cadena narrativa; fácil de confundir |
+| `docs/CONTEXTO_CODEX.md` §4 frente a `AGENTS.md` §4 | CONTEXTO exige autorización por cada commit; AGENTS permite commit y push a la rama de trabajo sin pedirla. Manda `AGENTS.md`, pero el otro no está actualizado · **Resuelto en DET-1 (2026-12-22).** |
+| `docs/CONTEXTO_CODEX.md` §6, §8 | Describe 8 activas por rol con 3 bits (`LoadoutCodec` va a 4 bits, hasta 16), «armaduras de rol» (sustituidas en V80) y una lista de pruebas muy anterior a las 133 clases actuales · **Resuelto en DET-1 (2026-12-22).** |
+| `AGENTS.md` §4 | Nombra la rama `claude/v63d-correcciones`; la rama de esta sesión es otra. Conviene actualizarlo cuando el autor decida · **Resuelto en DET-1 (2026-12-22).** |
+| `AGENTS.md` §7 | «Siguiente: v42–v45» y «T4–T6 ✔» usan una numeración distinta de las tandas T1–T7 de la cadena narrativa; fácil de confundir · **Resuelto en DET-1 (2026-12-22).** |
 | `docs/lore/10_PLAN_DE_IMPLEMENTACION.md` | Cabecera y tabla actualizadas en esta revisión; §7 («qué se necesita para empezar») y la mención a la rama `claude/aptitudes-lore-audit-htenjq` son históricas |
 | `docs/C5_PENDIENTES.md` | Reescrito en esta revisión; la versión anterior describía C5 como no funcional |
 
