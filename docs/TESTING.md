@@ -2158,6 +2158,15 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 4. Lancero: el golpe cargado empuja al objetivo. Monje: el golpe de gracia sigue abierto ~4,5 s (60 → 90 ticks). Mago: el golpe se carga en ~0,75 s.
 5. `combatChains = false`: el golpe de gracia cuenta 1, la carga siempre tarda `chargedStrikeTicks` y la parada no da recurso. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
 
+# OPT-3 — Presupuesto de partículas de los efectos (verificación manual, pendiente)
+
+1. Con F3 a la vista (FPS) y cuatro o cinco jugadores (o con `/aptfx anim` y habilidades seguidas), lanza definitivas y efectos grandes a la vez.
+   `/aptfx budget` muestra las partículas gastadas y descartadas en el último segundo; con 2400 el gasto no pasa de unas 2400 por segundo.
+2. Un efecto solo (una definitiva) se ve completo: con el cubo lleno no se descarta nada.
+3. Pon `fxParticleBudget` a 200 en `config/aptitudes-client.json` y repite: los efectos se ven más finos, pero no a medias (sin trozos que
+   faltan de golpe), y el FPS no cae. Con 0 no hay límite. Con −1 el valor vuelve a 2400 al cargar.
+4. Las partículas de vanilla (antorchas, lluvia, explosiones) y las que manda el servidor siguen igual con cualquier valor.
+
 # EST-1 — Posturas de combate de los 20 roles (verificación manual, pendiente)
 
 Con dos jugadores (o F5 en tercera persona), cada rol con su arma base y luego con la de Maestro:
@@ -2380,6 +2389,19 @@ Diseño en `docs/MEC1_POSTURA.md`. Prueba automática: `mob/MobPostureRulesTest`
 9. **Bestiario:** tras 5 muertes de Escorificador, la primera línea de Consejos dice «Punto débil: chimenea, por la espalda»,
    en dorado, y el consejo sigue debajo. Lo mismo en Custodio, Osario y Errante; el Gran Osario no la tiene. Con
    `mobPosture` en `false` la línea desaparece. Prueba automática: `mob/WeakPointBestiaryTest`.
+
+# E2 — Templo del Custodio solo en biomas áridos (verificación manual, pendiente)
+
+Con operador, en mundos nuevos (la regla solo afecta a chunks sin generar).
+
+1. En 3 semillas distintas: explora (o vuela con la vista alejada) y usa `/aptitudes locate custodian_temple`, que solo ve los templos ya generados. Todo templo hallado debe estar en desierto o badlands (o variantes de mods). Anota cuántos aparecen en un radio de 3000 bloques y compáralo con la opción desactivada (punto 4): debe ser similar o algo menor.
+2. Región sin ningún bioma árido (por ejemplo, la zona de un océano o taiga extensa): no debe haber templo en esa región. Es lo esperado.
+3. Un mismo desierto grande: solo un templo por región de 32×32 chunks (≈512 bloques de lado), nunca dos pegados.
+4. `custodianTempleAridOnly = false` en un mundo nuevo: vuelve la regla antigua (cualquier bioma, un chunk fijo por región).
+5. Mundo superplano o de bioma único: con la opción activada se usa la regla antigua (no se queda sin templos).
+6. Con un mod de biomas (Terralith u otro): sus desiertos y badlands, etiquetados como `c:is_desert` o `c:is_badlands`, también reciben templo.
+7. `/aptitudes place custodian_temple` sigue funcionando en cualquier bioma (es una orden de operador).
+8. Terreno inadecuado (pendiente, agua): si el sitio del chunk ganador no es apto (V89 comprueba la huella entera) la región se queda sin templo (limitación conocida, no hay segundo intento).
 
 # MEC-2 — Debilidades y resistencias a los elementos (verificación manual, pendiente)
 

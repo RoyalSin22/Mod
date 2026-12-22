@@ -5,6 +5,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (OPT-3, presupuesto de partículas de los efectos, 2026-12-22)
+- **Presupuesto común** para todas las partículas que dibujan los efectos de batalla del mod (los 20 roles, firmas, definitivas, piedras angulares,
+  parada y golpe cargado): opción de cliente `fxParticleBudget` (2400 por segundo, margen de un segundo; 0 = sin límite). Por debajo de la mitad del
+  margen cada efecto nuevo pone menos partículas, hasta un 25 %, en lugar de cortarse a medias; vacío, las que no caben se descartan. Los trozos de
+  bloque cuestan 3. Se aplica en `FxClient.spawn`, `chunk` y `n`, así que cubre a todos los efectos sin tocarlos. Regla pura
+  `logic/ParticleBudgetRules` (`ParticleBudgetRulesTest`); `/aptfx budget` muestra el gasto. No toca las partículas de vanilla ni las del servidor.
+  **Sin medir en partida.**
+
 ### Añadido (MEC-1, el punto débil en el bestiario)
 - La carta del **Custodio, el Escorificador, el Osario y el Errante** dice dónde está su punto débil: zona y lado, sin
   cifras («Punto débil: chimenea, por la espalda»). Es la primera línea de Consejos, en dorado, y se revela con ellos a las
@@ -39,6 +47,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Opción `modSpawnScale`** (0–200, por defecto 100): escala los mobs del mod en todas esas fuentes, sin tocar guardianes
   ni invocaciones de jefes. Las apariciones naturales piden reiniciar. Diseño en `docs/GEN2_APARICIONES.md`.
   **Sin probar en partida.**
+
+### Añadido (E2, Templo del Custodio solo en desierto y badlands)
+- **E2 · El Templo del Custodio solo se genera en desierto y badlands.** Nueva regla pura `world/AridPlacementRules` (con `AridPlacementRulesTest`):
+  en cada región de 32×32 chunks se sortean 16 candidatos (el 0 es el chunk designado de siempre, así que un mundo empezado no cambia donde ya había
+  desierto; todos respetan el margen de 3 chunks del templo de 7×7) y gana el primero cuyo centro y esquinas de la huella son bioma árido. Sin ninguno,
+  la región queda sin templo. Los biomas se reconocen por id de vanilla y por las etiquetas `c:is_desert`, `c:is_badlands` y `minecraft:is_badlands`,
+  también en `DesertTempleFeature` (V89), así que los de otros mods cuentan en ambos sitios. En mundos de bioma único (superplano) se usa la regla antigua. Opción `custodianTempleAridOnly` (por defecto `true`;
+  `false` = regla anterior). Solo afecta a chunks sin generar. **Sin probar en un mundo:** conviene `/aptitudes locate custodian_temple` en varias
+  semillas. Plan en `docs/PLAN_ESTRUCTURAS.md`.
 
 ### Eliminado (MEM-1 fase 2, código y archivos sin usar)
 - La opción `roleChangeCooldownMinutes` ya no sale en la pantalla de configuración: no la lee nadie desde que el cambio de rol

@@ -225,6 +225,9 @@ public class AptitudesConfig {
 	// ---------- Las Tres Torres Señoriales (V86) ----------
 	/** Permite que se generen las Tres Torres Señoriales en mundos nuevos o en chunks sin generar. */
 	public boolean threeTowersEnabled = true;
+	// ---------- Templo del Custodio (E2) ----------
+	/** El Templo del Custodio solo se genera en desierto y badlands. false: en cualquier bioma, como antes. */
+	public boolean custodianTempleAridOnly = true;
 	// ---------- Ecos de muerte (C7 · S6) ----------
 	/** Al morir, un eco con la cabeza del jugador repite sus últimos 5 s mientras haya alguien cerca. Desactivado por defecto: genera entidades. */
 	public boolean deathEchoesEnabled = false;
