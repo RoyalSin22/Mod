@@ -48,6 +48,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Una fusión usa su propia afinidad si la criatura la tiene; si no, la media de sus dos elementos.
 - Contra estas ocho criaturas manda esta tabla y no se suma el ciclo de ventaja elemental. Con `elementAffinities` en `false` vuelve el ciclo.
 
+### Eliminado (MEM-1 fase 2, código y archivos sin usar)
+- La opción `roleChangeCooldownMinutes` ya no sale en la pantalla de configuración: no la lee nadie desde que el cambio de rol
+  se hace en la Hoguera. El campo sigue en `AptitudesConfig` para que los `aptitudes.json` existentes carguen igual.
+- Cifras fijas de las runas de v32 (`RuneRules.attackSpeedBonus`, `leechAmount`, `leechCooldownTicks`, `flameSeconds`),
+  sustituidas en v35 por las opciones `rune*`; cantidad de palancas y placas por anillo del puzle antiguo
+  (`TempleRules.leverCount`, `plateCount`); `role/RoleMigrationRules` (mapa de ids de roles que nunca se aplicó). Todo con sus pruebas.
+- Archivos: `tools/textures/gen_contract_board.py`, `tools/textures/paint_faceless_additions.py` y el Coloso antiguo
+  `tools/models/blockbench/faceless_colossus.bbmodel` (el editable es `faceless_colossus_rebuild.bbmodel`).
+
 ### Añadido (MEC-2, debilidades y resistencias a los elementos)
 - **Ocho criaturas** (Custodio, Escorificador, Osario, Errante, Gran Osario, Coloso, Guardián y Autómata) tienen dos
   elementos débiles (+25 % de daño, dentro del tope) y dos que resisten (−25 %). Ejemplos: el Rayo hiere más a los
