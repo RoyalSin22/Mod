@@ -258,6 +258,16 @@ config.readonly¦Servidor · somente leitura¦Serveur · lecture seule¦Server �
 config.none¦Nenhuma opção encontrada.¦Aucune option correspondante.¦Keine passende Option.
 config.hint¦✔ ou Enter aplica o valor. Passe o mouse sobre uma opção para ver o que ela faz.¦✔ ou Entrée applique la valeur. Survolez une option pour voir ce qu’elle fait.¦✔ oder Enter übernimmt den Wert. Fahre über eine Option, um zu sehen, was sie bewirkt.
 config.default¦Padrão: %s¦Par défaut : %s¦Standard: %s
+config.category¦Categoria: %s¦Catégorie : %s¦Kategorie: %s
+config.category.all¦Todas¦Toutes¦Alle
+config.category.progression¦Progressão¦Progression¦Fortschritt
+config.category.combat¦Combate¦Combat¦Kampf
+config.category.roles¦Classes¦Rôles¦Klassen
+config.category.events¦Eventos¦Événements¦Ereignisse
+config.category.world¦Mundo¦Monde¦Welt
+config.category.bosses¦Chefes¦Boss¦Bosse
+config.category.interface¦Interface¦Interface¦Oberfläche
+config.category.performance¦Desempenho¦Performances¦Leistung
 hud.tutorial¦Tutorial¦Tutoriel¦Tutorial
 """)
 

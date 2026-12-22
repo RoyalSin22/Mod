@@ -5,6 +5,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (CFG-1 fase 1, categorías de la configuración)
+- La pantalla de configuración tiene un botón **Categoría** (abajo a la izquierda; Mayús + clic, hacia atrás) que filtra las 222
+  opciones por Progresión, Combate, Roles, Eventos, Mundo, Jefes, Interfaz o Rendimiento, y se combina con la búsqueda.
+- Tabla explícita en `config/ConfigCategoryRules` (`ConfigCategoryRulesTest` falla si una opción nueva no tiene categoría o la
+  tabla nombra una que no existe). No cambia ningún valor ni ningún valor por defecto. Los perfiles (Casual / Normal / Souls) llegan
+  en la fase 2, cuando el autor apruebe sus cifras.
+
 ### Añadido (V103 fase 2: afinidad de los elementos del Chamán)
 - **Afinidad por uso:** cada lanzamiento que daña a un enemigo o cura a un aliado da 1 punto a su elemento (0,5 a cada base en una
   fusión). Con 150 llega al nivel 2 y con 600 al 3. Repetir el mismo objetivo rinde menos a partir de 10 lanzamientos. Se conserva al

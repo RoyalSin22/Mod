@@ -2,6 +2,7 @@ package dev.aptitudes.client.screen;
 
 import dev.aptitudes.client.ClientServerConfig;
 import dev.aptitudes.config.AptitudesConfig;
+import dev.aptitudes.config.ConfigCategoryRules;
 import dev.aptitudes.config.ConfigTooltipRules;
 import dev.aptitudes.config.ConfigFieldRules;
 import dev.aptitudes.network.ConfigEditPayload;
@@ -39,6 +40,8 @@ public class ConfigScreen extends Screen {
 	private final Map<String, String> drafts = new HashMap<>();
 	private TextFieldWidget search;
 	private String query = "";
+	/** CFG-1: categoría mostrada; {@code null} = todas. Se conserva al refrescar la pantalla. */
+	private ConfigCategoryRules.Category category;
 	private int scroll;
 	/** Valores por defecto, para mostrarlos en el tooltip. */
 	private static final AptitudesConfig DEFAULTS = new AptitudesConfig();
@@ -52,11 +55,12 @@ public class ConfigScreen extends Screen {
 
 	private List<Field> filtered() {
 		String q = query.trim().toLowerCase(Locale.ROOT);
-		if (q.isEmpty()) return allFields;
+		if (q.isEmpty() && category == null) return allFields;
 		List<Field> out = new ArrayList<>();
-		// v67: también se busca en la descripción de cada opción (en el idioma actual).
 		for (Field f : allFields) {
-			if (ConfigTooltipRules.matches(q, f.getName(), I18n.translate(ConfigTooltipRules.descriptionKey(f.getName())))) out.add(f);
+			if (category != null && ConfigCategoryRules.of(f.getName()) != category) continue; // CFG-1
+			// v67: también se busca en la descripción de cada opción (en el idioma actual).
+			if (q.isEmpty() || ConfigTooltipRules.matches(q, f.getName(), I18n.translate(ConfigTooltipRules.descriptionKey(f.getName())))) out.add(f);
 		}
 		return out;
 	}
@@ -121,6 +125,13 @@ public class ConfigScreen extends Screen {
 			}
 			y += ROW_H;
 		}
+		// CFG-1: filtro por categoría (clic: siguiente; Mayús + clic: anterior). Cabe a la izquierda de «Hecho» desde 300 px.
+		Text categoryName = Text.translatable("screen.aptitudes.config.category." + (category == null ? "all" : category.id()));
+		addDrawableChild(ButtonWidget.builder(Text.translatable("screen.aptitudes.config.category", categoryName), b -> {
+			category = ConfigCategoryRules.next(category, hasShiftDown());
+			scroll = 0;
+			clearAndInit();
+		}).dimensions(left + 10, top + h - 24, Math.min(130, w / 2 - 60), 18).build());
 		addDrawableChild(ButtonWidget.builder(ScreenTexts.DONE, b -> close())
 				.dimensions(width / 2 - 50, top + h - 24, 100, 18).build());
 	}
