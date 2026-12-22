@@ -112,6 +112,12 @@ public final class ModSounds {
 	public static final SoundEvent FEEDBACK_BLOCK = register("feedback_block");
 	public static final SoundEvent FEEDBACK_HEAL = register("feedback_heal");
 	public static final SoundEvent FEEDBACK_DENIED = register("feedback_denied");
+	/** INT-2 (fase A): parada perfecta y golpe de gracia. */
+	public static final SoundEvent PARRY_PERFECT = register("parry_perfect");
+	public static final SoundEvent PARRY_RIPOSTE = register("parry_riposte");
+	/** INT-2 (fase B): golpe cargado listo y golpe cargado. */
+	public static final SoundEvent CHARGE_READY = register("charge_ready");
+	public static final SoundEvent CHARGED_STRIKE = register("charged_strike");
 	public static final SoundEvent GRAND_BERSERKER = register("grand_berserker");
 	public static final SoundEvent GRAND_ELEMENTALIST = register("grand_elementalist");
 	public static final SoundEvent GRAND_SHAPESHIFTER = register("grand_shapeshifter");

@@ -90,6 +90,11 @@ public class CustodioEntity extends HostileEntity implements GeoEntity, Telegrap
 	}
 
 	@Override
+	public dev.aptitudes.mob.ai.TacticsRules.Profile tactics() {
+		return CustodioRules.TACTICS;
+	}
+
+	@Override
 	public List<TelegraphedMove> telegraphedMoves() {
 		return CustodioRules.MOVES;
 	}
@@ -97,6 +102,11 @@ public class CustodioEntity extends HostileEntity implements GeoEntity, Telegrap
 	@Override
 	public void playTelegraphedMove(TelegraphedMove move) {
 		triggerAnim("action", move.clip());
+	}
+
+	@Override
+	public void playStagger(int ticks) {
+		if (CustodioRules.STAGGER_READY) triggerAnim("action", CustodioRules.STAGGER);
 	}
 
 	@Override
@@ -166,6 +176,8 @@ public class CustodioEntity extends HostileEntity implements GeoEntity, Telegrap
 		AnimationController<CustodioEntity> actions = new AnimationController<>(this, "action", ACTION_TRANSITION_TICKS,
 				state -> PlayState.STOP);
 		for (TelegraphedMove move : CustodioRules.MOVES) actions.triggerableAnim(move.clip(), RawAnimation.begin().thenPlay(move.clip()));
+		// INT-2 (fase D): el tambaleo solo se registra cuando el clip ya está en el .animation.json (lo entrega ChatGPT).
+		if (CustodioRules.STAGGER_READY) actions.triggerableAnim(CustodioRules.STAGGER, RawAnimation.begin().thenPlay(CustodioRules.STAGGER));
 		controllers.add(actions);
 	}
 

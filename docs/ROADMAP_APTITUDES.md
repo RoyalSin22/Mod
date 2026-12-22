@@ -5,6 +5,30 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### INT-3 — Localizar estructuras grandes sin congelar el servidor (sin validar en partida)
+- `/aptitudes locate three_towers` y `custodian_temple` usan solo el índice persistente y no generan terreno al buscar; en un mundo
+  sin explorar hay que explorar o usar `/aptitudes place`. Pendiente: medir en partida el tiempo del comando y el MSPT.
+- Mejora posible (sin decidir): predecir el sitio sin generar, evaluando la validación del terreno en un hilo aparte.
+
+### MEC-1 — Postura y puntos débiles de los mobs del mod (Claude, sin validar en partida)
+
+- Hecho: postura en Osario, Errante, Custodio y Escorificador (2 s de aturdimiento y golpe de gracia), un punto débil por
+  mob y la opción `mobPosture`. Prueba `MobPostureRulesTest`. Diseño en `docs/MEC1_POSTURA.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, MEC-1); explicar los puntos débiles en el bestiario.
+
+### IA-2 — Tácticas del Custodio y del Escorificador (Claude, sin validar en partida)
+
+- Hecho: rodear al esperar turno, flanquear y distancia preferida del Custodio con el Sello listo; opción `mobTactics`.
+  Prueba `TacticsRulesTest`. Diseño en `docs/IA2_TACTICA.md`. La retirada con poca vida se descartó (decisión del autor).
+- Pendiente: prueba en partida (`docs/TESTING.md`, IA-2).
+
+### MOB-5 — Gran Osario según su fase (Claude, sin validar en partida)
+
+- Hecho: fase sincronizada al cliente, núcleos y brazos de fase III ocultos hasta su fase, máscara emisiva, fisuras de la fase
+  III, clips `phase_three`, `spawn`, `hurt` y `death`. Prueba `GreatOssuaryVisualRulesTest`. Diseño en `docs/MOB5_GRAN_OSARIO.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, MOB-5); limitar la pasada emisiva a los cristales si el banco de rendimiento
+  lo pide.
+
 ### MOB-3 — Caja y sincronía del Escorificador (Claude, PR #16; probado en partida ✔)
 
 - Hecho: caja de colisión 1,4 × 2,7 ajustada al modelo y controlador de acciones sin transición (golpe visual en el mismo tick que

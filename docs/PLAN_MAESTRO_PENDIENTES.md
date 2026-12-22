@@ -1,6 +1,6 @@
 # Plan maestro de pendientes — Aptitudes
 
-**Redactado el 2026-12-08** sobre `main` (`265d566`, V91 fase 3) y las ramas remotas sin integrar. Amplía
+**Tabla revisada el 2026-12-22** contra `main` (`7f2ae72`) y las ramas remotas. **Redactado el 2026-12-08** sobre `main` (`265d566`, V91 fase 3) y las ramas remotas sin integrar. Amplía
 `docs/PENDIENTES.md` (2026-11-24) y `docs/PROMPTS_REDISENO.md` (V82) y **no los sustituye**: donde un punto ya tiene encargo
 escrito, aquí se enlaza y no se repite. **No es un plan aprobado:** el orden, lo que se descarta y los valores de balance los decide el autor.
 Las exclusiones de `AGENTS.md` §3 (linajes, razas, pactos o herencias) no aparecen en ningún punto, ni siquiera como expansión.
@@ -68,24 +68,24 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 
 | ID | Área | Qué | Estado | Ejecutor | Imágenes | Prio | Depende de |
 |---|---|---|---|---|---|---|---|
-| INT-1 | Otros chats | Integrar `claude/aptitudes-lore-audit-htenjq` (27 commits: efectos de batalla de los 20 roles, posturas, bus de combate) | **Fusionada y renumerada V92–V99** (2026-12-08, rama `claude/mod-pendientes-lista-2lldwa`); falta probar en partida | Claude | No | **P0** | — |
-| INT-2 | Otros chats | `claude/c7-combate-avanzado`: segunda implementación de Parada y Mensajes en el suelo (duplica lo de `main`). El autor pide un **combate avanzado con animaciones y mecánicas** | Diseño pendiente de aclarar | Claude | No | **P0** | — |
-| INT-3 | Otros chats | `codex/locate-estructuras`: evita generación síncrona al localizar | En rama | Claude revisa, Codex corrige | No | P1 | — |
-| INT-4 | Otros chats | `claude/practical-feynman-id8op1`: 4 documentos de diseño de torre y campamentos | En rama | Claude | No | P3 | — |
+| INT-1 | Otros chats | Integrar `claude/aptitudes-lore-audit-htenjq` (27 commits: efectos de batalla de los 20 roles, posturas, bus de combate) | **Fusionada y renumerada V92–V99** (2026-12-08, rama `claude/mod-pendientes-lista-2lldwa`); falta probar en partida. **Ojo:** la rama tiene 5 commits nuevos del 2026-12-22 (auditoría y plan de estructuras; Templo del Custodio solo en desierto y badlands, y biomas áridos de otros mods por etiquetas) que no están en `main`; revisar contra V89 antes de integrar | Claude | No | **P0** | — |
+| INT-2 | Otros chats | `claude/c7-combate-avanzado`: segunda implementación de Parada y Mensajes en el suelo (duplica lo de `main`). El autor pide un **combate avanzado con animaciones y mecánicas** | **En `main`** (2026-12-22): fase A (parada legible), parada tardía y en PvP (A3), fase B (golpe cargado), fase C (encadenamiento, `combatChains`) y fase D (respuesta de los mobs avisados: etiquetas, imbloqueable, avisos dorado/rojo y corte del ataque), aprobadas por el autor. Falta el clip `stagger` del Escorificador (`docs/PROMPT_BLOCKBENCH_MCP_TAMBALEO.md`, lo hace el autor) y del Custodio (en su rediseño) y la prueba en partida. La rama `claude/c7-combate-avanzado` queda superada (se puede archivar si el autor lo aprueba) | Claude | No | **P0** | — |
+| INT-3 | Otros chats | `codex/locate-estructuras`: evita generación síncrona al localizar | **En rama** `claude/int3-locate-estructuras` (2026-12-22): corrección de Codex revisada e integrada sin su encargo visual de la V91; falta prueba en partida y aprobación del autor para main | Claude revisa, Codex corrige | No | P1 | — |
+| INT-4 | Otros chats | `claude/practical-feynman-id8op1`: 4 documentos de diseño de torre y campamentos | En rama (solo documentos); probablemente superada por V90/V91 y LOR-2: revisar antes de integrar | Claude | No | P3 | — |
 | MOB-1 | Mobs | Custodio de las Cuatro Llaves: modelo de Blockbench, ataques propios y bono de vida | **Hecho** (PR #14): ataques propios y `custodioHealthBonus`; rediseño visual por ChatGPT con `docs/PROMPT_CHATGPT_REDISENO_CUSTODIO.md`; probado en partida por el autor (2026-12-19) | Claude (código) + autor/Codex (modelo) | Sí | P1 | IA-1 |
 | MOB-2 | Mobs | Errante Velado: pasar el modelo de script a `.bbmodel` editable y pulir | Parcial | Codex + autor | Sí | P2 | — |
 | MOB-3 | Mobs | Escorificador de Hierro: escala, colisión y sincronía de `slam` | **Hecho** (PR #16): caja 1,4 × 2,7 y `slam` sincronizado (sin transición); probado en partida por el autor (2026-12-19) | Claude | No | P1 | IA-1 |
 | MOB-4 | Mobs | Jefes provisionales (Coloso, Guardián, Autómata y orbe) a Blockbench | Parcial | autor/Codex + Claude | Sí | P1 | — |
-| MOB-5 | Mobs | Gran Osario: capas, núcleos y clips ligados al estado (F8) | Parcial | Claude | No | P1 | — |
+| MOB-5 | Mobs | Gran Osario: capas, núcleos y clips ligados al estado (F8) | **En `main`** (PR #21): fase en el cliente, núcleos/brazos por fase, emisiva, fisuras y clips `phase_three`/`spawn`/`hurt`/`death`; falta prueba en partida | Claude | No | P1 | — |
 | MOB-6 | Mobs | Criaturas propias para Eclipse y Lluvia de brasas (hoy vanilla) | **Aprobado explorar**: lluvia de ideas con `docs/PROMPT_CHATGPT_MOBS_EVENTOS.md` | Autor + ChatGPT → Claude | Sí | P2 | IA-1 |
 | IA-1 | IA | Marco común de ataques avisados para mobs (generalizar el patrón del Osario) | **Hecho** (2026-12-09, PR #10): Custodio y Escorificador migrados; probado en partida por el autor (2026-12-19) | Claude | No | **P1** | — |
-| IA-2 | IA | Comportamiento táctico: distancia, flanqueo, retirada, coordinación de grupo | Sin hacer | Claude | No | P2 | IA-1 |
+| IA-2 | IA | Comportamiento táctico: distancia, flanqueo, retirada, coordinación de grupo | **En `main`** (PR #24): rodear, flanquear y distancia preferida en Custodio y Escorificador, opción `mobTactics`; sin retirada (decisión del autor); falta prueba en partida | Claude | No | P2 | IA-1 |
 | IA-3 | IA | Coste de la IA: frecuencia de objetivos y pathfinding con muchos mobs | Sin hacer | Claude | No | P2 | OPT-2 |
-| MEC-1 | Mecánicas | Postura/guardia y puntos débiles en mobs normales (hoy en élites y jefes) | Sin hacer | Claude | No | P2 | IA-1 |
+| MEC-1 | Mecánicas | Postura/guardia y puntos débiles en mobs normales (hoy en élites y jefes) | **En rama** `claude/mec1-postura`: postura y un punto débil en los 4 mobs del mod, opción `mobPosture` activada; falta prueba en partida | Claude | No | P2 | IA-1 |
 | MEC-2 | Mecánicas | Reacciones a los 14 elementos (debilidades y resistencias por criatura) | Sin hacer | Claude | No | P3 | MEC-1 |
-| ANI-1 | Animaciones | Animaciones del cuerpo del jugador para los 19 roles restantes | Sin hacer en `main` | Codex (datos) + Claude (ganchos) | No | P2 | INT-1 |
-| ANI-2 | Animaciones | Clips de mobs: muerte, aturdido, aviso por ataque | Parcial | Codex + autor | No | P2 | MOB-* |
-| EST-1 | Estilos de pelea | Posturas de combate (piloto de 4 roles en la rama) a los 20 roles | En rama | Claude | No | P2 | INT-1 |
+| ANI-1 | Animaciones | Animaciones del cuerpo del jugador para los 19 roles restantes | **Hecho** (llegó con INT-1): `player_animations/` tiene los 20 roles, más `combat`, `grand` y `stance`; falta prueba en partida | Codex (datos) + Claude (ganchos) | No | P2 | INT-1 |
+| ANI-2 | Animaciones | Clips de mobs: muerte, aturdido, aviso por ataque | Parcial: el tambaleo (`stagger`) del Escorificador está encargado (`docs/PROMPT_BLOCKBENCH_MCP_TAMBALEO.md`) y el del Custodio va en su rediseño; el código ya lo dispara al marcar `*_STAGGER_READY` | Codex + autor | No | P2 | MOB-* |
+| EST-1 | Estilos de pelea | Posturas de combate (piloto de 4 roles en la rama) a los 20 roles | Parcial **en `main`** (V98): posturas solo para los 4 roles piloto (Bersérker, Lancero, Monje, Mago); faltan 16 | Claude | No | P2 | INT-1 |
 | EST-2 | Estilos de pelea | Estamina y rodar (C7 · S4) | **Aplazado por el autor** | — | — | — | Autor |
 | UI-1 | Menús | Kit de arte en Reforja, frascos, contratos, grupo, configuración, Mesa y editor del HUD | Sin hacer | Codex | Sí | P2 | — |
 | UI-2 | Menús | Limpieza del grimorio y arte de las Crónicas | Parcial | Codex | Sí | P2 | — |
@@ -97,13 +97,13 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | STR-3 | Estructuras | Cripta en templos antiguos y regeneración de templos | Decisión | Claude | No | P3 | Autor |
 | GEN-1 | Generación | Medir frecuencia y coste de generación en varias semillas | Sin hacer | Codex (herramienta) + autor | No | P1 | INT-3 |
 | GEN-2 | Generación | Tablas de aparición de mobs del mod por bioma, evento y estructura | Parcial | Claude | No | P2 | MOB-* |
-| OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | Registro `util/SessionCleanup`, severidad alta (A1–A4) y media (M1–M4, M6; M5 sin cambios por decisión del autor) y baja hechos; queda verificar en el jar que `ENTITY_UNLOAD` salta al morir y probar en partida (`docs/AUDITORIA_MEMORIA.md`) | Claude | No | **P1** | — |
+| OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | **En `main`** (2026-12-09, PR #11 y #13): `util/SessionCleanup`, severidad alta, media y baja; falta prueba en partida (`docs/TESTING.md`) | Claude | No | **P1** | — |
 | OPT-2 | Optimización | Medir con spark (R4): 5–10 jugadores y eventos activos | Sin hacer | Autor + Claude | No | P1 | — |
 | OPT-3 | Optimización | Presupuesto de partículas y efectos en cliente | Sin hacer | Claude | No | P2 | INT-1 |
 | MEM-1 | Liberar memoria | Código y recursos sin usar o a medio implementar, y peso del repositorio (definición del autor) | **Fase 1 hecha** (2026-12-08): métodos sin llamadas y texturas `_hd` borrados; quedan reglas probadas sin conectar y peso del repositorio (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §1.1 y §1.3) | Claude + Codex | No | P1 | — |
 | LOR-1 | Lore | Cerrar decisiones abiertas D-07, D-08, D-09, D-10, D-11, D-13, D-15, D-16, D-23, D-30 | **Hecho** (2026-12-08): el autor aceptó todas las recomendaciones; código de D-13 y textos de D-07/D-10 aplicados | Claude propone | No | P2 | Autor |
-| LOR-2 | Lore | Lore de las estructuras V88–V91 (Mariscal, figuras sin rostro, campamentos) y entradas de Crónicas | Sin hacer | Claude | No | P2 | STR-1 |
-| LOR-3 | Lore | Textos de las Tres Torres (encargo de Codex sin entregar) | Sin hacer | Codex | No | P2 | — |
+| LOR-2 | Lore | Lore de las estructuras V88–V91 (Mariscal, figuras sin rostro, campamentos) y entradas de Crónicas | **Hecho** (PR #15, integrada 2026-12-22): 3 entradas nuevas, 12 idiomas, pruebas; textos y traducciones pt/fr/de pendientes de revisión del autor y de un hablante nativo | Claude | No | P2 | STR-1 |
+| LOR-3 | Lore | Textos de las Tres Torres (encargo de Codex sin entregar) | Sin hacer. Puede solaparse con el Mariscal de LOR-2: el autor decide cuál texto se usa | Codex | No | P2 | — |
 | DET-1 | Detalles | Documentación desfasada y contradicciones | Sin hacer | Claude | No | P3 | INT-* |
 | DET-2 | Detalles | Aviso de 60 s antes del Eclipse convocado (F6) y obtención del Astrolabio (D5) | Sin hacer / Decisión | Claude | No | P3 | Autor |
 | ART-1…5 | Arte y sonido | Iconos F2–F7, iconos de objetos, aldeano, efectos, sonidos y créditos | Encargos escritos | ChatGPT + Codex | Sí | P2–P3 | — |

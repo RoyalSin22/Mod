@@ -215,7 +215,6 @@ public final class RolePassives {
 		// F2: el trance aumenta el daño que hace el jugador.
 		if (source.getAttacker() instanceof ServerPlayerEntity attacker) {
 			amount *= Trance.damageMultiplier(attacker);
-			amount = Parry.finisher(attacker, target, source, amount); // C7 · S3: golpe de gracia tras una parada
 			amount *= dev.aptitudes.event.Expeditions.damageMultiplier(attacker, target); // F5: jefe aturdido
 		}
 		amount = dev.aptitudes.alchemy.AlchemyEffects.incoming(target, source, amount);
@@ -276,6 +275,9 @@ public final class RolePassives {
 		if (synergyDamage > 1.0f) SynergyTracker.mark(player, 0);
 		multiplier *= synergyDamage;
 		multiplier *= Signatures.markMultiplier(target, player); // Asesino: Marca de muerte
+		if (direct) multiplier *= Parry.finisherMultiplier(player, target, source); // C7 · S3 / INT-2: golpe de gracia, dentro del tope
+		if (direct) multiplier *= ChargedStrikes.multiplier(player, target, source); // INT-2 fase B: golpe cargado, dentro del tope
+		multiplier *= dev.aptitudes.mob.MobPosture.weakPointMultiplier(player, target, source); // MEC-1: punto débil (también flechas), dentro del tope
 		float result = PathEffects.outgoing(player, target, direct, amount * multiplier); // Sendas
 		// Tope del multiplicador combinado del mod (rol + set + mecánica + marca + críticos): evita remates
 		// de ×30 al apilar todas las fuentes. 0 = sin tope. Ver docs/BALANCE.md.
@@ -321,6 +323,9 @@ public final class RolePassives {
 
 		if (!(source.getAttacker() instanceof LivingEntity attacker) || attacker == player) return true;
 		boolean melee = source.getSource() == attacker;
+
+		// C7 · S3 / INT-2 (fase A): una criatura aturdida por una parada no golpea cuerpo a cuerpo.
+		if (!Parry.allowIncoming(player, source)) return false;
 
 		// Monje – Nirvana / Asesino – Ejecución sombría: intocable por criaturas.
 		if (AbilityState.isUntouchable(player)) return false;

@@ -1,5 +1,21 @@
 # Pruebas de Aptitudes
 
+## Ejecutar las pruebas en local: usar `--no-daemon`
+
+Con el demonio de Gradle activo, el ejecutor de JUnit puede fallar con
+`java.lang.NoSuchMethodError: ... TestDescriptor.getAncestors()`. La causa es que el worker de pruebas carga el
+`junit-platform-engine` 1.8.2 que trae la propia distribución de Gradle 8.14.3 en lugar del 1.10.2 del proyecto. No es un error del mod ni de `build.gradle`, y se reproduce también en `origin/main`.
+
+Solución: ejecutar Gradle sin demonio.
+
+```
+./gradlew test --no-daemon          # Linux / macOS
+.\gradlew.bat test --no-daemon      # Windows
+./gradlew build --no-daemon         # lo mismo que hace el CI (build.yml)
+```
+
+Si el error ya aparece con el demonio, para el demonio con `./gradlew --stop` y vuelve a ejecutar. Comprobación del 2026-12-16 en esta máquina: `./gradlew test --no-daemon` terminó con **BUILD SUCCESSFUL**, 186 clases y 1120 pruebas, sin fallos.
+
 ## V91 — Revisión visual de Tres Torres
 
 `FortressPaletteTest` comprueba estados deterministas por anillo y bioma, propiedades de escaleras
@@ -187,8 +203,19 @@ coordenadas para teletransportarte. `/aptitudes place custodian_temple` genera u
 generadas antes de la V77 no están indexadas: los templos del Custodio «hondos» solo existen en terreno nuevo (chunks generados con la
 V70 o posterior); en un mundo ya explorado usa `place` o viaja a terreno sin explorar. Rareza natural: desde la V77 el templo del Custodio se coloca
 en una cuadrícula de regiones de 32×32 chunks (un chunk designado por región, determinista con la semilla); si ese chunk cae en
-agua o en terreno con más de 4 bloques de desnivel, esa región se queda sin templo. `locate` busca región a región (un chunk
-generado por región) y puede tardar decenas de segundos en un ordenador lento; muestra el progreso.
+agua o en terreno con más de 4 bloques de desnivel, esa región se queda sin templo. **Desde INT-3**, `locate custodian_temple` y `locate three_towers` solo consultan el índice de
+estructuras ya generadas y no fuerzan chunks (antes, un solo chunk de una estructura de 49 o 64 chunks podía congelar el servidor
+varios segundos); en terreno sin explorar responden «Aún no hay … registrado» y sugieren `place`. `tower`, `bonfire_shrine` y
+`camp` conservan la búsqueda activa región a región, que muestra el progreso.
+
+### INT-3 — Localizar sin generación síncrona (verificación manual, pendiente)
+
+`StructureLocateRulesTest` y `ThreeTowersResourcesTest` comprueban que el templo y la fortaleza no entran en la búsqueda activa.
+En partida, con `/debug start` o el F3 a la vista:
+1. Mundo nuevo, sin explorar: `/aptitudes locate custodian_temple` y `/aptitudes locate three_towers` responden **al momento** con
+   «Aún no hay … registrado», sin bajón de MSPT ni chunks nuevos alrededor.
+2. Tras `/aptitudes place three_towers` (o explorando hasta generar una), `locate three_towers` da sus coordenadas y se pueden pulsar.
+3. `/aptitudes locate camp` sigue buscando en anillos con mensajes de progreso, sin congelar el servidor.
 
 ## V76 — Arte de las armas de evolución
 
@@ -2088,9 +2115,66 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 2. Golpéalo cuerpo a cuerpo en el plazo (3 s): aviso «¡Golpe de gracia!» y el daño es ×1,5. Un segundo golpe ya no multiplica.
 3. Espera más de 3 s tras la parada: el golpe es normal. Cambia a un arco: la flecha no gasta el golpe de gracia.
 4. Un esqueleto o una flecha (a distancia) bloqueados con el escudo **no** abren parada.
-5. Un campeón, el Wither, el Dragón, el Warden y los jefes del mod no se aturden ni abren golpe de gracia.
+5. El Wither, el Dragón, el Warden y los jefes del mod no se aturden ni abren golpe de gracia.
+   Un élite o un campeón parado **no** queda inmóvil: pierde postura (25 de 60) y abre golpe de gracia; la tercera parada seguida (o una
+   parada tras varios golpes) rompe su postura y lo deja quieto unos segundos, como al romperla a golpes (INT-2).
+   Golpe de gracia y tope (INT-2): con muchos bonos apilados (combo alto, set, Marca de muerte) el golpe de gracia no supera
+   `maxDamageMultiplier` × daño base.
 6. Otro jugador con escudo golpeado por ti: sin parada (sin PvP).
-7. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
+7. Inmunidad (INT-2): para al mismo zombi dos veces seguidas. La segunda parada, mientras sigue inmóvil o en los 3 s siguientes, anula el golpe y da
+   «¡Parada!», pero **no** lo vuelve a inmovilizar; pasados esos 3 s, una nueva parada sí lo aturde. Repite con dos jugadores turnándose: el zombi
+   no queda bloqueado de forma permanente.
+8. Fase A (INT-2): en tercera persona (F5), al parar el brazo del escudo barre hacia fuera y salen chispas doradas hacia el zombi con un sonido
+   metálico agudo; contra un élite o campeón las chispas son rojizas con brasas. El golpe de gracia hace una estocada de remate, un tajo dorado y un
+   sonido grave. Con `playerAnimations` desactivado no hay gesto; con `impactFeedback` desactivado no hay partículas (el sonido sigue).
+9. Fase A: mientras el zombi está aturdido (unos 2 s) no te hace daño aunque te alcance; al acabar el aturdimiento vuelve a golpear.
+   Un esqueleto aturdido a corta distancia sigue pudiendo disparar flechas ya tensadas.
+10. Comprueba que el sonido de bloqueo común (V96) y el de parada no saturan al sonar juntos.
+11. Parada tardía: alza el escudo un poco antes de lo ideal (unos 5–8 ticks antes del golpe). Aviso gris «¡Parada tardía!», chispas plateadas
+    pequeñas, el zombi **no** queda inmóvil y el siguiente golpe hace ×1,25. Con `parryLateTicks = 0` ese bloqueo es un bloqueo normal.
+12. PvP: dos jugadores en el mismo grupo con fuego amigo desactivado no pueden pararse (el golpe ni llega). El líder activa el fuego amigo: al parar
+    el golpe del otro, este queda frenado 1 s, sin poder golpear cuerpo a cuerpo, y el golpe de gracia multiplica. Con `parryPvp = false`, nada.
+13. `parryEnabled = false`: nada de lo anterior ocurre.
+
+# INT-2 · Fase B — Golpe cargado (verificación manual, pendiente)
+
+1. Con una espada, quédate quieto 1 s: destello ámbar en la mano y un tintineo que solo oyes tú. Golpea con el ataque recargado: aviso «¡Golpe cargado!»,
+   gesto pesado (F5), onda de polvo, chispas y sacudida; el daño es ×1,35 (dentro del tope `maxDamageMultiplier`).
+2. Muévete o recibe daño antes de golpear: la carga se pierde (sin aviso al golpear). Agachado y andando, la carga no se pierde.
+3. Golpea sin esperar a que se recargue el ataque (clics rápidos): no es golpe cargado aunque estuvieras cargado; la carga sigue hasta el primer golpe pleno.
+4. Repite con un hacha, una lanza, un tridente, una maza, las vendas del monje y un arma de evolución cuerpo a cuerpo: todas cargan. Un foco de evolución,
+   un arco o la mano vacía no cargan.
+5. Contra un élite: el golpe cargado le quita más postura (dos o tres seguidos la rompen).
+6. PvP: un jugador bloquea con escudo y le das un golpe cargado con el fuego amigo del grupo activado: su escudo queda en espera 5 s y el golpe entra. Con
+   el fuego amigo desactivado no pasa nada (ni se rompe el escudo).
+7. `chargedStrikeEnabled = false`: nada de lo anterior ocurre.
+
+# INT-2 · Fase C — Encadenamiento (verificación manual, pendiente)
+
+1. Para a un zombi y remátalo con el golpe de gracia: el contador de combo sube 2 (no 1). Con el combo cerca del umbral, el golpe de gracia puede disparar
+   el remate de combo.
+2. Con 3 o más de combo, quédate quieto: el destello de golpe cargado llega en ~0,5 s en vez de 1 s. Si el combo caduca, vuelve a tardar 1 s.
+3. Parada perfecta con cada rol: el recurso del rol principal sube (Bersérker, el doble). La parada tardía no da recurso.
+4. Lancero: el golpe cargado empuja al objetivo. Monje: el golpe de gracia sigue abierto ~4,5 s (60 → 90 ticks). Mago: el golpe se carga en ~0,75 s.
+5. `combatChains = false`: el golpe de gracia cuenta 1, la carga siempre tarda `chargedStrikeTicks` y la parada no da recurso. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
+
+# INT-2 · Fase D — Respuesta de los mobs avisados (verificación manual, pendiente)
+
+Invoca un Custodio de las Cuatro Llaves y un Escorificador de Hierro (`/summon aptitudes:custodio_cuatro_llaves`,
+`/summon aptitudes:escorificador_hierro`), en Supervivencia y con escudo.
+
+1. Avisos: el barrido de placas del Custodio y el golpe aplastante del Escorificador sueltan chispas **doradas** alrededor del mob durante el aviso.
+   El sello en el suelo del Custodio pinta el círculo de **rojo** con alguna llama. El pulso del núcleo no lleva color extra.
+2. Para el barrido o el golpe aplastante con el escudo recién alzado: «¡Parada!», el ataque se corta (el clip se interrumpe si ya hay `stagger`;
+   si no, el mob sigue la animación pero no hace daño), chispas de crítico sobre el mob y se queda **quieto 2 s** sin girar ni andar. El golpe
+   de gracia funciona. Ese ataque tarda su espera completa en repetirse.
+3. Pulso del núcleo: el escudo lo bloquea, pero **no** hay parada (ni mensaje ni aturdimiento).
+4. Sello en el suelo: con el escudo alzado, el daño **atraviesa el escudo**. Saliendo del círculo rojo antes del golpe no hace daño.
+   Si te mata, el mensaje es «… aplastó a … a través de su escudo».
+5. Élite o campeón del marco: la parada quita postura y no aturde (como en la fase A).
+6. Con `parryEnabled = false` nada de lo anterior cambia el combate salvo los avisos de color y el sello imbloqueable.
+7. Cuando ChatGPT entregue `stagger` (`docs/PROMPT_CHATGPT_TAMBALEO.md`) y se marque `*_STAGGER_READY = true`: al parar, el mob se echa atrás,
+   se tambalea y vuelve a reposo en 2 s; al acabar retoma sus ataques con normalidad.
 
 # C7 · S5 — Mensajes en el suelo (verificación manual, pendiente)
 
@@ -2264,3 +2348,48 @@ Pruebas automáticas: `role/ElementTableTest`, `role/ElementSlotsRulesTest`, `ro
 6. **Ventaja:** Agua contra un blaze hace un 20 % más; Viento, un 15 % menos. Un zombi es neutro.
 7. **Nodos:** Reacción en cadena devuelve maná con cualquier fusión; Fusión estable no se repite antes de 15 s.
 8. **Pasivas:** quien tenía Magma, Vacío o Cristal pierde su dureza, gravedad o resistencia al empuje al entrar.
+
+# MOB-5 — Gran Osario según su fase (verificación manual, pendiente)
+
+Diseño en `docs/MOB5_GRAN_OSARIO.md`. Prueba automática: `boss/GreatOssuaryVisualRulesTest`. Con
+`/summon aptitudes:gran_osario_quebrado` (de noche o en una cueva para ver el brillo).
+
+1. **Entrada:** al invocarlo sale de la tierra (la mano antes que el cráneo) y se queda quieto unos 3 s sin atacar.
+2. **Fase I:** solo brilla el cristal del pecho; los engastes izquierdo y derecho se ven apagados y no hay brazos extra.
+3. **Fase II** (bájale de 66 %, por ejemplo con `/damage`): el cristal izquierdo se enciende con un destello.
+4. **Fase III** (por debajo de 33 %): se enciende el derecho, brotan los dos brazos de las masas y aparecen las fisuras verdes.
+   Antes repetía la animación de la fase II.
+5. **Golpes:** cada golpe sacude el torso, también en mitad de un ataque, sin cortarlo.
+6. **Muerte:** se derrumba con su animación y no gira de lado.
+7. **Recarga:** sal y vuelve a entrar al mundo con un jefe en fase III: sigue en fase III, con brazos y fisuras, y no repite
+   la entrada.
+8. **Invisibilidad:** con Invisibilidad, las fisuras desaparecen con el jefe.
+
+# IA-2 — Tácticas del Custodio y del Escorificador (verificación manual, pendiente)
+
+Diseño en `docs/IA2_TACTICA.md`. Prueba automática: `mob/ai/TacticsRulesTest`. En superviviente, en un llano.
+
+1. **Rodear:** invoca 4 Escorificadores (`/summon aptitudes:escorificador_hierro`). Dos te atacan; los otros dos te dan
+   vueltas a unos 4 bloques, cada uno en su sentido, y cambian de sentido de vez en cuando. Antes se quedaban quietos a un paso.
+2. **Relevo:** mata a uno de los que atacan: uno de los que rodean entra a atacar.
+3. **Flanqueo:** con 2 Escorificadores delante, el segundo se coloca a tu costado y no detrás del primero.
+4. **Distancia del Custodio:** acércate a un Custodio con el Sello listo: retrocede mirándote hasta unos 6 bloques y lanza
+   el Sello. Con el Sello en espera, se te acerca para el Barrido o el Pulso.
+5. **Opción:** con `mobTactics` en `false` (pantalla de configuración), vuelven a quedarse plantados a un paso y van en línea recta.
+6. **Terreno:** en un pasillo de 2 bloques de ancho no se atascan contra las paredes al intentar rodear.
+
+# MEC-1 — Postura y puntos débiles (verificación manual, pendiente)
+
+Diseño en `docs/MEC1_POSTURA.md`. Prueba automática: `mob/MobPostureRulesTest`. En superviviente, con espada de hierro.
+
+1. **Custodio de frente:** golpéale en el núcleo del pecho (apunta a la mitad del torso) y comprueba que saltan chispas.
+   En pocos golpes se tambalea 2 s y tu siguiente golpe es un golpe de gracia (mensaje y efecto de la parada).
+2. **Custodio por detrás:** a la misma altura pero por la espalda no hay chispas y tarda más en romperse.
+3. **Escorificador:** las chispas solo salen al darle en la chimenea o la parte alta de la espalda. Al romperse corta el
+   golpe aplastante que estuviera preparando.
+4. **Osario y Errante:** núcleo del Osario de frente y cabeza del Errante desde cualquier lado. Al romperse se quedan
+   quietos 2 s y luego siguen. Un Errante que se retira con la Niebla no vuelve a moverse.
+5. **Flechas:** una flecha al punto débil también da chispas.
+6. **Inmunidad:** justo después del aturdimiento no se puede volver a romper durante 8 s.
+7. **Élite:** un Custodio élite sigue con su postura de élite (5 s) y no se aturde dos veces.
+8. **Opción:** con `mobPosture` en `false` no hay chispas ni aturdimiento.

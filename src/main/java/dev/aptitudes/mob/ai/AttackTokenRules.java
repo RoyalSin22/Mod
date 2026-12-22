@@ -1,7 +1,9 @@
 package dev.aptitudes.mob.ai;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -81,6 +83,18 @@ public final class AttackTokenRules {
 		int used = 0;
 		for (Lease lease : leases.values()) used += lease.cost();
 		return used;
+	}
+
+	/** IA-2: quién tiene turno ahora sobre un objetivo (purga las caducadas; copia, en orden de llegada no garantizado). */
+	public List<UUID> holders(UUID target, long now) {
+		Map<UUID, Lease> leases = byTarget.get(target);
+		if (leases == null) return List.of();
+		purge(leases, now);
+		if (leases.isEmpty()) {
+			byTarget.remove(target);
+			return List.of();
+		}
+		return new ArrayList<>(leases.keySet());
 	}
 
 	/** Número de objetivos con alguna ficha registrada (para pruebas y diagnóstico). */

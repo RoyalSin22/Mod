@@ -1,5 +1,9 @@
 package dev.aptitudes.mob.ai;
 
+import dev.aptitudes.boss.AttackTags;
+
+import java.util.Set;
+
 /**
  * IA-1: un ataque avisado de un mob normal, como datos puros (sin Minecraft). El nombre del clip es la clave exacta del
  * {@code .animation.json}; los ticks se miden desde el inicio del ataque con el reloj del servidor.
@@ -11,12 +15,25 @@ package dev.aptitudes.mob.ai;
  * @param area   volumen que golpea
  * @param reach  cuándo se puede elegir y cuánto pesa en el sorteo
  * @param hit    efecto del golpe
+ * @param tags   etiquetas tácticas (INT-2, fase D): {@code PARRYABLE} se puede parar, {@code UNBLOCKABLE} atraviesa el escudo;
+ *               sin etiquetas ({@code NORMAL}) vale la regla general de la parada
  */
-public record TelegraphedMove(String id, String clip, Timing timing, Area area, Reach reach, Hit hit) {
+public record TelegraphedMove(String id, String clip, Timing timing, Area area, Reach reach, Hit hit, Set<AttackTags.Tag> tags) {
 	public TelegraphedMove {
 		if (id == null || id.isBlank()) throw new IllegalArgumentException("id");
 		if (clip == null || clip.isBlank()) throw new IllegalArgumentException("clip");
 		if (timing == null || area == null || reach == null || hit == null) throw new IllegalArgumentException("datos");
+		tags = tags == null ? AttackTags.of() : AttackTags.of(tags.toArray(AttackTags.Tag[]::new));
+	}
+
+	/** Ataque sin etiquetas ({@code NORMAL}). */
+	public TelegraphedMove(String id, String clip, Timing timing, Area area, Reach reach, Hit hit) {
+		this(id, clip, timing, area, reach, hit, AttackTags.of());
+	}
+
+	/** Copia con estas etiquetas (INT-2, fase D). */
+	public TelegraphedMove withTags(AttackTags.Tag... newTags) {
+		return new TelegraphedMove(id, clip, timing, area, reach, hit, AttackTags.of(newTags));
 	}
 
 	/**

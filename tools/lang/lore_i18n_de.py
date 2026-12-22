@@ -409,3 +409,39 @@ Es ist eine vorübergehende Erscheinung seines Willens.
 
 Und während die Abenteurer ums Überleben kämpfen, bleibt etwas hinter den Grenzen des Schleiers verborgen.
 """)
+
+entry('lore.tower.marshal', 'Der Marschall der Drei Zinnen', """
+Die Wacht der Drei Zinnen entstand, um eine Grenze zu hüten, die nur wenige verstanden.
+
+Ihr Anführer trug den Titel Marschall. Die Aufzeichnungen bewahren keinen Namen, nur das Amt.
+
+Als die Erste Finsternis über die Welt fiel, befahl der Marschall, die Tore des Turms zu verschließen. Niemand kehrte je zurück.
+
+Seine Seele erlosch nicht. Sie blieb an das Metall seiner Rüstung gebunden und verweilt dort, ohne einen Willen, der sie leitet.
+
+Was in der Thronhalle wartet, ist weder ein Mann noch ein Befehl. Es ist das Echo eines Befehls, den niemand zu widerrufen wagte.
+
+Wer bis zu ihm vordringt und ihn besiegt, befreit nichts. Er beendet nur die letzte Wache der Wacht.
+""")
+entry('lore.tower.faceless_vassals', 'Die Vasallen ohne Gesicht', """
+In den Türmen der Wacht gab es Wächter, die nie ein Gesicht hatten.
+
+Es waren Rüstungen. In jeder blieb etwas zurück, das nicht fortgehen konnte, als die Finsternis fiel.
+
+Die Schreiber nannten sie Vasallen. Sie befolgten den Befehl ihres Marschalls noch lange, nachdem niemand mehr lebte, der ihn geben konnte.
+
+Jedes zerlegte Teil bewahrt diese Gewohnheit: zuerst den Helm, dann den Schild und schließlich die Handschuhe.
+
+Wer einen von ihnen hat fallen sehen, weiß, dass in seinen Überresten keine Miene zu lesen ist. Nur Metall, das sich so löst, wie es sich fügte.
+""")
+entry('lore.camp.raiders', 'Die Lager an der Straße', """
+Nach dem Fall der Ersten Ära sammelten sich die Überlebenden des Vergessens in Lagern entlang der Straßen.
+
+Es gab Jäger, Deserteure, Händler, die ihre Karawane verloren hatten, und Reliquiensucher.
+
+Manche suchten Zuflucht. Andere nutzten die Angst aus, die die Finsternis zurückgelassen hatte.
+
+Unter ihnen ließen sich die Kultisten des Schleiers nieder, die von Stimmen jenseits des Nebels sprachen. Wenige glaubten ihnen, und noch weniger folgten ihnen.
+
+Jedes Lager hatte einen Anführer. Wer ihn besiegte, fand die Vorräte, die die anderen zurückgelassen hatten, und manchmal noch mehr.
+""")

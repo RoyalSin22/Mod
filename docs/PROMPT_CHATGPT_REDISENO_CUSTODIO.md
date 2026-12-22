@@ -52,6 +52,7 @@ Animaciones (tiempos en segundos; 20 ticks = 1 s):
 | `keys_turn` | **1,50 s** | no | 0,40 s | **1,00 s** | **Barrido de placas:** las cuatro placas del pecho se abren hacia los lados y barren hacia delante en un arco de 70° |
 | `core_pulse` | **1,50 s** | no | 0,30 s | **1,10 s** | **Pulso del núcleo:** se encoge, el núcleo se carga y estalla en todas direcciones; brazos abiertos al estallar |
 | `ground_seal` | **1,75 s** | no | 0,20 s | **1,20 s** | **Sello en el suelo:** alza los brazos (o una llave) y golpea el suelo; el golpe cae lejos, bajo el jugador |
+| `stagger` | **2,00 s** | no | — | — | **Tambaleo al ser parado** (INT-2, fase D): retrocede medio paso, las placas se sueltan y el núcleo parpadea; aturdido; vuelve a la pose de reposo al final. Ver `docs/PROMPT_CHATGPT_TAMBALEO.md` |
 
 En cada clip de ataque debe haber un fotograma clave en el contacto (±0,05 s). La pose de aviso tiene que leerse desde
 15 bloques: es lo que permite esquivar. Después del contacto, la recuperación vuelve a la pose de reposo antes del final.
@@ -120,6 +121,9 @@ ejecutarse, escriba estos cuatro archivos. Ejecútalo y dame un .zip con los cua
      ground_seal: 1.75 s, aviso desde 0.2 s, CONTACTO a 1.2 s (golpe al suelo con los brazos o una llave).
    - Pon un fotograma clave exactamente en cada tick de contacto. La recuperación vuelve a la pose de reposo antes del final.
    - Solo canales rotation, position y scale; rotaciones en grados; ningún hueso que no exista en el geo.
+   - stagger: 2.0 s, no es bucle. Tambaleo al ser parado: retrocede medio paso echando el cuerpo atrás (0–0.3 s), las
+     placas del pecho se sueltan y cuelgan, el núcleo parpadea y la cabeza oscila aturdida (0.3–1.6 s) y vuelve a la pose
+     de reposo exacta a 2.0 s. Sin desplazar "root" más de 4 px.
    - Opcional: hurt (≈0.4 s) y death (≈1 s, "hold_on_last_frame").
 
 3. custodio_cuatro_llaves.png: 128×128, pintada con Pillow sobre el mapa de box UV de cada cubo (cada cara en su sitio).

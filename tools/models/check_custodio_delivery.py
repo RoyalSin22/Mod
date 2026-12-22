@@ -31,7 +31,9 @@ CLIPS = {
     'core_pulse': (30, False, 22, 6),
     'ground_seal': (35, False, 24, 4),
 }
-OPTIONAL_CLIPS = {'hurt', 'death', 'alert'}
+OPTIONAL_CLIPS = {'hurt', 'death', 'alert', 'stagger'}
+# INT-2 (fase D): tambaleo al ser parado. Se pide en el encargo; si falta, el Custodio solo se queda quieto (aviso).
+STAGGER_TICKS = 40
 REQUIRED_BONES = {'root', 'body', 'head'}
 # Caja de colisión 1,15 × 2,35 bloques = 18,4 × 37,6 px. Margen visual permitido: los brazos y las placas pueden salirse.
 MAX_HEIGHT_PX = 40
@@ -126,6 +128,17 @@ def check_animations(anim, bones, errors, warnings):
             warnings.append(f'anim: {clip} no tiene ningún fotograma clave en el tick de contacto {contact} (±1)')
         if warn is not None and not any(warn <= t < contact for t in times):
             warnings.append(f'anim: {clip} no marca la pose de aviso entre los ticks {warn} y {contact}')
+    stagger = clips.get(PREFIX + 'stagger')
+    if stagger is None:
+        warnings.append('anim: falta el clip stagger (tambaleo al ser parado, INT-2); sin él el Custodio solo se queda quieto')
+    else:
+        if stagger.get('loop') is True or stagger.get('loop') == 'loop':
+            errors.append('anim: stagger no debe ser un bucle')
+        if abs(float(stagger.get('animation_length', 0)) * 20 - STAGGER_TICKS) > 1:
+            errors.append(f'anim: stagger debe durar {STAGGER_TICKS} ticks (2,0 s)')
+        for bone in (stagger.get('bones') or {}):
+            if bone not in bones:
+                errors.append(f'anim: stagger mueve el hueso {bone}, que no existe en el geo')
     extra = {k[len(PREFIX):] for k in clips if k.startswith(PREFIX)} - set(CLIPS) - OPTIONAL_CLIPS
     if extra:
         warnings.append(f'anim: clips que el código no usa todavía: {sorted(extra)}')

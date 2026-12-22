@@ -24,7 +24,8 @@ final class FeedbackClientFx {
 	private FeedbackClientFx() {
 	}
 
-	private static boolean enabled() {
+	/** Opción de cliente {@code impactFeedback}; también la respeta la parada ({@link ParryClientFx}). */
+	static boolean enabled() {
 		Boolean on = ClientConfig.get().impactFeedback;
 		return on == null || on;
 	}

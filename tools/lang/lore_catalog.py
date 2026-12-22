@@ -830,6 +830,85 @@ And, while adventurers struggle to survive, something remains hidden behind the 
 """)))
 
 
+# ---------------------------------------------------------------- LOR-2: Tres Torres y campamentos (2026-12-16)
+# Borradores del redactor para revisión del autor. Mariscal, vasallos y campeón de campamento: D-38, D-39 y D-07.
+
+entry('lore.tower.marshal',
+      ('El Mariscal de las Tres Almenas', text("""
+La Vigilia de las Tres Almenas nació para custodiar una frontera que pocos comprendían.
+
+Su jefe recibía el título de Mariscal. Los registros no conservan su nombre, solo el cargo.
+
+Cuando el Primer Eclipse cayó sobre el mundo, el Mariscal ordenó cerrar las puertas de la torre. Nadie volvió a salir.
+
+Su alma no se apagó. Quedó unida al metal de su armadura, y allí permanece, sin una voluntad que la guíe.
+
+Lo que aguarda en la sala del trono no es un hombre ni un mando. Es el eco de una orden que nadie se atrevió a retirar.
+
+Quien llega hasta él y lo vence no libera nada. Solo pone fin a la última guardia de la Vigilia.
+""")),
+      ('The Marshal of the Three Battlements', text("""
+The Vigil of the Three Battlements was founded to guard a frontier that few understood.
+
+Its leader bore the title of Marshal. The records keep no name for him, only the office.
+
+When the First Eclipse fell upon the world, the Marshal ordered the tower's gates sealed. No one came out again.
+
+His soul did not go out. It was bound to the metal of his armor, and there it remains, without a will to guide it.
+
+What waits in the throne hall is neither a man nor a command. It is the echo of an order that no one dared to withdraw.
+
+Whoever reaches him and defeats him frees nothing. They only end the Vigil's last guard.
+""")))
+
+entry('lore.tower.faceless_vassals',
+      ('Los Vasallos sin Rostro', text("""
+En las torres de la Vigilia había guardianes que nunca tuvieron rostro.
+
+Eran armaduras. Dentro de cada una quedó algo que no pudo marcharse cuando cayó el Eclipse.
+
+Los escribas los llamaban vasallos. Seguían cumpliendo la orden de su Mariscal mucho después de que nadie viviera para darla.
+
+Cada pieza desmontada conserva esa costumbre: primero el yelmo, luego el escudo y después los guanteletes.
+
+Quien ha visto caer a uno sabe que en sus restos no hay gesto que leer. Solo metal, que se desarma igual que se armó.
+""")),
+      ('The Faceless Vassals', text("""
+In the towers of the Vigil there were guardians who never had faces.
+
+They were armors. Inside each one remained something that could not leave when the Eclipse fell.
+
+The scribes called them vassals. They kept carrying out their Marshal's order long after no one lived to give it.
+
+Each dismantled piece keeps that habit: first the helm, then the shield, and then the gauntlets.
+
+Whoever has seen one fall knows there is no expression to read in its remains. Only metal, which comes apart just as it was assembled.
+""")))
+
+entry('lore.camp.raiders',
+      ('Los Campamentos del Camino', text("""
+Tras la caída de la Primera Era, quienes sobrevivieron al Olvido se reunieron en campamentos junto a las rutas.
+
+Había cazadores, desertores, mercaderes que perdieron su caravana y buscadores de reliquias.
+
+Algunos buscaban refugio. Otros se aprovechaban del miedo que dejó el Eclipse.
+
+Entre ellos se instalaban los cultistas del Velo, que hablaban de voces al otro lado de la niebla. Pocos les creían, y menos los seguían.
+
+Cada campamento tenía un jefe. Quien lo derrotaba encontraba las provisiones que los demás habían dejado atrás, y a veces algo más.
+""")),
+      ('The Roadside Camps', text("""
+After the fall of the First Era, those who survived the Forgetting gathered in camps along the roads.
+
+There were hunters, deserters, merchants who lost their caravans, and relic seekers.
+
+Some sought shelter. Others profited from the fear the Eclipse had left behind.
+
+Among them settled the cultists of the Veil, who spoke of voices beyond the fog. Few believed them, and fewer followed.
+
+Every camp had a leader. Whoever defeated him found the supplies the others had left behind, and sometimes something more.
+""")))
+
 # ------------------------------------------------------- Mensajes de desbloqueo (T7a)
 
 # Avisos que el servidor muestra al desbloquear lore por un evento (no son entradas: sin título ni cuerpo).
