@@ -15,17 +15,18 @@ V103 dejó 5 elementos base, Luz, Sombra y 10 fusiones. La tabla en vigor es la 
 |---|---|---|
 | Custodio | Rayo, Agua | Tierra, Fuego |
 | Escorificador | Hielo (fusión), Agua | Fuego, Magma (fusión) |
-| Osario Quebrado y Gran Osario | Luz | Sombra, Hielo (fusión) |
-| Errante Velado | Luz, Viento | Sombra |
-| Coloso Sin Rostro | Rayo | Tierra, Madera (fusión) |
-| Guardián Desmontado | Rayo | Madera (fusión), Viento |
+| Osario Quebrado y Gran Osario | Luz, **Tierra** | Sombra, Hielo (fusión) |
+| Errante Velado | Luz, Viento | Sombra, **Tierra** |
+| Coloso Sin Rostro | Rayo, **Imán** (fusión) | Tierra, Madera (fusión) |
+| Guardián Desmontado | **Tierra**, Rayo | Madera (fusión), Viento |
 | Autómata Antiguo | Agua, Rayo | Fuego, Viento |
 
-- **Huecos:** Cristal, Sonido y Vacío se retiraron y no se han sustituido por otros elementos; es una decisión pendiente del autor.
+- **Sustitutos (en negrita, aprobados por el autor):** Sonido pasa a Tierra (el temblor quiebra los huesos y separa las piezas), Cristal a Imán y
+  Vacío a Tierra (la roca atraviesa al espíritu).
 - **Fusiones:** usan su propia afinidad; si la criatura no la tiene, la media de sus dos elementos.
 - **Sin doble bonus:** contra estas criaturas no se aplica el ciclo de ventaja de V103 (+20 % / −15 %). El entorno (+10 %) sí.
 - **Dónde se abre ahora el ámbito:** `ElementEffects.bolt` y `burst` sin fusión, `ElementFusions.hit` y `ElementalistKit.applyElement`.
-- **Osario y Gran Osario:** su única debilidad es Luz, que aún no se puede elegir (fase 3 de V103).
+- **Por vigilar:** Rayo es débil en cuatro de las ocho criaturas; Luz aún no se puede elegir (fase 3 de V103).
 
 ## 1. Tabla original (antes de V103)
 

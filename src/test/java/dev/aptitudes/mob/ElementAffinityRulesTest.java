@@ -39,14 +39,16 @@ class ElementAffinityRulesTest {
 		assertEquals(1.0, ElementAffinityRules.fusionMultiplier(e, Fusion.CALDERA), EPS);
 		assertEquals(1.125, ElementAffinityRules.fusionMultiplier(e, Fusion.DISCHARGE), EPS);
 		assertEquals(1.0, ElementAffinityRules.fusionMultiplier("minecraft:zombie", Fusion.ICE), EPS);
+		// Coloso: la debilidad propia a Imán manda sobre la media de Tierra (resiste) y Rayo (débil).
+		assertEquals(1.25, ElementAffinityRules.fusionMultiplier("aptitudes:faceless_colossus", Fusion.MAGNET), EPS);
 	}
 
-	/** Una o dos debilidades y resistencias por criatura, sin repetir, y solo con elementos y fusiones que existen (V103). */
+	/** Dos debilidades y dos resistencias por criatura, sin repetir, y solo con elementos y fusiones que existen (V103). */
 	@Test void everyEntryIsWellFormed() {
 		assertEquals(8, ElementAffinityRules.TABLE.size());
 		ElementAffinityRules.TABLE.forEach((entity, a) -> {
-			assertTrue(!a.weak().isEmpty() && a.weak().size() <= 2, entity);
-			assertTrue(!a.resist().isEmpty() && a.resist().size() <= 2, entity);
+			assertEquals(2, a.weak().size(), entity);
+			assertEquals(2, a.resist().size(), entity);
 			Set<String> all = new HashSet<>(a.weak());
 			all.addAll(a.resist());
 			assertEquals(a.weak().size() + a.resist().size(), all.size(), entity + " repite un elemento");

@@ -43,8 +43,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Balance:** las armas de rol pierden esos efectos sin compensación (`docs/BALANCE.md`). Sin probar en partida.
 
 ### Cambiado (MEC-2 adaptado a los elementos de V103)
-- Hielo, Magma y Planta de la tabla pasan a ser las fusiones Hielo, Magma y Madera. Cristal, Sonido y Vacío ya no existen: el Coloso, el
-  Guardián, el Osario y el Gran Osario quedan con una debilidad, y el Errante con una resistencia.
+- Hielo, Magma y Planta de la tabla pasan a ser las fusiones Hielo, Magma y Madera. Los retirados se sustituyen: Sonido por
+  Tierra (Osario, Gran Osario y Guardián), Cristal por Imán (Coloso) y Vacío por Tierra (Errante).
 - Una fusión usa su propia afinidad si la criatura la tiene; si no, la media de sus dos elementos.
 - Contra estas ocho criaturas manda esta tabla y no se suma el ciclo de ventaja elemental. Con `elementAffinities` en `false` vuelve el ciclo.
 

@@ -10,8 +10,8 @@ import java.util.Map;
  * ({@code role/ElementTable}), las fusiones por el suyo ({@link Fusion#key()}) y las criaturas por su id de entidad.
  * {@code mob/ElementAffinity} la aplica al daño. Diseño en {@code docs/MEC2_AFINIDADES.md}.
  *
- * <p>Una debilidad da +25 % de daño y una resistencia, −25 %; el resto es neutro. Hasta dos de cada: V103 retiró Cristal, Sonido y
- * Vacío, y Hielo, Magma y Planta pasaron a ser las fusiones Hielo, Magma y Madera.</p>
+ * <p>Una debilidad da +25 % de daño y una resistencia, −25 %; el resto es neutro. Dos de cada por criatura: V103 retiró Cristal, Sonido y
+ * Vacío (sustituidos por Imán y Tierra), y Hielo, Magma y Planta pasaron a ser las fusiones Hielo, Magma y Madera.</p>
  */
 public final class ElementAffinityRules {
 	private ElementAffinityRules() {
@@ -39,15 +39,15 @@ public final class ElementAffinityRules {
 			"aptitudes:custodio_cuatro_llaves", new Affinity(List.of("lightning", "water"), List.of("earth", "fire")),
 			// Escoria y hierro de la Lluvia de brasas: el frío y el agua lo templan de golpe.
 			"aptitudes:escorificador_hierro", new Affinity(List.of("ice", "water"), List.of("fire", "magma")),
-			// Huesos unidos por almas: la luz los quiebra; no tienen carne que congelar.
-			"aptitudes:osario_quebrado", new Affinity(List.of("light"), List.of("shadow", "ice")),
-			// Espíritu de la Niebla: la luz lo deshace y el viento lo disipa.
-			"aptitudes:errante_velado", new Affinity(List.of("light", "wind"), List.of("shadow")),
-			"aptitudes:gran_osario_quebrado", new Affinity(List.of("light"), List.of("shadow", "ice")),
-			// Armadura animada por un eco: el rayo la atraviesa.
-			"aptitudes:faceless_colossus", new Affinity(List.of("lightning"), List.of("earth", "wood")),
-			// Piezas sueltas: el rayo las separa; el viento no las mueve.
-			"aptitudes:dismantled_guardian", new Affinity(List.of("lightning"), List.of("wood", "wind")),
+			// Huesos unidos por almas: la luz los deshace y el temblor los quiebra; no tienen carne que congelar.
+			"aptitudes:osario_quebrado", new Affinity(List.of("light", "earth"), List.of("shadow", "ice")),
+			// Espíritu de la Niebla: la luz lo deshace y el viento lo disipa; la roca lo atraviesa sin tocarlo.
+			"aptitudes:errante_velado", new Affinity(List.of("light", "wind"), List.of("shadow", "earth")),
+			"aptitudes:gran_osario_quebrado", new Affinity(List.of("light", "earth"), List.of("shadow", "ice")),
+			// Armadura animada por un eco: el rayo la atraviesa y el imán la descoloca.
+			"aptitudes:faceless_colossus", new Affinity(List.of("lightning", "magnet"), List.of("earth", "wood")),
+			// Piezas sueltas: el temblor y el rayo las separan; el viento no las mueve.
+			"aptitudes:dismantled_guardian", new Affinity(List.of("earth", "lightning"), List.of("wood", "wind")),
 			// Mecanismo: el agua lo oxida y el rayo lo cortocircuita.
 			"aptitudes:ancient_automaton", new Affinity(List.of("water", "lightning"), List.of("fire", "wind")));
 

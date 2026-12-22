@@ -7,7 +7,7 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ### MEC-2 — Debilidades y resistencias a los elementos (Claude, sin validar en partida)
 
-- Hecho: tabla de ocho criaturas (hasta 2 débiles y 2 resistencias, ±25 %; adaptada a los elementos de V103), ámbito de elemento en proyectil, estallido, fusiones y
+- Hecho: tabla de ocho criaturas (2 débiles y 2 resistencias, ±25 %; adaptada a los elementos de V103), ámbito de elemento en proyectil, estallido, fusiones y
   nodos del Elementalista, líneas en la carta del bestiario y opción `elementAffinities`. Prueba `ElementAffinityRulesTest`.
   Diseño en `docs/MEC2_AFINIDADES.md`.
 - Pendiente: prueba en partida (`docs/TESTING.md`, MEC-2).
