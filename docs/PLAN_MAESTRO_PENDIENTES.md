@@ -69,7 +69,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | ID | Área | Qué | Estado | Ejecutor | Imágenes | Prio | Depende de |
 |---|---|---|---|---|---|---|---|
 | INT-1 | Otros chats | Integrar `claude/aptitudes-lore-audit-htenjq` (27 commits: efectos de batalla de los 20 roles, posturas, bus de combate) | **Fusionada y renumerada V92–V99** (2026-12-08, rama `claude/mod-pendientes-lista-2lldwa`); falta probar en partida | Claude | No | **P0** | — |
-| INT-2 | Otros chats | `claude/c7-combate-avanzado`: segunda implementación de Parada y Mensajes en el suelo (duplica lo de `main`). El autor pide un **combate avanzado con animaciones y mecánicas** | Diseño pendiente de aclarar | Claude | No | **P0** | — |
+| INT-2 | Otros chats | `claude/c7-combate-avanzado`: segunda implementación de Parada y Mensajes en el suelo (duplica lo de `main`). El autor pide un **combate avanzado con animaciones y mecánicas** | **En curso** (rama `claude/int2-combate-avanzado`): comparación y fase A hechas; pendiente la decisión A3 (parada tardía) y el CI de la fase A | Claude | No | **P0** | — |
 | INT-3 | Otros chats | `codex/locate-estructuras`: evita generación síncrona al localizar | En rama | Claude revisa, Codex corrige | No | P1 | — |
 | INT-4 | Otros chats | `claude/practical-feynman-id8op1`: 4 documentos de diseño de torre y campamentos | En rama | Claude | No | P3 | — |
 | MOB-1 | Mobs | Custodio de las Cuatro Llaves: modelo de Blockbench, ataques propios y bono de vida | **Hecho** (PR #14): ataques propios y `custodioHealthBonus`; rediseño visual por ChatGPT con `docs/PROMPT_CHATGPT_REDISENO_CUSTODIO.md`; probado en partida por el autor (2026-12-19) | Claude (código) + autor/Codex (modelo) | Sí | P1 | IA-1 |
@@ -97,7 +97,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | STR-3 | Estructuras | Cripta en templos antiguos y regeneración de templos | Decisión | Claude | No | P3 | Autor |
 | GEN-1 | Generación | Medir frecuencia y coste de generación en varias semillas | Sin hacer | Codex (herramienta) + autor | No | P1 | INT-3 |
 | GEN-2 | Generación | Tablas de aparición de mobs del mod por bioma, evento y estructura | Parcial | Claude | No | P2 | MOB-* |
-| OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | Registro `util/SessionCleanup`, severidad alta (A1–A4) y media (M1–M4, M6; M5 sin cambios por decisión del autor) y baja hechos; queda verificar en el jar que `ENTITY_UNLOAD` salta al morir y probar en partida (`docs/AUDITORIA_MEMORIA.md`) | Claude | No | **P1** | — |
+| OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | **En `main`** (2026-12-09, PR #11 y #13): `util/SessionCleanup`, severidad alta, media y baja; falta prueba en partida (`docs/TESTING.md`) | Claude | No | **P1** | — |
 | OPT-2 | Optimización | Medir con spark (R4): 5–10 jugadores y eventos activos | Sin hacer | Autor + Claude | No | P1 | — |
 | OPT-3 | Optimización | Presupuesto de partículas y efectos en cliente | Sin hacer | Claude | No | P2 | INT-1 |
 | MEM-1 | Liberar memoria | Código y recursos sin usar o a medio implementar, y peso del repositorio (definición del autor) | **Fase 1 hecha** (2026-12-08): métodos sin llamadas y texturas `_hd` borrados; quedan reglas probadas sin conectar y peso del repositorio (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §1.1 y §1.3) | Claude + Codex | No | P1 | — |

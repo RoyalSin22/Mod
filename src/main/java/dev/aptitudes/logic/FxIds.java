@@ -131,8 +131,15 @@ public final class FxIds {
 	public static final int KEYSTONE = 69;
 	/** Activa de Maestro o Definitivo (V97); {@code power} = ordinal de la plantilla, {@code dx} = nivel (0 Maestro, 1 Definitivo), {@code dy} = rango. */
 	public static final int EVOLVED = 70;
+	/**
+	 * Parada con escudo (INT-2, fase A) en quien para; {@code power} = 0 si la criatura queda aturdida, 1 si pierde postura (élite o
+	 * campeón); {@code dx,dy,dz} = dirección horizontal del que para hacia el atacante.
+	 */
+	public static final int PARRY = 71;
+	/** Golpe de gracia tras una parada (INT-2, fase A) en el punto de impacto, ligado a quien lo asesta; {@code dx,dy,dz} = su mirada. */
+	public static final int RIPOSTE = 72;
 	/** Mayor id válido; el cliente descarta lo desconocido. */
-	public static final int MAX = 70;
+	public static final int MAX = 72;
 
 	private FxIds() {
 	}

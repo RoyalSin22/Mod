@@ -15,6 +15,53 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - La fase se sincroniza al cliente con el `DataTracker`. `AnimatedBossEntity.phaseClip` permite a cada jefe elegir su clip de
   transición; los demás jefes no cambian. Diseño en `docs/MOB5_GRAN_OSARIO.md`. Sin cambios de balance. **Sin probar en partida.**
 
+### Añadido (INT-2, parada tardía y parada en PvP, 2026-12-09; decisiones del autor)
+- **Parada tardía:** un bloqueo hasta `parryLateTicks` (4) ticks después de la ventana perfecta no aturde ni quita postura, pero abre un golpe de
+  gracia con la mitad del extra (×1,25 con el valor por defecto). Aviso «¡Parada tardía!», chispas plateadas más pequeñas y sonido más grave.
+- **Parada en PvP** (`parryPvp`, activada): funciona contra jugadores cuando el daño entre ellos está permitido (el líder del grupo decide el fuego
+  amigo con el interruptor que ya existía; fuera de grupo manda el PvP del servidor). Contra un jugador: aturdimiento de 1 s como mucho, sin
+  Debilidad, su golpe cuerpo a cuerpo no llega mientras dure y el golpe de gracia funciona igual (dentro del tope combinado).
+- `ParryRules`: `Timing` (PERFECT/LATE/NONE), `timing`, `stunTicks`, `lateFinisherMultiplier`, `Book.consumeTiming`; `canParry` recibe la
+  opción de PvP. 7 pruebas nuevas en `ParryRulesTest` y 1 en `ParryConfigValidationTest`. **Sin probar en partida.**
+
+### Añadido (INT-2, combate avanzado, fase A: parada legible, 2026-12-09)
+- **Gestos de parada y golpe de gracia** (Player Animation Library, comunes a los 20 roles): `parry_deflect` (el escudo barre hacia fuera,
+  impacto en el tick 2) y `parry_riposte` (estocada de remate, tick 1), en el nuevo `player_animations/combat.json` (generado con
+  `tools/models/gen_player_animations.py`). Siguen la opción de cliente `playerAnimations`.
+- **Efectos propios** `FxIds.PARRY` (71) y `FxIds.RIPOSTE` (72), dibujados por `client/fx/ParryClientFx`: abanico de chispas doradas hacia el
+  atacante (rojizas y con brasas si es un élite o campeón que pierde postura), destello, sacudida corta para quien para; tajo diagonal y chispas
+  en el golpe de gracia. Sustituyen a las partículas vanilla que mandaba el servidor. Siguen `impactFeedback` y `fxIntensity`.
+- **Sonidos propios** `parry_perfect` y `parry_riposte` (síntesis original con `tools/audio/gen_sounds.py`), con subtítulos en los 10 idiomas.
+- **Una criatura aturdida por una parada ya no golpea cuerpo a cuerpo** mientras dura el aturdimiento (antes solo la Debilidad le rebajaba el
+  daño, pero el golpe y sus efectos llegaban). `ParryRules.Book.isStunned`, gancho en `RolePassives.allowIncomingDamage` vía
+  `Parry.allowIncoming`. Sus proyectiles y explosiones sí llegan. 2 pruebas nuevas en `ParryRulesTest`.
+- Fuera de esta fase: el clip GeckoLib `stagger` de los mobs del mod (se coordinará con el marco `mob/ai` de IA-1, fase D) y la parada tardía
+  (`LATE`, pendiente de decisión). **Sin probar en partida.**
+
+### Corregido (INT-2, parada, 2026-12-08)
+- **Parada sin aturdimientos encadenados.** Tras aturdir a una criatura con una parada, esa criatura no puede volver a aturdirse hasta 3 s después de
+  que acabe el aturdimiento (`ParryRules.STUN_IMMUNITY_TICKS` = 60, idea portada de la rama `claude/c7-combate-avanzado`). Antes, uno o varios jugadores
+  podían dejarla inmóvil sin fin. Durante la inmunidad la parada sigue anulando el golpe y abriendo el golpe de gracia; solo se omite el aturdimiento.
+  Se conserva la implementación de `main` (decisión del autor; análisis en `docs/INT2_COMBATE_AVANZADO.md`). 4 pruebas nuevas en `ParryRulesTest`.
+  Sin opción nueva de configuración. **Sin probar en partida.**
+- **Parada contra élites y campeones con postura** (decisión del autor). Ya no se aturden ni quedan excluidos: la parada les quita 25 de postura
+  (`GuardRules.PARRY_POSTURE_DAMAGE`, el mismo daño que el parry contra los jefes) mediante `ElitePosture.drain`, ahora público; al romperse la postura
+  se pausa su IA como siempre. Siguen abriendo golpe de gracia. Los campeones pasan de excluidos a parables. `ParryRules.canParry` ya no recibe el
+  campeón y `ParryRules.response` decide aturdir o quitar postura.
+- **El golpe de gracia entra en el tope combinado** (decisión del autor). Antes multiplicaba el daño fuera de `maxDamageMultiplier`; ahora es un factor
+  más del multiplicador combinado de `RolePassives.modifyOutgoingDamage` (`Parry.finisherMultiplier`). Puede bajar remates que ya estaban cerca del tope.
+
+### Corregido (textos desactualizados del grimorio y del Chamán)
+- **Chamán:** la descripción decía «hasta 3 de 9 elementos»; la pantalla de roles ofrece los **14** (v14). Corregido en los
+  11 idiomas. La tabla de elementos del `README.md` añade Luz, Vacío, Veneno, Cristal y Sonido, leídos de
+  `ability/ElementEffects`, y la evolución del Fuego a Magma.
+- **Grimorio, página de eventos:** describía el calendario rotativo (cada 10 días desde el día 10, campana de aviso), retirado
+  en T5. Ahora explica cómo se empieza cada evento (Damnorath o Astrolabio en la Hoguera, contrato «Convocar la Niebla de
+  almas», encender un portal al Nether) con sus esperas por defecto, y las horas cuentan desde el inicio del evento.
+- **Grimorio, página de contratos:** listaba 8 tipos de los 13 que hay; se añaden Caza en el Nether, Criaturas nuevas,
+  Expedición, Convocar la Niebla de almas y Campamento.
+- Las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py` y `tools/lang/guide_catalog.py`.
+
 ### Corregido (texto del Cráneo del Gran Osario)
 - La descripción decía «Aún no tiene ningún uso», pero desde V69 es ingrediente de la **Llave del Velo**. Ahora lo dice en los
   11 idiomas; las traducciones pt/fr/de también se cambiaron en `tools/lang/ui_catalog.py`.

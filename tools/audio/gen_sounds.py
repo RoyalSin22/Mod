@@ -1138,6 +1138,26 @@ def feedback_heal(rng):
     return fade_out(normalize(out, 0.7), 0.12)
 
 
+def parry_perfect(rng):
+    """Parada (INT-2): choque metálico brillante con un timbre ascendente que dice «a tiempo»."""
+    t = t_axis(0.6)
+    clang = _bell(t, 880, [(1.0, 0.8), (2.7, 0.5), (4.6, 0.3)], 0.20) * 0.7
+    shine = np.sin(2 * np.pi * (1320 + 900 * np.minimum(t / 0.12, 1.0)) * t) * env(t, 0.004, 0.10) * 0.35
+    spark = _soft_air(rng, len(t), 3000, 9000) * env(t, 0.0004, 0.025) * 0.6
+    thump = np.sin(2 * np.pi * (160 * np.exp(-t * 30) + 70) * t) * env(t, 0.001, 0.05) * 0.5
+    return fade_out(normalize(clang + shine + spark + thump, 0.84), 0.08)
+
+
+def parry_riposte(rng):
+    """Golpe de gracia (INT-2): tajo de aire y golpe seco con resonancia grave."""
+    t = t_axis(0.55)
+    whoosh = _soft_air(rng, len(t), 900, 5000) * env(t, 0.03, 0.07) * 0.7
+    tt = np.maximum(t - 0.06, 0)
+    hit = np.sin(2 * np.pi * (130 * np.exp(-tt * 20) + 55) * tt) * env(tt, 0.001, 0.12) * (t >= 0.06) * 1.0
+    crack = _soft_air(rng, len(t), 2500, 7500) * env(tt, 0.0005, 0.03) * (t >= 0.06) * 0.6
+    return fade_out(normalize(whoosh + hit + crack, 0.86), 0.08)
+
+
 def feedback_denied(rng):
     """Recurso insuficiente: dos golpecitos sordos y discretos."""
     t = t_axis(0.25)
@@ -1398,6 +1418,8 @@ SOUNDS = {
     'feedback_block': feedback_block,
     'feedback_heal': feedback_heal,
     'feedback_denied': feedback_denied,
+    'parry_perfect': parry_perfect,
+    'parry_riposte': parry_riposte,
     'grand_berserker': grand_berserker,
     'grand_elementalist': grand_elementalist,
     'grand_shapeshifter': grand_shapeshifter,

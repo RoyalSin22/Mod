@@ -2088,9 +2088,26 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 2. Golpéalo cuerpo a cuerpo en el plazo (3 s): aviso «¡Golpe de gracia!» y el daño es ×1,5. Un segundo golpe ya no multiplica.
 3. Espera más de 3 s tras la parada: el golpe es normal. Cambia a un arco: la flecha no gasta el golpe de gracia.
 4. Un esqueleto o una flecha (a distancia) bloqueados con el escudo **no** abren parada.
-5. Un campeón, el Wither, el Dragón, el Warden y los jefes del mod no se aturden ni abren golpe de gracia.
+5. El Wither, el Dragón, el Warden y los jefes del mod no se aturden ni abren golpe de gracia.
+   Un élite o un campeón parado **no** queda inmóvil: pierde postura (25 de 60) y abre golpe de gracia; la tercera parada seguida (o una
+   parada tras varios golpes) rompe su postura y lo deja quieto unos segundos, como al romperla a golpes (INT-2).
+   Golpe de gracia y tope (INT-2): con muchos bonos apilados (combo alto, set, Marca de muerte) el golpe de gracia no supera
+   `maxDamageMultiplier` × daño base.
 6. Otro jugador con escudo golpeado por ti: sin parada (sin PvP).
-7. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
+7. Inmunidad (INT-2): para al mismo zombi dos veces seguidas. La segunda parada, mientras sigue inmóvil o en los 3 s siguientes, anula el golpe y da
+   «¡Parada!», pero **no** lo vuelve a inmovilizar; pasados esos 3 s, una nueva parada sí lo aturde. Repite con dos jugadores turnándose: el zombi
+   no queda bloqueado de forma permanente.
+8. Fase A (INT-2): en tercera persona (F5), al parar el brazo del escudo barre hacia fuera y salen chispas doradas hacia el zombi con un sonido
+   metálico agudo; contra un élite o campeón las chispas son rojizas con brasas. El golpe de gracia hace una estocada de remate, un tajo dorado y un
+   sonido grave. Con `playerAnimations` desactivado no hay gesto; con `impactFeedback` desactivado no hay partículas (el sonido sigue).
+9. Fase A: mientras el zombi está aturdido (unos 2 s) no te hace daño aunque te alcance; al acabar el aturdimiento vuelve a golpear.
+   Un esqueleto aturdido a corta distancia sigue pudiendo disparar flechas ya tensadas.
+10. Comprueba que el sonido de bloqueo común (V96) y el de parada no saturan al sonar juntos.
+11. Parada tardía: alza el escudo un poco antes de lo ideal (unos 5–8 ticks antes del golpe). Aviso gris «¡Parada tardía!», chispas plateadas
+    pequeñas, el zombi **no** queda inmóvil y el siguiente golpe hace ×1,25. Con `parryLateTicks = 0` ese bloqueo es un bloqueo normal.
+12. PvP: dos jugadores en el mismo grupo con fuego amigo desactivado no pueden pararse (el golpe ni llega). El líder activa el fuego amigo: al parar
+    el golpe del otro, este queda frenado 1 s, sin poder golpear cuerpo a cuerpo, y el golpe de gracia multiplica. Con `parryPvp = false`, nada.
+13. `parryEnabled = false`: nada de lo anterior ocurre. Comprueba que `/aptitudes` sigue sin errores en el registro tras 10 minutos de combate.
 
 # C7 · S5 — Mensajes en el suelo (verificación manual, pendiente)
 
