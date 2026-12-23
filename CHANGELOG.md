@@ -14,6 +14,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **D5:** el Astrolabio se sigue fabricando como hasta ahora (receta en la Mesa del gremio con un Fragmento de eclipse); no se añade botín
   ni trueque. **Sin probar en partida.**
 
+### Corregido (FIX-02 parte 1, piedra angular en el remate de combo)
+- El remate de combo (sinergia Y5) elegía la primera piedra angular por el orden interno de la lista. Con dos roles, 655 de las 1.230
+  combinaciones con alguna válida elegían una sin efecto en el remate. Ahora manda la del rol principal y, si no hace nada, se
+  prueba la del secundario (`role/ComboKeystoneRules`, puro, con `ComboKeystoneRulesTest`).
+- La sinergia solo se marca, y la espera de 20 s solo se gasta, si hubo efecto. Antes se gastaban siempre.
+- La chispa de Tempestad del remate ahora sí daña al enemigo rematado: la invulnerabilidad breve tras el golpe la anulaba. Tampoco
+  cuenta ya como primer golpe del combo siguiente.
+- Carnicería, Sobrecarga, Detonación, Contagio, Legión y Fortuna siguen sin efecto en el remate: la propuesta está en
+  `docs/FIX02_REMATE_ANGULAR.md`, pendiente de aprobación. **Sin probar en partida.**
+
 ### Corregido (FIX-07, sinergia Y4 desfasada)
 - El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura
   Ascendida no llegaba y al quitársela se quedaba puesto. Ahora se revisa cada segundo y sigue a la armadura puesta. El valor no cambia
