@@ -3,6 +3,7 @@
 	"package": "dev.aptitudes.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
+		"DetectionMixin",
 		"LivingEntityMixin",
 		"MerchantEntityMixin",
 		"MobEntityMixin",

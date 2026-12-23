@@ -5,6 +5,33 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (FIX-07, sinergia Y4 desfasada)
+- El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura
+  Ascendida no llegaba y al quitársela se quedaba puesto. Ahora se revisa cada segundo y sigue a la armadura puesta. El valor no cambia
+  (`synergyBonusY4Defense`). El aviso de sinergia sale al activarse, no cada segundo (`ArmorSynergyRulesTest`). **Sin probar en partida.**
+
+### Corregido (FIX-01, reparto del Gran Osario)
+- El golpe que mata al Gran Osario ya cuenta para el mínimo de `osarioBossMinDamagePercent`. Antes se anotaba después del reparto y
+  quien llegaba al mínimo justo con ese golpe se quedaba sin trofeo. Ahora el daño se anota en `applyDamage`, antes de `onDeath`.
+- El reparto se cierra una sola vez: `OsarioBossRules.settle` elige a los jugadores y vacía las cuentas de daño. Pruebas del umbral
+  exacto en `OsarioBossRulesTest`. El daño de las invocaciones sigue sin contar. **Sin probar en partida.**
+
+### Añadido (V103 fase 3: Luz y Sombra)
+- **Luz y Sombra se pueden elegir:** una al nivel 40 del Chamán y la otra al 50, en casillas propias. Entre los dos niveles se puede cambiar una por otra
+  gastando un cambio; no se pueden cambiar por un elemento base.
+- **Evolución por uso**, como los base: Alba → Resplandor → Sol y Penumbra → Eclipse (Sombra) → Vacío, con color propio por nivel.
+- **Luz:** cada lanzamiento os cura 1 a ti y a los aliados a 6 bloques (nivel 2) e inmunidad a Ceguera y Oscuridad (nivel 3).
+- **Sombra:** +10 % de daño por la espalda (nivel 2), visión nocturna y detección a un 40 % menos de distancia (nivel 3), y +10 % de daño de noche.
+- **Cuatro fusiones:** Llama sagrada (Luz + Fuego), Agua bendita (Luz + Agua), Fosa (Sombra + Tierra) y Susurro (Sombra + Viento).
+- **Mixin nuevo** `DetectionMixin`, sobre el mismo factor de distancia que usan agacharse y la invisibilidad.
+- Sin probar en partida.
+
+### Mantenimiento (MEM-1, fase 2, 2.ª parte)
+- Fuera del árbol los estudios de las fases 1–4 del Osario y las referencias `osario_v84_fase0` y `osario_v65_codex` (unos 19 MB);
+  siguen en el historial de git y los enlaces de los documentos V84 apuntan al commit `7134b6c`. Se quedan la fase 5 (la usa el
+  editable) y la fase 6. El concepto de la fortaleza V88 pasa a JPG (de 3,6 a 0,55 MB).
+- 16 planes, encargos y protocolos ya cerrados pasan a `docs/historico/` (con índice) y se actualizan sus enlaces. Sin cambios en el mod.
+
 ### Añadido (CFG-1 fase 2, perfiles de dificultad)
 - Botón **Perfil…** en la pantalla de configuración (solo operadores): compara el valor actual con Casual, Normal y Souls y, tras
   confirmar, el servidor aplica de una vez 10 opciones de dificultad (XP base de habilidades y roles, pérdida al morir, élites,
@@ -651,7 +678,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Revisión C1 (auditoría transversal de v42–v58).** `SynergyRules` tragaba en silencio cualquier excepción de Y2, Y3 y
   Y4 y la sinergia dejaba de aplicarse sin rastro: ahora se registra una vez por lugar. `Elites.BLINK_READY` (indexado por
   el UUID de cada élite) crecía sin tope: se retira al descargarse la entidad. Informe, alcance y observaciones sin
-  cambiar en `docs/C1_REVISION.md`.
+  cambiar en `docs/historico/C1_REVISION.md`.
 - **Rendimiento R1–R3 (C2).** `PathEffects.all` (420+ especificaciones por llamada, en cada golpe y cada segundo por
   jugador) y `Keystones.active` (en cada golpe, esquiva, muerte y daño) usan ahora una caché por jugador
   (`role/VersionedCache`) que se invalida sola: `RoleData` lleva un contador de versión que suben `setRank`, `clearRanks`,
@@ -736,7 +763,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   (daño de fusión), Y4 armadura ↔ senda (resistencia al empuje) e Y5 combos ↔ piedras angulares (la piedra angular se dispara
   en el remate, con espera). Ocho opciones nuevas (`enableSynergies`, `synergyBonusY1…Y4`, `synergyY5KeystoneCooldownSeconds`),
   indicadores en el HUD (`SynergyHud`, avisados por `SynergyPayload`), partículas al activarse, logro «Sinergista» (las cinco en
-  una sesión) y `/aptitudes synergy status`. **Y1 usa los efectos reales** de los nodos aprendidos de la senda elegida del rol (`Y1Rules`, pura y probada): SPEED amplía el radio de las activas de movimiento, CRIT/EXECUTE el daño de las ofensivas, MINION_POWER el de las invocaciones y (MANA_REGEN o MAX_HEALTH) con RESOURCE_GAIN abarata las activas; el radio lo consume `Targeting.hostilesAround` mientras se lanza la habilidad. **Cobertura de Y1:** las 80 activas base, las 100 activas nuevas (v67, clasificadas a mano por lo que hacen) y las evolucionadas por plantilla (NOVA, BEAM, CONE, ZONE y DASH dañan; DASH también cuenta como movimiento; SUMMON invoca); una activa puede ser de varias categorías. Los golpes diferidos (giros del Torbellino, oleadas) conservan el bonus de la habilidad que los programó. El tooltip del árbol muestra qué aporta la senda a cada activa. **Limitaciones conocidas:** sin pruebas en partida (`docs/V65_C5_TESTING_PLAN.md`).
+  una sesión) y `/aptitudes synergy status`. **Y1 usa los efectos reales** de los nodos aprendidos de la senda elegida del rol (`Y1Rules`, pura y probada): SPEED amplía el radio de las activas de movimiento, CRIT/EXECUTE el daño de las ofensivas, MINION_POWER el de las invocaciones y (MANA_REGEN o MAX_HEALTH) con RESOURCE_GAIN abarata las activas; el radio lo consume `Targeting.hostilesAround` mientras se lanza la habilidad. **Cobertura de Y1:** las 80 activas base, las 100 activas nuevas (v67, clasificadas a mano por lo que hacen) y las evolucionadas por plantilla (NOVA, BEAM, CONE, ZONE y DASH dañan; DASH también cuenta como movimiento; SUMMON invoca); una activa puede ser de varias categorías. Los golpes diferidos (giros del Torbellino, oleadas) conservan el bonus de la habilidad que los programó. El tooltip del árbol muestra qué aporta la senda a cada activa. **Limitaciones conocidas:** sin pruebas en partida (`docs/historico/V65_C5_TESTING_PLAN.md`).
 
 ### Cambiado
 - **v82 — Limpieza y créditos.** Las 8 runas tienen **glifo propio** (llama, gota, ala, puño, eclipse, copo, rayo, escudo) dentro del mismo

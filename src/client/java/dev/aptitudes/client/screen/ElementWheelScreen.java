@@ -73,7 +73,7 @@ public final class ElementWheelScreen extends Screen {
 			ctx.drawCenteredTextWithShadow(textRenderer, Text.translatable(fusion.translationKey(
 							AffinityRules.fusionLevel(data.elementLevel(active), data.elementLevel(target)))), cx, cy - 4,
 					0xFF000000 | fusion.color());
-		} else if (target != null && target.selectable()) {
+		} else if (target != null) {
 			int level = data.elementLevel(target);
 			ctx.drawCenteredTextWithShadow(textRenderer, Text.translatable(target.levelKey(level)), cx, cy - 4,
 					0xFF000000 | target.color(level));

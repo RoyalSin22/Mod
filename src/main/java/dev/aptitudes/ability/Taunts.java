@@ -88,7 +88,7 @@ public final class Taunts {
 	}
 
 	/** Jefe animado o jefe propio (con etiqueta de jefe): nunca se provocan. */
-	private static boolean isBoss(MobEntity mob) {
+	static boolean isBoss(MobEntity mob) {
 		if (mob instanceof AnimatedBossEntity) return true;
 		for (String tag : mob.getCommandTags()) {
 			if (BossKind.fromTag(tag) != null) return true;

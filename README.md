@@ -222,7 +222,7 @@ Cada rango cuesta 1 punto del rol y exige 5 niveles más que el anterior. Puntos
 
 ### Chamán (`elementalist`)
 
-Domina **hasta 3 de los 5 elementos base** (al nivel 1, 10 y 20). Se eligen en J → Elementos; cada 5 niveles del rol se gana **un cambio** para sustituir uno por otro. Un toque de `G` (o el Orbe) pasa al siguiente elemento; **mantener `G`** abre la rueda para elegirlo.
+Domina **hasta 3 de los 5 elementos base** (al nivel 1, 10 y 20). Se eligen en J → Elementos; cada 5 niveles del rol se gana **un cambio** para sustituir uno por otro. **Luz y Sombra** tienen casillas propias: una al nivel 40 y la otra al 50. Un toque de `G` (o el Orbe) pasa al siguiente elemento; **mantener `G`** abre la rueda para elegirlo.
 
 **Afinidad (V103):** los elementos evolucionan con el uso. Con 150 puntos ganan una pasiva de combate (solo el elemento activo) y con 600 una
 utilidad que funciona siempre: por ejemplo, Fuego funde a veces la mena y Rayo llama a la lluvia una vez al día (agachado, con el Orbe elemental).
@@ -238,6 +238,8 @@ utilidad que funciona siempre: por ejemplo, Fuego funde a veces la mena y Rayo l
 | Viento | Gran empuje | Empuje + levitación; te da Velocidad | +3 bloques de caída segura/rango |
 | Rayo | Daño en cadena a r enemigos | Rayos (solo visuales) sobre 1+r enemigos | +3 % de velocidad/rango |
 | Tierra | Lanza al objetivo por los aires | Lanza y ralentiza en área | +1 de armadura/rango |
+| Luz | Daño (×2 a no muertos) y Brillo | Daña (×2 a no muertos) y cura a los aliados | Inmune a Ceguera y Oscuridad |
+| Sombra | Daño + Descomposición y Ceguera | Debilita y ciega en área; te vuelve invisible | Visión nocturna en la oscuridad |
 
 | Fusión | Pareja | Efecto (× daño de la activa) |
 |---|---|---|
@@ -251,10 +253,14 @@ utilidad que funciona siempre: por ejemplo, Fuego funde a veces la mena y Rayo l
 | Avalancha | Viento + Tierra | ×1, arrastra hacia delante y ralentiza 2 s |
 | Tempestad | Viento + Rayo | ×0,8 y rayos en la zona durante 3 s |
 | Imán | Tierra + Rayo | ×0,9 y junta a los enemigos en un punto |
+| Llama sagrada | Luz + Fuego | ×1 (×2 a no muertos) y quema 5 s |
+| Agua bendita | Luz + Agua | ×0,8; os cura 2+r a ti y a los aliados a 6 bloques y quita los efectos negativos |
+| Fosa | Sombra + Tierra | ×1 y zona que hunde (también a los que vuelan) y ralentiza 4 s |
+| Susurro | Sombra + Viento | ×0,9; los enemigos huyen 2 s (los jefes no) y te vuelves invisible 3 s |
 
-**Ventaja:** Fuego > Viento > Rayo > Tierra > Agua > Fuego: +20 % contra el débil y −15 % contra el fuerte. El elemento de cada criatura sale de las etiquetas `data/aptitudes/tags/entity_type/element_*`, ampliables con un paquete de datos; las demás son neutras. Una fusión usa la media de sus dos bases.
+**Ventaja:** Fuego > Viento > Rayo > Tierra > Agua > Fuego: +20 % contra el débil y −15 % contra el fuerte. El elemento de cada criatura sale de las etiquetas `data/aptitudes/tags/entity_type/element_*`, ampliables con un paquete de datos; las demás son neutras, igual que Luz y Sombra. Una fusión usa la media de sus dos bases.
 
-**Mundos anteriores:** Magma pasa a Fuego, Hielo a Agua, Planta a Tierra y Vacío a Sombra; Veneno, Cristal, Sonido y los repetidos dejan la casilla libre. Luz y Sombra solo las conserva quien ya las tenía, desde el nivel 40 y 50, hasta que se puedan elegir en la fase 3.
+**Mundos anteriores:** Magma pasa a Fuego, Hielo a Agua, Planta a Tierra y Vacío a Sombra; Veneno, Cristal, Sonido y los repetidos dejan la casilla libre. Luz y Sombra se conservan si el nivel del rol lo permite (40 y 50).
 
 ### Nigromante: esbirros
 
@@ -820,7 +826,7 @@ src/main/java/dev/aptitudes/            (común: cliente + servidor)
 │   ├── RolePassives.java               las 16 pasivas (atributos, tick, daño)
 │   ├── Ultimates.java                  las 13 habilidades definitivas
 │   ├── ElementEffects.java             proyectil, estallido y pasivas de los elementos
-│   ├── ElementMix.java, ElementFusions.java   mezcla al vuelo y las 10 fusiones del Chamán (V103)
+│   ├── ElementMix.java, ElementFusions.java   mezcla al vuelo y las 14 fusiones del Chamán (V103)
 │   ├── Minions.java, MinionBrain.java  creación y comportamiento de los esbirros
 │   ├── AbilityState.java, Targeting.java   invocaciones, soborno, contraataque y selección de objetivos
 ├── item/                               ModItems + bastón/pistola, saquito, llave

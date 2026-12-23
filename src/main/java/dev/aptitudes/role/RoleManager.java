@@ -388,24 +388,24 @@ public final class RoleManager {
 
 	public enum ElementResult { OK, NOT_ELEMENTALIST, ALREADY_MASTERED, NO_SLOT, UNAVAILABLE, NO_SWAPS }
 
-	/** Coloca un elemento base en una casilla libre. */
+	/** Coloca un elemento en una casilla libre de su grupo (base, o Luz y Sombra). */
 	public static ElementResult chooseElement(ServerPlayerEntity player, Element element) {
 		RoleData data = get(player);
 		if (!data.isActive(Role.ELEMENTALIST)) return ElementResult.NOT_ELEMENTALIST;
 		if (data.masters(element)) return ElementResult.ALREADY_MASTERED;
 		if (!element.selectable()) return ElementResult.UNAVAILABLE;
-		if (data.baseElements() >= ElementSlotsRules.slots(data.level(Role.ELEMENTALIST))) return ElementResult.NO_SLOT;
+		if (data.elementsLike(element) >= ElementSlotsRules.slotsFor(element.key(), data.level(Role.ELEMENTALIST))) return ElementResult.NO_SLOT;
 		data.addElement(element);
 		refresh(player);
 		return ElementResult.OK;
 	}
 
-	/** V103: cambia un elemento base ya colocado por otro; gasta uno de los cambios ganados cada 5 niveles. */
+	/** V103: cambia un elemento ya colocado por otro de su grupo; gasta uno de los cambios ganados cada 5 niveles. */
 	public static ElementResult swapElement(ServerPlayerEntity player, Element old, Element element) {
 		RoleData data = get(player);
 		if (!data.isActive(Role.ELEMENTALIST)) return ElementResult.NOT_ELEMENTALIST;
 		if (data.masters(element)) return ElementResult.ALREADY_MASTERED;
-		if (!element.selectable() || !old.selectable() || !data.masters(old)) return ElementResult.UNAVAILABLE;
+		if (!ElementSlotsRules.canSwap(old.key(), element.key()) || !data.masters(old)) return ElementResult.UNAVAILABLE;
 		if (elementSwaps(player) <= 0) return ElementResult.NO_SWAPS;
 		data.replaceElement(old, element);
 		player.setAttached(ModAttachments.ELEMENT_PROGRESS, elementProgress(player).withSwapUsed());

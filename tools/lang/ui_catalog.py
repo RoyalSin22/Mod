@@ -182,6 +182,7 @@ elements.affinity¦Afinidade: %s/%s (cresce com o uso)¦Affinité : %s/%s (augme
 elements.affinity_max¦Afinidade no máximo¦Affinité au maximum¦Affinität auf dem Höchstwert
 elements.combat¦%s, enquanto ativo: %s¦%s, s'il est actif : %s¦%s, solange aktiv: %s
 elements.utility¦%s, sempre: %s¦%s, toujours : %s¦%s, immer: %s
+elements.unlock¦Nível %s da classe¦Niveau %s du rôle¦Rollenstufe %s
 soul_level¦Nível de alma¦Niveau d'âme¦Seelenstufe
 xp_cost¦Custo (níveis de XP)¦Coût (niveaux d'XP)¦Kosten (EP-Stufen)
 need_bonfire¦Suba de nível em uma Fogueira¦Montez de niveau à un feu de camp¦Steige an einem Leuchtfeuer auf
@@ -556,6 +557,16 @@ earth.2¦Terremoto¦Séisme¦Erdbeben
 earth.3¦Gaia¦Gaïa¦Gaia
 earth.combat¦+2 de armadura enquanto pisa em solo natural.¦+2 d'armure tant que vous marchez sur un sol naturel.¦+2 Rüstung, solange du auf natürlichem Boden stehst.
 earth.utility¦você minera 15%% mais rápido com a picareta, e as plantações próximas crescem um pouco antes.¦vous minez 15 %% plus vite à la pioche et les cultures proches poussent un peu plus tôt.¦du baust mit der Spitzhacke 15 %% schneller ab, und Pflanzen in der Nähe wachsen etwas früher.
+light.1¦Alvorada¦Aube¦Morgenlicht
+light.2¦Resplendor¦Éclat¦Glanz
+light.3¦Sol¦Soleil¦Sonne
+light.combat¦cada habilidade que você lança cura 1 de vida sua e dos aliados a até 6 blocos.¦chaque capacité lancée vous rend 1 point de vie, ainsi qu'aux alliés à 6 blocs.¦jede gewirkte Fähigkeit heilt dich und Verbündete im Umkreis von 6 Blöcken um 1 Leben.
+light.utility¦você é imune a Cegueira e Escuridão.¦vous êtes immunisé contre Cécité et Ténèbres.¦du bist immun gegen Blindheit und Dunkelheit.
+shadow.1¦Penumbra¦Pénombre¦Halbschatten
+shadow.2¦Eclipse (Sombra)¦Éclipse (Ombre)¦Finsternis (Schatten)
+shadow.3¦Vazio¦Néant¦Leere
+shadow.combat¦seus golpes pelas costas causam 10%% a mais de dano.¦vos coups dans le dos infligent 10 %% de dégâts en plus.¦deine Treffer von hinten verursachen 10 %% mehr Schaden.
+shadow.utility¦você enxerga no escuro, e as criaturas o detectam a uma distância 40%% menor.¦vous voyez dans le noir et les créatures vous repèrent à une distance réduite de 40 %%.¦du siehst im Dunkeln, und Kreaturen bemerken dich erst auf 40 %% kürzere Entfernung.
 """)
 
 add('', """
@@ -776,7 +787,7 @@ add('aptitudes.element.', """
 switched¦Elemento ativo: %s¦Élément actif : %s¦Aktives Element: %s
 not_elementalist¦Xamã deve ser sua classe principal ou secundária.¦Chaman doit être votre rôle principal ou secondaire.¦Schamane muss deine Haupt- oder Nebenrolle sein.
 already_mastered¦Você já domina esse elemento.¦Vous maîtrisez déjà cet élément.¦Du meisterst dieses Element bereits.
-no_slot¦Você ainda não pode dominar outro elemento (níveis 1, 10 e 20).¦Vous ne pouvez pas encore maîtriser un autre élément (niveaux 1, 10 et 20).¦Du kannst noch kein weiteres Element meistern (Stufen 1, 10 und 20).
+no_slot¦Você ainda não pode dominar outro elemento (níveis 1, 10 e 20; Luz e Sombra: 40 e 50).¦Vous ne pouvez pas encore maîtriser un autre élément (niveaux 1, 10 et 20 ; Lumière et Ombre : 40 et 50).¦Du kannst noch kein weiteres Element meistern (Stufen 1, 10 und 20; Licht und Schatten: 40 und 50).
 unavailable¦Você não pode escolher esse elemento.¦Vous ne pouvez pas choisir cet élément.¦Dieses Element kannst du nicht wählen.
 no_swaps¦Você não tem mais trocas de elemento. Ganha uma a cada 5 níveis.¦Il ne vous reste aucun échange d'élément. Vous en gagnez un tous les 5 niveaux.¦Du hast keine Elementwechsel mehr. Du erhältst alle 5 Stufen einen.
 swapped¦%s trocado por %s. Trocas restantes: %s¦%s remplacé par %s. Échanges restants : %s¦%s durch %s ersetzt. Verbleibende Wechsel: %s
@@ -1199,6 +1210,14 @@ tempest¦Tempestade¦Tempête¦Unwetter
 tempest.desc¦Vento + Relâmpago: raios caem na área por 3 s.¦Vent + Foudre : la foudre frappe la zone pendant 3 s.¦Wind + Blitz: Blitze schlagen 3 s lang im Gebiet ein.
 magnet¦Ímã¦Aimant¦Magnet
 magnet.desc¦Terra + Relâmpago: junta os inimigos próximos em um ponto.¦Terre + Foudre : rassemble les ennemis proches en un point.¦Erde + Blitz: zieht nahe Feinde an einem Punkt zusammen.
+holy_flame¦Chama Sagrada¦Flamme sacrée¦Heilige Flamme
+holy_flame.desc¦Luz + Fogo: queima por 5 s e causa o dobro de dano a mortos-vivos.¦Lumière + Feu : brûle pendant 5 s et double les dégâts aux morts-vivants.¦Licht + Feuer: brennt 5 s lang und verursacht doppelten Schaden an Untoten.
+holy_water¦Água Benta¦Eau bénite¦Weihwasser
+holy_water.desc¦Luz + Água: cura você e os aliados próximos e remove efeitos negativos.¦Lumière + Eau : vous soigne, vous et les alliés proches, et retire les effets négatifs.¦Licht + Wasser: heilt dich und nahe Verbündete und entfernt schädliche Effekte.
+pit¦Fosso¦Fosse¦Grube
+pit.desc¦Sombra + Terra: puxa os inimigos para o chão, até os que voam, e os desacelera por 4 s.¦Ombre + Terre : plaque les ennemis au sol, même ceux qui volent, et les ralentit pendant 4 s.¦Schatten + Erde: zieht Feinde zu Boden, auch fliegende, und verlangsamt sie 4 s lang.
+whisper¦Sussurro¦Murmure¦Flüstern
+whisper.desc¦Sombra + Vento: os inimigos fogem por 2 s e você fica invisível por 3 s. Chefes não fogem.¦Ombre + Vent : les ennemis fuient pendant 2 s et vous devenez invisible 3 s. Les boss ne fuient pas.¦Schatten + Wind: Feinde fliehen 2 s lang und du wirst 3 s unsichtbar. Bosse fliehen nicht.
 """)
 
 add('party.', """

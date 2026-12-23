@@ -174,9 +174,9 @@ public final class RoleData {
 
 	public boolean masters(Element element) { return elements.contains(element); }
 
-	/** Elementos base dominados (Luz y Sombra tienen casillas propias). */
-	public int baseElements() {
-		return (int) elements.stream().filter(e -> !e.advanced()).count();
+	/** Elementos dominados del grupo de {@code element} (Luz y Sombra tienen casillas propias). */
+	public int elementsLike(Element element) {
+		return (int) elements.stream().filter(e -> e.advanced() == element.advanced()).count();
 	}
 
 	public boolean addElement(Element element) {

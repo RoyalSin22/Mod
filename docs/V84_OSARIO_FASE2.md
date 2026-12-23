@@ -1,5 +1,10 @@
 # V84 — Fase 2: geometría anatómica
 
+> **MEM-1 (2026-12-23):** los estudios de las fases 1–4 (`tools/models/blockbench/studies/osario_v84/fase1…fase4`) y las referencias
+> `ref/osario_v84_fase0` y `ref/osario_v65_codex` se borraron del árbol para aligerar el repositorio. Siguen en el historial de git
+> (`git show 7134b6c:<ruta>`); `ref/osario_v65_codex` se puede regenerar con `python tools/models/archive_osario_v84.py`. Se conservan la
+> fase 5 (la usa el editable `osario_quebrado.bbmodel`) y la fase 6 (entrega aprobada).
+
 Estado a 2026-11-18: **Fase 2 aprobada por el autor al autorizar la Fase 3**.
 Autorización recibida: «Lo apruebo ahora avanza con la fase 2».
 La aprobación posterior fue «Autorizo y avanza con la fase 3».
@@ -9,13 +14,13 @@ pivotes, rotaciones de reposo y jerarquía**. En esta entrega aún no se habían
 ## Archivos y preservación
 
 - [Editable activo, continuado en fases posteriores](../tools/models/blockbench/osario_quebrado.bbmodel).
-- [Copia de esta entrega](../tools/models/blockbench/studies/osario_v84/fase2/osario_geometria_fase2.bbmodel).
-- [Fase 1 aprobada, conservada como bytes](../tools/models/blockbench/studies/osario_v84/fase1/osario_quebrado_aprobado.bbmodel).
-- [Manifiesto de las 169 piezas](../tools/models/blockbench/studies/osario_v84/fase2/geometry_manifest.json):
+- [Copia de esta entrega](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/osario_geometria_fase2.bbmodel).
+- [Fase 1 aprobada, conservada como bytes](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/osario_quebrado_aprobado.bbmodel).
+- [Manifiesto de las 169 piezas](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/geometry_manifest.json):
   nombre, hueso, posición, dimensiones, rotación, material previsto y función de cada cubo.
-- [Comprobaciones](../tools/models/blockbench/studies/osario_v84/fase2/asset_checks.json),
-  [medidas](../tools/models/blockbench/studies/osario_v84/fase2/measurements.json) y
-  [validación de contactos](../tools/models/blockbench/studies/osario_v84/fase2/validation.json).
+- [Comprobaciones](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/asset_checks.json),
+  [medidas](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/measurements.json) y
+  [validación de contactos](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/validation.json).
 
 Worktree: `C:/Users/Johan/Desktop/Gits/MOD/osario-quebrado-v84`; rama `codex/osario-quebrado-v84`;
 base `20bc23030ff90660b2c50ac9e50e707a3f462ca9`. Los cambios de V84 siguen sin commit.
@@ -78,13 +83,13 @@ Cada adición tiene una función registrada. No quedan cubos `F1_*`, mallas libr
 El geo `osario_geometria_diagnostico.geo.json` se exportó únicamente a la carpeta de estudio. Se reabrió
 en una pestaña independiente, se compararon las cajas mundiales de las 169 piezas y se cerró esa pestaña.
 La comparación mide la geometría real, excluyendo contornos invisibles del editor cuyos límites pueden
-conservar cachés anteriores. Evidencia: [roundtrip_checks.json](../tools/models/blockbench/studies/osario_v84/fase2/roundtrip_checks.json).
+conservar cachés anteriores. Evidencia: [roundtrip_checks.json](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/roundtrip_checks.json).
 
 Las pruebas de escala no crean clips: se aplicó temporalmente 1, 1,12 y 1,35 a la transformación del núcleo,
 se comprobaron las cajas orientadas y se restauró la escala inicial. La primera comprobación reveló falta
 de holgura; se centró la cruz, se adelantaron el esternón y varios retornos costales y se ajustaron los arcos.
 El número de cubos, los pivotes y la envolvente exterior del modelo permanecieron estables.
-Evidencia: [core_scale_checks.json](../tools/models/blockbench/studies/osario_v84/fase2/core_scale_checks.json).
+Evidencia: [core_scale_checks.json](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/core_scale_checks.json).
 
 El validador lista **114 encuentros entre huesos**: inserciones articulares, costillas unidas al esternón
 y columna, ramas mandibulares, transición de los segmentos de tierra y piezas incrustadas. Se conservan
@@ -95,15 +100,15 @@ El núcleo, los dientes opuestos y el pulgar respecto al índice quedaron despej
 La comprobación independiente mediante SAT en 15 ejes encuentra **164 piezas estructurales conectadas**
 a tolerancia 0,1 u. Los cinco cubos de energía forman sus propios conjuntos (4 + 1); la esquirla libre es
 intencional. No son componentes esqueléticos desprendidos.
-Evidencia: [obb_connectivity.json](../tools/models/blockbench/studies/osario_v84/fase2/obb_connectivity.json).
+Evidencia: [obb_connectivity.json](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/obb_connectivity.json).
 
 ## Capturas
 
 | Conjunto | Vistas |
 |---|---|
-| General | [Frente](../tools/models/blockbench/studies/osario_v84/fase2/frente.png), [perfil de la masa](../tools/models/blockbench/studies/osario_v84/fase2/perfil_masa.png), [perfil del brazo](../tools/models/blockbench/studies/osario_v84/fase2/perfil_brazo.png), [espalda](../tools/models/blockbench/studies/osario_v84/fase2/espalda.png), [tres cuartos](../tools/models/blockbench/studies/osario_v84/fase2/tres_cuartos.png) |
-| Geometría | [Sin colores regionales](../tools/models/blockbench/studies/osario_v84/fase2/volumen_sin_colores.png), [estructura](../tools/models/blockbench/studies/osario_v84/fase2/estructura.png) |
-| Regiones aisladas | [Cráneo y mandíbula](../tools/models/blockbench/studies/osario_v84/fase2/detalle_craneo.png), [tórax](../tools/models/blockbench/studies/osario_v84/fase2/detalle_torax.png), [mano](../tools/models/blockbench/studies/osario_v84/fase2/detalle_mano.png), [masa funeraria](../tools/models/blockbench/studies/osario_v84/fase2/detalle_masa.png) |
+| General | [Frente](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/frente.png), [perfil de la masa](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/perfil_masa.png), [perfil del brazo](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/perfil_brazo.png), [espalda](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/espalda.png), [tres cuartos](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/tres_cuartos.png) |
+| Geometría | [Sin colores regionales](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/volumen_sin_colores.png), [estructura](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/estructura.png) |
+| Regiones aisladas | [Cráneo y mandíbula](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/detalle_craneo.png), [tórax](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/detalle_torax.png), [mano](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/detalle_mano.png), [masa funeraria](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase2/detalle_masa.png) |
 
 Las once imágenes son renders de Blockbench. Gris, ocre, rojo y verdes son marcadores de región del editor;
 no representan todavía la paleta artística, textura ni emisión. Se restauró la visibilidad después de aislar
