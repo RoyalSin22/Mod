@@ -23,6 +23,13 @@ class FusionRulesTest {
 	}
 
 	@Test
+	void holyFlameDoublesAgainstUndead() {
+		assertEquals(2f, FusionRules.holyFlame(true), 1e-6);
+		assertEquals(1f, FusionRules.holyFlame(false), 1e-6);
+		assertEquals(5f, FusionRules.holyHeal(3), 1e-6);
+	}
+
+	@Test
 	void steadyFusionCannotBePermanent() {
 		assertTrue(FusionRules.STEADY_COOLDOWN_TICKS > ElementalistRules.STEADY_TICKS);
 	}

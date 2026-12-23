@@ -23,7 +23,7 @@ Las exclusiones de `AGENTS.md` §3 (linajes, razas, pactos o herencias) no apare
 |---|---|---|---|
 | Diseño, arquitectura, IA de mobs, reglas puras + JUnit, integración de ramas, auditorías, lore | **Claude Code** (esta app, con el modelo de mayor capacidad que tengas configurado) | Razonamiento largo sobre muchos archivos, conoce `AGENTS.md` y la historia de decisiones | Autor |
 | Trabajo mecánico y acotado en paralelo: generadores de `tools/`, catálogos de idioma, texturas por script, refactor repetitivo, pruebas de recursos, exportaciones `.schem`/Pillow | **Codex** (app o CLI, con su modelo de código por defecto y razonamiento alto) | Tareas con frontera de archivos clara; trabaja en su propio worktree (`docs/FLUJO_GIT.md`) | Claude revisa el diff y el autor aprueba |
-| Arte conceptual, hojas de referencia, retratos del bestiario, iconos fuente 64×64 | **Generación de imágenes de ChatGPT** (la que ya se usó en V75 y en `V88_fortaleza_concepto.png`) | Produce la referencia; el PNG final siempre pasa por los importadores de `tools/textures/` (paleta, 16/32 px, `--check`) | Autor (estética) + script (formato) |
+| Arte conceptual, hojas de referencia, retratos del bestiario, iconos fuente 64×64 | **Generación de imágenes de ChatGPT** (la que ya se usó en V75 y en `V88_fortaleza_concepto.jpg`) | Produce la referencia; el PNG final siempre pasa por los importadores de `tools/textures/` (paleta, 16/32 px, `--check`) | Autor (estética) + script (formato) |
 | Modelos 3D de entidades y bloques | **Blockbench** (con el complemento GeckoLib), a mano por el autor **o** escrito como `.bbmodel` por Claude/Codex con un script, como se hizo con el Osario (`tools/models/blockbench/`) | Es el formato que ya carga el mod; el `.bbmodel` editable es la fuente de verdad | Autor con capturas |
 | Animaciones del jugador | Generador `tools/models/gen_player_animations.py` (formato PAL) — Claude o Codex | Ya existe la tubería y su prueba con el cargador real | Autor en partida |
 | Pruebas en partida y balance | **Autor** (con el guion de `docs/TESTING.md`); Claude prepara el guion y analiza los registros | Nadie más puede jugar | — |
@@ -100,14 +100,14 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | OPT-1 | Optimización | Auditoría de fugas: 64 archivos con mapas estáticos frente a 15 ganchos de desconexión | **En `main`** (2026-12-09, PR #11 y #13): `util/SessionCleanup`, severidad alta, media y baja; falta prueba en partida (`docs/TESTING.md`) | Claude | No | **P1** | — |
 | OPT-2 | Optimización | Medir con spark (R4): 5–10 jugadores y eventos activos | Sin hacer | Autor + Claude | No | P1 | — |
 | OPT-3 | Optimización | Presupuesto de partículas y efectos en cliente | **En `main`** (2026-12-22, aprobada por el autor): presupuesto común de partículas de los efectos del mod en el cliente (`fxParticleBudget`, 2400/s; los efectos adelgazan antes de cortar); falta medir en partida | Claude | No | P2 | INT-1 |
-| MEM-1 | Liberar memoria | Código y recursos sin usar o a medio implementar, y peso del repositorio (definición del autor) | **Fase 1 hecha** (2026-12-08): métodos sin llamadas y texturas `_hd` borrados. **Fase 2, 1.ª parte** (2026-12-22): opción obsoleta fuera de la pantalla, cifras fijas de runas, reglas del puzle antiguo, `RoleMigrationRules`, dos scripts y el Coloso antiguo borrados. Quedan: sinergias por senda y mecánicas del Guardián (decisión del autor), estudios del Osario, `docs/historico/` y claves de idioma (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §4) | Claude + Codex | No | P1 | — |
+| MEM-1 | Liberar memoria | Código y recursos sin usar o a medio implementar, y peso del repositorio (definición del autor) | **Fase 1 hecha** (2026-12-08): métodos sin llamadas y texturas `_hd` borrados. **Fase 2, 1.ª parte** (2026-12-22): opción obsoleta fuera de la pantalla, cifras fijas de runas, reglas del puzle antiguo, `RoleMigrationRules`, dos scripts y el Coloso antiguo borrados. **Fase 2, 2.ª parte** (2026-12-23): estudios 1–4 y referencias del Osario borrados, concepto V88 en JPG y 16 documentos cerrados en `docs/historico/`. Quedan: sinergias por senda y mecánicas del Guardián (decisión del autor) y claves de idioma (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §4–5) | Claude + Codex | No | P1 | — |
 | LOR-1 | Lore | Cerrar decisiones abiertas D-07, D-08, D-09, D-10, D-11, D-13, D-15, D-16, D-23, D-30 | **Hecho** (2026-12-08): el autor aceptó todas las recomendaciones; código de D-13 y textos de D-07/D-10 aplicados | Claude propone | No | P2 | Autor |
 | LOR-2 | Lore | Lore de las estructuras V88–V91 (Mariscal, figuras sin rostro, campamentos) y entradas de Crónicas | **Hecho** (PR #15, integrada 2026-12-22): 3 entradas nuevas, 12 idiomas, pruebas; textos y traducciones pt/fr/de pendientes de revisión del autor y de un hablante nativo | Claude | No | P2 | STR-1 |
 | LOR-3 | Lore | Textos de las Tres Torres (encargo de Codex sin entregar) | Sin hacer. Puede solaparse con el Mariscal de LOR-2: el autor decide cuál texto se usa | Codex | No | P2 | — |
 | DET-1 | Detalles | Documentación desfasada y contradicciones | **Hecho** (2026-12-22): puntos 1–6 de la tabla DET; política de Git de `AGENTS.md` y `CONTEXTO_CODEX.md` igualada a la práctica (commit en la rama de la tarea; push, PR y merge con autorización), lista de pruebas de Codex remitida a `AGENTS.md` §6 | Claude | No | P3 | INT-* |
 | DET-2 | Detalles | Aviso de 60 s antes del Eclipse convocado (F6) y obtención del Astrolabio (D5) | Sin hacer / Decisión | Claude | No | P3 | Autor |
 | ART-1…5 | Arte y sonido | Iconos F2–F7, iconos de objetos, aldeano, efectos, sonidos y créditos | Encargos escritos | ChatGPT + Codex | Sí | P2–P3 | — |
-| QA-1 | Pruebas | Ronda en partida de todo lo «sin validar» | Sin hacer | Autor | Capturas | **P1** | INT-1, INT-2 |
+| QA-1 | Pruebas | Ronda en partida de todo lo «sin validar» | Guion listo (2026-12-22): `docs/QA1_RONDA_PRUEBAS.md` reúne en seis sesiones todo lo que está en `main` sin probar; falta que el autor juegue | Autor | Capturas | **P1** | INT-1, INT-2 |
 | QA-2 | Balance | Balance con datos reales | Sin hacer | Autor + Claude | No | P2 | QA-1, OPT-2 |
 
 ### Orden recomendado
@@ -376,7 +376,7 @@ semillas, recorrido completo, cofres, controlador, aparición de jefes, tiempo d
 resultado de STR-1 y a la decisión del autor.
 
 **Imágenes:** capturas del autor (fachadas, interior, recorrido); opcional, concepto de ChatGPT para STR-2 como se hizo en
-`V88_fortaleza_concepto.png`.
+`V88_fortaleza_concepto.jpg`.
 
 **Prompt STR-1 (Claude prepara el guion; lo ejecuta el autor):**
 ```

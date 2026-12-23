@@ -6,7 +6,10 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LightningEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.tag.EntityTypeTags;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -40,6 +43,9 @@ public final class ElementFusions {
 			case ICE -> Element.ICE;
 			case WOOD -> Element.PLANT;
 			case AVALANCHE, MAGNET -> Element.EARTH;
+			case HOLY_FLAME, HOLY_WATER -> Element.LIGHT;
+			case PIT -> Element.SHADOW;
+			case WHISPER -> Element.VOID;
 		};
 	}
 
@@ -144,6 +150,41 @@ public final class ElementFusions {
 					e.velocityModified = true;
 				}
 			}
+			case HOLY_FLAME -> {
+				for (LivingEntity e : targets) {
+					hit(p, fusion, e, damage * holyFlame(e.getType().isIn(EntityTypeTags.UNDEAD)));
+					e.setOnFireFor(5);
+				}
+			}
+			case HOLY_WATER -> {
+				// El Proyectil también se puede apuntar a un aliado: no le hace daño.
+				for (LivingEntity e : targets) {
+					if (Targeting.isHostileImpactTarget(p, e)) hit(p, fusion, e, damage * HOLY_WATER_DAMAGE);
+				}
+				if (full) for (PlayerEntity ally : Targeting.playersAround(p, HOLY_WATER_RADIUS)) {
+					CombatEvents.heal(p, ally, holyHeal(r));
+					KitSupport.cleanse(ally);
+					ally.extinguish();
+					Targeting.burst(p.getServerWorld(), ParticleTypes.HEART, ally, 4, 0.4);
+				}
+			}
+			case PIT -> {
+				for (LivingEntity e : targets) {
+					hit(p, fusion, e, damage);
+					sink(e);
+				}
+				if (full) pulses(p, PIT_PULSES, i -> {
+					ParticleFx.ring(p.getServerWorld(), at.add(0, 0.15, 0), PIT_RADIUS, ParticleTypes.SQUID_INK, 12);
+					around(p, at, PIT_RADIUS).forEach(ElementFusions::sink);
+				});
+			}
+			case WHISPER -> {
+				for (LivingEntity e : targets) {
+					hit(p, fusion, e, damage * WHISPER_DAMAGE);
+					frighten(p, e);
+				}
+				if (full) KitSupport.effect(p, StatusEffects.INVISIBILITY, WHISPER_INVISIBILITY_TICKS, 0);
+			}
 		}
 		if (full) announce(p, fusion);
 	}
@@ -151,6 +192,24 @@ public final class ElementFusions {
 	private static void hit(ServerPlayerEntity p, Fusion fusion, LivingEntity e, float damage) {
 		// MEC-2: el golpe se ajusta a la afinidad de la víctima con la fusión.
 		dev.aptitudes.mob.ElementAffinity.during(fusion, () -> e.damage(KitSupport.magic(p), damage * ElementAdvantage.of(p, fusion, e)));
+	}
+
+	/** Fosa: frena en seco, arrastra al suelo y ralentiza. */
+	private static void sink(LivingEntity e) {
+		e.setVelocity(0, PIT_PULL, 0);
+		e.velocityModified = true;
+		KitSupport.effect(e, StatusEffects.SLOWNESS, PULSE_TICKS + 10, 3);
+	}
+
+	/** Susurro: la criatura huye y no ataca a jugadores durante {@code FEAR_TICKS}. Los jefes no se asustan. */
+	private static void frighten(ServerPlayerEntity p, LivingEntity e) {
+		if (!(e instanceof MobEntity mob) || !mob.isAlive() || Taunts.isBoss(mob)
+				|| !Targeting.isHostileImpactTarget(p, mob)) return;
+		AbilityState.pacify(mob, AbilityManager.now(p) + FEAR_TICKS);
+		Vec3d away = mob.getPos().subtract(p.getPos()).multiply(1, 0, 1);
+		if (away.lengthSquared() < 0.01) away = Targeting.horizontalFacing(p);
+		Vec3d to = mob.getPos().add(away.normalize().multiply(FEAR_DISTANCE));
+		mob.getNavigation().startMovingTo(to.x, to.y, to.z, FEAR_SPEED);
 	}
 
 	private static float wet(LivingEntity e) {

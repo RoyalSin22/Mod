@@ -117,7 +117,8 @@ public final class RoleCommand {
 										})))))
 						.then(literal("affinity").then(argument("player", EntityArgumentType.player())
 								.then(argument("element", word())
-										.suggests((ctx, builder) -> CommandSource.suggestMatching(ElementTable.BASES, builder))
+										.suggests((ctx, builder) -> CommandSource.suggestMatching(
+												java.util.stream.Stream.concat(ElementTable.BASES.stream(), ElementTable.ADVANCED.stream()), builder))
 										.then(argument("points", integer(0, AffinityRules.LEVEL_3)).executes(ctx -> {
 											ServerPlayerEntity p = EntityArgumentType.getPlayer(ctx, "player");
 											String element = getString(ctx, "element");
