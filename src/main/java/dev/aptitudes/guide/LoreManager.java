@@ -6,6 +6,8 @@ import java.util.Set;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 
 /**
  * Gestor de desbloqueos de lore del Grimorio (v67, T7a).
@@ -23,7 +25,7 @@ public final class LoreManager {
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			ServerPlayerEntity player = handler.getPlayer();
 			Set<String> migrated = LoreRules.migrateOnJoin(id -> isUnlocked(player, id));
-			if (!migrated.isEmpty()) unlockAll(player, migrated); // unlockAll ya sincroniza; sync de nuevo es inofensivo
+			if (!migrated.isEmpty()) unlockAll(player, migrated, false); // sin avisos: no es un evento nuevo
 			sync(player);
 		});
 	}
@@ -46,11 +48,25 @@ public final class LoreManager {
 	 * @param loreIds ids de las entradas de lore
 	 */
 	public static void unlockAll(ServerPlayerEntity player, Set<String> loreIds) {
+		unlockAll(player, loreIds, true);
+	}
+
+	/** @param notify si se avisa en el chat de las entradas recién desbloqueadas que tienen aviso (MEM-1) */
+	private static void unlockAll(ServerPlayerEntity player, Set<String> loreIds, boolean notify) {
 		LoreState state = player.getAttachedOrCreate(ModAttachments.LORE);
 		LoreState updated = state.unlockAll(loreIds);
 		if (updated != state) {
 			player.setAttached(ModAttachments.LORE, updated);
 			sync(player); // V71: el Grimorio del cliente se entera al momento
+			if (notify) {
+				for (String id : loreIds) {
+					String key = LoreRules.noticeKey(id);
+					// Solo lo que no estaba desbloqueado antes: el aviso sale una vez por jugador.
+					if (key != null && !state.isUnlocked(id)) {
+						player.sendMessage(Text.translatable(key).formatted(Formatting.DARK_PURPLE, Formatting.ITALIC), false);
+					}
+				}
+			}
 		}
 	}
 

@@ -18,7 +18,7 @@ import os
 import re
 
 from check_lang import LOCALES
-from ui_catalog import TRANSLATIONS as UI_TRANSLATIONS
+from ui_catalog import KEYSTONE_TEXT, TRANSLATIONS as UI_TRANSLATIONS
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 L = os.path.join(ROOT, 'src/main/resources/assets/aptitudes/lang/')
@@ -285,16 +285,11 @@ UI = {
         'aptitudes.role.upgrade.branch_locked': 'Ya elegiste la otra rama de esta bifurcación',
         'aptitudes.paths.migrated': 'Sendas exclusivas: en %s conservas la senda %s y recuperas %s puntos de las demás.',
         'screen.aptitudes.paths.button': 'Sendas',
-        'screen.aptitudes.paths.title': '%s · Sendas',
         'screen.aptitudes.paths.level': 'Nivel de rol %s/%s',
         'screen.aptitudes.paths.points': 'Puntos libres: %s',
         'screen.aptitudes.paths.free': 'Elige una senda: es exclusiva (bloquea las otras dos)',
         'screen.aptitudes.paths.chosen': 'Tu senda',
-        'screen.aptitudes.paths.locked': 'Bloqueada: ya sigues %s',
-        'screen.aptitudes.paths.branch': 'Bifurcación: elige una',
-        'screen.aptitudes.paths.keystone': 'Piedra angular (nivel 50)',
         'screen.aptitudes.paths.learn': 'Aprender',
-        'screen.aptitudes.paths.back': 'Árbol',
         'screen.aptitudes.paths.confirm_title': '¿Elegir esta opción?',
         'screen.aptitudes.paths.confirm_path': 'Al aprender %s eliges la senda %s y se bloquean las otras dos de este rol. Solo podrás cambiarla reasignando el árbol.',
         'screen.aptitudes.paths.confirm_branch': 'Al aprender %s se bloquea la otra rama de la bifurcación. Solo podrás cambiarla reasignando el árbol.',
@@ -304,16 +299,11 @@ UI = {
         'aptitudes.role.upgrade.branch_locked': 'You already chose the other branch of this fork',
         'aptitudes.paths.migrated': 'Exclusive paths: in %s you keep the %s path and get back %s points from the others.',
         'screen.aptitudes.paths.button': 'Paths',
-        'screen.aptitudes.paths.title': '%s · Paths',
         'screen.aptitudes.paths.level': 'Role level %s/%s',
         'screen.aptitudes.paths.points': 'Free points: %s',
         'screen.aptitudes.paths.free': 'Choose a path: it is exclusive (locks the other two)',
         'screen.aptitudes.paths.chosen': 'Your path',
-        'screen.aptitudes.paths.locked': 'Locked: you already follow %s',
-        'screen.aptitudes.paths.branch': 'Fork: choose one',
-        'screen.aptitudes.paths.keystone': 'Keystone (level 50)',
         'screen.aptitudes.paths.learn': 'Learn',
-        'screen.aptitudes.paths.back': 'Tree',
         'screen.aptitudes.paths.confirm_title': 'Choose this option?',
         'screen.aptitudes.paths.confirm_path': 'Learning %s picks the %s path and locks the other two of this role. You can only change it by resetting the tree.',
         'screen.aptitudes.paths.confirm_branch': 'Learning %s locks the other branch of the fork. You can only change it by resetting the tree.',
@@ -453,8 +443,6 @@ def build(lang, data):
     assert len(KEYSTONES) == len(ROWS)
     out = {}
     for t, (name, desc_) in TEMPLATE[code].items():
-        out[f'keystone.aptitudes.{t}'] = name
-        out[f'keystone.aptitudes.{t}.desc'] = desc_
         out[f'subtitles.aptitudes.keystone_{t}'] = SUBTITLES[code][t]
     for index, (role, path, es_names, es_flavor, en_names, en_flavor) in enumerate(ROWS):
         tpl = templates[role][path - 1]
@@ -484,8 +472,6 @@ def build_local(lang):
         raise ValueError(f'Cobertura de nombres de senda incorrecta: {lang}')
     out = dict(UI[lang])
     for template, (name, text) in TEMPLATE[lang].items():
-        out[f'keystone.aptitudes.{template}'] = name
-        out[f'keystone.aptitudes.{template}.desc'] = text
         out[f'subtitles.aptitudes.keystone_{template}'] = SUBTITLES[lang][template]
     for role, path, *_ in ROWS:
         base = f'{role}_{LETTERS[path - 1]}'
@@ -514,41 +500,43 @@ for locale, labels in {
         'Você já segue outro caminho nesta classe (os caminhos são exclusivos)',
         'Você já escolheu o outro ramo desta bifurcação',
         'Caminhos exclusivos: em %s você mantém o caminho %s e recupera %s pontos dos demais.',
-        'Caminhos', '%s · Caminhos', 'Nível da classe %s/%s', 'Pontos livres: %s',
+        'Caminhos', 'Nível da classe %s/%s', 'Pontos livres: %s',
         'Escolha um caminho: ele é exclusivo (bloqueia os outros dois)', 'Seu caminho',
-        'Bloqueado: você já segue %s', 'Bifurcação: escolha um', 'Pedra angular (nível 50)',
-        'Aprender', 'Árvore', 'Escolher esta opção?',
+        'Aprender', 'Escolher esta opção?',
         'Aprender %s escolhe o caminho %s e bloqueia os outros dois desta classe. Só é possível mudar reiniciando a árvore.',
         'Aprender %s bloqueia o outro ramo da bifurcação. Só é possível mudar reiniciando a árvore.'),
     'fr_fr': (
         'Vous suivez déjà une autre voie pour ce rôle (les voies sont exclusives)',
         'Vous avez déjà choisi l’autre branche de cette bifurcation',
         'Voies exclusives : pour %s, vous gardez la voie %s et récupérez %s points des autres.',
-        'Voies', '%s · Voies', 'Niveau du rôle %s/%s', 'Points libres : %s',
+        'Voies', 'Niveau du rôle %s/%s', 'Points libres : %s',
         'Choisissez une voie : elle est exclusive (verrouille les deux autres)', 'Votre voie',
-        'Verrouillé : vous suivez déjà %s', 'Bifurcation : choisissez une branche', 'Pierre angulaire (niveau 50)',
-        'Apprendre', 'Arbre', 'Choisir cette option ?',
+        'Apprendre', 'Choisir cette option ?',
         'Apprendre %s choisit la voie %s et verrouille les deux autres pour ce rôle. Seule une réinitialisation de l’arbre permet de changer.',
         'Apprendre %s verrouille l’autre branche de la bifurcation. Seule une réinitialisation de l’arbre permet de changer.'),
     'de_de': (
         'Du folgst mit dieser Rolle bereits einem anderen Pfad (Pfade schließen einander aus)',
         'Du hast bereits den anderen Zweig dieser Verzweigung gewählt',
         'Exklusive Pfade: Bei %s behältst du den Pfad %s und erhältst %s Punkte der anderen zurück.',
-        'Pfade', '%s · Pfade', 'Rollenstufe %s/%s', 'Freie Punkte: %s',
+        'Pfade', 'Rollenstufe %s/%s', 'Freie Punkte: %s',
         'Wähle einen exklusiven Pfad (sperrt die beiden anderen)', 'Dein Pfad',
-        'Gesperrt: Du folgst bereits %s', 'Verzweigung: einen Zweig wählen', 'Schlüsselstein (Stufe 50)',
-        'Erlernen', 'Baum', 'Diese Option wählen?',
+        'Erlernen', 'Diese Option wählen?',
         'Durch das Erlernen von %s wählst du den Pfad %s und sperrst die beiden anderen dieser Rolle. Ein Wechsel erfordert das Zurücksetzen des Baums.',
         'Durch das Erlernen von %s sperrst du den anderen Zweig. Ein Wechsel erfordert das Zurücksetzen des Baums.'),
 }.items():
     UI[locale] = dict(zip(UI['en_us'], labels, strict=True))
 
 for index, locale in enumerate(LOCALES):
-    TEMPLATE[locale] = {key: (UI_TRANSLATIONS[f'keystone.aptitudes.{key}'][index],
-                              UI_TRANSLATIONS[f'keystone.aptitudes.{key}.desc'][index])
+    TEMPLATE[locale] = {key: (KEYSTONE_TEXT[f'keystone.aptitudes.{key}'][index],
+                              KEYSTONE_TEXT[f'keystone.aptitudes.{key}.desc'][index])
                         for key in TEMPLATE['en']}
     SUBTITLES[locale] = {key: UI_TRANSLATIONS[f'subtitles.aptitudes.keystone_{key}'][index]
                           for key in TEMPLATE['en']}
+
+
+RETIRED = [f'keystone.aptitudes.{t}{suffix}' for t in TEMPLATE['en'] for suffix in ('', '.desc')] + [
+    'screen.aptitudes.paths.title', 'screen.aptitudes.paths.locked', 'screen.aptitudes.paths.branch',
+    'screen.aptitudes.paths.keystone', 'screen.aptitudes.paths.back']
 
 
 def update(lang, data):
@@ -559,6 +547,9 @@ def update(lang, data):
         if old in data[guide]:
             data[guide] = data[guide].replace(old, repl)
     data.pop('screen.aptitudes.paths.keystone_soon', None)  # v46.0: aviso provisional, ya no se usa
+    # MEM-1: claves que el juego no lee (la piedra angular se nombra con su nodo S7; la vista de sendas se borró en v67).
+    for retired in RETIRED:
+        data.pop(retired, None)
     # Actualiza en su sitio las claves existentes y añade al final solo las nuevas.
     data.update(new)
     return data

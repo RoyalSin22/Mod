@@ -117,7 +117,7 @@ def report(result, total):
             groups.setdefault(".".join(key.split(".")[:2]), []).append(key)
         for group in sorted(groups):
             lines.append(f"- **{group}** ({len(groups[group])}): " + ", ".join(f"`{k}`" for k in sorted(groups[group])))
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines).rstrip("\n") + "\n"
 
 
 def main():

@@ -6,17 +6,20 @@ de interfaz se mantienen en UI de gen_evolved_lang y gen_path_lang.
 
 LOCALES = ('pt_br', 'fr_fr', 'de_de')
 TRANSLATIONS = {}
+# MEM-1: nombres y descripciones de las piedras angulares. No van a los JSON (el juego usa el nodo S7);
+# gen_path_lang.py los toma para escribir la descripción de ese nodo en pt/fr/de.
+KEYSTONE_TEXT = {}
 
 
-def add(prefix, rows):
+def add(prefix, rows, target=TRANSLATIONS):
     for row in rows.strip().splitlines():
         if not row.strip():
             continue
         key, *values = row.split('¦')
         key = prefix + key
-        if len(values) != 3 or key in TRANSLATIONS:
+        if len(values) != 3 or key in target:
             raise ValueError(f'Fila inválida o duplicada: {key}')
-        TRANSLATIONS[key] = tuple(v.replace('\\n', '\n') for v in values)
+        target[key] = tuple(v.replace('\\n', '\n') for v in values)
 
 
 add('', """
@@ -30,7 +33,6 @@ screen.aptitudes.level¦Nv. %s¦Niv. %s¦Stufe %s
 screen.aptitudes.max¦MÁX¦MAX¦MAX
 screen.aptitudes.xp¦XP: %s / %s¦XP : %s / %s¦EP: %s / %s
 screen.aptitudes.waiting¦Aguardando dados do servidor...¦En attente des données du serveur...¦Warte auf Serverdaten...
-screen.aptitudes.shift_hint¦Shift + clique: atribuir 5 pontos¦Maj + clic : attribuer 5 points¦Umschalt + Klick: 5 Punkte verteilen
 itemGroup.aptitudes.items¦Aptitudes¦Aptitudes¦Aptitudes
 """)
 
@@ -119,13 +121,9 @@ add('screen.aptitudes.', """
 roles.title¦Classes¦Rôles¦Rollen
 roles.set_primary¦Definir principal¦Choisir comme principal¦Als Hauptrolle
 roles.set_secondary¦Definir secundária¦Choisir comme secondaire¦Als Nebenrolle
-roles.change_cd¦Troca em %s min¦Changement dans %s min¦Wechsel in %s Min.
-roles.inactive_hint¦Escolha esta classe como principal ou secundária para usar sua árvore.¦Choisissez ce rôle comme principal ou secondaire pour utiliser son arbre.¦Wähle diese Rolle als Haupt- oder Nebenrolle, um ihren Baum zu nutzen.
 roles.active¦Ativa¦Actif¦Aktiv
 roles.passive¦Passiva¦Passif¦Passiv
 roles.requires¦Próximo grau: nível %s¦Rang suivant : niveau %s¦Nächster Rang: Stufe %s
-roles.active_info¦Mana: %s · Recarga: %s s · Espaço %s¦Mana : %s · Recharge : %s s · Emplacement %s¦Mana: %s · Abklingzeit: %s s · Platz %s
-roles.needs¦Requer: %s¦Nécessite : %s¦Benötigt: %s
 elements.header¦Elementos: %s/%s (máx. %s)¦Éléments : %s/%s (max %s)¦Elemente: %s/%s (max. %s)
 elements.choose¦Escolha um elemento!¦Choisissez un élément !¦Wähle ein Element!
 elements.next¦Próximo no nível %s¦Suivant au niveau %s¦Nächstes auf Stufe %s
@@ -141,15 +139,11 @@ forms.header¦Formas (clique para escolher)¦Formes (cliquer pour choisir)¦Form
 forms.selected¦Selecionada¦Sélectionnée¦Ausgewählt
 forms.unlocked¦Desbloqueada¦Débloquée¦Freigeschaltet
 forms.kills¦Derrotados: %s/%s¦Vaincus : %s/%s¦Besiegt: %s/%s
-uniques.title¦Habilidades únicas¦Capacités uniques¦Einzigartige Fähigkeiten
-uniques.rule¦Uma por servidor · uma por jogador¦Une par serveur · une par joueur¦Eine pro Server · eine pro Spieler
-uniques.cost¦Mana: %s · Recarga: %s s · Tecla H¦Mana : %s · Recharge : %s s · Touche H¦Mana: %s · Abklingzeit: %s s · Taste H
 confirm¦Confirmar¦Confirmer¦Bestätigen
 reset¦Redefinir¦Réinitialiser¦Zurücksetzen
 tab.attributes¦Atributos¦Attributs¦Attribute
 tab.skills¦Habilidades¦Compétences¦Fertigkeiten
 tab.roles¦Classes¦Rôles¦Rollen
-tab.uniques¦Únicas¦Uniques¦Einzigartige
 hint.attributes¦↑↓ Selecionar  ←→ Ajustar  Shift ×5  Enter Confirmar  Tab Página¦↑↓ Sélection  ←→ Ajuster  Maj ×5  Entrée Confirmer  Tab Page¦↑↓ Auswahl  ←→ Anpassen  Umschalt ×5  Eingabe Bestätigen  Tab Seite
 hint.tabs¦Tab: próxima página · Shift+Tab: anterior¦Tab : page suivante · Maj+Tab : précédente¦Tab: nächste Seite · Umschalt+Tab: vorherige
 attribute_points¦Pontos de atributo¦Points d'attribut¦Attributpunkte
@@ -193,7 +187,6 @@ skills_passives¦Habilidades e suas passivas (evoluem com o uso)¦Compétences e
 passives¦Passivas:¦Passifs :¦Passive Boni:
 affinity¦★ Afinidade de classe: +%s%%¦★ Affinité de rôle : +%s%%¦★ Rollenaffinität: +%s%%
 node.path¦Caminho¦Voie¦Pfad
-path.or¦ou¦ou¦oder
 milestones¦Marcos:¦Paliers :¦Meilensteine:
 milestone_line¦Nv. %s · %s: %s¦Niv. %s · %s : %s¦St. %s · %s: %s
 equip¦Espaço %s¦Emplacement %s¦Platz %s
@@ -221,7 +214,6 @@ hud.visible¦HUD visível¦ATH visible¦HUD sichtbar
 hud.reset¦Redefinir¦Réinitialiser¦Zurücksetzen
 hud.drag¦Arraste a barra de habilidades para movê-la¦Glissez la barre de capacités pour la déplacer¦Ziehe die Fähigkeitsleiste, um sie zu verschieben
 tree.passives¦PASSIVAS¦PASSIFS¦PASSIVE
-tree.paths¦CAMINHOS · ESCOLHA 1¦VOIES · CHOISIR 1¦PFADE · WÄHLE 1
 tree.actives¦ATIVAS¦ACTIFS¦AKTIVE
 node.legendary¦Lendária¦Légendaire¦Legendär
 accessories¦Acessórios¦Accessoires¦Accessoires
@@ -303,7 +295,6 @@ cycle_element¦Trocar elemento (Xamã); segure para a roda¦Changer d'élément 
 ability_5¦Habilidade definitiva¦Capacité ultime¦Ultimative Fähigkeit
 ability_6¦Habilidade única¦Capacité unique¦Einzigartige Fähigkeit
 ability_7¦Habilidade característica¦Capacité signature¦Signaturfähigkeit
-uniques¦Abrir habilidades únicas¦Ouvrir les capacités uniques¦Einzigartige Fähigkeiten öffnen
 toggle_hud¦Alternar HUD (Shift: ajustes)¦Afficher/masquer l'ATH (Maj : réglages)¦HUD umschalten (Umschalt: Einstellungen)
 accessories¦Acessórios¦Accessoires¦Accessoires
 party¦Abrir menu do grupo¦Ouvrir le menu de groupe¦Gruppenmenü öffnen
@@ -755,7 +746,6 @@ warden.desc¦Somente com a habilidade definitiva.¦Uniquement avec la capacité 
 add('aptitudes.role.', """
 levelup¦%s alcançou o nível %s! (+%s ponto(s) de árvore)¦%s atteint le niveau %s ! (+%s point(s) d'arbre)¦%s hat Stufe %s erreicht! (+%s Baumpunkt(e))
 tree_reset¦Seus pontos da árvore de %s foram restituídos porque as regras mudaram.¦Vos points d'arbre de %s ont été remboursés, car les règles ont changé.¦Deine Baumpunkte für %s wurden erstattet, weil sich die Regeln geändert haben.
-change_cooldown¦Você pode trocar de classe em %s min.¦Vous pourrez changer de rôle dans %s min.¦Du kannst in %s Min. die Rolle wechseln.
 primary_short¦[Principal]¦[Principal]¦[Hauptrolle]
 secondary_short¦[Secundária]¦[Secondaire]¦[Nebenrolle]
 upgrade.unknown_node¦Nó desconhecido.¦Nœud inconnu.¦Unbekannter Knoten.
@@ -1339,8 +1329,6 @@ contract_veteran.title¦Veterano da Guilda¦Vétéran de la guilde¦Gildenvetera
 contract_veteran.description¦Resgate 10 contratos da guilda¦Réclamez 10 contrats de guilde¦Rechne 10 Gildenaufträge ab
 guild_master.title¦Mestre da Guilda¦Maître de guilde¦Gildenmeister
 guild_master.description¦Alcance o grau Mestre na guilda (700 de reputação)¦Atteignez le rang Maître dans la guilde (700 de réputation)¦Erreiche den Gildenrang Meister (700 Ruf)
-summon_eclipse¦Invocador do Eclipse¦Invocateur de l'Éclipse¦Beschwörer der Finsternis
-summon_eclipse.description¦Convoque o Eclipse usando o Astrolábio do Crepúsculo em uma Fogueira¦Invoquez l'Éclipse avec l'Astrolabe du Crépuscule à un Feu de camp¦Beschwöre die Finsternis mit dem Astrolabium der Abenddämmerung an einem Lagerfeuer
 """)
 
 add('aptitudes.', """
@@ -1407,8 +1395,6 @@ phase_name.totality¦Totalidade¦Totalité¦Totalität
 phase_name.retreat¦Recuo¦Retrait¦Rückzug
 hud¦Eclipse · %s¦Éclipse · %s¦Finsternis · %s
 status.active¦Há um Eclipse em andamento (fase: %s).¦Une Éclipse est en cours (phase : %s).¦Eine Finsternis läuft (Phase: %s).
-status.next¦Próximo Eclipse em %s dias.¦Prochaine Éclipse dans %s jours.¦Nächste Finsternis in %s Tagen.
-status.disabled¦O Eclipse está desativado na configuração (%s).¦L'Éclipse est désactivée dans la configuration (%s).¦Die Finsternis ist in der Konfiguration deaktiviert (%s).
 command.started¦Eclipse iniciado.¦Éclipse démarrée.¦Finsternis gestartet.
 command.stopped¦Eclipse interrompido.¦Éclipse arrêtée.¦Finsternis beendet.
 command.already_active¦Já há um Eclipse em andamento.¦Une Éclipse est déjà en cours.¦Es läuft bereits eine Finsternis.
@@ -1482,7 +1468,7 @@ tempest¦Tempestade¦Tempête¦Sturm
 tempest.desc¦Seus críticos (e 15% dos seus outros golpes) lançam uma faísca que causa 3 de dano a outro inimigo próximo (1 s de recarga).¦Vos coups critiques (et 15% de vos autres coups) lancent une étincelle qui inflige 3 dégâts à un autre ennemi proche (recharge de 1 s).¦Deine kritischen Treffer (und 15% deiner übrigen Treffer) schleudern einen Funken, der einem weiteren nahen Feind 3 Schaden zufügt (1 s Abklingzeit).
 sanctuary¦Santuário¦Sanctuaire¦Zuflucht
 sanctuary.desc¦A cada 5 s, você e os aliados do grupo a até 8 blocos recuperam 2 de vida.¦Toutes les 5 s, vous et les alliés du groupe à moins de 8 blocs récupérez 2 points de santé.¦Alle 5 s heilen du und Gruppenverbündete im Umkreis von 8 Blöcken 2 Leben.
-""")
+""", KEYSTONE_TEXT)
 
 add('tutorial.aptitudes.', """
 step.guide¦Obtenha o Grimório de Aptitudes¦Obtenez le Grimoire d'Aptitudes¦Erhalte das Aptitudes-Grimoire
@@ -1526,12 +1512,9 @@ ring.5¦V¦V¦V
 add('screen.aptitudes.tree.', """
 tab_talents¦Talentos¦Talents¦Talente
 rank¦Grau %s/%s¦Rang %s/%s¦Rang %s/%s
-either¦%s ou %s¦%s ou %s¦%s oder %s
 """)
 
 add('', """
-talent.aptitudes_piloto.paso_ligero.name¦Passo leve¦Pas léger¦Leichter Schritt
-talent.aptitudes_piloto.paso_firme.name¦Passo firme¦Pas assuré¦Sicherer Schritt
 """)
 
 add('forge.aptitudes.', """

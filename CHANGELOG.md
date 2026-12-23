@@ -5,11 +5,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
-### Mantenimiento (MEM-1, claves de idioma sin usar)
+### Mantenimiento (MEM-1, claves de idioma sin usar y avisos del lore)
 - Nuevo `tools/lang/find_unused_keys.py`: clasifica las claves de `en_us.json` (literales, de registro, armadas en el código o sin
   rastro) y escribe `docs/AUDITORIA_CLAVES_SIN_USAR.md`. Solo informa.
-- 51 claves candidatas revisadas a mano en `docs/AUDITORIA_CODIGO_SIN_USAR.md` §6 (piedras angulares duplicadas, pantallas anteriores
-  a v67, avisos de lore que nunca se envían…), con el generador que crea cada grupo. No se borra ninguna sin el visto bueno del autor.
+- 51 claves revisadas a mano (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §6). Por decisión del autor, **45 borradas** de los 11 idiomas y de
+  sus generadores (piedras angulares duplicadas del nodo S7, pantallas anteriores a v67, un logro y estados del Eclipse que no existen,
+  una tecla sin registrar y restos del piloto de talentos) y **6 conectadas**:
+- **Avisos del lore:** al desbloquear por primera vez la Niebla, la Lluvia de brasas, la caída del Custodio, la cámara de diamante, el
+  sacrificio del Damnorath o el final del Eclipse, sale en el chat una línea morada en cursiva. No sale al migrar mundos antiguos.
+  `LoreRules.noticeKey` (`LoreNoticeRulesTest`). **Sin probar en partida.**
 
 ### Añadido (V103 fase 3: Luz y Sombra)
 - **Luz y Sombra se pueden elegir:** una al nivel 40 del Chamán y la otra al 50, en casillas propias. Entre los dos niveles se puede cambiar una por otra

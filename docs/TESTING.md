@@ -234,6 +234,9 @@ sincronización va y vuelve completo y rechaza tamaños absurdos), `LoreCatalogT
 6 idiomas). En partida (pendiente): 1) abrir el Grimorio y ver «Crónicas» con 3/18; 2) iniciar la Niebla con el aldeano y
 comprobar que aparecen «La Huella de los Caídos» y su crónica; 3) sobrevivir a dos Eclipses para revelar «El juramento sin cumplir»; lo mismo con la Lluvia de brasas, la caída del Custodio, la
 cámara de diamante, el Eclipse (inicio y final) y la Cripta; 4) comprobar el desplazamiento de textos largos y el botón Volver.
+5) **Avisos (MEM-1):** al convocar la Niebla o la Lluvia, al caer el Custodio, al completar la cámara de diamante, al sacrificar el
+Damnorath y al terminar el Eclipse sale una línea morada en cursiva en el chat (una sola vez por jugador); al entrar con un
+mundo antiguo no sale ninguna. Prueba automática: `guide/LoreNoticeRulesTest`.
 
 ## V70 — Templo del Custodio hondo
 

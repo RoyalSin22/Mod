@@ -105,7 +105,7 @@ El historial de git no adelgaza (reescribirlo está prohibido): lo que baja es e
 `python3 tools/lang/find_unused_keys.py --out docs/AUDITORIA_CLAVES_SIN_USAR.md` clasifica las 4 645 claves de `en_us.json`. Se cuentan
 como usadas las que aparecen tal cual (819), las que pone el juego por el id de registro (145) y las que el código arma con un
 prefijo más un id que existe (3 630; incluye `config.aptitudes.field.<campo>`, las sendas `<rol>_<senda><escalón>` y `boss_<jefe>`).
-Quedan **51 candidatas**, revisadas a mano una por una. **No se ha borrado ninguna**: falta el visto bueno del autor.
+Quedaban **51 candidatas**, revisadas a mano una por una. **Resultado (2026-12-23, decisión del autor): 45 borradas y 6 conectadas** (ver al final).
 
 | Grupo | Claves | Por qué sobran | Las genera |
 |---|---|---|---|
@@ -121,3 +121,9 @@ Quedan **51 candidatas**, revisadas a mano una por una. **No se ha borrado ningu
 
 Para borrarlas hay que quitarlas **de su generador** y regenerar los 11 idiomas; si solo se quitan del JSON, los `--check` del CI
 fallan. Los avisos del lore (6) quizá convenga **conectarlos** en vez de borrarlos: decide el autor.
+
+**Hecho (2026-12-23).** Se borraron las 45 claves de los 11 idiomas y de sus generadores: `gen_path_lang.py` deja de escribir
+`keystone.aptitudes.*` (sus textos siguen en `ui_catalog.KEYSTONE_TEXT` porque dan la descripción del nodo S7 en pt/fr/de) y las cinco
+de la vista de sendas, y `ui_catalog.py` pierde 20 filas. Los seis avisos del lore se **conectaron**: `LoreManager` los envía al chat
+al desbloquear la entrada por primera vez, salvo en la migración al conectarse (`LoreRules.noticeKey`, `LoreNoticeRulesTest`).
+`find_unused_keys.py` ya no encuentra ninguna clave sin uso (4 600 claves).
