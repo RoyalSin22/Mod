@@ -34,5 +34,6 @@ class MixRulesTest {
 		assertTrue(MixRules.charges("elemental_aura"));
 		assertFalse(MixRules.charges("elementalist_n8"));
 		assertFalse(MixRules.charges("elementalist_n10"));
+		assertFalse(MixRules.charges("elementalist_n11"));
 	}
 }

@@ -31,7 +31,7 @@ import static dev.aptitudes.ability.BerserkerRules.windowOpen;
 import static dev.aptitudes.ability.ElementalistRules.*;
 
 /**
- * v67 (F5): las 10 habilidades nuevas del Chamán (N1–N10). Cifras en {@link ElementalistRules} (puro, JUnit). Los
+ * v67 (F5): las 11 habilidades nuevas del Chamán (N1–N10 y, desde V103, la Técnica N11 en {@link ElementArts}). Cifras en {@link ElementalistRules} (puro, JUnit). Los
  * efectos por elemento viven en {@link #applyElement}: un único conmutador que usan todas las
  * habilidades. Estado en memoria: al reiniciar el servidor se pierden el cambio de marea, la armonía y la forma.
  */
@@ -42,7 +42,6 @@ public final class ElementalistKit {
 		Element last;
 		long steadyReadyAt;
 		long tideUntil;
-		long formUntil;
 		long harmonyUntil;
 		final Map<Element, Long> recent = new EnumMap<>(Element.class);
 	}
@@ -58,6 +57,7 @@ public final class ElementalistKit {
 		Abilities.register(N + "6", ElementalistKit::elementalTotem);
 		Abilities.register(N + "8", ElementalistKit::elementalForm);
 		Abilities.register(N + "10", ElementalistKit::elementalCollapse);
+		Abilities.register(N + "11", ElementArts::technique);
 	}
 
 	// ------------------------------------------------------------------------------------------------------ Activas
@@ -115,34 +115,23 @@ public final class ElementalistKit {
 		return true;
 	}
 
-	/** N6 Tótem elemental: un tótem que lanza el elemento al enemigo más cercano cada segundo. */
+	/** N6 Tótem elemental: un pulso por segundo, distinto en cada elemento ({@link ElementArts#totemPulse}). */
 	private static boolean elementalTotem(ServerPlayerEntity p, int rank) {
 		Element element = active(p);
 		if (element == null) return false;
 		Vec3d at = Targeting.lookEnd(p, TOTEM_RANGE);
 		float damage = (float) totemDamage(rank, KitSupport.scale());
-		AbilityState.repeat(p.getServer(), TOTEM_PULSES, TOTEM_INTERVAL_TICKS, i -> {
-			if (!p.isAlive()) return;
-			var world = p.getServerWorld();
-			world.spawnParticles(element.particle(), at.x, at.y + 1.2, at.z, 6, 0.2, 0.6, 0.2, 0.02);
-			LivingEntity target = world.getEntitiesByClass(LivingEntity.class, new Box(at, at).expand(TOTEM_RADIUS),
-							e -> Targeting.isHostileImpactTarget(p, e)).stream()
-					.min(Comparator.comparingDouble(e -> e.squaredDistanceTo(at))).orElse(null);
-			if (target == null) return;
-			Targeting.particleLine(world, element.particle(), at.add(0, 1.2, 0), target.getPos().add(0, target.getHeight() / 2, 0));
-			applyElement(p, element, target, damage);
-		});
+		ElementArts.pulses(p, TOTEM_PULSES, TOTEM_INTERVAL_TICKS, i -> ElementArts.totemPulse(p, element, at, damage));
 		KitSupport.sound(p, SoundEvents.BLOCK_END_PORTAL_FRAME_FILL, 1.0f);
 		return true;
 	}
 
-	/** N8 Forma elemental: tus golpes llevan el efecto del elemento activo y te resguardas. */
+	/** N8 Forma elemental: tus golpes llevan el efecto del elemento y ganas su defensa ({@link ElementForm}). */
 	private static boolean elementalForm(ServerPlayerEntity p, int rank) {
-		if (active(p) == null) return false;
-		int ticks = formTicks(rank);
-		state(p).formUntil = KitSupport.now(p) + ticks;
-		KitSupport.effect(p, StatusEffects.RESISTANCE, ticks, 0);
-		Targeting.burst(p.getServerWorld(), active(p).particle(), p, 30, 0.8);
+		Element element = active(p);
+		if (element == null) return false;
+		ElementForm.start(p, element, formTicks(rank));
+		Targeting.burst(p.getServerWorld(), element.particle(), p, 30, 0.8);
 		KitSupport.sound(p, SoundEvents.BLOCK_BEACON_POWER_SELECT, 1.2f);
 		return true;
 	}
@@ -185,9 +174,7 @@ public final class ElementalistKit {
 		if (!direct || damage <= 0) return;
 		Element element = active(p);
 		if (element == null) return;
-		State s = STATES.get(p.getUuid());
-		long now = KitSupport.now(p);
-		if (s != null && windowOpen(now, s.formUntil)) applyElement(p, element, target, 0f);
+		ElementForm.onHit(p, target);
 		int echo = RoleManager.activeRank(p, N + "2");
 		if (echo > 0 && p.getRandom().nextDouble() < echoChance(echo)) {
 			applyElement(p, element, target, 0f);
@@ -231,6 +218,7 @@ public final class ElementalistKit {
 		long now = server.getTicks();
 		if (now % 4 != 0) return;
 		ElementEvolution.tick(server);
+		ElementForm.tick(server);
 		for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
 			if (RoleManager.activeRank(p, N + "1") <= 0 && !STATES.containsKey(p.getUuid())) continue;
 			RoleData data = RoleManager.get(p);
@@ -248,13 +236,13 @@ public final class ElementalistKit {
 
 	// ----------------------------------------------------------------------------------------------------- Ayudas
 
-	private static Element active(ServerPlayerEntity p) {
+	static Element active(ServerPlayerEntity p) {
 		RoleData data = RoleManager.get(p);
 		return data.isActive(Role.ELEMENTALIST) ? data.activeElement() : null;
 	}
 
 	/** Efecto del elemento sobre {@code e}, con {@code damage} de daño mágico (0 = solo el efecto). */
-	private static void applyElement(ServerPlayerEntity p, Element element, LivingEntity e, float damage) {
+	static void applyElement(ServerPlayerEntity p, Element element, LivingEntity e, float damage) {
 		DamageSource magic = KitSupport.magic(p);
 		boolean undead = e.getType().isIn(EntityTypeTags.UNDEAD);
 		Vec3d away = e.getPos().subtract(p.getPos()).multiply(1, 0, 1);
