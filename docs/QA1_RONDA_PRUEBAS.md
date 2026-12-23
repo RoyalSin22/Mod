@@ -85,7 +85,7 @@ Preparación: **copia** de tu mundo de juego habitual.
 | ✓ | Qué | Qué mirar | Pasos |
 |---|---|---|---|
 | ☐ | Carga sin errores | El mundo abre, los roles y el progreso siguen, no hay errores en `latest.log` | — |
-| ☐ | Configuración por categorías (CFG-1 fase 1) | La pantalla de configuración muestra las 8 categorías y todas las opciones siguen ahí | Fila CFG-1 del plan maestro |
+| ☐ | Configuración por categorías y perfiles (CFG-1) | La pantalla muestra las 8 categorías y todas las opciones siguen ahí; los perfiles Casual / Normal / Souls cambian los valores esperados y se pueden deshacer | Fila CFG-1 del plan maestro |
 | ☐ | Eventos | `/aptitudes event start soul_fog`, `ember_rain` y `eclipse`: aparecen sus criaturas y sus jefes | «T1 — eventos por activación» |
 
 ---
