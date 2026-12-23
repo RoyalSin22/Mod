@@ -4,29 +4,25 @@ import dev.aptitudes.role.KeystoneRules.Template;
 import org.junit.Test;
 
 import java.util.ArrayList;
-import java.util.EnumSet;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
-/** FIX-02: qué piedra angular dispara el remate de combo (Y5). */
+/** FIX-02: qué piedra angular dispara el remate de combo (Y5) y las cifras propias de ese remate. */
 public class ComboKeystoneRulesTest {
 	@Test public void primaryRoleGoesBeforeSecondaryWhateverTheEnumOrder() {
-		assertEquals(List.of(Template.TEMPEST, Template.BULWARK),
-				ComboKeystoneRules.candidates(Template.TEMPEST, Template.BULWARK));
-		assertEquals(List.of(Template.BULWARK, Template.TEMPEST),
-				ComboKeystoneRules.candidates(Template.BULWARK, Template.TEMPEST));
+		assertEquals(List.of(Template.TEMPEST, Template.CARNAGE),
+				ComboKeystoneRules.candidates(Template.TEMPEST, Template.CARNAGE));
+		assertEquals(List.of(Template.CARNAGE, Template.TEMPEST),
+				ComboKeystoneRules.candidates(Template.CARNAGE, Template.TEMPEST));
 	}
 
-	@Test public void templateWithoutComboEffectDoesNotHideTheOtherRole() {
-		assertEquals(List.of(Template.TEMPEST), ComboKeystoneRules.candidates(Template.CARNAGE, Template.TEMPEST));
-		assertEquals(List.of(Template.SPECTER), ComboKeystoneRules.candidates(Template.SPECTER, Template.OVERLOAD));
-	}
-
-	@Test public void missingRepeatedOrIneffectiveTemplatesAreSkipped() {
+	@Test public void missingOrRepeatedTemplatesAreSkipped() {
 		assertEquals(List.of(), ComboKeystoneRules.candidates(null, null));
-		assertEquals(List.of(), ComboKeystoneRules.candidates(Template.LEGION, Template.FORTUNE));
+		assertEquals(List.of(Template.LEGION), ComboKeystoneRules.candidates(Template.LEGION, null));
 		assertEquals(List.of(Template.SANCTUARY), ComboKeystoneRules.candidates(null, Template.SANCTUARY));
 		assertEquals(List.of(Template.SPECTER), ComboKeystoneRules.candidates(Template.SPECTER, Template.SPECTER));
 	}
@@ -37,39 +33,61 @@ public class ComboKeystoneRulesTest {
 		assertEquals(List.of(Template.TEMPEST), tried);
 
 		tried.clear();
-		assertEquals(Template.BULWARK, ComboKeystoneRules.trigger(Template.SANCTUARY, Template.BULWARK, t -> {
+		assertEquals(Template.BULWARK, ComboKeystoneRules.trigger(Template.LEGION, Template.BULWARK, t -> {
 			tried.add(t);
 			return t == Template.BULWARK;
 		}));
-		assertEquals(List.of(Template.SANCTUARY, Template.BULWARK), tried);
+		assertEquals(List.of(Template.LEGION, Template.BULWARK), tried);
 	}
 
 	@Test public void nothingTriggersWhenNoEffectHappens() {
 		assertNull(ComboKeystoneRules.trigger(Template.TEMPEST, Template.SANCTUARY, t -> false));
-		assertNull(ComboKeystoneRules.trigger(Template.CARNAGE, Template.LEGION, t -> true));
+		assertNull(ComboKeystoneRules.trigger(null, null, t -> true));
 	}
 
-	/** Las 60 sendas y todas sus parejas de roles distintos: si alguna plantilla sirve, siempre se elige una que sirve. */
-	@Test public void everyPairOfPathsPicksAnEffectiveTemplateIfThereIsOne() {
-		EnumSet<Template> effective = EnumSet.of(Template.BULWARK, Template.SPECTER, Template.TEMPEST, Template.SANCTUARY);
-		int withoutEffect = 0;
-		int usablePairs = 0;
-		for (String a : KeystoneRules.roles()) {
-			for (int pa = 1; pa <= 3; pa++) {
-				Template first = KeystoneRules.template(a, pa);
-				if (!effective.contains(first)) withoutEffect++;
-				for (String b : KeystoneRules.roles()) {
-					if (a.equals(b)) continue;
-					for (int pb = 1; pb <= 3; pb++) {
-						Template second = KeystoneRules.template(b, pb);
-						Template expected = effective.contains(first) ? first : effective.contains(second) ? second : null;
-						if (expected != null && a.compareTo(b) < 0) usablePairs++;
-						assertEquals(a + pa + "+" + b + pb, expected, ComboKeystoneRules.trigger(first, second, t -> true));
-					}
+	/** Las 60 sendas entran en juego: todas ofrecen su propia plantilla cuando son la del rol principal. */
+	@Test public void everyPathOffersItsOwnTemplateFirst() {
+		int paths = 0;
+		for (String role : KeystoneRules.roles()) {
+			for (int path = 1; path <= 3; path++) {
+				Template own = KeystoneRules.template(role, path);
+				for (Template other : Template.values()) {
+					assertEquals(role + path, own, ComboKeystoneRules.trigger(own, other, t -> true));
 				}
+				paths++;
 			}
 		}
-		assertEquals(32, withoutEffect);
-		assertEquals(1230, usablePairs); // parejas sin orden; antes 655 elegían una plantilla sin efecto
+		assertEquals(60, paths);
+	}
+
+	@Test public void legionHealsOnePerMinionUpToThree() {
+		assertEquals(0f, ComboKeystoneRules.legionOwnerHeal(-1), 0f);
+		assertEquals(0f, ComboKeystoneRules.legionOwnerHeal(0), 0f);
+		assertEquals(2f, ComboKeystoneRules.legionOwnerHeal(2), 0f);
+		assertEquals(3f, ComboKeystoneRules.legionOwnerHeal(3), 0f);
+		assertEquals(3f, ComboKeystoneRules.legionOwnerHeal(9), 0f);
+		assertEquals(4f, ComboKeystoneRules.legionMinionHeal(20f), 1e-6f);
+		assertEquals(0f, ComboKeystoneRules.legionMinionHeal(-5f), 0f);
+	}
+
+	@Test public void contagionCopiesTheRemainingTimeUpToFiveSeconds() {
+		assertEquals(60, ComboKeystoneRules.contagionTicks(60));
+		assertEquals(100, ComboKeystoneRules.contagionTicks(100));
+		assertEquals(100, ComboKeystoneRules.contagionTicks(6000));
+		assertEquals(0, ComboKeystoneRules.contagionTicks(-1)); // efecto infinito: no se copia
+	}
+
+	@Test public void fortuneDoublesTheChanceOnlyForAMarkedKill() {
+		assertEquals(0.25, ComboKeystoneRules.fortuneChance(0.25, false), 0);
+		assertEquals(0.50, ComboKeystoneRules.fortuneChance(0.25, true), 1e-9);
+		assertEquals(1.0, ComboKeystoneRules.fortuneChance(0.8, true), 0);
+		assertEquals(0.0, ComboKeystoneRules.fortuneChance(0, true), 0); // desactivada en la configuración
+	}
+
+	@Test public void fortuneMarkLastsFiveSeconds() {
+		long until = ComboKeystoneRules.fortuneMarkUntil(1000);
+		assertTrue(ComboKeystoneRules.fortuneMarkActive(1000, until));
+		assertTrue(ComboKeystoneRules.fortuneMarkActive(1100, until));
+		assertFalse(ComboKeystoneRules.fortuneMarkActive(1101, until));
 	}
 }
