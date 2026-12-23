@@ -5,6 +5,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Documentación (ART-5, créditos y licencias)
+- `CREDITS.md` actualizado: procedencia de cada parte del arte (IA con su encargo, programa, Blockbench o «por confirmar»), audio,
+  textos y código; quita unas líneas del README que se habían colado en sus notas.
+- `LICENSES.md` nuevo: dependencias con versión, papel y licencia (incluida Player Animation Library) y aclaración de que el JAR
+  no lleva bibliotecas de terceros dentro.
+
 ### Añadido (CFG-1 fase 2, perfiles de dificultad)
 - Botón **Perfil…** en la pantalla de configuración (solo operadores): compara el valor actual con Casual, Normal y Souls y, tras
   confirmar, el servidor aplica de una vez 10 opciones de dificultad (XP base de habilidades y roles, pérdida al morir, élites,
