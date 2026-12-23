@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.Element;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleManager;
@@ -213,7 +214,7 @@ public final class Ultimates {
 				Targeting.particleLine(world(p), BLOOD, e.getPos().add(0, 1, 0), p.getPos().add(0, 1, 0));
 				total += 6.0f;
 			}
-			p.heal(total * 0.5f);
+			CombatEvents.heal(p, p, total * 0.5f, HealRules.Kind.LIFESTEAL);
 			int missing = Minions.MAX_MINIONS - AbilityState.minionsOf(p).size();
 			for (int i = 0; i < missing; i++) {
 				Minions.spawn(p, i % 2 == 0 ? EntityType.ZOMBIE : EntityType.SKELETON, i);
@@ -262,7 +263,9 @@ public final class Ultimates {
 				effect(p, StatusEffects.SPEED, 400, 1);
 				result = "power";
 			} else if (roll < 50) { // 20 %: curación total
+				float before = p.getHealth();
 				p.setHealth(p.getMaxHealth());
+				CombatEvents.measureHeal(p, p, before, HealRules.Kind.SELF);
 				p.getHungerManager().add(20, 20.0f);
 				result = "heal";
 			} else if (roll < 70) { // 20 %: lluvia de oro
@@ -301,7 +304,7 @@ public final class Ultimates {
 		// Cambiaformas – Forma primordial: te conviertes en Warden durante 20 s (gratis, sin gasto de energía).
 		REGISTRY.put(Role.SHAPESHIFTER, (p, r) -> {
 			dev.aptitudes.morph.MorphManager.morph(p, EntityType.WARDEN, 20 * 20, 20.0f);
-			p.heal(20.0f);
+			CombatEvents.heal(p, p, 20.0f, HealRules.Kind.SELF);
 			sound(p, SoundEvents.ENTITY_WARDEN_EMERGE, 1.0f);
 			return true;
 		});

@@ -1,6 +1,7 @@
 package dev.aptitudes.ability;
 
 import dev.aptitudes.Aptitudes;
+import dev.aptitudes.logic.HealRules;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
@@ -52,7 +53,7 @@ public final class CombatEvents {
 		}
 
 		/** Una curación aplicada con {@link CombatEvents#heal}: {@code effective} es lo que subió la vida, {@code over} lo que sobró. */
-		default void onHeal(ServerPlayerEntity healer, LivingEntity target, double effective, double over, int tick) {
+		default void onHeal(ServerPlayerEntity healer, LivingEntity target, HealRules.Kind kind, double effective, double over, int tick) {
 		}
 	}
 
@@ -117,23 +118,36 @@ public final class CombatEvents {
 	}
 
 	/**
-	 * V96: cura a {@code target} y avisa a los oyentes de cuánto fue curación efectiva y cuánto sobrecuración. Es el punto común para las
-	 * habilidades de curación; si no se usa, la curación funciona igual pero no cuenta en la telemetría ni da señal.
+	 * V96/FIX-04: punto común de las curaciones que hace un jugador. {@code kind} decide si lleva el bono de la postura de Apoyo y si da
+	 * señal; la telemetría las cuenta todas ({@link HealRules}).
 	 *
 	 * @return la curación efectiva (puntos de vida que subieron de verdad)
 	 */
-	public static double heal(ServerPlayerEntity healer, LivingEntity target, float amount) {
-		// EST-1: la postura de Apoyo cura más.
-		amount = (float) (amount * StanceMechanics.multiplier(healer, dev.aptitudes.logic.StanceRules.Stat.HEALING));
+	public static double heal(ServerPlayerEntity healer, LivingEntity target, float amount, HealRules.Kind kind) {
 		float before = target.getHealth();
+		if (!HealRules.applies(before, amount)) return 0;
+		// EST-1: la postura de Apoyo cura más.
+		if (kind.stanceBonus()) {
+			amount = HealRules.amount(kind, amount, StanceMechanics.multiplier(healer, dev.aptitudes.logic.StanceRules.Stat.HEALING));
+		}
 		target.heal(amount);
+		return report(healer, target, before, amount, kind);
+	}
+
+	/** FIX-04: mide una curación que se aplicó fijando la vida (sin {@code heal}); no la cambia. */
+	public static void measureHeal(ServerPlayerEntity healer, LivingEntity target, float before, HealRules.Kind kind) {
+		float amount = target.getHealth() - before;
+		if (HealRules.applies(before, amount)) report(healer, target, before, amount, kind);
+	}
+
+	private static double report(ServerPlayerEntity healer, LivingEntity target, float before, float amount, HealRules.Kind kind) {
 		double effective = dev.aptitudes.logic.ImpactFeedbackRules.effectiveHeal(before, target.getMaxHealth(), amount);
 		double over = dev.aptitudes.logic.ImpactFeedbackRules.overheal(before, target.getMaxHealth(), amount);
 		if (healer.getServer() == null) return effective;
 		int tick = healer.getServer().getTicks();
 		for (Listener l : LISTENERS) {
 			try {
-				l.onHeal(healer, target, effective, over, tick);
+				l.onHeal(healer, target, kind, effective, over, tick);
 			} catch (RuntimeException e) {
 				Aptitudes.LOGGER.error("Error en un oyente de combate (curación)", e);
 			}
