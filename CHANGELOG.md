@@ -9,11 +9,45 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Nuevo `tools/lang/find_unused_keys.py`: clasifica las claves de `en_us.json` (literales, de registro, armadas en el código o sin
   rastro) y escribe `docs/AUDITORIA_CLAVES_SIN_USAR.md`. Solo informa.
 - 51 claves revisadas a mano (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §6). Por decisión del autor, **45 borradas** de los 11 idiomas y de
-  sus generadores (piedras angulares duplicadas del nodo S7, pantallas anteriores a v67, un logro y estados del Eclipse que no existen,
-  una tecla sin registrar y restos del piloto de talentos) y **6 conectadas**:
+  sus generadores (restos de la antigua pantalla de sendas, de la de habilidades únicas y de la de roles anterior a v67, el aviso de
+  la espera para cambiar de rol, dos textos de estado del Eclipse, piedras angulares duplicadas del nodo S7, un logro que no existe
+  y restos del piloto de talentos) y **6 conectadas**:
 - **Avisos del lore:** al desbloquear por primera vez la Niebla, la Lluvia de brasas, la caída del Custodio, la cámara de diamante, el
   sacrificio del Damnorath o el final del Eclipse, sale en el chat una línea morada en cursiva. No sale al migrar mundos antiguos.
   `LoreRules.noticeKey` (`LoreNoticeRulesTest`). **Sin probar en partida.**
+
+### Cambiado (reparto del Gran Osario: daño de las invocaciones)
+- El daño de las invocaciones y mascotas de un jugador suma entero para el mínimo del trofeo (`osarioBossMinDamagePercent`) si él hizo
+  en persona al menos el 2 % de la vida del jefe (6,8 de 340); sin ese mínimo solo cuenta el suyo. Decisión del autor. Se atribuye con
+  `CombatEvents.ownerOf`, como en la telemetría, y se guarda aparte en el NBT del jefe (los ya guardados se leen sin problema).
+  Pruebas en `OsarioBossRulesTest`. **Sin probar en partida.**
+
+### Corregido (FIX-02 parte 1, piedra angular en el remate de combo)
+- El remate de combo (sinergia Y5) elegía la primera piedra angular por el orden interno de la lista. Con dos roles, 655 de las 1.230
+  combinaciones con alguna válida elegían una sin efecto en el remate. Ahora manda la del rol principal y, si no hace nada, se
+  prueba la del secundario (`role/ComboKeystoneRules`, puro, con `ComboKeystoneRulesTest`).
+- La sinergia solo se marca, y la espera de 20 s solo se gasta, si hubo efecto. Antes se gastaban siempre.
+- La chispa de Tempestad del remate ahora sí daña al enemigo rematado: la invulnerabilidad breve tras el golpe la anulaba. Tampoco
+  cuenta ya como primer golpe del combo siguiente.
+- Carnicería, Sobrecarga, Detonación, Contagio, Legión y Fortuna siguen sin efecto en el remate: la propuesta está en
+  `docs/FIX02_REMATE_ANGULAR.md`, pendiente de aprobación. **Sin probar en partida.**
+
+### Corregido (FIX-07, sinergia Y4 desfasada)
+- El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura
+  Ascendida no llegaba y al quitársela se quedaba puesto. Ahora se revisa cada segundo y sigue a la armadura puesta. El valor no cambia
+  (`synergyBonusY4Defense`). El aviso de sinergia sale al activarse, no cada segundo (`ArmorSynergyRulesTest`). **Sin probar en partida.**
+
+### Corregido (FIX-01, reparto del Gran Osario)
+- El golpe que mata al Gran Osario ya cuenta para el mínimo de `osarioBossMinDamagePercent`. Antes se anotaba después del reparto y
+  quien llegaba al mínimo justo con ese golpe se quedaba sin trofeo. Ahora el daño se anota en `applyDamage`, antes de `onDeath`.
+- El reparto se cierra una sola vez: `OsarioBossRules.settle` elige a los jugadores y vacía las cuentas de daño. Pruebas del umbral
+  exacto en `OsarioBossRulesTest`. El daño de las invocaciones sigue sin contar. **Sin probar en partida.**
+
+### Documentación (ART-5, créditos y licencias)
+- `CREDITS.md` actualizado: procedencia de cada parte del arte (IA con su encargo, programa, Blockbench o «por confirmar»), audio,
+  textos y código; quita unas líneas del README que se habían colado en sus notas.
+- `LICENSES.md` nuevo: dependencias con versión, papel y licencia (incluida Player Animation Library) y aclaración de que el JAR
+  no lleva bibliotecas de terceros dentro.
 
 ### Añadido (V103 fase 3: Luz y Sombra)
 - **Luz y Sombra se pueden elegir:** una al nivel 40 del Chamán y la otra al 50, en casillas propias. Entre los dos niveles se puede cambiar una por otra
@@ -36,6 +70,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   confirmar, el servidor aplica de una vez 10 opciones de dificultad (XP base de habilidades y roles, pérdida al morir, élites,
   Eclipse, Amenaza, parada tardía y reinicio propio). Normal son exactamente los valores por defecto; nada se sale de los límites
   (`ConfigProfileRulesTest`). El resto de la configuración no cambia y no se cambia ningún valor por defecto. **Sin probar en partida.**
+
+### Corregido (FIX-08, pruebas de Herbolista y Druida en bucle)
+- **Flores y brotes con rendimiento decreciente**, el mismo del Ingeniero (`xpDiminishing*`): a partir de 20 por minuto la XP de rol baja.
+- **La prueba de Maestro no cuenta repeticiones:** ni romper una flor que colocó un jugador, ni plantar donde ya se plantó sin que
+  después se talara un árbol allí. Antes bastaba con colocar y romper la misma flor (500) o el mismo brote (300).
+- Cultivos maduros, antorcha brillante y bayas siguen dando XP completa y cuentan siempre.
+- `PlacementTracker` ahora marca también las flores (antes ninguna planta) y la marca se consulta una sola vez por rotura, en `XpEvents`,
+  que pasa el resultado a `RoleEvents.onHarvest`. Los huecos plantados se guardan solo en memoria: reiniciar el servidor los olvida.
+- Pruebas: `GatherRulesTest`. **Sin probar en partida.**
 
 ### Añadido (EST-1, postura del Chamán, 2026-12-22)
 - Con el rediseño V103 ya en `main` (su arma sigue siendo el orbe elemental), el Chamán tiene postura de **Foco arcano**: orbe a la altura del pecho

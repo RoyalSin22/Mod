@@ -293,6 +293,8 @@ Pendiente en partida (autor), porque exige un jugador y el cliente:
    cosecha desde la fase 3). El lamento invoca 2 Errantes (máximo 4) y con ellos vivos el jefe recibe mucho menos daño.
 3. **Reparto:** al derrotarlo, cada jugador con al menos el 10 por ciento de su vida en daño recibe 1 Cráneo del Gran
    Osario y de 6 a 10 fragmentos; quien casi no peleó no recibe nada. El trofeo no se puede aplicar a armas.
+   **Invocaciones:** con al menos 6,8 de daño propio (2 por ciento de 340), el de los esbirros, el gólem o los lobos suma entero para
+   llegar a 34; sin ese mínimo propio no hay trofeo aunque las invocaciones hagan todo el daño.
 4. **Fin de Niebla:** si la Niebla cierra con el jefe vivo, sigue 5 minutos (6000 ticks) y se disuelve sin botín ni XP. Los
    Errantes invocados desaparecen con él y no sueltan Jirón.
 5. **Bestiario y logro:** la entrada «Gran Osario Quebrado» (14.ª) se desbloquea con la primera muerte; «Cronista» pide 14.
@@ -1654,6 +1656,8 @@ Protocolo detallado, con comandos y resultados esperados para la v15–v19: [PLA
    del árbol) → B puede aprenderla sin reabrir el juego.
 10. Colocar un tronco y romperlo → sin toast de XP de Tala; talar un árbol natural → XP normal.
     Plantar un brote, dejar que crezca y talarlo → XP normal (el tronco de la base no cuenta como colocado).
+    FIX-08, con Herbolista y Druida en Base: colocar y romper la misma flor o el mismo brote 30 veces → la prueba de Maestro
+    suma como mucho 1 y la XP baja; romper flores naturales, cosechar trigo maduro y replantar tras talar → suma siempre.
 11. Colocar redstone sobre un bloque donde no se puede (p. ej., en el aire con clic en agua) → sin XP de
     Ingeniero; colocarla bien → XP. Colocar y romper la misma pieza 40 veces en un minuto → la XP baja.
 12. Lanzar la definitiva, salir y volver a entrar → la espera sigue (HUD incluido). Repetir cerrando el
@@ -2506,3 +2510,15 @@ Diseño en `docs/GEN2_APARICIONES.md`. Prueba automática: `mob/SpawnTableRulesT
 8. **Alba:** espera al amanecer cerca de un Errante natural. A cielo abierto se queda quieto y se disuelve en almas en pocos
    segundos, sin soltar nada. Bajo los árboles del bosque oscuro sigue moviéndose de día. Uno de la Niebla no se disuelve por el
    alba, solo cuando acaba la Niebla.
+
+# FIX-02 — Piedra angular en el remate de combo (verificación manual, pendiente)
+
+Prueba automática: `role/ComboKeystoneRulesTest`. Hace falta un jugador con el S7 aprendido; el remate es el golpe siguiente a cinco
+seguidos.
+
+1. **Un solo enemigo:** con Tempestad (p. ej., Lancero senda A), remata a un único enemigo. Salta la chispa y recibe su daño.
+2. **Rol principal:** con Tempestad en el principal y Baluarte en el secundario salta la chispa, no el escudo. Al revés, el escudo.
+3. **Secundario:** con Carnicería en el principal y Tempestad en el secundario salta la chispa.
+4. **Sin efecto, sin espera:** con solo Santuario y la vida llena, remata: no aparece el aviso de sinergia. Pierde vida y remata otra
+   vez antes de 20 s: ahora sí cura y avisa.
+5. **Espera:** tras un remate con efecto, el siguiente antes de 20 s no dispara nada.

@@ -1,5 +1,9 @@
 package dev.aptitudes.boss;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 /**
  * V68: reglas puras del Gran Osario Quebrado, el jefe que levanta la Niebla de almas (ver {@code docs/V68_JEFE_OSARIO.md}).
  * Sin Minecraft: aparición, disolución, reparto del trofeo, escudo del pacto de almas y curas. Se prueban con JUnit.
@@ -22,6 +26,16 @@ public final class OsarioBossRules {
 	private static final double LASH_PER_HIT = 0.015, LASH_CAP = 0.03;
 	private static final double HARVEST_PER_ADD = 0.02, HARVEST_CAP = 0.06;
 	private static final int MIN_PERCENT = 1, MAX_PERCENT = 100, MIN_FOG_PERCENT = 10;
+
+	/** Daño propio mínimo (% de la vida máxima) para que cuente también el de las invocaciones del jugador. */
+	public static final int SUMMON_OWN_PERCENT = 2;
+
+	/** Vida que un jugador le ha quitado al jefe: en persona y con sus invocaciones o mascotas. */
+	public record Damage(float own, float summons) {
+		Damage plus(Damage other) {
+			return new Damage(own + other.own, summons + other.summons);
+		}
+	}
 
 	private OsarioBossRules() {
 	}
@@ -67,6 +81,37 @@ public final class OsarioBossRules {
 		if (Float.isNaN(damage) || Float.isNaN(maxHealth) || damage <= 0 || maxHealth <= 0) return false;
 		int p = Math.max(MIN_PERCENT, Math.min(MAX_PERCENT, minPercent));
 		return damage >= (double) maxHealth * p / 100.0;
+	}
+
+	/**
+	 * Anota a {@code player} la vida que quitó un golpe (de {@code before} a {@code after}), suyo o de una invocación
+	 * ({@code bySummon}); si no quitó nada, no anota.
+	 */
+	public static <K> void addCredit(Map<K, Damage> credit, K player, boolean bySummon, float before, float after) {
+		float dealt = before - after;
+		if (dealt > 0) credit.merge(player, bySummon ? new Damage(0, dealt) : new Damage(dealt, 0), Damage::plus);
+	}
+
+	/**
+	 * ¿Recibe trofeo? Le basta con su propio daño; el de sus invocaciones se suma entero solo si él hizo al menos el
+	 * {@link #SUMMON_OWN_PERCENT} %, para que nadie lo gane sin pelear.
+	 */
+	public static boolean eligible(Damage damage, float maxHealth, int minPercent) {
+		return eligible(damage.own(), maxHealth, minPercent) || eligible(damage.own(), maxHealth, SUMMON_OWN_PERCENT)
+				&& eligible(damage.own() + damage.summons(), maxHealth, minPercent);
+	}
+
+	/**
+	 * Cierra el reparto: devuelve quién llega al mínimo ({@link #eligible}), en el orden de {@code credit}, y vacía
+	 * {@code credit}, de modo que un segundo reparto no entrega nada.
+	 */
+	public static <K> List<K> settle(Map<K, Damage> credit, float maxHealth, int minPercent) {
+		List<K> winners = new ArrayList<>();
+		for (Map.Entry<K, Damage> entry : credit.entrySet()) {
+			if (eligible(entry.getValue(), maxHealth, minPercent)) winners.add(entry.getKey());
+		}
+		credit.clear();
+		return winners;
 	}
 
 	/** Fragmentos de alma para una tirada {@code roll} (0 … SHARD_MAX − SHARD_MIN), acotada. */

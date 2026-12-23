@@ -100,12 +100,13 @@ Claves de idioma sin usar (paso 2.6): lista en el §6.
 
 El historial de git no adelgaza (reescribirlo está prohibido): lo que baja es el árbol que se clona y se empaqueta.
 
-## 6. Claves de idioma sin usar (paso 2.6, 2026-12-23): lista para revisar
+## 6. Claves de idioma sin usar (paso 2.6, 2026-12-23)
 
 `python3 tools/lang/find_unused_keys.py --out docs/AUDITORIA_CLAVES_SIN_USAR.md` clasifica las 4 645 claves de `en_us.json`. Se cuentan
-como usadas las que aparecen tal cual (819), las que pone el juego por el id de registro (145) y las que el código arma con un
-prefijo más un id que existe (3 630; incluye `config.aptitudes.field.<campo>`, las sendas `<rol>_<senda><escalón>` y `boss_<jefe>`).
-Quedaban **51 candidatas**, revisadas a mano una por una. **Resultado (2026-12-23, decisión del autor): 45 borradas y 6 conectadas** (ver al final).
+como usadas las que aparecen tal cual (819), las que pone el juego por el id de registro (145; incluye `block.aptitudes.*`,
+`effect.aptitudes.*`, `death.attack.aptitudes.*`) y las que el código arma con un prefijo más un id que existe (3 630; incluye
+`config.aptitudes.field.<campo>`, las sendas `<rol>_<senda><escalón>`, `boss_<jefe>`, `key.aptitudes.ability_<n>` y
+`temple.aptitudes.trial.wave_<n>`/`crypt.wave_<n>`). Quedaban **51 candidatas**, revisadas a mano una por una.
 
 | Grupo | Claves | Por qué sobran | Las genera |
 |---|---|---|---|
@@ -113,17 +114,19 @@ Quedaban **51 candidatas**, revisadas a mano una por una. **Resultado (2026-12-2
 | `screen.aptitudes.paths.*`, `path.or` | 6 | Eran de la pantalla de Sendas, borrada en v67 (el árbol unificado usa `paths.button`, `confirm_*` y `learn`) | `gen_path_lang.py` |
 | `screen.aptitudes.roles.*`, `uniques.*`, `tab.uniques`, `tree.*`, `shift_hint` | 11 | Textos de las pantallas anteriores al árbol unificado de v67 (roles, pestaña de legendarias y árbol antiguo) | `ui_catalog.py` y otros catálogos |
 | `aptitudes.role.change_cooldown` | 1 | La opción `roleChangeCooldownMinutes` ya no avisa (MEM-1, 1.ª parte) | `ui_catalog.py` |
-| `lore.aptitudes.<aviso>` (6) | 6 | Avisos de desbloqueo del lore que nunca se envían: `LoreManager` solo sincroniza el grimorio | `lore_catalog.py` / `gen_lore_lang.py` |
+| `lore.aptitudes.<aviso>` (6) | 6 | Avisos de desbloqueo del lore que nunca se enviaban: `LoreManager` solo sincronizaba el grimorio | `lore_catalog.py` / `gen_lore_lang.py` |
 | `advancement.aptitudes.summon_eclipse` y `.description` | 2 | El logro real es `eclipse_caller`; no hay avance `summon_eclipse` | `ui_catalog.py` |
 | `eclipse.aptitudes.status.next`, `.disabled` | 2 | El estado sale de `event.aptitudes.status.*` desde los eventos rotativos | `ui_catalog.py` |
 | `key.aptitudes.uniques` | 1 | No hay tecla registrada con ese nombre | `ui_catalog.py` |
 | `talent.aptitudes_piloto.*` | 2 | Restos del piloto de talentos | `ui_catalog.py` |
 
 Para borrarlas hay que quitarlas **de su generador** y regenerar los 11 idiomas; si solo se quitan del JSON, los `--check` del CI
-fallan. Los avisos del lore (6) quizá convenga **conectarlos** en vez de borrarlos: decide el autor.
+fallan.
 
-**Hecho (2026-12-23).** Se borraron las 45 claves de los 11 idiomas y de sus generadores: `gen_path_lang.py` deja de escribir
-`keystone.aptitudes.*` (sus textos siguen en `ui_catalog.KEYSTONE_TEXT` porque dan la descripción del nodo S7 en pt/fr/de) y las cinco
-de la vista de sendas, y `ui_catalog.py` pierde 20 filas. Los seis avisos del lore se **conectaron**: `LoreManager` los envía al chat
-al desbloquear la entrada por primera vez, salvo en la migración al conectarse (`LoreRules.noticeKey`, `LoreNoticeRulesTest`).
-`find_unused_keys.py` ya no encuentra ninguna clave sin uso (4 600 claves).
+**Hecho (2026-12-23, decisión del autor): 45 borradas y 6 conectadas.** Se borraron de los 11 idiomas y de sus generadores:
+`gen_path_lang.py` deja de escribir `keystone.aptitudes.*` (sus textos siguen en `ui_catalog.KEYSTONE_TEXT` porque dan la
+descripción del nodo S7 en pt/fr/de) y las cinco claves de la vista de sendas, y `ui_catalog.py` pierde 20 filas más. Los seis
+avisos del lore se **conectaron** en vez de borrarse: `LoreManager` los envía al chat al desbloquear la entrada por primera vez,
+salvo en la migración al conectarse (`LoreRules.noticeKey`, `LoreNoticeRulesTest`). `find_unused_keys.py` ya no encuentra ninguna
+clave sin uso (4 600 claves). Comprobado con todos los `--check` de idioma del CI, `check_lang.py` y las pruebas Python de
+`tools/lang`.

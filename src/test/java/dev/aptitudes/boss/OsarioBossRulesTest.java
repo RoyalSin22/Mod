@@ -2,6 +2,10 @@ package dev.aptitudes.boss;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Reglas puras del Gran Osario Quebrado (V68): aparición, reparto del trofeo, curas, escudo y disolución. */
@@ -73,6 +77,65 @@ class OsarioBossRulesTest {
 		assertTrue(OsarioBossRules.eligible(3.4f, 340f, 1));
 		assertTrue(OsarioBossRules.eligible(340f, 340f, 500), "un porcentaje fuera de rango se acota a 100");
 		assertFalse(OsarioBossRules.eligible(339f, 340f, 500));
+	}
+
+	@Test void lethalHit_countsTowardsTheExactThreshold() {
+		Map<String, OsarioBossRules.Damage> credit = new LinkedHashMap<>();
+		OsarioBossRules.addCredit(credit, "ana", false, 340f, 310f);
+		OsarioBossRules.addCredit(credit, "luis", false, 310f, 4f);
+		OsarioBossRules.addCredit(credit, "ana", false, 4f, 0f);
+		assertEquals(34f, credit.get("ana").own());
+		assertEquals(List.of("ana", "luis"), OsarioBossRules.settle(credit, 340f, 10), "30 + 4 del golpe letal = 10 % exacto");
+	}
+
+	@Test void lethalHit_justBelowTheThresholdGetsNothing() {
+		Map<String, OsarioBossRules.Damage> credit = new LinkedHashMap<>();
+		OsarioBossRules.addCredit(credit, "ana", false, 340f, 310f);
+		OsarioBossRules.addCredit(credit, "luis", false, 310f, 3.75f);
+		OsarioBossRules.addCredit(credit, "ana", false, 3.75f, 0f);
+		assertEquals(List.of("luis"), OsarioBossRules.settle(credit, 340f, 10));
+	}
+
+	@Test void credit_ignoresHitsThatTakeNoHealth() {
+		Map<String, OsarioBossRules.Damage> credit = new LinkedHashMap<>();
+		OsarioBossRules.addCredit(credit, "ana", false, 100f, 100f);
+		OsarioBossRules.addCredit(credit, "ana", false, 100f, 120f);
+		OsarioBossRules.addCredit(credit, "ana", false, Float.NaN, 0f);
+		assertTrue(credit.isEmpty());
+	}
+
+	// 340 de vida: mínimo del trofeo (10 %) = 34; mínimo propio (2 %) = 6,8.
+
+	@Test void summonDamage_countsInFullOnceTheOwnMinimumIsReached() {
+		assertTrue(OsarioBossRules.eligible(new OsarioBossRules.Damage(6.8f, 27.25f), 340f, 10));
+		assertTrue(OsarioBossRules.eligible(new OsarioBossRules.Damage(10f, 24f), 340f, 10), "10 + 24 = 10 % exacto");
+		assertFalse(OsarioBossRules.eligible(new OsarioBossRules.Damage(10f, 23.75f), 340f, 10));
+	}
+
+	@Test void summonDamage_doesNotCountBelowTheOwnMinimum() {
+		assertFalse(OsarioBossRules.eligible(new OsarioBossRules.Damage(6.75f, 300f), 340f, 10));
+		assertFalse(OsarioBossRules.eligible(new OsarioBossRules.Damage(0f, 340f), 340f, 10));
+	}
+
+	@Test void ownDamage_isEnoughByItselfEvenWithAVeryLowThreshold() {
+		assertTrue(OsarioBossRules.eligible(new OsarioBossRules.Damage(34f, 0f), 340f, 10));
+		assertTrue(OsarioBossRules.eligible(new OsarioBossRules.Damage(3.4f, 0f), 340f, 1), "con un mínimo del 1 % no se exige el 2 % propio");
+	}
+
+	@Test void lethalHitOfASummon_countsForItsOwner() {
+		Map<String, OsarioBossRules.Damage> credit = new LinkedHashMap<>();
+		OsarioBossRules.addCredit(credit, "ana", false, 340f, 330f);
+		OsarioBossRules.addCredit(credit, "luis", true, 330f, 24f);
+		OsarioBossRules.addCredit(credit, "ana", true, 24f, 0f);
+		assertEquals(new OsarioBossRules.Damage(10f, 24f), credit.get("ana"));
+		assertEquals(List.of("ana"), OsarioBossRules.settle(credit, 340f, 10), "luis no peleó en persona");
+	}
+
+	@Test void reward_isSettledOnlyOnce() {
+		Map<String, OsarioBossRules.Damage> credit = new LinkedHashMap<>();
+		OsarioBossRules.addCredit(credit, "ana", false, 340f, 0f);
+		assertEquals(List.of("ana"), OsarioBossRules.settle(credit, 340f, 10));
+		assertEquals(List.of(), OsarioBossRules.settle(credit, 340f, 10), "un segundo reparto no entrega nada");
 	}
 
 	@Test void shards_stayInTheDesignedRange() {

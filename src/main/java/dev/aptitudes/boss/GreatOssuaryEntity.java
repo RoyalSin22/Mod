@@ -1,6 +1,7 @@
 package dev.aptitudes.boss;
 
 import dev.aptitudes.Aptitudes;
+import dev.aptitudes.ability.CombatEvents;
 import dev.aptitudes.boss.BossMoveRules.Move;
 import dev.aptitudes.config.AptitudesConfig;
 import dev.aptitudes.elite.Elites;
@@ -90,8 +91,8 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 	/** Sesión de Niebla que lo levantó (null = invocado a mano). */
 	@Nullable private UUID fogSession;
 	private final Set<UUID> adds = new HashSet<>();
-	/** Daño que cada jugador le ha hecho (decide quién recibe el trofeo). */
-	private final Map<UUID, Float> credit = new LinkedHashMap<>();
+	/** Daño que cada jugador le ha hecho, propio y de sus invocaciones (decide quién recibe el trofeo). */
+	private final Map<UUID, OsarioBossRules.Damage> credit = new LinkedHashMap<>();
 	/** Si ya se lanzó la entrada en escena. Un jefe cargado de disco ya la hizo. */
 	private boolean spawnPlayed;
 	/** Hasta cuándo (tiempo del mundo) dura la entrada: ni anda ni ataca. */
@@ -138,7 +139,7 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 	}
 
 	/** Daño acumulado por jugador (copia de solo lectura). */
-	public Map<UUID, Float> damageCredit() {
+	public Map<UUID, OsarioBossRules.Damage> damageCredit() {
 		return Map.copyOf(credit);
 	}
 
@@ -160,22 +161,31 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 
 	// ------------------------------------------------------------------------------------------------ Combate
 
-	/** Pacto de almas: menos daño mientras haya acompañantes. Anota el daño de cada jugador para repartir el trofeo. */
+	/** Pacto de almas: menos daño mientras haya acompañantes. */
 	@Override
 	public boolean damage(DamageSource source, float amount) {
 		float mult = getWorld() instanceof ServerWorld world ? OsarioBossRules.damageMultiplier(livingAdds(world)) : 1.0f;
 		float before = getHealth();
 		boolean result = super.damage(source, amount * mult);
-		if (getWorld() instanceof ServerWorld && source.getAttacker() instanceof ServerPlayerEntity player) {
-			float dealt = before - getHealth();
-			if (dealt > 0) credit.merge(player.getUuid(), dealt, Float::sum);
-		}
 		if (getWorld() instanceof ServerWorld world && before > getHealth() && isAlive()
 				&& GreatOssuaryVisualRules.hurtReady(world.getTime(), lastHurtClip)) {
 			lastHurtClip = world.getTime();
 			triggerAnim(SHOCK_CONTROLLER, GreatOssuaryVisualRules.HURT_CLIP);
 		}
 		return result;
+	}
+
+	/**
+	 * Anota el daño de cada jugador y de sus invocaciones ({@link CombatEvents#ownerOf}) para repartir el trofeo.
+	 * Se hace aquí y no en {@link #damage}: vanilla llama a {@link #onDeath} dentro de {@code damage()}, justo después de este método, y el golpe letal debe contar en el reparto.
+	 */
+	@Override
+	protected void applyDamage(DamageSource source, float amount) {
+		float before = getHealth();
+		super.applyDamage(source, amount);
+		if (!(getWorld() instanceof ServerWorld)) return;
+		ServerPlayerEntity owner = CombatEvents.ownerOf(source.getAttacker());
+		if (owner != null) OsarioBossRules.addCredit(credit, owner.getUuid(), source.getAttacker() != owner, before, getHealth());
 	}
 
 	@Override
@@ -366,15 +376,15 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 	}
 
 	/**
-	 * Reparto: cada jugador con daño suficiente ({@code osarioBossMinDamagePercent}) recibe 1 Cráneo del Gran Osario y de 6
+	 * Reparto: cada jugador con daño suficiente ({@code osarioBossMinDamagePercent}; el de sus invocaciones suma si él hizo al
+	 * menos el {@link OsarioBossRules#SUMMON_OWN_PERCENT} %) recibe 1 Cráneo del Gran Osario y de 6
 	 * a 10 fragmentos de alma. Va al inventario; si el jugador murió en el combate, cae donde cayó el jefe. Los jugadores
-	 * desconectados se pierden (el botín no se guarda).
+	 * desconectados se pierden (el botín no se guarda). {@link OsarioBossRules#settle} vacía las cuentas: se reparte una vez.
 	 */
 	private void rewardPlayers(ServerWorld world) {
 		int minPercent = Aptitudes.config().osarioBossMinDamagePercent;
-		for (Map.Entry<UUID, Float> entry : credit.entrySet()) {
-			if (!OsarioBossRules.eligible(entry.getValue(), getMaxHealth(), minPercent)) continue;
-			ServerPlayerEntity player = world.getServer().getPlayerManager().getPlayer(entry.getKey());
+		for (UUID id : OsarioBossRules.settle(credit, getMaxHealth(), minPercent)) {
+			ServerPlayerEntity player = world.getServer().getPlayerManager().getPlayer(id);
 			if (player == null) continue;
 			ItemStack skull = new ItemStack(ModItems.CRANEO_GRAN_OSARIO);
 			ItemStack shards = new ItemStack(ModItems.SOUL_SHARD,
@@ -402,10 +412,11 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 		for (UUID id : adds) addList.add(new net.minecraft.nbt.NbtIntArray(Uuids.toIntArray(id)));
 		nbt.put(NBT_ADDS, addList);
 		NbtList creditList = new NbtList();
-		for (Map.Entry<UUID, Float> e : credit.entrySet()) {
+		for (Map.Entry<UUID, OsarioBossRules.Damage> e : credit.entrySet()) {
 			NbtCompound c = new NbtCompound();
 			c.putUuid("id", e.getKey());
-			c.putFloat("damage", e.getValue());
+			c.putFloat("damage", e.getValue().own());
+			c.putFloat("summons", e.getValue().summons());
 			creditList.add(c);
 		}
 		nbt.put(NBT_CREDIT, creditList);
@@ -426,7 +437,9 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 		credit.clear();
 		for (NbtElement element : nbt.getList(NBT_CREDIT, NbtElement.COMPOUND_TYPE)) {
 			NbtCompound c = (NbtCompound) element;
-			if (c.containsUuid("id") && c.getFloat("damage") > 0) credit.put(c.getUuid("id"), c.getFloat("damage"));
+			// "summons" falta en los jefes guardados antes de contar las invocaciones: se lee como 0.
+			float own = Math.max(0, c.getFloat("damage")), summons = Math.max(0, c.getFloat("summons"));
+			if (c.containsUuid("id") && own + summons > 0) credit.put(c.getUuid("id"), new OsarioBossRules.Damage(own, summons));
 		}
 	}
 
