@@ -1532,6 +1532,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   campo nuevo y opcional (`placement_times`); los índices anteriores se leen igual, sin tiempos. Cálculos en
   `world/WorldgenReportRules` (puro), con `WorldgenReportRulesTest` y `StructureIndexNbtTest`. **Sin probar en partida.**
 
+### Cambiado (BES-1, revelado del bestiario por rareza)
+- El revelado de las cartas del bestiario depende ahora de la rareza de la entrada (`BestiaryRules.Rarity`, `rarityOf`), no solo de su
+  tipo. Muertes para ver identidad / estadísticas / consejos / lore: común 1/3/5/10, raro 1/2/3/5, guardián 1/1/1/2 y jefe excepcional
+  1/1/1/1. El Custodio pasa a raro (el lore, de 10 a 5 muertes) y el Gran Osario Quebrado a excepcional; el resto de jefes siguen como
+  guardianes y las demás criaturas como comunes. Las sobrecargas por tipo se conservan y `GuideScreen` usa las nuevas por entrada.
+  Pruebas en `BestiaryRevealRulesTest`. **Sin probar en partida.**
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,
