@@ -2526,7 +2526,13 @@ seguidos.
 
 1. **Un solo enemigo:** con Tempestad (p. ej., Lancero senda A), remata a un único enemigo. Salta la chispa y recibe su daño.
 2. **Rol principal:** con Tempestad en el principal y Baluarte en el secundario salta la chispa, no el escudo. Al revés, el escudo.
-3. **Secundario:** con Carnicería en el principal y Tempestad en el secundario salta la chispa.
+3. **Secundario:** con Legión en el principal, sin esbirros, y Tempestad en el secundario salta la chispa.
 4. **Sin efecto, sin espera:** con solo Santuario y la vida llena, remata: no aparece el aviso de sinergia. Pierde vida y remata otra
    vez antes de 20 s: ahora sí cura y avisa.
 5. **Espera:** tras un remate con efecto, el siguiente antes de 20 s no dispara nada.
+6. **Carnicería:** el remate cura un 10 % y da Prisa II aunque el enemigo no muera.
+7. **Sobrecarga:** el indicador del HUD avanza un paso. Si la próxima habilidad ya es gratuita, no cambia ni gasta la espera.
+8. **Detonación:** en un grupo, el rematado y los que estén a 3 bloques reciben daño. Las muertes no provocan otra explosión.
+9. **Contagio:** remata a un enemigo envenenado o ardiendo junto a otros dos: se contagian, como mucho 5 s.
+10. **Legión:** con esbirros heridos cerca, se curan, y tú también si te falta vida. Sin esbirros no salta.
+11. **Fortuna:** el rematado muestra partículas verdes; matarlo en 5 s da botín extra la mitad de las veces. Un jefe no se marca.
