@@ -508,7 +508,7 @@ Encargos ya escritos; aquí solo se asigna herramienta:
 | ART-2 | ≈70 iconos de objetos (A1 en `PROMPTS_REDISENO.md`) | ChatGPT por grupos | Codex: `gen_items.py` con fuente opcional |
 | ART-3 | Aldeano del gremio y texturas de la Niebla (A2) | ChatGPT (referencia) + pintado 64×64 | Autor o Codex |
 | ART-4 | Efectos de estado, partículas (A3) y sonidos (Q4) | Scripts propios (`gen_status_effects.py`, `gen_sounds.py`) | Codex |
-| ART-5 | Procedencia del arte de IA y créditos (Q5) | — | Claude redacta `CREDITS.md`/`LICENSES.md` sin datos personales |
+| ART-5 | Procedencia del arte de IA y créditos (Q5) | — | **Hecho** (2026-12-23): `CREDITS.md` actualizado (procedencia por pieza, con filas «Por confirmar» que el autor debe completar antes de publicar) y `LICENSES.md` nuevo con las dependencias y sus licencias |
 
 ---
 

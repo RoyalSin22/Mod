@@ -5,14 +5,16 @@ import dev.aptitudes.ability.AbilityManager;
 import dev.aptitudes.ability.AbilityState;
 import dev.aptitudes.ability.RolePassives;
 import dev.aptitudes.item.GuildSealItem;
+import dev.aptitudes.logic.GatherRules;
 import dev.aptitudes.morph.MorphManager;
 import dev.aptitudes.unique.UniqueEffects;
 import dev.aptitudes.item.ModItems;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.block.CropBlock;
 import net.minecraft.block.SweetBerryBushBlock;
 import net.minecraft.entity.Entity;
@@ -44,7 +46,7 @@ public final class RoleEvents {
 			Items.DETECTOR_RAIL, Items.ACTIVATOR_RAIL, Items.REDSTONE_TORCH, Items.TARGET, Items.DAYLIGHT_DETECTOR,
 			Items.CRAFTER, Items.LEVER, Items.TRIPWIRE_HOOK);
 
-	/** Rendimiento decreciente de la XP de Ingeniero por colocar piezas. */
+	/** Rendimiento decreciente de la XP de rol por acciones repetibles (piezas, flores y brotes). */
 	private static final dev.aptitudes.logic.XpDiminishing PLACE_DIMINISHING = new dev.aptitudes.logic.XpDiminishing();
 
 	private RoleEvents() {
@@ -53,6 +55,33 @@ public final class RoleEvents {
 	/** Libera la memoria del jugador al desconectarse. */
 	public static void forget(ServerPlayerEntity player) {
 		PLACE_DIMINISHING.forget(player.getUuid());
+	}
+
+	/** XP de una acción repetible, reducida si se repite demasiado en la ventana (ver {@code XpDiminishing}). */
+	private static int diminished(ServerPlayerEntity player, String source, int amount) {
+		var cfg = Aptitudes.config();
+		if (!cfg.xpDiminishingEnabled) return amount;
+		return PLACE_DIMINISHING.scale(player.getUuid(), source, amount, player.getServer().getTicks(),
+				cfg.xpDiminishingWindowSeconds * 20L, cfg.xpDiminishingThreshold, cfg.xpDiminishingFloor);
+	}
+
+	/**
+	 * Herbolista: cosechar cultivos maduros, flores y bayas. Lo llama {@code XpEvents} al romper un bloque.
+	 *
+	 * @param placed el bloque lo colocó un jugador (la marca ya se ha consumido: no la consultes otra vez)
+	 */
+	public static void onHarvest(ServerPlayerEntity sp, BlockState state, boolean placed) {
+		// La antorcha brillante no aparece en el mundo: si no la colocó nadie, es un cultivo maduro.
+		boolean grown = (state.getBlock() instanceof CropBlock crop && crop.isMature(state))
+				|| (state.isOf(Blocks.TORCHFLOWER) && !placed)
+				|| (state.getBlock() instanceof SweetBerryBushBlock && state.get(SweetBerryBushBlock.AGE) >= 2);
+		GatherRules.Harvest harvest = GatherRules.classify(grown, state.isIn(BlockTags.FLOWERS));
+		if (harvest == GatherRules.Harvest.NONE) return;
+		int xp = Aptitudes.config().roleXpPerAction;
+		RoleManager.addRoleXp(sp, Role.HERBALIST, GatherRules.diminishes(harvest) ? diminished(sp, "herbalist/flower", xp) : xp);
+		if (GatherRules.harvestCounts(harvest, placed)) {
+			RoleManager.recordTrial(sp, Role.HERBALIST, Evolution.TrialType.ROLE_ACTIONS, 1);
+		}
 	}
 
 	public static void register() {
@@ -165,33 +194,19 @@ public final class RoleEvents {
 			}
 		});
 
-		// Herbolista: cosechar cultivos maduros, flores y bayas.
-		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
-			if (!(player instanceof ServerPlayerEntity sp)) return;
-			boolean herb = (state.getBlock() instanceof CropBlock crop && crop.isMature(state))
-					|| state.isIn(BlockTags.FLOWERS)
-					|| (state.getBlock() instanceof SweetBerryBushBlock && state.get(SweetBerryBushBlock.AGE) >= 2);
-			if (herb) {
-				RoleManager.addRoleXp(sp, Role.HERBALIST, Aptitudes.config().roleXpPerAction);
-				RoleManager.recordTrial(sp, Role.HERBALIST, Evolution.TrialType.ROLE_ACTIONS, 1);
-			}
-		});
+		// Herbolista: la cosecha llega desde XpEvents (onHarvest), que ya ha consultado si el bloque era colocado.
 
 		// Ingeniero: colocar redstone y mecanismos. Druida: plantar retoños. v17: solo colocaciones
-		// confirmadas (PlacementTracker), y el Ingeniero con rendimiento decreciente (colocar y romper
-		// la misma pieza en bucle deja de dar XP).
-		dev.aptitudes.logic.PlacementTracker.addListener((sp, item, pos) -> {
+		// confirmadas (PlacementTracker) y con rendimiento decreciente (colocar y romper la misma pieza
+		// en bucle deja de dar XP). FIX-08: replantar sin que haya crecido un árbol no cuenta para la prueba.
+		dev.aptitudes.logic.PlacementTracker.addListener((sp, item, pos, repeated) -> {
 			if (TECH_ITEMS.contains(item)) {
-				int xp = Aptitudes.config().xpDiminishingEnabled
-						? PLACE_DIMINISHING.scale(sp.getUuid(), "engineer/place", 1, sp.getServer().getTicks(),
-						Aptitudes.config().xpDiminishingWindowSeconds * 20L, Aptitudes.config().xpDiminishingThreshold,
-						Aptitudes.config().xpDiminishingFloor)
-						: 1;
+				int xp = diminished(sp, "engineer/place", 1);
 				if (xp > 0) RoleManager.addRoleXp(sp, Role.ENGINEER, xp);
 			}
 			if (item.getRegistryEntry().isIn(ItemTags.SAPLINGS)) {
-				RoleManager.addRoleXp(sp, Role.DRUID, Aptitudes.config().roleXpPerAction);
-				RoleManager.recordTrial(sp, Role.DRUID, Evolution.TrialType.ROLE_ACTIONS, 1);
+				RoleManager.addRoleXp(sp, Role.DRUID, diminished(sp, "druid/plant", Aptitudes.config().roleXpPerAction));
+				if (!repeated) RoleManager.recordTrial(sp, Role.DRUID, Evolution.TrialType.ROLE_ACTIONS, 1);
 			}
 		});
 

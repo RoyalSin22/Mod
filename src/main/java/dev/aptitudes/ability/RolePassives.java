@@ -14,6 +14,8 @@ import net.minecraft.block.StemBlock;
 import net.minecraft.block.SweetBerryBushBlock;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.EntityAttribute;
+import net.minecraft.entity.attribute.EntityAttributeInstance;
+import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributeModifier.Operation;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
@@ -34,6 +36,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.biome.Biome;
 
@@ -93,19 +96,29 @@ public final class RolePassives {
 	}
 
 	/**
-	 * v65 C5 Y4: Aplicar bonificador de defensa si la armadura coincide con la senda (10% Knockback Resistance).
+	 * v65 C5 Y4: bonificador de resistencia al empuje si la Armadura Ascendida acompaña a una senda elegida.
+	 *
+	 * <p>FIX-07: además de {@code RoleManager.refresh}, lo llama {@link RoleArmorSets#tick} cada segundo, porque ponerse o
+	 * quitarse la armadura no pasa por {@code refresh}. Solo escribe si el valor cambia.</p>
 	 */
-	private static void applyArmorSynergyBonus(ServerPlayerEntity player) {
+	static void applyArmorSynergyBonus(ServerPlayerEntity player) {
 		RoleData data = RoleManager.get(player);
-		if (data == null) return;
+		EntityAttributeInstance instance = player.getAttributeInstance(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE);
+		if (data == null || instance == null) return;
 
 		// Solo los roles activos pueden tener el bonus; el resto se limpia (al quitarse la armadura o cambiar de rol).
 		for (Role role : Role.values()) {
 			boolean active = role == data.primary() || role == data.secondary();
-			float bonus = active ? SynergyRules.armorSynergyBonus(player, role) : 1.0f;
-			if (bonus > 1.0f) SynergyTracker.mark(player, 3);
-			AttributeApplier.set(player, EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE,
-					Aptitudes.id("armor_synergy/" + role.key()), bonus > 1.0f ? bonus - 1.0 : 0.0, Operation.ADD_VALUE);
+			double wanted = ArmorSynergyRules.modifierValue(active ? SynergyRules.armorSynergyBonus(player, role) : 1.0f);
+			Identifier id = Aptitudes.id("armor_synergy/" + role.key());
+			EntityAttributeModifier modifier = instance.getModifier(id);
+			double current = modifier == null ? 0.0 : modifier.value();
+			if (ArmorSynergyRules.shouldMark(current, wanted, SynergyMask.has(SynergyTracker.mask(player), 3))) {
+				SynergyTracker.mark(player, 3);
+			}
+			if (ArmorSynergyRules.needsUpdate(current, wanted)) {
+				AttributeApplier.set(instance, id, wanted, Operation.ADD_VALUE);
+			}
 		}
 	}
 

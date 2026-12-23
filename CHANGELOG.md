@@ -5,6 +5,23 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (FIX-07, sinergia Y4 desfasada)
+- El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura
+  Ascendida no llegaba y al quitársela se quedaba puesto. Ahora se revisa cada segundo y sigue a la armadura puesta. El valor no cambia
+  (`synergyBonusY4Defense`). El aviso de sinergia sale al activarse, no cada segundo (`ArmorSynergyRulesTest`). **Sin probar en partida.**
+
+### Corregido (FIX-01, reparto del Gran Osario)
+- El golpe que mata al Gran Osario ya cuenta para el mínimo de `osarioBossMinDamagePercent`. Antes se anotaba después del reparto y
+  quien llegaba al mínimo justo con ese golpe se quedaba sin trofeo. Ahora el daño se anota en `applyDamage`, antes de `onDeath`.
+- El reparto se cierra una sola vez: `OsarioBossRules.settle` elige a los jugadores y vacía las cuentas de daño. Pruebas del umbral
+  exacto en `OsarioBossRulesTest`. El daño de las invocaciones sigue sin contar. **Sin probar en partida.**
+
+### Documentación (ART-5, créditos y licencias)
+- `CREDITS.md` actualizado: procedencia de cada parte del arte (IA con su encargo, programa, Blockbench o «por confirmar»), audio,
+  textos y código; quita unas líneas del README que se habían colado en sus notas.
+- `LICENSES.md` nuevo: dependencias con versión, papel y licencia (incluida Player Animation Library) y aclaración de que el JAR
+  no lleva bibliotecas de terceros dentro.
+
 ### Añadido (V103 fase 3: Luz y Sombra)
 - **Luz y Sombra se pueden elegir:** una al nivel 40 del Chamán y la otra al 50, en casillas propias. Entre los dos niveles se puede cambiar una por otra
   gastando un cambio; no se pueden cambiar por un elemento base.
@@ -26,6 +43,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   confirmar, el servidor aplica de una vez 10 opciones de dificultad (XP base de habilidades y roles, pérdida al morir, élites,
   Eclipse, Amenaza, parada tardía y reinicio propio). Normal son exactamente los valores por defecto; nada se sale de los límites
   (`ConfigProfileRulesTest`). El resto de la configuración no cambia y no se cambia ningún valor por defecto. **Sin probar en partida.**
+
+### Corregido (FIX-08, pruebas de Herbolista y Druida en bucle)
+- **Flores y brotes con rendimiento decreciente**, el mismo del Ingeniero (`xpDiminishing*`): a partir de 20 por minuto la XP de rol baja.
+- **La prueba de Maestro no cuenta repeticiones:** ni romper una flor que colocó un jugador, ni plantar donde ya se plantó sin que
+  después se talara un árbol allí. Antes bastaba con colocar y romper la misma flor (500) o el mismo brote (300).
+- Cultivos maduros, antorcha brillante y bayas siguen dando XP completa y cuentan siempre.
+- `PlacementTracker` ahora marca también las flores (antes ninguna planta) y la marca se consulta una sola vez por rotura, en `XpEvents`,
+  que pasa el resultado a `RoleEvents.onHarvest`. Los huecos plantados se guardan solo en memoria: reiniciar el servidor los olvida.
+- Pruebas: `GatherRulesTest`. **Sin probar en partida.**
 
 ### Añadido (EST-1, postura del Chamán, 2026-12-22)
 - Con el rediseño V103 ya en `main` (su arma sigue siendo el orbe elemental), el Chamán tiene postura de **Foco arcano**: orbe a la altura del pecho

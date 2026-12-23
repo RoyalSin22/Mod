@@ -23,7 +23,7 @@ Sistema RPG con tres capas que se combinan:
 - **GUI** rediseñada (`K` atributos/habilidades, `J` roles, `G` cambiar elemento, `U` ver un objeto en el grimorio desde un inventario), **HUD** de energía, enfriamientos y elemento activo, **comandos** y **configuración JSON**.
 
 ## Créditos y licencia
-Licencia MIT. Procedencia del arte (parte generada con IA, parte dibujada por programa), audio sintetizado y dependencias: ver [`CREDITS.md`](CREDITS.md).
+Licencia MIT. Procedencia del arte (parte generada con IA, parte dibujada por programa), audio sintetizado y textos: ver [`CREDITS.md`](CREDITS.md). Licencias de las dependencias: [`LICENSES.md`](LICENSES.md).
 
 ## Documentación técnica
 
@@ -887,8 +887,8 @@ esbirros.
 
 **Resueltas en la v17 (anti-granjas de colocar y romper):** romper un bloque colocado por un jugador no
 da XP de habilidad ni activa los extras de los hitos (p. ej., Veta rica ya no duplica minerales colocados);
-la XP de Ingeniero y de Druida por colocar solo cuenta colocaciones confirmadas, y la del Ingeniero tiene
-rendimiento decreciente. Sin mixins (`logic/PlacementTracker`). El registro (100 000
+la XP de Ingeniero y de Druida por colocar solo cuenta colocaciones confirmadas, con rendimiento
+decreciente. Las flores colocadas y los brotes replantados sin talar un árbol no cuentan para la prueba de Maestro (FIX-08). Sin mixins (`logic/PlacementTracker`). El registro (100 000
 posiciones por mundo) se guarda con el mundo desde la v36; un bloque movido con pistón deja de estar marcado.
 
 **Resueltas en la v18 (persistencia):** los tiempos de espera de habilidades, definitivas, firmas,
