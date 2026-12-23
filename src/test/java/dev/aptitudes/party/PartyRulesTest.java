@@ -41,6 +41,17 @@ public class PartyRulesTest {
 		assertEquals(0.20, PartyRules.bonus(5, 0.05, 0.20), 1e-9);
 	}
 
+	/** FIX-05: la resonancia multiplica la bonificación (20 % → 23 %), no la XP total, y puede no añadir nada. */
+	@Test
+	public void resonanceOnlyCountsWhenItAddsXp() {
+		assertEquals(3, PartyRules.resonanceExtraXp(101, 0.20, 1.15f)); // 23,23 frente a 20,2
+		assertEquals(2, PartyRules.resonanceExtraXp(100, 0.20, 1.15f)); // 1,15f queda justo por debajo de 1,15: 22,99… da 22
+		assertEquals(0, PartyRules.resonanceExtraXp(100, 0.20, 1.0f)); // sin resonancia
+		assertEquals(0, PartyRules.resonanceExtraXp(100, 0.0, 1.15f)); // sin bonificación de grupo
+		assertEquals(0, PartyRules.resonanceExtraXp(10, 0.20, 1.15f)); // 2,3 y 2,0 redondean a 2
+		assertEquals(0, PartyRules.resonanceExtraXp(0, 0.20, 1.15f));
+	}
+
 	@Test
 	public void malformedBonusValuesCannotCreateXp() {
 		assertEquals(0, PartyRules.bonusXp(100, Double.NaN));

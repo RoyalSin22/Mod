@@ -9,8 +9,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - `docs/PLAN_MAESTRO_PENDIENTES.md` suma 26 puntos aprobados por el autor (de `ENT-1` a `PRO-1`), con diagnóstico, archivos y riesgo
   de balance en la ficha AUD, y dos decisiones pendientes en §5. Sin cambios de código.
 
+### Aclarado (FIX-03, `modSpawnScale` muy bajo)
+- Con `modSpawnScale` de 0 a 4 no salen el Osario ni el Errante en la Niebla y no se consiguen los materiales del Ancla del Velo. Ahora lo
+  avisan el tooltip de la opción (todos los idiomas), `docs/CONFIGURATION.md` y el registro al cargar la configuración. Las apariciones y
+  el valor por defecto (100) no cambian (`SpawnTableRulesTest`).
 
-<<<<<<< HEAD
+### Corregido (FIX-05, indicador de la Resonancia de grupo Y2)
+- La Resonancia multiplica la **bonificación** de XP de grupo, no la XP total: los comentarios del código decían «+15 % XP».
+- El indicador (y la cuenta para «Sinergista») solo se activa si la Resonancia añade al menos 1 de XP. Antes se encendía aunque la
+  ganancia fuese 0. La XP repartida no cambia (`PartyRulesTest`). **Sin probar en partida.**
 
 ### Añadido (DET-2, aviso antes del Eclipse convocado, 2026-12-23; decisiones del autor)
 - **F6:** el Eclipse convocado con el Astrolabio del Ocaso o con el sacrificio del Damnorath ya no empieza al instante: mensaje a todo el
@@ -1003,6 +1010,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   descripciones mostraban cifras de los rangos 1–3 (p. ej. «15/18/21» o «8/10/12»), imposibles en el juego. Ahora dan los
   valores reales («Maestro / Definitivo: 20 / 22 de daño», 27 de daño del Mediodía, 14,5 por impacto del Bombardeo
   orbital…) en los 5 idiomas. Las 27 restantes no dependen del rango. Fuente: `tools/lang/ui_catalog.py` y en/es de los JSON.
+
 
 ### Seguridad
 - **v66 — Auditoría de red y configuración.** Se revisaron todos los payloads cliente → servidor (12 antes de retirar los pedidos, 11 después): todos validan su entrada en el

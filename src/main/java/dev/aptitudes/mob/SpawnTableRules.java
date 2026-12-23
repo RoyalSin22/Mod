@@ -72,6 +72,15 @@ public final class SpawnTableRules {
 	}
 
 	/**
+	 * FIX-03: ¿pueden salir en la Niebla el Osario y el Errante? Solo ellos, nacidos en el evento, dan el Núcleo del Osario
+	 * y el Jirón del velo que pide el Ancla del Velo. Con escalas de 0 a 4 sus porcentajes redondean a 0.
+	 */
+	public static boolean fogMaterialsAvailable(int scale) {
+		int[] p = sharedPercents(FOG_OSARIO_PERCENT, FOG_ERRANTE_PERCENT, scale);
+		return p[0] > 0 && p[1] > 0;
+	}
+
+	/**
 	 * Porcentajes escalados de dos apariciones que comparten una tirada de 0 a 99. Si juntas pasan de 100, se reparten
 	 * en proporción para que el resto (vanilla) nunca sea negativo.
 	 */
