@@ -5,6 +5,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### CI (marcadores de conflicto)
+- `.github/workflows/build.yml` falla si algún archivo versionado conserva marcadores de conflicto de git. La compilación no los
+  detectaba en la documentación y llegaron a `main` en `AGENTS.md` y `CHANGELOG.md`.
+
 ### Mantenimiento (MEM-1, claves de idioma sin usar y avisos del lore)
 - Nuevo `tools/lang/find_unused_keys.py`: clasifica las claves de `en_us.json` (literales, de registro, armadas en el código o sin
   rastro) y escribe `docs/AUDITORIA_CLAVES_SIN_USAR.md`. Solo informa.

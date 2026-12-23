@@ -25,6 +25,19 @@ jobs:
           # Historia completa: la versión del mod sale del número de commits (build.gradle).
           fetch-depth: 0
 
+      # Un merge mal resuelto puede dejar marcadores en la documentación, donde la compilación no los ve.
+      # «=======» no se busca: en Markdown también subraya títulos.
+      - name: Buscar marcadores de conflicto
+        run: |
+          estado=0
+          git grep -nIE '^(<{7}|>{7}|\|{7})( |$)' || estado=$?
+          if [ "$estado" -eq 0 ]; then
+            echo "::error::Hay marcadores de conflicto de git sin resolver (líneas anteriores)."
+            exit 1
+          fi
+          # git grep devuelve 1 si no encuentra nada; cualquier otro código es un fallo de la búsqueda.
+          [ "$estado" -eq 1 ]
+
       - name: Instalar Java 21
         uses: actions/setup-java@v4
         with:
