@@ -15,7 +15,6 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - El indicador (y la cuenta para «Sinergista») solo se activa si la Resonancia añade al menos 1 de XP. Antes se encendía aunque la
   ganancia fuese 0. La XP repartida no cambia (`PartyRulesTest`). **Sin probar en partida.**
 
-
 ### Añadido (DET-2, aviso antes del Eclipse convocado, 2026-12-23; decisiones del autor)
 - **F6:** el Eclipse convocado con el Astrolabio del Ocaso o con el sacrificio del Damnorath ya no empieza al instante: mensaje a todo el
   servidor, campana a quien está en el Overworld y cuenta atrás en 60, 30, 10 y 5–1 s. Mientras dura no se puede convocar otro, ni empiezan
