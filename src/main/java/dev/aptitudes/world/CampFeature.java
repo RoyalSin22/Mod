@@ -34,6 +34,7 @@ public class CampFeature extends Feature<DefaultFeatureConfig> {
 	public CampFeature(Codec<DefaultFeatureConfig> codec) { super(codec); }
 
 	@Override public boolean generate(FeatureContext<DefaultFeatureConfig> context) {
+		long start = System.nanoTime();
 		BlockPos origin = context.getOrigin();
 		var world = context.getWorld();
 		if (!StructureBuilder.suitable(world, origin, CampLayout.R, 2)
@@ -170,6 +171,7 @@ public class CampFeature extends Feature<DefaultFeatureConfig> {
 				dev.aptitudes.boss.BossKind.CAMP_CHAMPION,
 				mob -> CampEncounters.mark(mob, layout.kind(), CampEncounters.Role.CAPTAIN, origin));
 		StructureIndex.record(world, "camp", origin);
+		StructureIndex.recordTime(world, "camp", origin, System.nanoTime() - start); // GEN-1
 		return true;
 	}
 

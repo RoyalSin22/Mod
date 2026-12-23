@@ -40,6 +40,7 @@ public final class DesertTempleFeature extends Feature<DefaultFeatureConfig> {
 	public static void init() { ServerLifecycleEvents.SERVER_STOPPED.register(server -> { SITES.clear(); AridBiomeProbe.clearCache(); }); }
 
 	@Override public boolean generate(FeatureContext<DefaultFeatureConfig> context) {
+		long start=System.nanoTime();
 		StructureWorldAccess world = context.getWorld();
 		int cx=context.getOrigin().getX()>>4, cz=context.getOrigin().getZ()>>4;
 		int[] xz=AridBiomeProbe.templeOrigin(world.getSeed(),cx,cz,context.getGenerator().getBiomeSource(),world.toServerWorld().getChunkManager().getNoiseConfig().getMultiNoiseSampler());
@@ -56,6 +57,7 @@ public final class DesertTempleFeature extends Feature<DefaultFeatureConfig> {
 		if (cx==(xz[0]>>4) && cz==(xz[1]>>4)) {
 			StructureIndex.record(world,"custodian_temple",origin);
 		}
+		StructureIndex.recordTime(world,"custodian_temple",origin,System.nanoTime()-start); // GEN-1: cada trozo suma
 		return true;
 	}
 
@@ -66,11 +68,13 @@ public final class DesertTempleFeature extends Feature<DefaultFeatureConfig> {
 		BlockPos origin=new BlockPos(x,site.y,z);
 		for(int cx=(x+DesertTempleLayout.MIN)>>4;cx<=(x+DesertTempleLayout.MAX)>>4;cx++)
 			for(int cz=(z+DesertTempleLayout.MIN)>>4;cz<=(z+DesertTempleLayout.MAX)>>4;cz++) world.getChunk(cx,cz);
+		long start=System.nanoTime(); // GEN-1: sin contar la generación del terreno vanilla
 		for(int cx=(x+DesertTempleLayout.MIN)>>4;cx<=(x+DesertTempleLayout.MAX)>>4;cx++)
 			for(int cz=(z+DesertTempleLayout.MIN)>>4;cz<=(z+DesertTempleLayout.MAX)>>4;cz++) buildChunk(world,origin,cx,cz,site);
 		setupController(world,origin,site,world.getSpawnPos());
 		linkReliquary(world,origin);
 		StructureIndex.record(world,"custodian_temple",origin);
+		StructureIndex.recordTime(world,"custodian_temple",origin,System.nanoTime()-start);
 		return origin;
 	}
 

@@ -219,6 +219,20 @@ En partida, con `/debug start` o el F3 a la vista:
 2. Tras `/aptitudes place three_towers` (o explorando hasta generar una), `locate three_towers` da sus coordenadas y se pueden pulsar.
 3. `/aptitudes locate camp` sigue buscando en anillos con mensajes de progreso, sin congelar el servidor.
 
+### GEN-1 — Informe de generación (verificación manual, pendiente)
+
+Pruebas automáticas: `WorldgenReportRulesTest` y `StructureIndexNbtTest`. En partida, como operador:
+1. **Mundo nuevo:** explora y ejecuta `/aptitudes worldgen report 5000`. Sale una línea por tipo de estructura, y los tipos sin
+   ninguna dicen «ninguna».
+2. **Tiempos:** tras `/aptitudes place camp`, el campamento cuenta con una medida más y tiempos mayores que 0.
+3. **Guardado:** sal del mundo y vuelve a entrar: el informe da las mismas cifras.
+4. **Mundo anterior a GEN-1:** las estructuras ya indexadas cuentan, pero sus tiempos salen con un guion.
+5. **Medición:** repite con el mismo radio y la misma zona explorada en al menos 3 semillas y apunta las cifras.
+
+Cómo leer las cifras: solo cuenta lo ya generado, así que explora todo el radio antes de comparar. El tiempo incluye la validación del
+sitio, pero no los intentos rechazados, y es tiempo de reloj: varía con la carga del equipo. Una estructura grande a medio generar da
+un tiempo más bajo que el real. `place` también suma muestras: para medir la generación natural, no lo uses en ese mundo.
+
 ## V76 — Arte de las armas de evolución
 
 Automáticas: `python3 -m unittest discover -s tools/textures -p 'test_*.py'` (importador y validación) y

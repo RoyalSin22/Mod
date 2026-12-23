@@ -50,6 +50,7 @@ public final class ThreeTowersFeature extends Feature<DefaultFeatureConfig> {
 
 	@Override
 	public boolean generate(FeatureContext<DefaultFeatureConfig> context) {
+		long start = System.nanoTime();
 		if (!Aptitudes.config().threeTowersEnabled) return false;
 		StructureWorldAccess world = context.getWorld();
 		BlockPos probe = context.getOrigin();
@@ -67,6 +68,7 @@ public final class ThreeTowersFeature extends Feature<DefaultFeatureConfig> {
 			}
 			StructureIndex.record(world, "three_towers", origin);
 		}
+		StructureIndex.recordTime(world, "three_towers", origin, System.nanoTime() - start); // GEN-1: cada trozo suma
 		return true;
 	}
 
@@ -81,6 +83,7 @@ public final class ThreeTowersFeature extends Feature<DefaultFeatureConfig> {
 		for (int cx = (x + FortressLayout.MIN) >> 4; cx <= (x + FortressLayout.MAX) >> 4; cx++) {
 			for (int cz = (z + FortressLayout.MIN) >> 4; cz <= (z + FortressLayout.MAX) >> 4; cz++) world.getChunk(cx, cz);
 		}
+		long start = System.nanoTime(); // GEN-1: sin contar la generación del terreno vanilla
 		for (int cx = (x + FortressLayout.MIN) >> 4; cx <= (x + FortressLayout.MAX) >> 4; cx++) {
 			for (int cz = (z + FortressLayout.MIN) >> 4; cz <= (z + FortressLayout.MAX) >> 4; cz++) buildChunk(world, origin, cx, cz, ring, biome);
 		}
@@ -88,6 +91,7 @@ public final class ThreeTowersFeature extends Feature<DefaultFeatureConfig> {
 			controller.setupFortress(ring);
 		}
 		StructureIndex.record(world, "three_towers", origin);
+		StructureIndex.recordTime(world, "three_towers", origin, System.nanoTime() - start);
 		return origin;
 	}
 
