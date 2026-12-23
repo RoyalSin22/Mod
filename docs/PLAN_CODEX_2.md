@@ -1,7 +1,7 @@
 # Plan de trabajo para Codex — segunda ronda (v59 en adelante)
 
-Igual que `docs/PLAN_CODEX.md`: **una tarea por vez, una rama por tarea**, en orden; cada tarea empieza con el
-**bloque común** de `docs/PLAN_CODEX.md` (reglas, Git y autorrevisión) y después el bloque de la tarea. Integración
+Igual que `docs/historico/PLAN_CODEX.md`: **una tarea por vez, una rama por tarea**, en orden; cada tarea empieza con el
+**bloque común** de `docs/historico/PLAN_CODEX.md` (reglas, Git y autorrevisión) y después el bloque de la tarea. Integración
 en `main`: sección «Cómo integrar una rama en `main` tú mismo» de ese mismo archivo.
 
 En paralelo, Claude trabaja `docs/PLAN_CLAUDE.md`. **No toques** mientras Claude tenga abierta su tarea:

@@ -126,6 +126,7 @@ public final class RoleArmorSets {
 			}
 			if (bonus != null) AttributeApplier.set(p, bonus.attribute(), MODIFIER, bonus.value(), bonus.operation());
 			if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
+			if (p.isAlive()) RolePassives.applyArmorSynergyBonus(p); // Y4: sigue a la armadura puesta (FIX-07)
 
 			Role previous = active == null ? ANNOUNCED.remove(p.getUuid()) : ANNOUNCED.put(p.getUuid(), active);
 			if (active != null && previous != active) announce(p, active);

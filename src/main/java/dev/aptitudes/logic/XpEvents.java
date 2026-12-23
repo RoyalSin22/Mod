@@ -160,7 +160,9 @@ public final class XpEvents {
 		if (!(player instanceof ServerPlayerEntity sp)) return;
 		// Bloques colocados por jugadores: ni XP ni extras de hitos (evita "colocar y romper" y la
 		// duplicación de minerales colocados con Veta rica). Los cultivos nunca se registran.
-		if (PlacementTracker.consumePlaced(world, pos)) {
+		boolean placed = PlacementTracker.onBroken(world, pos, state); // única lectura: consume la marca
+		dev.aptitudes.role.RoleEvents.onHarvest(sp, state, placed);
+		if (placed) {
 			SoulTools.onBlockBroken(sp, world, pos, state);
 			return;
 		}
