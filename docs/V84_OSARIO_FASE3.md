@@ -1,5 +1,10 @@
 # V84 — Fase 3: UV, materiales y emisión
 
+> **MEM-1 (2026-12-23):** los estudios de las fases 1–4 (`tools/models/blockbench/studies/osario_v84/fase1…fase4`) y las referencias
+> `ref/osario_v84_fase0` y `ref/osario_v65_codex` se borraron del árbol para aligerar el repositorio. Siguen en el historial de git
+> (`git show 7134b6c:<ruta>`); `ref/osario_v65_codex` se puede regenerar con `python tools/models/archive_osario_v84.py`. Se conservan la
+> fase 5 (la usa el editable `osario_quebrado.bbmodel`) y la fase 6 (entrega aprobada).
+
 **Puerta 3 aprobada.** El ajuste del tórax autorizado está aplicado y verificado. El informe conserva
 la comparación anterior al ajuste como historial. [Resultado final](#ajuste-autorizado-y-cierre-de-puerta-3).
 Las Fases 0–2 fueron aprobadas. La autorización para esta fase fue «Autorizo y avanza con la fase 3»,

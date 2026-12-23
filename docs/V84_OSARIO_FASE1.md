@@ -1,5 +1,10 @@
 # V84 — Fase 1: bloqueo de volúmenes y rig
 
+> **MEM-1 (2026-12-23):** los estudios de las fases 1–4 (`tools/models/blockbench/studies/osario_v84/fase1…fase4`) y las referencias
+> `ref/osario_v84_fase0` y `ref/osario_v65_codex` se borraron del árbol para aligerar el repositorio. Siguen en el historial de git
+> (`git show 7134b6c:<ruta>`); `ref/osario_v65_codex` se puede regenerar con `python tools/models/archive_osario_v84.py`. Se conservan la
+> fase 5 (la usa el editable `osario_quebrado.bbmodel`) y la fase 6 (entrega aprobada).
+
 Estado a 2026-11-18: **Fase 1 aprobada por el autor**. Entrega posterior en [Fase 2](V84_OSARIO_FASE2.md).
 La autorización recibida fue «Autorizo la fase 1 con las resoluciones propuestas».
 No se ha iniciado la Fase 2. Este bloqueo sirve para aprobar proporciones, apoyos y articulaciones;

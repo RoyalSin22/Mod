@@ -23,7 +23,7 @@ Las exclusiones de `AGENTS.md` §3 (linajes, razas, pactos o herencias) no apare
 |---|---|---|---|
 | Diseño, arquitectura, IA de mobs, reglas puras + JUnit, integración de ramas, auditorías, lore | **Claude Code** (esta app, con el modelo de mayor capacidad que tengas configurado) | Razonamiento largo sobre muchos archivos, conoce `AGENTS.md` y la historia de decisiones | Autor |
 | Trabajo mecánico y acotado en paralelo: generadores de `tools/`, catálogos de idioma, texturas por script, refactor repetitivo, pruebas de recursos, exportaciones `.schem`/Pillow | **Codex** (app o CLI, con su modelo de código por defecto y razonamiento alto) | Tareas con frontera de archivos clara; trabaja en su propio worktree (`docs/FLUJO_GIT.md`) | Claude revisa el diff y el autor aprueba |
-| Arte conceptual, hojas de referencia, retratos del bestiario, iconos fuente 64×64 | **Generación de imágenes de ChatGPT** (la que ya se usó en V75 y en `V88_fortaleza_concepto.png`) | Produce la referencia; el PNG final siempre pasa por los importadores de `tools/textures/` (paleta, 16/32 px, `--check`) | Autor (estética) + script (formato) |
+| Arte conceptual, hojas de referencia, retratos del bestiario, iconos fuente 64×64 | **Generación de imágenes de ChatGPT** (la que ya se usó en V75 y en `V88_fortaleza_concepto.jpg`) | Produce la referencia; el PNG final siempre pasa por los importadores de `tools/textures/` (paleta, 16/32 px, `--check`) | Autor (estética) + script (formato) |
 | Modelos 3D de entidades y bloques | **Blockbench** (con el complemento GeckoLib), a mano por el autor **o** escrito como `.bbmodel` por Claude/Codex con un script, como se hizo con el Osario (`tools/models/blockbench/`) | Es el formato que ya carga el mod; el `.bbmodel` editable es la fuente de verdad | Autor con capturas |
 | Animaciones del jugador | Generador `tools/models/gen_player_animations.py` (formato PAL) — Claude o Codex | Ya existe la tubería y su prueba con el cargador real | Autor en partida |
 | Pruebas en partida y balance | **Autor** (con el guion de `docs/TESTING.md`); Claude prepara el guion y analiza los registros | Nadie más puede jugar | — |
@@ -376,7 +376,7 @@ semillas, recorrido completo, cofres, controlador, aparición de jefes, tiempo d
 resultado de STR-1 y a la decisión del autor.
 
 **Imágenes:** capturas del autor (fachadas, interior, recorrido); opcional, concepto de ChatGPT para STR-2 como se hizo en
-`V88_fortaleza_concepto.png`.
+`V88_fortaleza_concepto.jpg`.
 
 **Prompt STR-1 (Claude prepara el guion; lo ejecuta el autor):**
 ```

@@ -1,5 +1,10 @@
 # V84 — Fase 2: geometría anatómica
 
+> **MEM-1 (2026-12-23):** los estudios de las fases 1–4 (`tools/models/blockbench/studies/osario_v84/fase1…fase4`) y las referencias
+> `ref/osario_v84_fase0` y `ref/osario_v65_codex` se borraron del árbol para aligerar el repositorio. Siguen en el historial de git
+> (`git show 7134b6c:<ruta>`); `ref/osario_v65_codex` se puede regenerar con `python tools/models/archive_osario_v84.py`. Se conservan la
+> fase 5 (la usa el editable `osario_quebrado.bbmodel`) y la fase 6 (entrega aprobada).
+
 Estado a 2026-11-18: **Fase 2 aprobada por el autor al autorizar la Fase 3**.
 Autorización recibida: «Lo apruebo ahora avanza con la fase 2».
 La aprobación posterior fue «Autorizo y avanza con la fase 3».
