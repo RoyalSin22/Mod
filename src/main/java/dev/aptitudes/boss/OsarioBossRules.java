@@ -1,5 +1,9 @@
 package dev.aptitudes.boss;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
 /**
  * V68: reglas puras del Gran Osario Quebrado, el jefe que levanta la Niebla de almas (ver {@code docs/V68_JEFE_OSARIO.md}).
  * Sin Minecraft: aparición, disolución, reparto del trofeo, escudo del pacto de almas y curas. Se prueban con JUnit.
@@ -67,6 +71,25 @@ public final class OsarioBossRules {
 		if (Float.isNaN(damage) || Float.isNaN(maxHealth) || damage <= 0 || maxHealth <= 0) return false;
 		int p = Math.max(MIN_PERCENT, Math.min(MAX_PERCENT, minPercent));
 		return damage >= (double) maxHealth * p / 100.0;
+	}
+
+	/** Anota a {@code player} la vida que quitó un golpe (de {@code before} a {@code after}); si no quitó nada, no anota. */
+	public static <K> void addCredit(Map<K, Float> credit, K player, float before, float after) {
+		float dealt = before - after;
+		if (dealt > 0) credit.merge(player, dealt, Float::sum);
+	}
+
+	/**
+	 * Cierra el reparto: devuelve quién llega al mínimo ({@link #eligible}), en el orden de {@code credit}, y vacía
+	 * {@code credit}, de modo que un segundo reparto no entrega nada.
+	 */
+	public static <K> List<K> settle(Map<K, Float> credit, float maxHealth, int minPercent) {
+		List<K> winners = new ArrayList<>();
+		for (Map.Entry<K, Float> entry : credit.entrySet()) {
+			if (eligible(entry.getValue(), maxHealth, minPercent)) winners.add(entry.getKey());
+		}
+		credit.clear();
+		return winners;
 	}
 
 	/** Fragmentos de alma para una tirada {@code roll} (0 … SHARD_MAX − SHARD_MIN), acotada. */
