@@ -57,7 +57,7 @@ class SynergyRulesTest {
 
 	@Test
 	void groupResonanceBonusReturnsValidBonus() {
-		// Y2: +15% XP si dos miembros comparten plantilla de piedra angular.
+		// Y2: ×1,15 a la bonificación de XP de grupo (no a la XP total) si dos miembros comparten plantilla.
 		// Placeholder: sin miembros de grupo aún.
 		float bonus = SynergyRules.groupResonanceBonus(null);
 		assertEquals(1.0f, bonus, "Default bonus should be 1.0 (no resonance yet)");

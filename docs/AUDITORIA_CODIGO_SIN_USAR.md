@@ -86,7 +86,7 @@ Revisión contra `main` del 2026-12-22: 22 métodos públicos estáticos solo lo
 | `TempleRecurrenceRules` | Se queda mientras D-35 pueda reabrirse |
 | `SynergyRules.damageModifierForPath`, `radiusModifierForPath`; `PieceBossRules.coreDamage`, `deflectedSpeed` | **Pendiente de decisión del autor**: conectar o borrar |
 
-Sigue pendiente: claves de idioma sin usar (paso 2.6).
+Claves de idioma sin usar (paso 2.6): lista en el §6.
 
 ## 5. Fase 2, 2.ª parte (2026-12-23, aprobada por el autor)
 
@@ -100,25 +100,33 @@ Sigue pendiente: claves de idioma sin usar (paso 2.6).
 
 El historial de git no adelgaza (reescribirlo está prohibido): lo que baja es el árbol que se clona y se empaqueta.
 
-## 6. Fase 2, 3.ª parte: claves de idioma sin usar (2026-12-23, paso 2.6)
+## 6. Claves de idioma sin usar (paso 2.6, 2026-12-23)
 
-Método: de las 4645 claves de `en_us.json`, 73 no aparecen literalmente en el código ni en los datos, ni las cubre un prefijo que el
-código arma (`"node.aptitudes." + id`, `createTranslationKey`…). Revisadas una a una:
+`python3 tools/lang/find_unused_keys.py --out docs/AUDITORIA_CLAVES_SIN_USAR.md` clasifica las 4 645 claves de `en_us.json`. Se cuentan
+como usadas las que aparecen tal cual (819), las que pone el juego por el id de registro (145; incluye `block.aptitudes.*`,
+`effect.aptitudes.*`, `death.attack.aptitudes.*`) y las que el código arma con un prefijo más un id que existe (3 630; incluye
+`config.aptitudes.field.<campo>`, las sendas `<rol>_<senda><escalón>`, `boss_<jefe>`, `key.aptitudes.ability_<n>` y
+`temple.aptitudes.trial.wave_<n>`/`crypt.wave_<n>`). Quedaban **51 candidatas**, revisadas a mano una por una.
 
-| Qué | Claves | Resultado |
-|---|---:|---|
-| Bloques (`block.aptitudes.*`) y efectos (`effect.aptitudes.*`) | 16 | **Se quedan**: el registro de Minecraft arma la clave |
-| `death.attack.aptitudes.unblockable_strike` y `.player` | 2 | **Se quedan**: las pide el tipo de daño (`message_id`) |
-| `key.aptitudes.ability_1…7` | 7 | **Se quedan**: `"key.aptitudes.ability_" + (i + 1)` |
-| `temple.aptitudes.trial.wave_*` y `crypt.wave_*` | 5 | **Se quedan**: `"…wave_" + n` en `TempleControllerBlockEntity` |
-| `keystone.aptitudes.<plantilla>` y `.desc` | 20 | **Se quedan**: no salen en el juego, pero son la fuente de la que `gen_path_lang.py` saca la descripción de cada S7 en pt/fr/de (vía `ui_catalog.py`) |
-| Antigua pantalla de sendas (`screen.aptitudes.paths.title`, `locked`, `branch`, `keystone`, `back`) | 5 | **Borradas** de `gen_path_lang.py` (que además las quita al regenerar) |
-| Antigua pantalla de habilidades únicas (`screen.aptitudes.uniques.*`, `tab.uniques`, `key.aptitudes.uniques`) | 5 | **Borradas** |
-| Pantalla de roles anterior a v67 (`screen.aptitudes.roles.change_cd`, `inactive_hint`, `active_info`, `needs`, `path.or`, `tree.paths`, `tree.either`, `shift_hint`) | 8 | **Borradas** |
-| `aptitudes.role.change_cooldown` (aviso de la espera para cambiar de rol, opción ya fuera de la pantalla) | 1 | **Borrada** |
-| `eclipse.aptitudes.status.next`, `status.disabled` (el estado se da hoy con `event.aptitudes.status.*`) | 2 | **Borradas** |
-| `talent.aptitudes_piloto.*` (restos de un piloto) | 2 | **Borradas** |
+| Grupo | Claves | Por qué sobran | Las genera |
+|---|---|---|---|
+| `keystone.aptitudes.<plantilla>` y `.desc` | 20 | El juego muestra la piedra angular con las claves del nodo S7 (`node.aptitudes.<rol>_<senda>7`); estas nunca se leen | `gen_path_lang.py` (tabla `TEMPLATE`) y `ui_catalog.py` |
+| `screen.aptitudes.paths.*`, `path.or` | 6 | Eran de la pantalla de Sendas, borrada en v67 (el árbol unificado usa `paths.button`, `confirm_*` y `learn`) | `gen_path_lang.py` |
+| `screen.aptitudes.roles.*`, `uniques.*`, `tab.uniques`, `tree.*`, `shift_hint` | 11 | Textos de las pantallas anteriores al árbol unificado de v67 (roles, pestaña de legendarias y árbol antiguo) | `ui_catalog.py` y otros catálogos |
+| `aptitudes.role.change_cooldown` | 1 | La opción `roleChangeCooldownMinutes` ya no avisa (MEM-1, 1.ª parte) | `ui_catalog.py` |
+| `lore.aptitudes.<aviso>` (6) | 6 | Avisos de desbloqueo del lore que nunca se enviaban: `LoreManager` solo sincronizaba el grimorio | `lore_catalog.py` / `gen_lore_lang.py` |
+| `advancement.aptitudes.summon_eclipse` y `.description` | 2 | El logro real es `eclipse_caller`; no hay avance `summon_eclipse` | `ui_catalog.py` |
+| `eclipse.aptitudes.status.next`, `.disabled` | 2 | El estado sale de `event.aptitudes.status.*` desde los eventos rotativos | `ui_catalog.py` |
+| `key.aptitudes.uniques` | 1 | No hay tecla registrada con ese nombre | `ui_catalog.py` |
+| `talent.aptitudes_piloto.*` | 2 | Restos del piloto de talentos | `ui_catalog.py` |
 
-Total: **23 claves menos en cada uno de los 11 idiomas** (4622 por idioma) y sus filas de `ui_catalog.py`. Comprobado con todos los
-`--check` de idioma del CI, `check_lang.py` y las pruebas Python de `tools/lang`.
+Para borrarlas hay que quitarlas **de su generador** y regenerar los 11 idiomas; si solo se quitan del JSON, los `--check` del CI
+fallan.
 
+**Hecho (2026-12-23, decisión del autor): 45 borradas y 6 conectadas.** Se borraron de los 11 idiomas y de sus generadores:
+`gen_path_lang.py` deja de escribir `keystone.aptitudes.*` (sus textos siguen en `ui_catalog.KEYSTONE_TEXT` porque dan la
+descripción del nodo S7 en pt/fr/de) y las cinco claves de la vista de sendas, y `ui_catalog.py` pierde 20 filas más. Los seis
+avisos del lore se **conectaron** en vez de borrarse: `LoreManager` los envía al chat al desbloquear la entrada por primera vez,
+salvo en la migración al conectarse (`LoreRules.noticeKey`, `LoreNoticeRulesTest`). `find_unused_keys.py` ya no encuentra ninguna
+clave sin uso (4 600 claves). Comprobado con todos los `--check` de idioma del CI, `check_lang.py` y las pruebas Python de
+`tools/lang`.

@@ -40,6 +40,20 @@ class SpawnTableRulesTest {
 		}
 	}
 
+	/** FIX-03: el aviso coincide con lo que de verdad elige la Niebla; el límite (4) es el que citan los textos. */
+	@Test void fogMaterialsNeedAScaleOfAtLeastFive() {
+		for (int scale = 0; scale <= 200; scale++) {
+			boolean osario = false, errante = false;
+			for (int roll = 0; roll < 100; roll++) {
+				FogMobRules.Variant v = FogMobRules.choose(roll, scale);
+				osario |= v == FogMobRules.Variant.OSARIO;
+				errante |= v == FogMobRules.Variant.ERRANTE;
+			}
+			assertEquals(osario && errante, SpawnTableRules.fogMaterialsAvailable(scale), "escala " + scale);
+			assertEquals(scale >= 5, SpawnTableRules.fogMaterialsAvailable(scale), "escala " + scale);
+		}
+	}
+
 	@Test void doubleScaleDoublesTheModShare() {
 		int osario = 0, errante = 0;
 		for (int roll = 0; roll < 100; roll++) {

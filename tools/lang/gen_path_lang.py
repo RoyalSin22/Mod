@@ -18,7 +18,7 @@ import os
 import re
 
 from check_lang import LOCALES
-from ui_catalog import TRANSLATIONS as UI_TRANSLATIONS
+from ui_catalog import KEYSTONE_TEXT, TRANSLATIONS as UI_TRANSLATIONS
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 L = os.path.join(ROOT, 'src/main/resources/assets/aptitudes/lang/')
@@ -443,8 +443,6 @@ def build(lang, data):
     assert len(KEYSTONES) == len(ROWS)
     out = {}
     for t, (name, desc_) in TEMPLATE[code].items():
-        out[f'keystone.aptitudes.{t}'] = name
-        out[f'keystone.aptitudes.{t}.desc'] = desc_
         out[f'subtitles.aptitudes.keystone_{t}'] = SUBTITLES[code][t]
     for index, (role, path, es_names, es_flavor, en_names, en_flavor) in enumerate(ROWS):
         tpl = templates[role][path - 1]
@@ -474,8 +472,6 @@ def build_local(lang):
         raise ValueError(f'Cobertura de nombres de senda incorrecta: {lang}')
     out = dict(UI[lang])
     for template, (name, text) in TEMPLATE[lang].items():
-        out[f'keystone.aptitudes.{template}'] = name
-        out[f'keystone.aptitudes.{template}.desc'] = text
         out[f'subtitles.aptitudes.keystone_{template}'] = SUBTITLES[lang][template]
     for role, path, *_ in ROWS:
         base = f'{role}_{LETTERS[path - 1]}'
@@ -531,11 +527,16 @@ for locale, labels in {
     UI[locale] = dict(zip(UI['en_us'], labels, strict=True))
 
 for index, locale in enumerate(LOCALES):
-    TEMPLATE[locale] = {key: (UI_TRANSLATIONS[f'keystone.aptitudes.{key}'][index],
-                              UI_TRANSLATIONS[f'keystone.aptitudes.{key}.desc'][index])
+    TEMPLATE[locale] = {key: (KEYSTONE_TEXT[f'keystone.aptitudes.{key}'][index],
+                              KEYSTONE_TEXT[f'keystone.aptitudes.{key}.desc'][index])
                         for key in TEMPLATE['en']}
     SUBTITLES[locale] = {key: UI_TRANSLATIONS[f'subtitles.aptitudes.keystone_{key}'][index]
                           for key in TEMPLATE['en']}
+
+
+RETIRED = [f'keystone.aptitudes.{t}{suffix}' for t in TEMPLATE['en'] for suffix in ('', '.desc')] + [
+    'screen.aptitudes.paths.title', 'screen.aptitudes.paths.locked', 'screen.aptitudes.paths.branch',
+    'screen.aptitudes.paths.keystone', 'screen.aptitudes.paths.back']
 
 
 def update(lang, data):
@@ -546,10 +547,9 @@ def update(lang, data):
         if old in data[guide]:
             data[guide] = data[guide].replace(old, repl)
     data.pop('screen.aptitudes.paths.keystone_soon', None)  # v46.0: aviso provisional, ya no se usa
-    # MEM-1: textos de la antigua pantalla de sendas (borrada en v67), sin uso en el juego.
-    for key in ('screen.aptitudes.paths.title', 'screen.aptitudes.paths.locked', 'screen.aptitudes.paths.branch',
-                'screen.aptitudes.paths.keystone', 'screen.aptitudes.paths.back'):
-        data.pop(key, None)
+    # MEM-1: claves que el juego no lee (la piedra angular se nombra con su nodo S7; la vista de sendas se borró en v67).
+    for retired in RETIRED:
+        data.pop(retired, None)
     # Actualiza en su sitio las claves existentes y añade al final solo las nuevas.
     data.update(new)
     return data

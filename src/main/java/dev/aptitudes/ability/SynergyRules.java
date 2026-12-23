@@ -84,8 +84,9 @@ public final class SynergyRules {
 	// =====================================================================
 
 	/**
-	 * Bonificador de XP si dos o más miembros del grupo comparten plantilla de piedra angular (v65 C5 Y2).
-	 * Retorna 1.15 (+15% XP) si hay resonancia, 1.0 si no.
+	 * Multiplicador de la bonificación de XP de grupo (no de la XP total) si dos o más miembros comparten plantilla de
+	 * piedra angular (v65 C5 Y2). Retorna {@code synergyBonusY2Xp} (1.15 por defecto) si hay resonancia, 1.0 si no.
+	 * Ejemplo: con una bonificación de grupo del 20 %, la resonancia la sube al 23 %.
 	 */
 	public static float groupResonanceBonus(ServerPlayerEntity player) {
 		if (!dev.aptitudes.Aptitudes.config().enableSynergies || player == null) return 1.0f;
