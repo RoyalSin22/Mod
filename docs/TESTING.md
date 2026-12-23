@@ -2552,3 +2552,10 @@ seguidos.
 9. **Contagio:** remata a un enemigo envenenado o ardiendo junto a otros dos: se contagian, como mucho 5 s.
 10. **Legión:** con esbirros heridos cerca, se curan, y tú también si te falta vida. Sin esbirros no salta.
 11. **Fortuna:** el rematado muestra partículas verdes; matarlo en 5 s da botín extra la mitad de las veces. Un jefe no se marca.
+
+## FIX-06: sinergia de movimiento (sin probar)
+
+1. Con senda de velocidad o esquiva, comparar con y sin sinergia la distancia de Parpadeo (8/10/12 → 9,6/12/14,4) y el alcance de Paso sombrío y Garfio.
+2. Propulsores, Estocada y Patada voladora: medir el avance; la altura de los Propulsores no cambia.
+3. Abalanzarse y Salto de espadachín a máximo alcance: el golpe debe seguir llegando.
+4. El tooltip del árbol dice «radio», «alcance» o «impulso» según la activa.
