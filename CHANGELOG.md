@@ -14,6 +14,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   comparte esa espera. La cura por golpe fuera de la Forma no cambia.
 - **Sin probar en partida.**
 
+### Corregido (FIX-04, curaciones por el punto común)
+- `CombatEvents.heal()` ahora pide el **tipo** de curación (`logic/HealRules`, puro, con `HealRulesTest`), que separa tres decisiones:
+  - **Bono de la postura de Apoyo (+10 %)**: solo el apoyo por una acción (habilidades, firmas, definitivas, combos de apoyo) y las dos
+    curaciones de mascotas del Domador y del festín feral.
+  - **Señal** (partículas y sonido): solo el apoyo, incluido el periódico.
+  - **Telemetría**: todas. `/aptitudes telemetry` mantiene la «curación de apoyo» comparable y desglosa aparte la propia, el robo de vida,
+    la regeneración, los objetos y las mascotas.
+- **Cambio de equilibrio:** *Drenaje de almas* deja de llevar el +10 % (es robo de vida). El Estus, la regeneración pasiva y el robo de
+  vida siguen sin bono.
+- Incluye las curaciones de piedras angulares y remates de combo (FIX-02) y las del Chamán (V103 fase 4). En el Chamán, el **tótem de
+  Agua** y la **forma de Luz** pasan a ser apoyo periódico y dejan de llevar el +10 %. **Sin probar en partida.**
+
 ### Mantenimiento (MEM-1, claves de idioma sin usar y avisos del lore)
 - Nuevo `tools/lang/find_unused_keys.py`: clasifica las claves de `en_us.json` (literales, de registro, armadas en el código o sin
   rastro) y escribe `docs/AUDITORIA_CLAVES_SIN_USAR.md`. Solo informa.

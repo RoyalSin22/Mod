@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.Element;
 import dev.aptitudes.role.Fusion;
 import net.minecraft.entity.EntityType;
@@ -110,7 +111,7 @@ public final class ElementFusions {
 					e.velocityModified = true;
 					KitSupport.effect(e, StatusEffects.SLOWNESS, ROOT_TICKS, 6);
 				}
-				if (full && main != null) p.heal(woodHeal(r));
+				if (full && main != null) CombatEvents.heal(p, p, woodHeal(r), HealRules.Kind.SELF);
 			}
 			case DISCHARGE -> {
 				for (LivingEntity e : targets) hit(p, fusion, e, damage * wet(e));
@@ -162,7 +163,7 @@ public final class ElementFusions {
 					if (Targeting.isHostileImpactTarget(p, e)) hit(p, fusion, e, damage * HOLY_WATER_DAMAGE);
 				}
 				if (full) for (PlayerEntity ally : Targeting.playersAround(p, HOLY_WATER_RADIUS)) {
-					CombatEvents.heal(p, ally, holyHeal(r));
+					CombatEvents.heal(p, ally, holyHeal(r), HealRules.Kind.SUPPORT);
 					KitSupport.cleanse(ally);
 					ally.extinguish();
 					Targeting.burst(p.getServerWorld(), ParticleTypes.HEART, ally, 4, 0.4);

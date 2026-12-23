@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.logic.FxIds;
 import dev.aptitudes.logic.ImpactFeedbackRules;
 import dev.aptitudes.logic.ImpactFeedbackRules.Kind;
@@ -110,7 +111,8 @@ public final class ImpactFeedback implements CombatEvents.Listener {
 	}
 
 	@Override
-	public void onHeal(ServerPlayerEntity healer, LivingEntity target, double effective, double over, int tick) {
+	public void onHeal(ServerPlayerEntity healer, LivingEntity target, HealRules.Kind kind, double effective, double over, int tick) {
+		if (!kind.signal()) return;
 		if (effective < ImpactFeedbackRules.MIN_HEAL_SIGNAL) return;
 		if (!due(lastHeal, target.getUuid(), tick, ImpactFeedbackRules.SLOW_INTERVAL_TICKS)) return;
 		Vec3d at = new Vec3d(target.getX(), target.getBodyY(0.5), target.getZ());

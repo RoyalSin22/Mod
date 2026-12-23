@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -140,7 +141,7 @@ public final class TamerKit {
 			TameableEntity hurt = NewRoles.pets(p, BLOOD_RADIUS).stream().filter(t -> t.getHealth() < t.getMaxHealth())
 					.min(Comparator.comparingDouble(TameableEntity::getHealth)).orElse(null);
 			if (hurt != null) {
-				hurt.heal(damage * bloodShare(blood));
+				CombatEvents.heal(p, hurt, damage * bloodShare(blood), HealRules.Kind.PET);
 				Targeting.burst(p.getServerWorld(), ParticleTypes.HEART, hurt, 2, 0.3);
 			}
 		}
@@ -160,7 +161,7 @@ public final class TamerKit {
 			}
 			if (careRank > 0) {
 				for (TameableEntity pet : NewRoles.pets(p, CARE_RADIUS)) {
-					if (wounded(pet.getHealth(), pet.getMaxHealth())) pet.heal(careHeal(careRank));
+					if (wounded(pet.getHealth(), pet.getMaxHealth())) CombatEvents.heal(p, pet, careHeal(careRank), HealRules.Kind.SUPPORT);
 				}
 			}
 			if (scent && RoleManager.activeRank(p, N + "7") > 0) {

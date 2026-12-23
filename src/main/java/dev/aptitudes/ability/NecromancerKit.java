@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
@@ -73,7 +74,7 @@ public final class NecromancerKit {
 				e -> Targeting.isHostileImpactTarget(p, e))) {
 			e.damage(p.getDamageSources().explosion(p, p), damage);
 		}
-		p.heal(SACRIFICE_HEAL);
+		CombatEvents.heal(p, p, SACRIFICE_HEAL, HealRules.Kind.SELF);
 		sacrificing = true;
 		try {
 			minion.kill();
@@ -99,7 +100,7 @@ public final class NecromancerKit {
 				KitSupport.effect(e, StatusEffects.SLOWNESS, 40, 1);
 				dealt += damage;
 			}
-			if (dealt > 0 && p.isAlive()) p.heal((float) (dealt * GROUND_LIFESTEAL));
+			if (dealt > 0 && p.isAlive()) CombatEvents.heal(p, p, (float) (dealt * GROUND_LIFESTEAL), HealRules.Kind.LIFESTEAL);
 			ParticleFx.ring(world, center.add(0, 0.1, 0), GROUND_RADIUS, ParticleTypes.SOUL_FIRE_FLAME, 32);
 			world.spawnParticles(ParticleTypes.SOUL, center.x, center.y + 0.3, center.z, 10, GROUND_RADIUS * 0.4, 0.2, GROUND_RADIUS * 0.4, 0.02);
 		});
@@ -135,7 +136,7 @@ public final class NecromancerKit {
 				e.damage(KitSupport.magic(p), damage);
 				float heal = stormHeal(healed[0]);
 				if (heal > 0) {
-					p.heal(heal);
+					CombatEvents.heal(p, p, heal, HealRules.Kind.LIFESTEAL);
 					healed[0] += heal;
 				}
 			}
@@ -165,7 +166,7 @@ public final class NecromancerKit {
 	public static void onMinionKill(ServerPlayerEntity owner, LivingEntity victim) {
 		int rank = RoleManager.activeRank(owner, N + "2");
 		if (rank <= 0) return;
-		owner.heal(banquetHeal(rank));
+		CombatEvents.heal(owner, owner, banquetHeal(rank), HealRules.Kind.SELF);
 		KitSupport.addEnergy(owner, banquetMana(rank));
 		Targeting.burst(owner.getServerWorld(), ParticleTypes.SOUL, owner, 8, 0.4);
 	}

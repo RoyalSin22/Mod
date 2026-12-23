@@ -2564,3 +2564,9 @@ seguidos.
 9. **Contagio:** remata a un enemigo envenenado o ardiendo junto a otros dos: se contagian, como mucho 5 s.
 10. **Legión:** con esbirros heridos cerca, se curan, y tú también si te falta vida. Sin esbirros no salta.
 11. **Fortuna:** el rematado muestra partículas verdes; matarlo en 5 s da botín extra la mitad de las veces. Un jefe no se marca.
+
+## FIX-04: curaciones por tipo (sin probar)
+
+1. Con un rol de Apoyo en postura, curar a un aliado herido con una habilidad: +10 %, partículas y sonido.
+2. Drenaje de almas, Estus y regeneración pasiva: sin +10 % y sin señal de curación.
+3. `/aptitudes telemetry`: «curación de apoyo» solo sube con apoyo; el resto aparece en «otra» desglosado.

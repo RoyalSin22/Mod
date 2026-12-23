@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.morph.MorphManager;
 import dev.aptitudes.role.Element;
 import dev.aptitudes.role.Role;
@@ -62,7 +63,7 @@ public final class Signatures {
 			effect(p, StatusEffects.HEALTH_BOOST, 30 * 20, 2);
 			effect(p, StatusEffects.ABSORPTION, 30 * 20, 2);
 			effect(p, StatusEffects.RESISTANCE, 30 * 20, 1);
-			p.heal(p.getMaxHealth());
+			CombatEvents.heal(p, p, p.getMaxHealth(), HealRules.Kind.SELF);
 			burst(p, ParticleTypes.END_ROD, 60);
 			sound(p, SoundEvents.BLOCK_BEACON_POWER_SELECT, 0.8f);
 			return true;
@@ -99,7 +100,7 @@ public final class Signatures {
 		// Monje – Bendición del maestro: cura totalmente a los aliados cercanos y les sube las estadísticas.
 		REGISTRY.put(Role.MONK, (p, r) -> {
 			for (PlayerEntity ally : Targeting.playersAround(p, 10)) {
-				ally.heal(ally.getMaxHealth());
+				CombatEvents.heal(p, ally, ally.getMaxHealth(), HealRules.Kind.SUPPORT);
 				ally.extinguish();
 				effect(ally, StatusEffects.STRENGTH, 20 * 20, 1);
 				effect(ally, StatusEffects.SPEED, 20 * 20, 1);

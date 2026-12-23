@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.logic.CombatTelemetryRules.Kind;
 import dev.aptitudes.logic.CombatTelemetryRules.Sample;
 import dev.aptitudes.role.Role;
@@ -69,8 +70,8 @@ public final class CombatTelemetry implements CombatEvents.Listener {
 	}
 
 	@Override
-	public void onHeal(ServerPlayerEntity healer, LivingEntity target, double effective, double over, int tick) {
-		sampleOf(healer).addHeal(effective, over);
+	public void onHeal(ServerPlayerEntity healer, LivingEntity target, HealRules.Kind kind, double effective, double over, int tick) {
+		sampleOf(healer).addHeal(kind, effective, over);
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.role.Element;
 import dev.aptitudes.role.RoleManager;
@@ -86,7 +87,7 @@ final class ElementForm {
 			long now = KitSupport.now(p);
 			if (now < form.nextHeal) return;
 			form.nextHeal = now + SECOND;
-			p.heal(1f);
+			CombatEvents.heal(p, p, 1f, HealRules.Kind.SELF);
 			return;
 		}
 		ElementalistKit.applyElement(p, element, target, 0f);
@@ -105,7 +106,7 @@ final class ElementForm {
 			long now = KitSupport.now(p);
 			if (now < form.nextHeal) return;
 			form.nextHeal = now + SECOND;
-			ElementArts.heal(p, Targeting.playersAround(p, FORM_LIGHT_RADIUS), 1f);
+			ElementArts.heal(p, Targeting.playersAround(p, FORM_LIGHT_RADIUS), 1f, HealRules.Kind.SUPPORT_PERIODIC);
 		}
 	}
 
@@ -172,7 +173,7 @@ final class ElementForm {
 			if (form == null) continue;
 			if (form.element == Element.WATER && now >= form.nextHeal) {
 				form.nextHeal = now + FORM_HEAL_TICKS;
-				p.heal(1f);
+				CombatEvents.heal(p, p, 1f, HealRules.Kind.SELF);
 			}
 			Vec3d at = p.getPos();
 			p.getServerWorld().spawnParticles(form.element.particle(), at.x, at.y + 1, at.z, 2, 0.35, 0.6, 0.35, 0.01);

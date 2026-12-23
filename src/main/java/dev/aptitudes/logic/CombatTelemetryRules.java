@@ -30,9 +30,11 @@ public final class CombatTelemetryRules {
 		/** Parte del daño total que cayó sobre jugadores (PvP). */
 		public double pvpDamage;
 		public int casts;
-		/** Curación que subió vida de verdad y la que sobró (sobrecuración), de las habilidades que usan el punto común. */
+		/** Curación de apoyo que subió vida de verdad y la que sobró (sobrecuración). El resto va aparte, en {@link #otherHeal}. */
 		public double healEffective;
 		public double healOver;
+		/** FIX-04: curación efectiva que no es de apoyo (propia, robo de vida, regeneración, objetos, mascotas). */
+		private final double[] otherHeal = new double[HealRules.Kind.values().length];
 		public double energySpent;
 		public int kills;
 		public double hpKilled;
@@ -60,6 +62,15 @@ public final class CombatTelemetryRules {
 		public void addHeal(double effective, double over) {
 			if (effective > 0) healEffective += effective;
 			if (over > 0) healOver += over;
+		}
+
+		public void addHeal(HealRules.Kind kind, double effective, double over) {
+			if (kind.support()) addHeal(effective, over);
+			else if (effective > 0) otherHeal[kind.ordinal()] += effective;
+		}
+
+		public double otherHeal(HealRules.Kind kind) {
+			return otherHeal[kind.ordinal()];
 		}
 
 		/** Parte de la curación aplicada que se desperdició, entre 0 y 1. */
@@ -138,6 +149,7 @@ public final class CombatTelemetryRules {
 			casts += other.casts;
 			healEffective += other.healEffective;
 			healOver += other.healOver;
+			for (int i = 0; i < otherHeal.length; i++) otherHeal[i] += other.otherHeal[i];
 			energySpent += other.energySpent;
 			kills += other.kills;
 			hpKilled += other.hpKilled;
