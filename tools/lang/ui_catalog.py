@@ -1398,6 +1398,8 @@ survivor¦Você sobreviveu ao Eclipse: recebe experiência de classe e Combate.�
 summon.denied¦Apenas operadores ou o líder do grupo podem convocar o Eclipse com o Astrolábio.¦Seuls les opérateurs ou le chef de groupe peuvent invoquer l'Éclipse avec l'Astrolabe.¦Nur Operatoren oder der Gruppenleiter können die Sonnenfinsternis mit dem Astrolabium beschwören.
 summon.wrong_world¦O ritual só funciona no Mundo Normal.¦Le rituel ne fonctionne que dans le Monde normal.¦Das Ritual funktioniert nur in der Oberwelt.
 summon.busy¦Já há outro evento do mundo em andamento.¦Un autre événement du monde est déjà en cours.¦Es läuft bereits ein anderes Weltereignis.
+summon.countdown_start¦🔔 %s convocou o Eclipse. Começa em %s segundos: preparem-se.¦🔔 %s a invoqué l’Éclipse. Elle commence dans %s secondes : préparez-vous.¦🔔 %s hat die Sonnenfinsternis beschworen. Sie beginnt in %s Sekunden: macht euch bereit.
+summon.countdown¦🔔 O Eclipse começa em %s…¦🔔 L’Éclipse commence dans %s…¦🔔 Die Sonnenfinsternis beginnt in %s…
 summon.cooldown¦O céu ainda não se recuperou. Espere mais %d dia(s) de jogo.¦Le ciel ne s'est pas encore remis. Attendez encore %d jour(s) de jeu.¦Der Himmel hat sich noch nicht erholt. Warte noch %d Spieltag(e).
 phase_name.none¦sem eclipse¦aucune éclipse¦keine Finsternis
 phase_name.penumbra¦Penumbra¦Pénombre¦Halbschatten
