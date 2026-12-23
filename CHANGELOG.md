@@ -19,6 +19,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - La bonificación mágica de Reacción elemental no se aplicaba a los hechizos del propio Chamán.
 - Sin probar en partida.
 
+### Eliminado (MEM-1 fase 2, claves de idioma sin usar)
+- 23 claves de idioma que el juego ya no usa, en los 11 idiomas: restos de la antigua pantalla de sendas, de la de habilidades únicas
+  y de la de roles anterior a v67, el aviso de la espera para cambiar de rol, dos textos de estado del Eclipse y dos de un piloto.
+  También se quitan de `tools/lang/ui_catalog.py` y `gen_path_lang.py`. Las claves que el código arma en tiempo de ejecución se
+  revisaron y se quedan (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §6).
+
+### Cambiado (reparto del Gran Osario: daño de las invocaciones)
+- El daño de las invocaciones y mascotas de un jugador suma entero para el mínimo del trofeo (`osarioBossMinDamagePercent`) si él hizo
+  en persona al menos el 2 % de la vida del jefe (6,8 de 340); sin ese mínimo solo cuenta el suyo. Decisión del autor. Se atribuye con
+  `CombatEvents.ownerOf`, como en la telemetría, y se guarda aparte en el NBT del jefe (los ya guardados se leen sin problema).
+  Pruebas en `OsarioBossRulesTest`. **Sin probar en partida.**
+
 ### Corregido (FIX-02 parte 1, piedra angular en el remate de combo)
 - El remate de combo (sinergia Y5) elegía la primera piedra angular por el orden interno de la lista. Con dos roles, 655 de las 1.230
   combinaciones con alguna válida elegían una sin efecto en el remate. Ahora manda la del rol principal y, si no hace nada, se
