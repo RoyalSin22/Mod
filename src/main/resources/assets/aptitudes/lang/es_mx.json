@@ -4508,7 +4508,7 @@
   "config.aptitudes.field.mobTactics": "El Custodio y el Escorificador te rodean al esperar turno, te flanquean y el Custodio guarda la distancia cuando tiene listo el Sello.",
   "config.aptitudes.field.mobPosture": "Osario, Errante, Custodio y Escorificador tienen postura: rómpela y quedan aturdidos 2 s con golpe de gracia. Su punto débil quita el doble.",
   "config.aptitudes.field.elementAffinities": "Las criaturas del mod reciben un cuarto más de daño de sus elementos débiles y un cuarto menos de los que resisten. Lo dice el bestiario.",
-  "config.aptitudes.field.modSpawnScale": "Cuánto aparecen las criaturas del mod en la naturaleza, la Niebla, la Lluvia y la Cripta (100 = normal, 0 = nada, 200 = doble). Natural: reiniciar.",
+  "config.aptitudes.field.modSpawnScale": "Criaturas del mod en naturaleza, Niebla, Lluvia y Cripta (100 = normal, 0 = nada; natural: reiniciar). De 0 a 4 no hay materiales del Ancla del Velo.",
   "config.aptitudes.field.primaryAffinityBonus": "Bonificación cuando un atributo coincide con tu rol principal.",
   "config.aptitudes.field.secondaryAffinityBonus": "Bonificación cuando un atributo coincide con un rol secundario.",
   "config.aptitudes.field.soulsBloodstain": "Al morir, tu XP queda en una mancha recuperable donde caíste.",

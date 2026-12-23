@@ -4508,7 +4508,7 @@
   "config.aptitudes.field.mobTactics": "Wächter und Eisenschlacker umkreisen dich, während sie warten, flankieren dich, und der Wächter hält Abstand, wenn sein Siegel bereit ist.",
   "config.aptitudes.field.mobPosture": "Beinhaus, Wanderer, Wächter und Schlacker haben Haltung: gebrochen sind sie 2 s betäubt und offen. Ihr Schwachpunkt zieht doppelt ab.",
   "config.aptitudes.field.elementAffinities": "Mod-Kreaturen nehmen ein Viertel mehr Schaden von ihren Schwächen und ein Viertel weniger von ihren Resistenzen. Siehe Bestiarium.",
-  "config.aptitudes.field.modSpawnScale": "Wie oft Mod-Kreaturen in der Wildnis, im Nebel, im Glutregen und in der Krypta erscheinen (100 = normal, 0 = keine, 200 = doppelt). Neustart.",
+  "config.aptitudes.field.modSpawnScale": "Mod-Kreaturen in Wildnis, Nebel, Glutregen und Krypta (100 = normal, 0 = keine; Wildnis: Neustart). Von 0 bis 4 gibt es keine Materialien für den Schleieranker.",
   "config.aptitudes.field.primaryAffinityBonus": "Bonus, wenn ein Attribut zu deiner Hauptklasse passt.",
   "config.aptitudes.field.secondaryAffinityBonus": "Bonus, wenn ein Attribut zu einer Nebenklasse passt.",
   "config.aptitudes.field.soulsBloodstain": "Wenn du stirbst, bleiben deine EP in einem zurückholbaren Fleck dort, wo du gefallen bist.",

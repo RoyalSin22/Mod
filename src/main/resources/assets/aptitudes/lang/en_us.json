@@ -4508,7 +4508,7 @@
   "config.aptitudes.field.mobTactics": "Custodian and Iron Slagger circle you while waiting their turn, flank you, and the Custodian keeps its distance when its Seal is ready.",
   "config.aptitudes.field.mobPosture": "Ossuary, Wanderer, Custodian and Slagger have posture: break it for a 2 s stun and a riposte. Hitting their weak point drains double.",
   "config.aptitudes.field.elementAffinities": "Mod creatures take a quarter more damage from their weak elements and a quarter less from the ones they resist. See the bestiary.",
-  "config.aptitudes.field.modSpawnScale": "How often mod creatures spawn in the wild, Soul Fog, Ember Rain and the Crypt (100 = normal, 0 = none, 200 = double). Natural: needs restart.",
+  "config.aptitudes.field.modSpawnScale": "Mod creatures in the wild, Soul Fog, Ember Rain and Crypt (100 = normal, 0 = none; wild: restart). From 0 to 4, no Veil Anchor materials.",
   "config.aptitudes.field.primaryAffinityBonus": "Bonus when an attribute matches your main role.",
   "config.aptitudes.field.secondaryAffinityBonus": "Bonus when an attribute matches a secondary role.",
   "config.aptitudes.field.soulsBloodstain": "When you die, your XP stays in a recoverable stain where you fell.",

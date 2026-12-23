@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Aclarado (FIX-03, `modSpawnScale` muy bajo)
+- Con `modSpawnScale` de 0 a 4 no salen el Osario ni el Errante en la Niebla y no se consiguen los materiales del Ancla del Velo. Ahora lo
+  avisan el tooltip de la opción (todos los idiomas), `docs/CONFIGURATION.md` y el registro al cargar la configuración. Las apariciones y
+  el valor por defecto (100) no cambian (`SpawnTableRulesTest`).
+
+### Corregido (FIX-05, indicador de la Resonancia de grupo Y2)
+- La Resonancia multiplica la **bonificación** de XP de grupo, no la XP total: los comentarios del código decían «+15 % XP».
+- El indicador (y la cuenta para «Sinergista») solo se activa si la Resonancia añade al menos 1 de XP. Antes se encendía aunque la
+  ganancia fuese 0. La XP repartida no cambia (`PartyRulesTest`). **Sin probar en partida.**
+
 ### Corregido (FIX-07, sinergia Y4 desfasada)
 - El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura
   Ascendida no llegaba y al quitársela se quedaba puesto. Ahora se revisa cada segundo y sigue a la armadura puesta. El valor no cambia
