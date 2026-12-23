@@ -163,6 +163,7 @@ public final class EclipseManager {
 		if (world == null) return;
 		removeLeftovers(world);
 		EclipseState state = EclipseState.get(world);
+		tickSummon(server, world, state);
 		AptitudesConfig cfg = Aptitudes.config();
 		long timeOfDay = world.getTimeOfDay();
 		long day = EclipseRules.dayOf(timeOfDay);
@@ -616,7 +617,8 @@ public final class EclipseManager {
 		ServerWorld overworld = server.getOverworld();
 		boolean inOverworld = world == overworld;
 		EclipseState state = EclipseState.get(overworld);
-		boolean busy = state.active || WorldEventManager.active(server);
+		// DET-2 (F6): una convocatoria en cuenta atrás también ocupa el Eclipse.
+		boolean busy = state.active || state.summonAt != EclipseCountdownRules.NONE || WorldEventManager.active(server);
 		int days = Aptitudes.config().eclipseSummonCooldownDays;
 		if (!astrolabe) return EclipseSummoningRules.damnorath(inOverworld, busy, state.lastEndTick, overworld.getTime(), days);
 		return EclipseSummoningRules.astrolabe(player.hasPermissionLevel(2), dev.aptitudes.party.PartyManager.isLeader(player),
@@ -646,9 +648,54 @@ public final class EclipseManager {
 	 * (D-13): solo el sacrificio del Damnorath anota además la entrada del sacrificio. Ver {@link dev.aptitudes.guide.LoreRules#unlocksOnEclipseStart}.
 	 */
 	public static void startBySummon(ServerPlayerEntity summoner, boolean damnorathSacrifice) {
-		ServerWorld overworld = summoner.getServer().getOverworld();
-		start(summoner.getServer(), overworld, EclipseState.get(overworld), true, EclipseRules.dayOf(overworld.getTimeOfDay()));
-		for (ServerPlayerEntity p : overworld.getPlayers()) dev.aptitudes.guide.LoreManager.unlocksOnEclipseStart(p, damnorathSacrifice);
+		MinecraftServer server = summoner.getServer();
+		ServerWorld overworld = server.getOverworld();
 		dev.aptitudes.achievement.Achievements.grant(summoner, dev.aptitudes.achievement.Achievement.ECLIPSE_CALLER);
+		int seconds = EclipseCountdownRules.validated(Aptitudes.config().eclipseSummonWarningSeconds);
+		if (seconds <= 0) {
+			beginSummoned(server, overworld, damnorathSacrifice);
+			return;
+		}
+		// DET-2 (F6): aviso con campana y cuenta atrás; el inicio queda guardado por si el servidor se reinicia.
+		EclipseState state = EclipseState.get(overworld);
+		state.summonAt = EclipseCountdownRules.startAt(overworld.getTime(), seconds);
+		state.summonSacrifice = damnorathSacrifice;
+		state.markDirty();
+		announceSummon(server, Text.translatable("eclipse.aptitudes.summon.countdown_start", summoner.getDisplayName(), seconds), 0.8f);
+	}
+
+	private static void beginSummoned(MinecraftServer server, ServerWorld overworld, boolean damnorathSacrifice) {
+		start(server, overworld, EclipseState.get(overworld), true, EclipseRules.dayOf(overworld.getTimeOfDay()));
+		for (ServerPlayerEntity p : overworld.getPlayers()) dev.aptitudes.guide.LoreManager.unlocksOnEclipseStart(p, damnorathSacrifice);
+	}
+
+	/** DET-2 (F6): una vez por segundo, avisa de la cuenta atrás y empieza el Eclipse convocado cuando toca. */
+	private static void tickSummon(MinecraftServer server, ServerWorld overworld, EclipseState state) {
+		if (state.summonAt == EclipseCountdownRules.NONE) return;
+		long now = overworld.getTime();
+		if (EclipseCountdownRules.due(now, state.summonAt)) {
+			boolean sacrifice = state.summonSacrifice;
+			state.summonAt = EclipseCountdownRules.NONE;
+			state.summonSacrifice = false;
+			state.markDirty();
+			// Si entretanto se desactivó el Eclipse o ya empezó otro (por comando), la convocatoria se pierde.
+			if (Aptitudes.config().eclipseEnabled && !state.active) beginSummoned(server, overworld, sacrifice);
+			return;
+		}
+		long remaining = EclipseCountdownRules.remainingSeconds(now, state.summonAt);
+		if (EclipseCountdownRules.announceAt(remaining)) {
+			announceSummon(server, Text.translatable("eclipse.aptitudes.summon.countdown", remaining), remaining <= 5 ? 1.2f : 0.9f);
+		}
+	}
+
+	private static void announceSummon(MinecraftServer server, Text text, float pitch) {
+		ServerWorld overworld = server.getOverworld();
+		for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
+			p.sendMessage(text.copy().formatted(Formatting.DARK_RED), false);
+			if (p.getServerWorld() == overworld) {
+				overworld.playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sound.SoundEvents.BLOCK_BELL_USE,
+						SoundCategory.AMBIENT, 1.0f, pitch);
+			}
+		}
 	}
 }
