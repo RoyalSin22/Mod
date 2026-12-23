@@ -5,6 +5,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Mantenimiento (CI, marcadores de conflicto)
+- El CI falla si algún archivo versionado conserva marcadores de conflicto de Git, como llegó a pasar en `main` con `AGENTS.md` y
+  `CHANGELOG.md`. Sin cambios en el mod.
+
 ### Mantenimiento (MEM-1, claves de idioma sin usar y avisos del lore)
 - Nuevo `tools/lang/find_unused_keys.py`: clasifica las claves de `en_us.json` (literales, de registro, armadas en el código o sin
   rastro) y escribe `docs/AUDITORIA_CLAVES_SIN_USAR.md`. Solo informa.
