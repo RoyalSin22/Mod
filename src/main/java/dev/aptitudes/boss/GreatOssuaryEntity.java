@@ -160,22 +160,31 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 
 	// ------------------------------------------------------------------------------------------------ Combate
 
-	/** Pacto de almas: menos daño mientras haya acompañantes. Anota el daño de cada jugador para repartir el trofeo. */
+	/** Pacto de almas: menos daño mientras haya acompañantes. */
 	@Override
 	public boolean damage(DamageSource source, float amount) {
 		float mult = getWorld() instanceof ServerWorld world ? OsarioBossRules.damageMultiplier(livingAdds(world)) : 1.0f;
 		float before = getHealth();
 		boolean result = super.damage(source, amount * mult);
-		if (getWorld() instanceof ServerWorld && source.getAttacker() instanceof ServerPlayerEntity player) {
-			float dealt = before - getHealth();
-			if (dealt > 0) credit.merge(player.getUuid(), dealt, Float::sum);
-		}
 		if (getWorld() instanceof ServerWorld world && before > getHealth() && isAlive()
 				&& GreatOssuaryVisualRules.hurtReady(world.getTime(), lastHurtClip)) {
 			lastHurtClip = world.getTime();
 			triggerAnim(SHOCK_CONTROLLER, GreatOssuaryVisualRules.HURT_CLIP);
 		}
 		return result;
+	}
+
+	/**
+	 * Anota el daño de cada jugador para repartir el trofeo. Se hace aquí y no en {@link #damage}: vanilla llama a
+	 * {@link #onDeath} dentro de {@code damage()}, justo después de este método, y el golpe letal debe contar en el reparto.
+	 */
+	@Override
+	protected void applyDamage(DamageSource source, float amount) {
+		float before = getHealth();
+		super.applyDamage(source, amount);
+		if (getWorld() instanceof ServerWorld && source.getAttacker() instanceof ServerPlayerEntity player) {
+			OsarioBossRules.addCredit(credit, player.getUuid(), before, getHealth());
+		}
 	}
 
 	@Override
@@ -368,13 +377,12 @@ public class GreatOssuaryEntity extends AnimatedBossEntity {
 	/**
 	 * Reparto: cada jugador con daño suficiente ({@code osarioBossMinDamagePercent}) recibe 1 Cráneo del Gran Osario y de 6
 	 * a 10 fragmentos de alma. Va al inventario; si el jugador murió en el combate, cae donde cayó el jefe. Los jugadores
-	 * desconectados se pierden (el botín no se guarda).
+	 * desconectados se pierden (el botín no se guarda). {@link OsarioBossRules#settle} vacía las cuentas: se reparte una vez.
 	 */
 	private void rewardPlayers(ServerWorld world) {
 		int minPercent = Aptitudes.config().osarioBossMinDamagePercent;
-		for (Map.Entry<UUID, Float> entry : credit.entrySet()) {
-			if (!OsarioBossRules.eligible(entry.getValue(), getMaxHealth(), minPercent)) continue;
-			ServerPlayerEntity player = world.getServer().getPlayerManager().getPlayer(entry.getKey());
+		for (UUID id : OsarioBossRules.settle(credit, getMaxHealth(), minPercent)) {
+			ServerPlayerEntity player = world.getServer().getPlayerManager().getPlayer(id);
 			if (player == null) continue;
 			ItemStack skull = new ItemStack(ModItems.CRANEO_GRAN_OSARIO);
 			ItemStack shards = new ItemStack(ModItems.SOUL_SHARD,

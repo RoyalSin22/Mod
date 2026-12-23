@@ -49,15 +49,19 @@ class ElementTableTest {
 				seen.add(Fusion.of(a, b));
 			}
 		}
-		assertEquals(Set.of(Fusion.values()), seen);
 		assertEquals(10, seen.size());
+		for (Fusion f : Fusion.values()) {
+			boolean advanced = ElementTable.isAdvanced(f.first()) || ElementTable.isAdvanced(f.second());
+			assertEquals(!advanced, seen.contains(f), f.name());
+		}
 	}
 
 	@ParameterizedTest
 	@CsvSource({
 			"fire, earth, MAGMA", "fire, water, CALDERA", "fire, wind, WILDFIRE", "fire, lightning, PLASMA",
 			"water, wind, ICE", "water, earth, WOOD", "water, lightning, DISCHARGE", "wind, earth, AVALANCHE",
-			"wind, lightning, TEMPEST", "earth, lightning, MAGNET"})
+			"wind, lightning, TEMPEST", "earth, lightning, MAGNET",
+			"light, fire, HOLY_FLAME", "light, water, HOLY_WATER", "shadow, earth, PIT", "shadow, wind, WHISPER"})
 	void pairsMatchTheDesign(String a, String b, Fusion expected) {
 		assertEquals(expected, Fusion.of(a, b));
 	}
@@ -65,14 +69,16 @@ class ElementTableTest {
 	@Test
 	void unknownOrUnpairedElementsDoNotFuse() {
 		assertNull(Fusion.of("light", "shadow"));
+		assertNull(Fusion.of("light", "earth"));
+		assertNull(Fusion.of("shadow", "fire"));
 		assertNull(Fusion.of(null, "fire"));
 		assertNull(Fusion.of("fire", null));
 	}
 
 	@Test
-	void onlyBasesCanBeChosenInPhaseOne() {
+	void basesLightAndShadowCanBeChosen() {
 		assertTrue(ElementTable.selectable("fire"));
-		assertFalse(ElementTable.selectable("light"));
+		assertTrue(ElementTable.selectable("light"));
 		assertFalse(ElementTable.selectable("magma"));
 		assertFalse(ElementTable.selectable(null));
 		assertTrue(ElementTable.isAdvanced("shadow"));

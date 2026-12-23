@@ -86,5 +86,16 @@ Revisión contra `main` del 2026-12-22: 22 métodos públicos estáticos solo lo
 | `TempleRecurrenceRules` | Se queda mientras D-35 pueda reabrirse |
 | `SynergyRules.damageModifierForPath`, `radiusModifierForPath`; `PieceBossRules.coreDamage`, `deflectedSpeed` | **Pendiente de decisión del autor**: conectar o borrar |
 
-Sigue pendiente: estudios del Osario (19 MB) y referencias (12 MB), concepto de la fortaleza (3,6 MB), `docs/historico/`
-y claves de idioma sin usar (paso 2.6).
+Sigue pendiente: claves de idioma sin usar (paso 2.6).
+
+## 5. Fase 2, 2.ª parte (2026-12-23, aprobada por el autor)
+
+| Qué | Resultado |
+|---|---|
+| Estudios del Osario, fases 1–4 (`studies/osario_v84/fase1…fase4`) | **Borrados** (unos 10 MB). Se quedan la fase 5, cuya animación usa el editable `osario_quebrado.bbmodel`, y la fase 6 (entrega aprobada) |
+| `ref/osario_v84_fase0` y `ref/osario_v65_codex` | **Borrados** (unos 9 MB). `osario_v65_codex` se regenera desde git con `tools/models/archive_osario_v84.py` |
+| Enlaces de `V84_OSARIO_FASE1…4` y `V84_OSARIO_QUEBRADO` | Apuntan al commit `7134b6c` en GitHub, donde siguen los archivos; nota MEM-1 bajo cada título |
+| `docs/V88_fortaleza_concepto.png` (3,6 MB) | **Pasado a JPG** (0,55 MB, calidad 88) |
+| 16 planes, encargos y pruebas cerrados | **Movidos** a `docs/historico/` con `git mv` y enlaces actualizados. `PLAN_CODEX_2`, `PLAN_CLAUDE` y `PLAN_AVANCE` se quedan en `docs/` porque los enlaza `docs/lore/` |
+
+El historial de git no adelgaza (reescribirlo está prohibido): lo que baja es el árbol que se clona y se empaqueta.
