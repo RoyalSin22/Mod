@@ -2364,6 +2364,22 @@ sueltas en el inventario y en un cofre, y un arma con Fuerza y otra runa engarza
 7. **Sinergias:** `/aptitudes synergy` muestra cuatro (Y1, Y2, Y4 e Y5) y «Sinergista» se consigue con ellas.
 8. **Registro:** sin errores por ids `aptitudes:rune_*`. El libro de recetas puede avisar una vez de recetas desconocidas.
 
+# V103 fase 4: Técnica, Tótem, Forma y supremas (verificación manual, pendiente)
+
+Pruebas automáticas: `ability/ElementArtsRulesTest`, `role/SupremeTest`, `role/RoleExtrasTest` y `role/MixRulesTest`. Para subir un elemento:
+`/roles admin affinity <jugador> <elemento> 600` (nivel 3) o `150` (nivel 2).
+
+1. **Técnica:** aprende el nodo en Veterano (nivel 40) y equípalo. Con el elemento a nivel 2 avisa y no gasta maná ni espera. A nivel 3, prueba las siete. Con
+   un elemento cargado, la Técnica no gasta la carga.
+2. **Ranuras guardadas:** en un mundo anterior, las activas equipadas del Chamán son las mismas.
+3. **Tótem:** Agua cura y no ataca; Viento empuja; Rayo alcanza a dos; Tierra ralentiza y da +2 de armadura, que se va al alejarte; Sombra debilita y ciega.
+4. **Forma:** lánzala con Tierra y cambia de elemento: siguen Resistencia II y la lentitud. Al acabar, o al morir, la velocidad vuelve a lo normal
+   (`/attribute @s minecraft:generic.movement_speed get`). Con Rayo, un golpe salta como mucho una vez.
+5. **Guarda:** con Fuego activo la lava daña menos y las flechas igual; con Viento, al revés. Con Luz, prueba Veneno y Wither.
+6. **Reacción:** cambia de elemento: el HUD cuenta 5 s y después la espera hasta completar 12. Un Proyectil durante la ventana hace más daño.
+7. **Supremas:** con las bases a nivel 2, la definitiva sale como suprema y su nombre aparece sobre la barra; con una base a nivel 1 sale Convergencia.
+8. **Pantallas:** los cuatro nodos de Veterano y el capítulo Chamán del grimorio se leen sin cortes.
+
 # V103 fase 3: Luz y Sombra (verificación manual, pendiente)
 
 Pruebas automáticas: `role/ElementTableTest`, `role/ElementSlotsRulesTest`, `ability/FusionRulesTest` y `mixin/DetectionTargetTest`.

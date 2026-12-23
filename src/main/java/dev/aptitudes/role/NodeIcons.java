@@ -140,7 +140,7 @@ public final class NodeIcons {
 		put("elementalist_n3", Items.BLAZE_ROD); put("elementalist_n4", Items.PACKED_ICE); put("elementalist_n5", Items.REDSTONE);
 		put("elementalist_n6", Items.TOTEM_OF_UNDYING); put("elementalist_n7", Items.NETHER_STAR);
 		put("elementalist_n8", Items.DRAGON_BREATH); put("elementalist_n9", Items.MUSIC_DISC_CAT);
-		put("elementalist_n10", Items.END_CRYSTAL);
+		put("elementalist_n10", Items.END_CRYSTAL); put("elementalist_n11", Items.CONDUIT);
 		// v67 F6: iconos provisionales (objetos del juego) hasta que llegue el arte de docs/PROMPT_ARTE_ICONOS_F6.md.
 		put("shapeshifter_n1", Items.GOLDEN_CARROT); put("shapeshifter_n2", Items.SNOWBALL); put("shapeshifter_n3", Items.RABBIT_FOOT);
 		put("shapeshifter_n4", Items.ENDER_PEARL); put("shapeshifter_n5", Items.LEATHER_CHESTPLATE); put("shapeshifter_n6", Items.FLINT);
