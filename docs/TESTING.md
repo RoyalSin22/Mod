@@ -162,7 +162,7 @@ sin clips. El detector de partes separadas devuelve 0; los contactos intencional
 No se ejecutó Gradle en Fase 2; tampoco cambió código o recursos activos del juego.
 
 La Fase 2 fue aprobada al autorizar la Fase 3. Se ejecutó
-`python tools/models/blockbench/studies/osario_v84/fase3/check_assets.py`: sin fallos.
+`python tools/models/blockbench/studies/osario_v84/fase3/check_assets.py`: sin fallos. (Script retirado en MEM-1; en el historial, `7134b6c`.)
 La geometría, el rig y los hashes anteriores se conservan. Se verificaron atlas físico 256² / lógico 128²,
 1014 caras a 2 px/u, márgenes de 1 px y cero solapes o píxeles transparentes dentro de caras. La composición
 de cinco capas coincide con la base embebida y el PNG. Usa exactamente 25 colores, seis píxeles `#C9FFF0`,
@@ -181,7 +181,7 @@ No se ejecutó Gradle en Fase 3 ni se cambiaron recursos activos del juego.
 La Puerta 3 se cerró tras aplicar el ajuste autorizado. Pasó `check_assets.py --adjusted`. El núcleo tiene
 holgura a escala 1,35, el esternón mantiene contacto con dos costillas y las 1014 caras conservan 2 px/u.
 
-En Fase 4 pasó `python tools/models/blockbench/studies/osario_v84/fase4/check_clips.py`. Se comprobaron
+En Fase 4 pasó `python tools/models/blockbench/studies/osario_v84/fase4/check_clips.py`. (Retirado en MEM-1; en el historial, `7134b6c`.) Se comprobaron
 10 clips y 10 042 claves en el editable, 2042 poses medidas en Blockbench, cierre de los tres bucles,
 la huella final de 1,378 × 1,370 bloques y una Y mínima de −0,00601 u. Gradle no se ejecutó para la
 autoría en el editor. La Puerta 4 fue aprobada. [Capturas y resultados de Fase 4](V84_OSARIO_FASE4.md).
@@ -1603,7 +1603,7 @@ Ejecución: `.\gradlew.bat test` (también se ejecutan en `.\gradlew.bat build`)
 ### Prueba en partida (autor, 2026-11-03)
 
 `main` en `6c709f9` compilado y probado en partida por el autor: **v15–v19 y v29–v41 ✔ según lo esperado**
-(guías `docs/PLAYTEST_v15-v19.md` y `docs/PLAYTEST_v29-v41.md`). Defecto encontrado: la pantalla de ajustes
+(guías `docs/PLAYTEST_v15-v19.md` y `docs/historico/PLAYTEST_v29-v41.md`). Defecto encontrado: la pantalla de ajustes
 del HUD solapa el texto de escala con el primer botón y la ayuda con Restablecer/Hecho.
 
 ### Resultado real en este bloque

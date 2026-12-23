@@ -2,7 +2,7 @@
 
 Elección del autor: **anillo de murallas rotas**, a partir del plano conceptual mostrado en la conversación. Esta entrega rediseña **Las Tres Torres Señoriales**. El Templo del Custodio conserva su forma honda de V70 hasta que el autor concrete qué quiere cambiar allí.
 
-![Plano conceptual de la fortaleza](V88_fortaleza_concepto.png)
+![Plano conceptual de la fortaleza](V88_fortaleza_concepto.jpg)
 
 La ilustración orienta la distribución de salas; las coordenadas y cotas de esta página describen el plano que genera el mod.
 
