@@ -651,7 +651,7 @@ public final class WorldEventManager {
 	 * ({@link #forceStart}) no consumen la espera. False si ya hay otro evento en curso.
 	 */
 	static boolean startByPlayer(MinecraftServer server, ServerWorld world, WorldEventKind kind) {
-		if (active(server) || EclipseState.get(world).active) return false;
+		if (active(server) || EclipseState.get(world).occupied()) return false;
 		start(server, world, kind, true, EclipseRules.dayOf(world.getTimeOfDay()));
 		WorldEventState state = WorldEventState.get(world);
 		if (kind == WorldEventKind.SOUL_FOG) state.lastFogStart = world.getTime();
@@ -674,7 +674,7 @@ public final class WorldEventManager {
 		AptitudesConfig cfg = Aptitudes.config();
 		if (server == null || server.getOverworld() == null || cfg.worldEventWeightSoulFog <= 0) return null;
 		ServerWorld overworld = server.getOverworld();
-		boolean busy = active(server) || EclipseState.get(overworld).active;
+		boolean busy = active(server) || EclipseState.get(overworld).occupied(); // DET-2
 		return EventTriggerRules.villagerReply(busy,
 				EventTriggerRules.ready(WorldEventState.get(overworld).lastFogStart, overworld.getTime(), cfg.fogCooldownDays));
 	}
@@ -795,7 +795,7 @@ public final class WorldEventManager {
 	/** {@code /aptitudes event start <evento>}: false si ya hay un evento en curso. */
 	public static boolean forceStart(MinecraftServer server, WorldEventKind kind) {
 		ServerWorld world = server.getOverworld();
-		if (active(server) || EclipseState.get(world).active) return false;
+		if (active(server) || EclipseState.get(world).occupied()) return false;
 		if (kind == WorldEventKind.ECLIPSE) return EclipseManager.forceStart(server);
 		start(server, world, kind, true, EclipseRules.dayOf(world.getTimeOfDay()));
 		return true;

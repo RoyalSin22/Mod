@@ -34,6 +34,11 @@ public final class EclipseState extends PersistentState {
 	long summonAt = EclipseCountdownRules.NONE;
 	/** La convocatoria pendiente es el sacrificio del Damnorath (anota además su crónica). */
 	boolean summonSacrifice;
+
+	/** DET-2: el Eclipse está ocupado si está en marcha o si hay una convocatoria en cuenta atrás. */
+	boolean occupied() {
+		return active || summonAt != EclipseCountdownRules.NONE;
+	}
 	/** Jugadores que murieron durante el eclipse en curso (no reciben la recompensa de superviviente). */
 	final Set<UUID> fallen = new HashSet<>();
 

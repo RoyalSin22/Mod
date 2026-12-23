@@ -7,12 +7,25 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ### Añadido (DET-2, aviso antes del Eclipse convocado, 2026-12-23; decisiones del autor)
 - **F6:** el Eclipse convocado con el Astrolabio del Ocaso o con el sacrificio del Damnorath ya no empieza al instante: mensaje a todo el
-  servidor, campana a quien está en el Overworld y cuenta atrás en 60, 30, 10 y 5–1 s. Mientras dura no se puede convocar otro. La cuenta
+  servidor, campana a quien está en el Overworld y cuenta atrás en 60, 30, 10 y 5–1 s. Mientras dura no se puede convocar otro, ni empiezan
+  la Niebla de almas (el contrato la da por ocupada), la Lluvia de brasas o `/aptitudes event start`. La cuenta
   atrás se guarda con el mundo (`summon_at` en `aptitudes_eclipse`), así que sobrevive a un reinicio; si al llegar el momento el Eclipse está
   desactivado o ya empezó otro por comando, la convocatoria se pierde. El logro `eclipse_caller` se concede al convocar. Opción
   `eclipseSummonWarningSeconds` (60; 0 = al instante, como antes). Regla pura `event/EclipseCountdownRules` (`EclipseCountdownRulesTest`).
 - **D5:** el Astrolabio se sigue fabricando como hasta ahora (receta en la Mesa del gremio con un Fragmento de eclipse); no se añade botín
   ni trueque. **Sin probar en partida.**
+
+### Eliminado (MEM-1 fase 2, claves de idioma sin usar)
+- 23 claves de idioma que el juego ya no usa, en los 11 idiomas: restos de la antigua pantalla de sendas, de la de habilidades únicas
+  y de la de roles anterior a v67, el aviso de la espera para cambiar de rol, dos textos de estado del Eclipse y dos de un piloto.
+  También se quitan de `tools/lang/ui_catalog.py` y `gen_path_lang.py`. Las claves que el código arma en tiempo de ejecución se
+  revisaron y se quedan (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §6).
+
+### Cambiado (reparto del Gran Osario: daño de las invocaciones)
+- El daño de las invocaciones y mascotas de un jugador suma entero para el mínimo del trofeo (`osarioBossMinDamagePercent`) si él hizo
+  en persona al menos el 2 % de la vida del jefe (6,8 de 340); sin ese mínimo solo cuenta el suyo. Decisión del autor. Se atribuye con
+  `CombatEvents.ownerOf`, como en la telemetría, y se guarda aparte en el NBT del jefe (los ya guardados se leen sin problema).
+  Pruebas en `OsarioBossRulesTest`. **Sin probar en partida.**
 
 ### Corregido (FIX-02 parte 1, piedra angular en el remate de combo)
 - El remate de combo (sinergia Y5) elegía la primera piedra angular por el orden interno de la lista. Con dos roles, 655 de las 1.230

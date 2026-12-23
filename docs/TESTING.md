@@ -290,6 +290,8 @@ Pendiente en partida (autor), porque exige un jugador y el cliente:
    cosecha desde la fase 3). El lamento invoca 2 Errantes (máximo 4) y con ellos vivos el jefe recibe mucho menos daño.
 3. **Reparto:** al derrotarlo, cada jugador con al menos el 10 por ciento de su vida en daño recibe 1 Cráneo del Gran
    Osario y de 6 a 10 fragmentos; quien casi no peleó no recibe nada. El trofeo no se puede aplicar a armas.
+   **Invocaciones:** con al menos 6,8 de daño propio (2 por ciento de 340), el de los esbirros, el gólem o los lobos suma entero para
+   llegar a 34; sin ese mínimo propio no hay trofeo aunque las invocaciones hagan todo el daño.
 4. **Fin de Niebla:** si la Niebla cierra con el jefe vivo, sigue 5 minutos (6000 ticks) y se disuelve sin botín ni XP. Los
    Errantes invocados desaparecen con él y no sueltan Jirón.
 5. **Bestiario y logro:** la entrada «Gran Osario Quebrado» (14.ª) se desbloquea con la primera muerte; «Cronista» pide 14.
@@ -2198,6 +2200,8 @@ Con dos jugadores (o F5 en tercera persona), cada rol con su arma base y luego c
 3. Sal del mundo a mitad de la cuenta atrás y vuelve a entrar: sigue por donde iba y el Eclipse empieza a su hora.
 4. `eclipseSummonWarningSeconds = 0`: empieza al instante, como antes. Con el sacrificio del Damnorath la cuenta atrás es la misma y, al
    empezar, se anota su crónica.
+5. Durante la cuenta atrás, el contrato de la Niebla de almas, encender un portal al Nether y `/aptitudes event start soul_fog` no
+   inician ningún evento.
 
 # INT-2 · Fase D — Respuesta de los mobs avisados (verificación manual, pendiente)
 
