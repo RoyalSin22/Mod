@@ -3,6 +3,7 @@ package dev.aptitudes.ability;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.config.AptitudesConfig;
 import dev.aptitudes.network.KeystonePayload;
+import dev.aptitudes.role.ComboKeystoneRules;
 import dev.aptitudes.role.KeystoneRules;
 import dev.aptitudes.role.KeystoneRules.Template;
 import dev.aptitudes.role.PathRules;
@@ -116,13 +117,18 @@ public final class Keystones {
 	private static Set<Template> compute(RoleData data) {
 		Set<Template> out = EnumSet.noneOf(Template.class);
 		for (Role role : new Role[] {data.primary(), data.secondary()}) {
-			if (role == null) continue;
-			int path = PathRules.chosenPath(data::rank, role.key());
-			if (path <= 0 || data.rank(PathRules.nodeId(role.key(), path, PathRules.Step.S7)) <= 0) continue;
-			Template t = KeystoneRules.template(role.key(), path);
+			Template t = keystoneOf(data, role);
 			if (t != null) out.add(t);
 		}
 		return out;
+	}
+
+	/** Piedra angular aprendida de la senda elegida en {@code role}, o null si no hay rol, senda o S7. */
+	private static Template keystoneOf(RoleData data, Role role) {
+		if (role == null) return null;
+		int path = PathRules.chosenPath(data::rank, role.key());
+		if (path <= 0 || data.rank(PathRules.nodeId(role.key(), path, PathRules.Step.S7)) <= 0) return null;
+		return KeystoneRules.template(role.key(), path);
 	}
 
 	public static boolean has(ServerPlayerEntity player, Template template) {
@@ -311,16 +317,21 @@ public final class Keystones {
 		if (!KeystoneRules.bulwarkTriggers(player.getHealth(), player.getMaxHealth(), cfg.keystoneBulwarkThreshold, now,
 				BULWARK_READY.getOrDefault(player.getUuid(), 0L))) return;
 		BULWARK_READY.put(player.getUuid(), KeystoneRules.readyAt(now, cfg.keystoneBulwarkCooldownSeconds));
-		int ticks = (int) Math.round(cfg.keystoneBulwarkSeconds * 20);
-		int amp = KeystoneRules.absorptionAmplifier(cfg.keystoneBulwarkAbsorption);
-		if (ticks > 0) {
-			if (amp >= 0) player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, ticks, amp, false, true, true));
-			player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, ticks, 0, false, true, true));
-		}
+		bulwarkEffects(player, cfg);
 		player.getServerWorld().spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getBodyY(0.5),
 				player.getZ(), 24, 0.4, 0.6, 0.4, 0.15);
 		sound(player, Template.BULWARK, 1.0f);
 		fx(player, Template.BULWARK);
+	}
+
+	/** Absorción y resistencia del Baluarte; devuelve si alguna se aplicó o mejoró la que había. */
+	private static boolean bulwarkEffects(ServerPlayerEntity player, AptitudesConfig cfg) {
+		int ticks = (int) Math.round(cfg.keystoneBulwarkSeconds * 20);
+		if (ticks <= 0) return false;
+		int amp = KeystoneRules.absorptionAmplifier(cfg.keystoneBulwarkAbsorption);
+		boolean applied = amp >= 0
+				&& player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, ticks, amp, false, true, true));
+		return player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, ticks, 0, false, true, true)) || applied;
 	}
 
 	// ------------------------------------------------------------ Santuario y HUD (cada 10 ticks)
@@ -344,8 +355,13 @@ public final class Keystones {
 		}
 		if (now < next) return;
 		SANCTUARY_NEXT.put(player.getUuid(), KeystoneRules.readyAt(now, cfg.keystoneSanctuaryIntervalSeconds));
+		sanctuaryPulse(player, cfg);
+	}
+
+	/** Pulso del Santuario: cura al jugador y a los aliados cercanos heridos; devuelve si curó a alguien. */
+	private static boolean sanctuaryPulse(ServerPlayerEntity player, AptitudesConfig cfg) {
 		float heal = (float) cfg.keystoneSanctuaryHeal;
-		if (heal <= 0) return;
+		if (heal <= 0) return false;
 		boolean healed = false;
 		List<PlayerEntity> targets = new ArrayList<>(Targeting.playersAround(player, SANCTUARY_RADIUS));
 		if (!targets.contains(player)) targets.add(player);
@@ -359,6 +375,7 @@ public final class Keystones {
 			sound(player, Template.SANCTUARY, 0.5f);
 			fx(player, Template.SANCTUARY, player.getPos(), new Vec3d(SANCTUARY_RADIUS, 0, 0));
 		}
+		return healed;
 	}
 
 	private static void sync(ServerPlayerEntity player, Set<Template> active, AptitudesConfig cfg) {
@@ -393,88 +410,73 @@ public final class Keystones {
 	// ------------------------------------------------------------ v65 C5 Y5: Combo ↔ Keystones
 
 	/**
-	 * v65 C5 Y5: Disparar una piedra angular en remate de combo (sin coste de energía).
-	 * Elige la primera keystone activa y ejecuta su efecto principal.
+	 * v65 C5 Y5: dispara una piedra angular en el remate de combo (sin coste de energía). Elige
+	 * {@link ComboKeystoneRules}: primero la del rol principal y, si no hace efecto, la del secundario.
+	 *
+	 * @return si alguna produjo efecto; si no, el llamador no debe marcar la sinergia ni gastar la espera
 	 */
-	public static void triggerFromCombo(ServerPlayerEntity player) {
-		Set<Template> keystones = active(player);
-		if (keystones.isEmpty()) return;
+	public static boolean triggerFromCombo(ServerPlayerEntity player) {
+		RoleData data = RoleManager.get(player);
+		return ComboKeystoneRules.trigger(keystoneOf(data, data.primary()), keystoneOf(data, data.secondary()),
+				template -> comboEffect(player, template)) != null;
+	}
 
-		// Elegir la primera keystone (orden de enum).
-		Template template = keystones.iterator().next();
+	/** Efecto de la plantilla en el remate; devuelve si hizo algo. Las que lo tienen: {@link ComboKeystoneRules#hasComboEffect}. */
+	private static boolean comboEffect(ServerPlayerEntity player, Template template) {
 		AptitudesConfig cfg = Aptitudes.config();
-		ServerWorld world = player.getServerWorld();
-		long now = now(player);
+		return switch (template) {
+			case TEMPEST -> comboTempest(player, cfg);
+			case BULWARK -> comboBulwark(player, cfg);
+			case SPECTER -> comboSpecter(player, cfg);
+			case SANCTUARY -> sanctuaryPulse(player, cfg);
+			case CARNAGE, OVERLOAD, DETONATION, CONTAGION, LEGION, FORTUNE -> false;
+		};
+	}
 
-		switch (template) {
-			// Tempestad: daño y chispa a enemigo cercano.
-			case TEMPEST -> {
-				LivingEntity target = nearestHostile(player, player, TEMPEST_RADIUS);
-				if (target != null) {
-					damage(player, target, (float) cfg.keystoneTempestDamage);
-					Targeting.particleLine(world, ParticleTypes.ELECTRIC_SPARK,
-							player.getPos().add(0, player.getHeight() * 0.6, 0),
-							target.getPos().add(0, target.getHeight() * 0.6, 0));
-					sound(player, Template.TEMPEST, 0.7f);
-					fx(player, Template.TEMPEST, player.getPos(), target.getPos().subtract(player.getPos()));
-				}
-			}
-			// Baluarte: escudo defensivo temporal.
-			case BULWARK -> {
-				int ticks = (int) Math.round(cfg.keystoneBulwarkSeconds * 20);
-				int amp = KeystoneRules.absorptionAmplifier(cfg.keystoneBulwarkAbsorption);
-				if (ticks > 0) {
-					if (amp >= 0) player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, ticks, amp, false, true, true));
-					player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, ticks, 0, false, true, true));
-				}
-				world.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getBodyY(0.5),
-						player.getZ(), 24, 0.4, 0.6, 0.4, 0.15);
-				sound(player, Template.BULWARK, 1.0f);
-				fx(player, Template.BULWARK);
-			}
-			// Espectro: crítico seguro en el siguiente golpe.
-			case SPECTER -> {
-				SPECTER_UNTIL.put(player.getUuid(), KeystoneRules.readyAt(now, cfg.keystoneSpecterSeconds));
-				world.spawnParticles(ParticleTypes.ENCHANT, player.getX(), player.getBodyY(0.6), player.getZ(),
-						12, 0.4, 0.5, 0.4, 0.05);
-				sound(player, Template.SPECTER, 0.6f);
-				fx(player, Template.SPECTER);
-			}
-			// Santuario: curación inmediata en área.
-			case SANCTUARY -> {
-				float heal = (float) cfg.keystoneSanctuaryHeal;
-				if (heal > 0) {
-					boolean healed = false;
-					List<PlayerEntity> targets = new ArrayList<>(Targeting.playersAround(player, SANCTUARY_RADIUS));
-					if (!targets.contains(player)) targets.add(player);
-					for (PlayerEntity p : targets) {
-						if (p.getHealth() < p.getMaxHealth()) {
-							p.heal(heal);
-							healed = true;
-							world.spawnParticles(ParticleTypes.HEART, p.getX(), p.getBodyY(1.0), p.getZ(), 2, 0.3, 0.2, 0.3, 0.0);
-						}
-					}
-					if (healed) {
-						sound(player, Template.SANCTUARY, 0.5f);
-						fx(player, Template.SANCTUARY, player.getPos(), new Vec3d(SANCTUARY_RADIUS, 0, 0));
-					}
-				}
-			}
-			// Sobrecarga: sin efecto combo (manejado aparte).
-			case OVERLOAD -> { }
-			// Otros: sin efecto combo específico.
-			default -> { }
-		}
+	/** Tempestad: daño y chispa al enemigo más cercano. */
+	private static boolean comboTempest(ServerPlayerEntity player, AptitudesConfig cfg) {
+		LivingEntity target = nearestHostile(player, player, TEMPEST_RADIUS);
+		if (target == null || cfg.keystoneTempestDamage <= 0) return false;
+		// El remate acaba de golpear: sin esto, la invulnerabilidad breve anularía la chispa, que hace menos daño.
+		target.timeUntilRegen = 0;
+		if (!damage(player, target, (float) cfg.keystoneTempestDamage)) return false;
+		Targeting.particleLine(player.getServerWorld(), ParticleTypes.ELECTRIC_SPARK,
+				player.getPos().add(0, player.getHeight() * 0.6, 0),
+				target.getPos().add(0, target.getHeight() * 0.6, 0));
+		sound(player, Template.TEMPEST, 0.7f);
+		fx(player, Template.TEMPEST, player.getPos(), target.getPos().subtract(player.getPos()));
+		return true;
+	}
+
+	/** Baluarte: escudo defensivo temporal. Sin efecto si ya tenía absorción y resistencia iguales o mejores. */
+	private static boolean comboBulwark(ServerPlayerEntity player, AptitudesConfig cfg) {
+		if (!bulwarkEffects(player, cfg)) return false;
+		player.getServerWorld().spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getBodyY(0.5),
+				player.getZ(), 24, 0.4, 0.6, 0.4, 0.15);
+		sound(player, Template.BULWARK, 1.0f);
+		fx(player, Template.BULWARK);
+		return true;
+	}
+
+	/** Espectro: crítico seguro en el siguiente golpe. */
+	private static boolean comboSpecter(ServerPlayerEntity player, AptitudesConfig cfg) {
+		SPECTER_UNTIL.put(player.getUuid(), KeystoneRules.readyAt(now(player), cfg.keystoneSpecterSeconds));
+		player.getServerWorld().spawnParticles(ParticleTypes.ENCHANT, player.getX(), player.getBodyY(0.6), player.getZ(),
+				12, 0.4, 0.5, 0.4, 0.05);
+		sound(player, Template.SPECTER, 0.6f);
+		fx(player, Template.SPECTER);
+		return true;
 	}
 
 	// ------------------------------------------------------------ Utilidades
 
-	private static void damage(ServerPlayerEntity player, LivingEntity target, float amount) {
-		if (amount <= 0) return;
+	/** Devuelve si el objetivo aceptó el daño. */
+	private static boolean damage(ServerPlayerEntity player, LivingEntity target, float amount) {
+		if (amount <= 0) return false;
 		boolean previous = inEffect;
 		inEffect = true;
 		try {
-			target.damage(player.getDamageSources().indirectMagic(player, player), amount);
+			return target.damage(player.getDamageSources().indirectMagic(player, player), amount);
 		} finally {
 			inEffect = previous;
 		}
