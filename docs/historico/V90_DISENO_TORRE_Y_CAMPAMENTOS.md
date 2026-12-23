@@ -1,6 +1,6 @@
 # V90 — Diseño: Torre en ruinas y Campamentos rediseñados
 
-Estado: **diseño con las decisiones del autor del 2026-11-26; sin código.** Parte de `docs/V90_BRAINSTORM_TORRES_Y_CAMPAMENTOS.md` (estado actual y banco de ideas).
+Estado: **diseño con las decisiones del autor del 2026-11-26; sin código.** Parte de `docs/historico/V90_BRAINSTORM_TORRES_Y_CAMPAMENTOS.md` (estado actual y banco de ideas).
 Esto es **un rediseño, no un reemplazo**: las dos estructuras siguen siendo las mismas del mod, con mejor aspecto y una generación más acorde al resto del juego.
 
 ## 1. Decisiones del autor

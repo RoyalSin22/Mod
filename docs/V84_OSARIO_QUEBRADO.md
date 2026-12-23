@@ -136,11 +136,11 @@ claves X sin considerar la anatomía podría corregir el torso e invertir una ro
 
 Evidencias con cámara fija:
 
-- [Neutro](../tools/models/blockbench/ref/osario_v84_fase0/00_neutro.png).
-- [Columna X +10°](../tools/models/blockbench/ref/osario_v84_fase0/01_columna_x_10.png).
-- [Cuerpo Y +10°](../tools/models/blockbench/ref/osario_v84_fase0/02_cuerpo_y_10.png).
-- [Cuerpo Z +10°](../tools/models/blockbench/ref/osario_v84_fase0/03_cuerpo_z_10.png).
-- [Frente norte](../tools/models/blockbench/ref/osario_v84_fase0/04_frente_north.png): la sonda **−X violeta
+- [Neutro](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/ref/osario_v84_fase0/00_neutro.png).
+- [Columna X +10°](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/ref/osario_v84_fase0/01_columna_x_10.png).
+- [Cuerpo Y +10°](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/ref/osario_v84_fase0/02_cuerpo_y_10.png).
+- [Cuerpo Z +10°](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/ref/osario_v84_fase0/03_cuerpo_z_10.png).
+- [Frente norte](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/ref/osario_v84_fase0/04_frente_north.png): la sonda **−X violeta
   queda a la derecha de pantalla**; la **+X amarilla queda a la izquierda**. El frente mira a −Z.
 
 ### PROPUESTA — Correcciones para la Puerta 0

@@ -17,10 +17,10 @@ La propuesta virtual de las secciones iniciales precedió al ajuste que se docum
 ## Archivos y alcance
 
 - [Editable activo](../tools/models/blockbench/osario_quebrado.bbmodel), con cinco capas nativas de pintura.
-- [Instantánea de esta entrega](../tools/models/blockbench/studies/osario_v84/fase3/osario_texturizado_fase3.bbmodel).
-- [Textura base 256²](../tools/models/blockbench/studies/osario_v84/fase3/osario_quebrado.png).
-- [Máscara independiente 256²](../tools/models/blockbench/studies/osario_v84/fase3/osario_quebrado_glowmask.png).
-- [Comprobaciones y SHA-256](../tools/models/blockbench/studies/osario_v84/fase3/asset_checks.json).
+- [Instantánea de esta entrega](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/osario_texturizado_fase3.bbmodel).
+- [Textura base 256²](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/osario_quebrado.png).
+- [Máscara independiente 256²](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/osario_quebrado_glowmask.png).
+- [Comprobaciones y SHA-256](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/asset_checks.json).
 
 Worktree: `C:/Users/Johan/Desktop/Gits/MOD/osario-quebrado-v84`; rama `codex/osario-quebrado-v84`;
 base `20bc23030ff90660b2c50ac9e50e707a3f462ca9`. Los cambios siguen sin commit, push, merge ni PR.
@@ -60,10 +60,10 @@ Las caras ocupan **17 232 píxeles**, el **26,294 %** del atlas. La medida `uv_a
 es la extensión rectangular del empaquetado; no representa la ocupación real de las caras.
 El espacio restante conserva transparencia y permite ampliar el trabajo sin aumentar la resolución.
 
-Evidencia: [inspección UV](../tools/models/blockbench/studies/osario_v84/fase3/uv_inspection.json),
-[desplegados](../tools/models/blockbench/studies/osario_v84/fase3/uv_layout.json),
-[registro de caras](../tools/models/blockbench/studies/osario_v84/fase3/caras_pintadas.json) y
-[guía visual 256²](../tools/models/blockbench/studies/osario_v84/fase3/uv_islas_256.png).
+Evidencia: [inspección UV](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/uv_inspection.json),
+[desplegados](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/uv_layout.json),
+[registro de caras](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/caras_pintadas.json) y
+[guía visual 256²](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/uv_islas_256.png).
 
 ## Pintura y materiales
 
@@ -138,11 +138,11 @@ no acredita todavía el comportamiento de ese cambio de estado en partida.
 
 | Revisión | Archivos |
 |---|---|
-| Vistas generales | [Frente](../tools/models/blockbench/studies/osario_v84/fase3/frente.png), [espalda](../tools/models/blockbench/studies/osario_v84/fase3/espalda.png), [perfil de la masa](../tools/models/blockbench/studies/osario_v84/fase3/perfil_masa.png), [perfil del brazo](../tools/models/blockbench/studies/osario_v84/fase3/perfil_brazo.png) |
-| Tres cuartos | [Desde el brazo](../tools/models/blockbench/studies/osario_v84/fase3/tres_cuartos.png), [desde la masa](../tools/models/blockbench/studies/osario_v84/fase3/tres_cuartos_masa.png) |
-| Emisión con luz ambiente | [OFF](../tools/models/blockbench/studies/osario_v84/fase3/emision_off.png), [ON](../tools/models/blockbench/studies/osario_v84/fase3/emision_on.png) |
-| Emisión en oscuridad | [OFF](../tools/models/blockbench/studies/osario_v84/fase3/oscuro_emision_off.png), [ON](../tools/models/blockbench/studies/osario_v84/fase3/oscuro_emision_on.png) |
-| Pintura | [Atlas nativo](../tools/models/blockbench/studies/osario_v84/fase3/osario_quebrado.png), [ampliación ×8 NEAREST](../tools/models/blockbench/studies/osario_v84/fase3/textura_x8.png), [paleta rotulada](../tools/models/blockbench/studies/osario_v84/fase3/paleta.png) |
+| Vistas generales | [Frente](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/frente.png), [espalda](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/espalda.png), [perfil de la masa](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/perfil_masa.png), [perfil del brazo](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/perfil_brazo.png) |
+| Tres cuartos | [Desde el brazo](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/tres_cuartos.png), [desde la masa](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/tres_cuartos_masa.png) |
+| Emisión con luz ambiente | [OFF](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/emision_off.png), [ON](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/emision_on.png) |
+| Emisión en oscuridad | [OFF](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/oscuro_emision_off.png), [ON](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/oscuro_emision_on.png) |
+| Pintura | [Atlas nativo](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/osario_quebrado.png), [ampliación ×8 NEAREST](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/textura_x8.png), [paleta rotulada](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/paleta.png) |
 
 Las vistas del modelo son renders de Blockbench, sin modificar las proporciones para asemejarlas artificialmente
 al dossier. La ampliación de textura es exactamente de 2048², con cada píxel repetido en un bloque de 8 × 8.
@@ -154,7 +154,7 @@ intersecciones geométricas comprobada en Fase 2 no garantiza su visibilidad. El
 del núcleo estima una exposición del **15,7 % frontal** y **29,7 % en tres cuartos**; los principales oclusores
 son manubrio, esternón y mandíbula. Son estimaciones ponderadas por proyección, con posibles muestras
 superpuestas del propio núcleo; no son porcentajes exactos de píxeles de pantalla.
-Evidencia: [visibilidad actual](../tools/models/blockbench/studies/osario_v84/fase3/visibilidad_nucleo.json).
+Evidencia: [visibilidad actual](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/visibilidad_nucleo.json).
 
 **PROPUESTA, no aplicada al modelo:** conservar el recuento y las articulaciones, estrechar el manubrio
 de 2 a **1 u** y el cuerpo del esternón de 1,5 a **0,5 u**; desplazar el conjunto del núcleo **−0,5 u en Y**,
@@ -165,8 +165,8 @@ con ese adelanto tampoco se recomienda.
 
 | Comparación | Geometría aprobada y texturizada | Hipótesis sin aplicar |
 |---|---|---|
-| Frente | [Actual](../tools/models/blockbench/studies/osario_v84/fase3/frente.png) | [Propuesta](../tools/models/blockbench/studies/osario_v84/fase3/propuesta_frente.png) |
-| Tres cuartos | [Actual](../tools/models/blockbench/studies/osario_v84/fase3/tres_cuartos.png) | [Propuesta](../tools/models/blockbench/studies/osario_v84/fase3/propuesta_tres_cuartos.png) |
+| Frente | [Actual](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/frente.png) | [Propuesta](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/propuesta_frente.png) |
+| Tres cuartos | [Actual](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/tres_cuartos.png) | [Propuesta](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/propuesta_tres_cuartos.png) |
 
 Las dos capturas de propuesta muestran únicamente copias temporales de renderizado; el editable y la
 instantánea conservan la geometría aprobada. La UV de las dos piezas estrechadas está provisionalmente
@@ -175,8 +175,8 @@ comprobar las uniones costales y repetir las pruebas de contactos y pulso a esca
 La propuesta final sin adelanto ya pasa una comprobación virtual SAT de 15 ejes a esas tres escalas,
 sin penetración del núcleo en la estructura mayor de 0,01 u. Esa prueba estática no acredita las uniones
 costales estrechadas ni los contactos durante animaciones futuras.
-Evidencia: [visibilidad y alternativas](../tools/models/blockbench/studies/osario_v84/fase3/propuestas_visibilidad.json),
-[holgura virtual](../tools/models/blockbench/studies/osario_v84/fase3/propuestas_holgura.json).
+Evidencia: [visibilidad y alternativas](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/propuestas_visibilidad.json),
+[holgura virtual](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/propuestas_holgura.json).
 
 ## Comprobaciones ejecutadas y puerta de aprobación
 
@@ -214,8 +214,8 @@ de comparación, frente al 15,7 % y 29,7 % originales. Se reajustaron las dos is
 17 172 píxeles pintados, los mismos 25 colores y la máscara de 84 píxeles. La comprobación revisó 169 cubos,
 30 huesos, 1014 caras, 48 cajas UV y 121 desplegados por cara. Pasó `check_assets.py --adjusted`.
 
-- [Editable ajustado](../tools/models/blockbench/studies/osario_v84/fase3/ajuste/osario_texturizado_ajustado.bbmodel).
-- [Frente](../tools/models/blockbench/studies/osario_v84/fase3/ajuste/frente.png) y [tres cuartos desde la masa](../tools/models/blockbench/studies/osario_v84/fase3/ajuste/tres_cuartos.png).
-- [Emisión apagada](../tools/models/blockbench/studies/osario_v84/fase3/ajuste/oscuro_emision_off.png) y [encendida](../tools/models/blockbench/studies/osario_v84/fase3/ajuste/oscuro_emision_on.png).
-- [Atlas corregido](../tools/models/blockbench/studies/osario_v84/fase3/ajuste/osario_quebrado.png), [máscara](../tools/models/blockbench/studies/osario_v84/fase3/ajuste/osario_quebrado_glowmask.png) y [verificación de archivos](../tools/models/blockbench/studies/osario_v84/fase3/ajuste/asset_checks.json).
-- [Medidas de visibilidad](../tools/models/blockbench/studies/osario_v84/fase3/ajuste/visibilidad_nucleo.json) y [uniones y pulso](../tools/models/blockbench/studies/osario_v84/fase3/ajuste/holgura_y_uniones.json).
+- [Editable ajustado](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/ajuste/osario_texturizado_ajustado.bbmodel).
+- [Frente](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/ajuste/frente.png) y [tres cuartos desde la masa](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/ajuste/tres_cuartos.png).
+- [Emisión apagada](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/ajuste/oscuro_emision_off.png) y [encendida](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/ajuste/oscuro_emision_on.png).
+- [Atlas corregido](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/ajuste/osario_quebrado.png), [máscara](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/ajuste/osario_quebrado_glowmask.png) y [verificación de archivos](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/ajuste/asset_checks.json).
+- [Medidas de visibilidad](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/ajuste/visibilidad_nucleo.json) y [uniones y pulso](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase3/ajuste/holgura_y_uniones.json).

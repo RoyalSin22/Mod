@@ -8,7 +8,7 @@
 
 1. En la carpeta del proyecto (`C:\Users\Johan\Downloads\aptitudes\aptitudes`):
    `git pull origin main` → debe quedar en el commit de la **v28 (combos)** o posterior.
-2. Lee completos, en este orden: `AGENTS.md`, `docs/CONTEXTO_CODEX.md` y `docs/V28_PROPUESTA.md`
+2. Lee completos, en este orden: `AGENTS.md`, `docs/CONTEXTO_CODEX.md` y `docs/historico/V28_PROPUESTA.md`
    (la sección «Cambios del autor» manda sobre el resto del documento).
 3. Compila ANTES de cambiar nada: `.\gradlew.bat build`. Si falla sin tus cambios, avisa y no sigas.
 4. Crea tu rama: `git checkout -b codex/v29-grupos` (y después `codex/v30-contratos`).

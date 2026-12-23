@@ -1,7 +1,7 @@
 # Prompt para Codex — v29 (Grupos), v30 (Contratos) y v31 (Logros) sobre el `main` actual
 
 > Copia TODO este archivo como primer mensaje en una tarea NUEVA de Codex. Responde siempre en **español**.
-> Sustituye a `docs/PROMPT_CODEX_v29_v30.md` (escrito cuando `main` estaba en la v28; ya no vale como base).
+> Sustituye a `docs/historico/PROMPT_CODEX_v29_v30.md` (escrito cuando `main` estaba en la v28; ya no vale como base).
 
 ---
 
@@ -10,7 +10,7 @@
 1. Actualiza: `git pull origin main`. Debes estar en la **v41 (eventos rotativos)** o posterior
    (`git log --oneline -1` → «feat: v41 …» o más nuevo).
 2. Lee completos, en este orden: `AGENTS.md`, `docs/CONTEXTO_CODEX.md`, `docs/FLUJO_GIT.md` y
-   `docs/V28_PROPUESTA.md` (sección «Cambios del autor»: manda sobre el resto de ese documento).
+   `docs/historico/V28_PROPUESTA.md` (sección «Cambios del autor»: manda sobre el resto de ese documento).
 3. Compila ANTES de cambiar nada: `.\gradlew.bat build`. Si falla sin tus cambios, **para y avisa** con el error
    completo. (La primera compilación descarga Mod Menu: necesita internet.)
 4. **Una versión por tarea y por rama**, creadas desde el `main` actual:

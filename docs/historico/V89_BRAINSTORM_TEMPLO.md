@@ -1,7 +1,7 @@
 # V89 — Lluvia de ideas: el Templo del Custodio (subterráneo, de desierto, en ruinas)
 
 Estado: **ideas para elegir, sin decisiones ni código.** Pedido del autor del 2026-11-26. Complementa `docs/PROMPT_CODEX_REDISENO_ESTRUCTURAS.md` y comparte método con
-`docs/V88_BRAINSTORM_FORTALEZA.md` (plano puro por columna). La mecánica de jefes y recompensas (Autómata, sala de pruebas, Puerta del Custodio con Ancla del Velo,
+`docs/historico/V88_BRAINSTORM_FORTALEZA.md` (plano puro por columna). La mecánica de jefes y recompensas (Autómata, sala de pruebas, Puerta del Custodio con Ancla del Velo,
 Custodio, Relicario, cuatro cámaras y cripta) se conserva salvo que se diga lo contrario; el lore lo escribe Codex.
 
 ## 1. Concepto (lo que pidió el autor)

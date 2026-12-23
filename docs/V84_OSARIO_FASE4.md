@@ -8,26 +8,26 @@
 La Puerta 3 se cerró con el ajuste de tórax autorizado por el autor. La Puerta 4 fue aprobada y los diez clips
 pasaron a [integración](V84_OSARIO_FASE5.md).
 
-- [Editable de revisión](../tools/models/blockbench/studies/osario_v84/fase4/osario_animado_fase4.bbmodel).
-- [Tabla completa de claves finales](../tools/models/blockbench/studies/osario_v84/fase4/claves_finales.json).
+- [Editable de revisión](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/osario_animado_fase4.bbmodel).
+- [Tabla completa de claves finales](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/claves_finales.json).
   Cada fila es `[segundos, x, y, z]`. Las rotaciones son deltas nativos en grados respecto a la pose de reposo.
-- [Mediciones sobre las animaciones de Blockbench](../tools/models/blockbench/studies/osario_v84/fase4/validacion_clips.json).
+- [Mediciones sobre las animaciones de Blockbench](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/validacion_clips.json).
 - [Ajuste de tórax, textura y capturas de la Puerta 3](V84_OSARIO_FASE3.md#ajuste-autorizado-y-cierre-de-puerta-3).
 
 ## Clips y poses
 
 | Clip | Duración | Instantes para revisar | Capturas |
 |---|---:|---|---|
-| `idle` | 3,20 s | Bucle. Pulso irregular desde 0,60 s, respiración, mandíbula y transferencia de peso | [Reposo](../tools/models/blockbench/studies/osario_v84/fase4/idle.png) |
-| `walk` | 1,20 s | Bucle. Contactos en 0 y 0,60 s, apoyo alterno y arrastre | [Caminata](../tools/models/blockbench/studies/osario_v84/fase4/walk.png) |
-| `chase` | 0,85 s | Bucle. Contactos en 0 y 0,425 s, inclinación mayor y zancada más alta | [Persecución](../tools/models/blockbench/studies/osario_v84/fase4/chase.png) |
-| `alert` | 0,65 s | Pico en 0,15 s. Cráneo elevado, mandíbula abierta, pulso a 1,35 | [Alerta](../tools/models/blockbench/studies/osario_v84/fase4/alert.png) |
-| `claw_swipe` | 0,90 s | Carga en 0,35 s, impacto en 0,50 s (t10), extensión y recogida | [Zarpazo](../tools/models/blockbench/studies/osario_v84/fase4/claw_swipe.png) |
-| `heavy_swipe` | 1,40 s | Mano en alto en 0,80 s, golpe en 0,95 s (t19), torsión y contrapeso | [Barrido](../tools/models/blockbench/studies/osario_v84/fase4/heavy_swipe.png) |
-| `ground_slam` | 1,80 s | Carga sobre el hombro en 0,90 s, contacto en 1,15 s (t23), rebote | [Impacto del Osario](../tools/models/blockbench/studies/osario_v84/fase4/ground_slam.png) |
-| `lunge` | 1,35 s | Impulso en 0,70 s (t14), extensión en 0,875 s, frenado desde 1,05 s (t21) | [Embestida](../tools/models/blockbench/studies/osario_v84/fase4/lunge.png) |
-| `hurt` | 0,40 s | Retroceso máximo en 0,08 s y restitución en 0,40 s | [Reacción al daño](../tools/models/blockbench/studies/osario_v84/fase4/hurt.png) |
-| `death` | 0,95 s | Flexión, caída y reducción del núcleo a 0,2. Conserva la última pose | [Muerte](../tools/models/blockbench/studies/osario_v84/fase4/death.png) |
+| `idle` | 3,20 s | Bucle. Pulso irregular desde 0,60 s, respiración, mandíbula y transferencia de peso | [Reposo](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/idle.png) |
+| `walk` | 1,20 s | Bucle. Contactos en 0 y 0,60 s, apoyo alterno y arrastre | [Caminata](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/walk.png) |
+| `chase` | 0,85 s | Bucle. Contactos en 0 y 0,425 s, inclinación mayor y zancada más alta | [Persecución](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/chase.png) |
+| `alert` | 0,65 s | Pico en 0,15 s. Cráneo elevado, mandíbula abierta, pulso a 1,35 | [Alerta](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/alert.png) |
+| `claw_swipe` | 0,90 s | Carga en 0,35 s, impacto en 0,50 s (t10), extensión y recogida | [Zarpazo](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/claw_swipe.png) |
+| `heavy_swipe` | 1,40 s | Mano en alto en 0,80 s, golpe en 0,95 s (t19), torsión y contrapeso | [Barrido](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/heavy_swipe.png) |
+| `ground_slam` | 1,80 s | Carga sobre el hombro en 0,90 s, contacto en 1,15 s (t23), rebote | [Impacto del Osario](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/ground_slam.png) |
+| `lunge` | 1,35 s | Impulso en 0,70 s (t14), extensión en 0,875 s, frenado desde 1,05 s (t21) | [Embestida](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/lunge.png) |
+| `hurt` | 0,40 s | Retroceso máximo en 0,08 s y restitución en 0,40 s | [Reacción al daño](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/hurt.png) |
+| `death` | 0,95 s | Flexión, caída y reducción del núcleo a 0,2. Conserva la última pose | [Muerte](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase4/death.png) |
 
 Las claves de dirección se adaptaron a los ejes del rig. El brazo se guía por una trayectoria de muñeca
 resuelta con el húmero, el radio y el cúbito ya modelados. Así la mano pasa por delante en los tiempos de golpe,

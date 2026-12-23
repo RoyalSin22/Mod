@@ -124,7 +124,7 @@ caber en las páginas existentes (comprueba el ancho). Lee los valores de docs/B
 ## T4 — v44 Tutorial guiado
 
 ```text
-TAREA T4 (rama codex/v44-tutorial). Implementa la v44 según docs/PLAN_v40_v45.md («v44 — Tutorial guiado»):
+TAREA T4 (rama codex/v44-tutorial). Implementa la v44 según docs/historico/PLAN_v40_v45.md («v44 — Tutorial guiado»):
 6 pasos (grimorio, Hoguera y subir un nivel, elegir rol principal, usar una activa, combo de 5, fabricar en la
 Mesa del gremio), cada uno con una recompensa pequeña (esmeraldas o XP de rol; nunca objetos de evolución).
 - Fase 1: regla pura tutorial/TutorialRules (orden, paso siguiente, recompensa, omitido) + prueba
@@ -139,7 +139,7 @@ Mesa del gremio), cada uno con una recompensa pequeña (esmeraldas o XP de rol; 
 ## T5 — v42 Alquimia del Herbolista
 
 ```text
-TAREA T5 (rama codex/v42-alquimia). Implementa la v42 según docs/PLAN_v40_v45.md («v42 — Alquimia del
+TAREA T5 (rama codex/v42-alquimia). Implementa la v42 según docs/historico/PLAN_v40_v45.md («v42 — Alquimia del
 Herbolista»): 4 pociones propias registradas con el registro de pociones de 1.21.1 (Maná, Frenesí, Velo del
 eclipse, Vigor del bosque) con recetas de destilado (FabricBrewingRecipeRegistryBuilder de Fabric API) e
 ingredientes del mod existentes (pétalos de la Bolsa de hierbas, Fragmentos del eclipse, Esencia de élite).
@@ -155,7 +155,7 @@ Valida en el servidor; ninguna poción puede apilar efectos sin límite ni salta
 ## T6 — v43 Maestría y niveles de amenaza
 
 ```text
-TAREA T6 (rama codex/v43-maestria-amenaza). Implementa la v43 según docs/PLAN_v40_v45.md.
+TAREA T6 (rama codex/v43-maestria-amenaza). Implementa la v43 según docs/historico/PLAN_v40_v45.md.
 - Fase 1 (Maestría): regla pura logic/MasteryRules (puntos por XP sobrante al nivel máximo, curva propia,
   +0,5 % por punto con tope configurable, por defecto +10 %) + logic/MasteryRulesTest. Guardado en el
   attachment de progreso con claves nuevas (los datos antiguos siguen valiendo). Aplica el bonus a cada

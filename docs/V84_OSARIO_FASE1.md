@@ -12,8 +12,8 @@ los 74 cubos provisionales no representan la geometría final de 145–170 cubos
 
 ## Entrega y alcance
 
-- Copia exacta del editable aprobado: [osario_quebrado_aprobado.bbmodel](../tools/models/blockbench/studies/osario_v84/fase1/osario_quebrado_aprobado.bbmodel).
-- Evidencias: [carpeta de Fase 1](../tools/models/blockbench/studies/osario_v84/fase1/).
+- Copia exacta del editable aprobado: [osario_quebrado_aprobado.bbmodel](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/osario_quebrado_aprobado.bbmodel).
+- Evidencias: [carpeta de Fase 1](https://github.com/RoyalSin22/Mod/tree/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/).
 - Trabajo en `C:/Users/Johan/Desktop/Gits/MOD/osario-quebrado-v84`, rama `codex/osario-quebrado-v84`,
   base `20bc23030ff90660b2c50ac9e50e707a3f462ca9`.
 - Construcción mediante Blockbench MCP en un proyecto GeckoLib nuevo. La pestaña anterior `calibracion_ejes`
@@ -48,9 +48,9 @@ no es el inventario del dossier completo posterior.
 ## Medidas verificadas
 
 Las medidas proceden de las matrices globales de Blockbench, con la pose de reposo aplicada.
-Véanse [measurements.json](../tools/models/blockbench/studies/osario_v84/fase1/measurements.json),
-[final_rig.json](../tools/models/blockbench/studies/osario_v84/fase1/final_rig.json) y
-[asset_checks.json](../tools/models/blockbench/studies/osario_v84/fase1/asset_checks.json).
+Véanse [measurements.json](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/measurements.json),
+[final_rig.json](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/final_rig.json) y
+[asset_checks.json](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/asset_checks.json).
 
 | Comprobación | Resultado |
 |---|---|
@@ -133,13 +133,13 @@ Esta fase no acredita carga o emisión en GeckoLib en partida, animaciones final
 
 ## Capturas de revisión
 
-- [Frente](../tools/models/blockbench/studies/osario_v84/fase1/frente.png).
-- [Perfil de la masa](../tools/models/blockbench/studies/osario_v84/fase1/perfil_masa.png).
-- [Perfil del brazo fino](../tools/models/blockbench/studies/osario_v84/fase1/perfil_brazo.png).
-- [Espalda](../tools/models/blockbench/studies/osario_v84/fase1/espalda.png).
-- [Tres cuartos](../tools/models/blockbench/studies/osario_v84/fase1/tres_cuartos.png).
-- [Huesos, frente](../tools/models/blockbench/studies/osario_v84/fase1/huesos_frente.png).
-- [Huesos, perfil](../tools/models/blockbench/studies/osario_v84/fase1/huesos_perfil.png).
+- [Frente](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/frente.png).
+- [Perfil de la masa](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/perfil_masa.png).
+- [Perfil del brazo fino](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/perfil_brazo.png).
+- [Espalda](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/espalda.png).
+- [Tres cuartos](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/tres_cuartos.png).
+- [Huesos, frente](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/huesos_frente.png).
+- [Huesos, perfil](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/studies/osario_v84/fase1/huesos_perfil.png).
 
 Las líneas verdes y los puntos amarillos son ayudas de captura calculadas a partir de las matrices reales
 de los huesos. Se retiraron de la escena; no son cubos ni forman parte del editable o del geo.
