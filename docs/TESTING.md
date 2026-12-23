@@ -2521,3 +2521,15 @@ Diseño en `docs/GEN2_APARICIONES.md`. Prueba automática: `mob/SpawnTableRulesT
 8. **Alba:** espera al amanecer cerca de un Errante natural. A cielo abierto se queda quieto y se disuelve en almas en pocos
    segundos, sin soltar nada. Bajo los árboles del bosque oscuro sigue moviéndose de día. Uno de la Niebla no se disuelve por el
    alba, solo cuando acaba la Niebla.
+
+# FIX-02 — Piedra angular en el remate de combo (verificación manual, pendiente)
+
+Prueba automática: `role/ComboKeystoneRulesTest`. Hace falta un jugador con el S7 aprendido; el remate es el golpe siguiente a cinco
+seguidos.
+
+1. **Un solo enemigo:** con Tempestad (p. ej., Lancero senda A), remata a un único enemigo. Salta la chispa y recibe su daño.
+2. **Rol principal:** con Tempestad en el principal y Baluarte en el secundario salta la chispa, no el escudo. Al revés, el escudo.
+3. **Secundario:** con Carnicería en el principal y Tempestad en el secundario salta la chispa.
+4. **Sin efecto, sin espera:** con solo Santuario y la vida llena, remata: no aparece el aviso de sinergia. Pierde vida y remata otra
+   vez antes de 20 s: ahora sí cura y avisa.
+5. **Espera:** tras un remate con efecto, el siguiente antes de 20 s no dispara nada.
