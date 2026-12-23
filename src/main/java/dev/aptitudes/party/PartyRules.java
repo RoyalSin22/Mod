@@ -43,4 +43,12 @@ public final class PartyRules {
 		if (amount <= 0 || !Double.isFinite(bonus) || bonus <= 0) return 0;
 		return (int) Math.min(Integer.MAX_VALUE, Math.floor((double) amount * bonus));
 	}
+
+	/**
+	 * FIX-05: XP que la Resonancia de grupo (Y2) añade de verdad. Multiplica la bonificación de grupo, no la XP total, y
+	 * ambas se redondean hacia abajo, así que con importes pequeños puede ser 0.
+	 */
+	public static int resonanceExtraXp(int amount, double bonus, double resonance) {
+		return Math.max(0, bonusXp(amount, bonus * resonance) - bonusXp(amount, bonus));
+	}
 }

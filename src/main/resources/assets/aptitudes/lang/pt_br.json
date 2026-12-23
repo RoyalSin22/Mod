@@ -4494,7 +4494,7 @@
   "config.aptitudes.field.mobTactics": "O Custódio e o Escorificador rodeiam você ao esperar a vez, flanqueiam e o Custódio mantém distância quando o Selo está pronto.",
   "config.aptitudes.field.mobPosture": "Ossuário, Andarilho, Custódio e Escorificador têm postura: quebre-a e ficam atordoados 2 s com golpe de graça. O ponto fraco tira o dobro.",
   "config.aptitudes.field.elementAffinities": "As criaturas do mod recebem um quarto a mais de dano dos elementos fracos e um quarto a menos dos que resistem. Veja o bestiário.",
-  "config.aptitudes.field.modSpawnScale": "Quanto surgem as criaturas do mod na natureza, na Névoa, na Chuva e na Cripta (100 = normal, 0 = nada, 200 = dobro). Natural: reiniciar.",
+  "config.aptitudes.field.modSpawnScale": "Criaturas do mod na natureza, na Névoa, na Chuva e na Cripta (100 = normal, 0 = nada; natureza: reiniciar). De 0 a 4 não há materiais da Âncora do Véu.",
   "config.aptitudes.field.primaryAffinityBonus": "Bônus quando um atributo coincide com a sua classe principal.",
   "config.aptitudes.field.secondaryAffinityBonus": "Bônus quando um atributo coincide com uma classe secundária.",
   "config.aptitudes.field.soulsBloodstain": "Ao morrer, sua XP fica em uma mancha recuperável onde você caiu.",
