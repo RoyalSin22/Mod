@@ -107,7 +107,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | DET-1 | Detalles | Documentación desfasada y contradicciones | **Hecho** (2026-12-22): puntos 1–6 de la tabla DET; política de Git de `AGENTS.md` y `CONTEXTO_CODEX.md` igualada a la práctica (commit en la rama de la tarea; push, PR y merge con autorización), lista de pruebas de Codex remitida a `AGENTS.md` §6 | Claude | No | P3 | INT-* |
 | DET-2 | Detalles | Aviso de 60 s antes del Eclipse convocado (F6) y obtención del Astrolabio (D5) | Sin hacer / Decisión | Claude | No | P3 | Autor |
 | ART-1…5 | Arte y sonido | Iconos F2–F7, iconos de objetos, aldeano, efectos, sonidos y créditos | Encargos escritos | ChatGPT + Codex | Sí | P2–P3 | — |
-| QA-1 | Pruebas | Ronda en partida de todo lo «sin validar» | Sin hacer | Autor | Capturas | **P1** | INT-1, INT-2 |
+| QA-1 | Pruebas | Ronda en partida de todo lo «sin validar» | Guion listo (2026-12-22): `docs/QA1_RONDA_PRUEBAS.md` reúne en seis sesiones todo lo que está en `main` sin probar; falta que el autor juegue | Autor | Capturas | **P1** | INT-1, INT-2 |
 | QA-2 | Balance | Balance con datos reales | Sin hacer | Autor + Claude | No | P2 | QA-1, OPT-2 |
 
 ### Orden recomendado
