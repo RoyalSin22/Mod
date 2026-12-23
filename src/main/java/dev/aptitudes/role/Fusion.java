@@ -6,7 +6,8 @@ import java.util.Locale;
 
 /**
  * V103: fusiones de la mezcla al vuelo del Chamán. Puro (sin Minecraft); los efectos están en
- * {@code ability/ElementFusions}. Cada pareja de elementos base tiene exactamente una. Añadir solo al final.
+ * {@code ability/ElementFusions}. Cada pareja de elementos base tiene exactamente una; Luz y
+ * Sombra, dos cada una. Añadir solo al final.
  */
 public enum Fusion {
 	MAGMA("fire", "earth", 0xE64A19),
@@ -18,7 +19,11 @@ public enum Fusion {
 	DISCHARGE("water", "lightning", 0x29B6F6), // Descarga
 	AVALANCHE("wind", "earth", 0xBCAAA4),     // Avalancha
 	TEMPEST("wind", "lightning", 0x7986CB),   // Tempestad
-	MAGNET("earth", "lightning", 0x90A4AE);   // Imán
+	MAGNET("earth", "lightning", 0x90A4AE),   // Imán
+	HOLY_FLAME("light", "fire", 0xFFCC80),    // Llama sagrada
+	HOLY_WATER("light", "water", 0xB2EBF2),   // Agua bendita
+	PIT("shadow", "earth", 0x795548),         // Fosa
+	WHISPER("shadow", "wind", 0x9575CD);      // Susurro
 
 	private final String first;
 	private final String second;

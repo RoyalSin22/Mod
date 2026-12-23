@@ -809,6 +809,20 @@ ascensión garantizada, accesibles tras vencerlo. Los cofres distribuidos usan `
 hierro, libros, experiencia o fragmentos de alma); no conceden equipo de evolución ni poder nuevo. El monasterio activa un
 campeón opcional con las reglas habituales de élites. El botín y la dificultad requieren revisión en partida.
 
+## V103 fase 3: Luz y Sombra (cifras del diseño o propuestas al programar, sin medir en partida)
+
+| Fuente | Cifra | Freno |
+|---|---|---|
+| Luz, nivel 2 | 1 de salud por lanzamiento a ti y a los aliados a 6 bloques | Solo con Luz activa; cuesta el maná del lanzamiento |
+| Sombra, nivel 2 | +10 % por la espalda, con cualquier golpe | Solo con Sombra activa; dentro de `maxDamageMultiplier` |
+| Sombra, nivel 3 | Te detectan al 60 % de la distancia normal | Solo al buscar objetivo: quien ya te persigue no te olvida |
+| Llama sagrada | ×2 a no muertos | El mismo ×2 que Luz sola; añade el fuego |
+| Agua bendita | 2 + r de curación y limpieza | Una vez por lanzamiento |
+| Fosa | Lentitud IV y tirón al suelo, 4 pulsos en 3 bloques | Sin daño por pulso |
+| Susurro | Huida de 2 s | Los jefes no huyen; gasta la carga de la mezcla |
+
+- **Por vigilar:** Susurro repetido contra un élite, y Luz como fuente de curación del grupo.
+
 ## V103 fase 2: afinidad del Chamán (cifras aprobadas con el diseño, sin medir en partida)
 
 | Fuente | Cifra | Freno |

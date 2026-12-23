@@ -7,7 +7,9 @@ import org.junit.jupiter.params.provider.CsvSource;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** V103: casillas, cambios ganados y conversión de los elementos guardados antes del rediseño. */
 class ElementSlotsRulesTest {
@@ -28,7 +30,26 @@ class ElementSlotsRulesTest {
 		assertEquals(1, ElementSlotsRules.nextSlotLevel(0));
 		assertEquals(10, ElementSlotsRules.nextSlotLevel(9));
 		assertEquals(20, ElementSlotsRules.nextSlotLevel(10));
-		assertEquals(0, ElementSlotsRules.nextSlotLevel(20));
+		assertEquals(40, ElementSlotsRules.nextSlotLevel(20));
+		assertEquals(50, ElementSlotsRules.nextSlotLevel(40));
+		assertEquals(0, ElementSlotsRules.nextSlotLevel(50));
+	}
+
+	@Test
+	void lightAndShadowUseTheirOwnSlots() {
+		assertEquals(0, ElementSlotsRules.slotsFor("light", 39));
+		assertEquals(1, ElementSlotsRules.slotsFor("shadow", 40));
+		assertEquals(2, ElementSlotsRules.slotsFor("light", 50));
+		assertEquals(3, ElementSlotsRules.slotsFor("fire", 50));
+	}
+
+	@Test
+	void swapsStayInsideTheSameGroup() {
+		assertTrue(ElementSlotsRules.canSwap("light", "shadow"));
+		assertTrue(ElementSlotsRules.canSwap("fire", "water"));
+		assertFalse(ElementSlotsRules.canSwap("fire", "light"));
+		assertFalse(ElementSlotsRules.canSwap("shadow", "earth"));
+		assertFalse(ElementSlotsRules.canSwap("fire", "magma"));
 	}
 
 	@ParameterizedTest

@@ -138,7 +138,7 @@ dentro de esa lista: se recalcula después de convertir.
 |---|---|---|
 | 1 ✔ | Tabla, casillas, conversión, mezcla al vuelo, 10 fusiones físicas, ventajas, rueda | Sí |
 | 2 ✔ | Afinidad, tres niveles, pasivas, utilidad, entorno, aspecto por nivel | Sí |
-| 3 | Luz y Sombra con sus cuatro fusiones | Sí |
+| 3 ✔ | Luz y Sombra con sus cuatro fusiones | Sí |
 | 4 | Técnica elemental, Tótem y Forma por elemento, reacciones, supremas | Sí |
 
 ### Decisiones tomadas al programar la fase 1
@@ -166,6 +166,19 @@ dentro de esa lista: se recalcula después de convertir.
 - **Entorno:** el diseño no fija ninguno para Viento ni Rayo.
 - **Criaturas con tabla propia (MEC-2):** en ellas no se aplica el ciclo de ventaja, para no sumar dos bonus (`docs/MEC2_AFINIDADES.md`).
 - **Luz y Sombra:** sin afinidad, niveles ni pasivas nuevas hasta la fase 3.
+
+### Decisiones tomadas al programar la fase 3
+
+- **Casillas:** Luz y Sombra solo se cambian entre sí; un cambio nunca mezcla los dos grupos.
+- **Pasiva de Luz:** también te cura a ti; si no, no serviría jugando solo.
+- **Detección de Sombra:** al 60 % de la distancia normal **[propuesta]**. Va en un mixin sobre el factor de distancia de Minecraft y no en
+  `AbilityState.shouldBlockTarget`, porque esa regla también decide a quién alcanzan los golpes de los jefes. No afecta a las criaturas con IA de tipo
+  Brain que no usen ese factor ni a la persecución del Eclipse, que tiene búsqueda propia.
+- **Utilidad y Afinidad:** la inmunidad de Luz y la visión nocturna de Sombra ya las daban los nodos Afinidad y Dominio; a nivel 3 funcionan sin ellos. Lo
+  nuevo de verdad es la detección. Si Luz se queda corta, habría que darle otra utilidad.
+- **Agua bendita:** apuntada a un aliado o a un animal no hace daño. El Proyectil sigue necesitando un objetivo.
+- **Susurro:** la criatura huye y no ataca a **ningún** jugador durante 2 s. Los jefes no se asustan.
+- **Entorno:** el diseño no fija ninguno para Luz.
 
 ## 10. Riesgos
 

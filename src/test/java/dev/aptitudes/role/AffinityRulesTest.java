@@ -59,12 +59,12 @@ class AffinityRulesTest {
 	}
 
 	@Test
-	void everyBaseHasItsOwnColorPerLevel() {
-		for (String element : ElementTable.BASES) {
+	void everyElementHasItsOwnColorPerLevel() {
+		for (String element : new String[]{"fire", "water", "wind", "lightning", "earth", "light", "shadow"}) {
 			assertEquals(7, ElementTable.color(element, 1, 7), element);
 			assertNotEquals(7, ElementTable.color(element, 2, 7), element);
 			assertNotEquals(ElementTable.color(element, 2, 7), ElementTable.color(element, 3, 7), element);
 		}
-		assertEquals(7, ElementTable.color("shadow", 3, 7));
+		assertEquals(7, ElementTable.color("magma", 3, 7));
 	}
 }
