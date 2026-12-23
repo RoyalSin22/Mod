@@ -5,6 +5,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (FIX-07, sinergia Y4 desfasada)
+- El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura
+  Ascendida no llegaba y al quitársela se quedaba puesto. Ahora se revisa cada segundo y sigue a la armadura puesta. El valor no cambia
+  (`synergyBonusY4Defense`). El aviso de sinergia sale al activarse, no cada segundo (`ArmorSynergyRulesTest`). **Sin probar en partida.**
+
 ### Corregido (FIX-01, reparto del Gran Osario)
 - El golpe que mata al Gran Osario ya cuenta para el mínimo de `osarioBossMinDamagePercent`. Antes se anotaba después del reparto y
   quien llegaba al mínimo justo con ese golpe se quedaba sin trofeo. Ahora el daño se anota en `applyDamage`, antes de `onDeath`.
