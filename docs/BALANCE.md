@@ -416,7 +416,7 @@ pendientes de ajuste tras la prueba en partida.
 
 **Pacto de almas:** con Errantes invocados vivos recibe un 35 por ciento menos de daño. Esos Errantes no dan Jirón ni XP. Aparece al 75 por ciento de la
 Niebla (una vez por sesión) y se disuelve a los 5 minutos de cerrarse, sin botín. Cada jugador con al menos el 10 por ciento
-de su vida en daño recibe 1 Cráneo del Gran Osario (material narrativo, sin efecto en armas) y de 6 a 10 fragmentos de alma.
+de su vida en daño (el de sus invocaciones suma si él hizo al menos el 2 %) recibe 1 Cráneo del Gran Osario (material narrativo, sin efecto en armas) y de 6 a 10 fragmentos de alma.
 
 Cada jefe deja un núcleo distinto. Aplicar un núcleo en la Mesa del gremio añade +0,5 de daño a un arma de evolución. Cada arma acepta una vez cada uno de los tres núcleos, hasta +1,5 total; no cambia la potencia de armas que no sean evolutivas.
 
