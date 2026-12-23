@@ -227,6 +227,10 @@ Domina **hasta 3 de los 5 elementos base** (al nivel 1, 10 y 20). Se eligen en J
 **Afinidad (V103):** los elementos evolucionan con el uso. Con 150 puntos ganan una pasiva de combate (solo el elemento activo) y con 600 una
 utilidad que funciona siempre: por ejemplo, Fuego funde a veces la mena y Rayo llama a la lluvia una vez al día (agachado, con el Orbe elemental).
 
+**Técnica, Tótem, Forma y supremas (V103):** al nivel 40, la Técnica elemental lanza Supernova, Océano, Huracán, Tormenta, Gea, Sol o Vacío según el
+elemento activo (a nivel 3). El Tótem, la Forma y la Guarda también cambian con el elemento. La definitiva pasa a ser Desintegración (Tierra + Fuego +
+Viento), Diluvio celeste (Agua + Rayo + Viento) o Dualidad (Luz + Sombra) si esos elementos están a nivel 2. Cifras en `docs/V103_CHAMAN_ELEMENTOS.md` §11.
+
 **Mezcla al vuelo (V103):** una activa elemental deja su elemento cargado 4 s (más con «Cambio de marea»). Si cambias de elemento y lanzas Proyectil, Estallido, Ráfaga o Lanza dentro de esa ventana, sale como la fusión de los dos y gasta la carga. Aura, Muro y Tótem solo cargan.
 
 `r` es el rango del nodo.
@@ -315,7 +319,7 @@ Se evoluciona con el botón **Evolucionar** de la pantalla de roles (su tooltip 
 | Druida | Archidruida | Espíritu del Bosque | 300 acciones (plantar, criar, abonar) | Furia de la naturaleza: 3 lobos espirituales + raíces |
 | Mercader | Magnate | Señor de la Fortuna | 200 comercios | Casino de la fortuna: ruleta con 6 resultados ponderados |
 | Monje | Gran Maestro | Iluminado | 150 muertes a puño | Nirvana: 10 s intocable por criaturas |
-| Elementalista | Archimago Elemental | Señor de los Elementos | 300 usos de habilidades | Convergencia elemental: estallido de todos tus elementos |
+| Elementalista | Archimago Elemental | Señor de los Elementos | 300 usos de habilidades | Convergencia elemental: estallido de todos tus elementos, o una suprema |
 
 ### Artes de sangre (Nigromante)
 
@@ -705,7 +709,7 @@ En el árbol, el número en la esquina indica la ranura.
 | Druida | Ciclo natural (día cura / noche daño) | Piel de corteza, Zarzas |
 | Mercader | Interés compuesto (esmeraldas) | Seguro, Recompensa |
 | Monje | Posturas Tigre / Grulla | Desviar, Paz interior |
-| Elementalista | Reacción (cambiar de elemento potencia) | Guarda elemental, Muerte resonante |
+| Elementalista | Reacción (cambiar de elemento potencia 5 s, espera de 12 s) | Guarda elemental (según el elemento activo), Muerte resonante |
 | Cambiaformas | Instinto (transformado acumula daño) | Escurridizo, Devorar |
 
 Activas nuevas: Salto demoledor, Torbellino, Nova de escarcha, Misiles arcanos, Abanico de cuchillas,

@@ -244,7 +244,7 @@ public final class ElementFusions {
 	}
 
 	/** Rayo solo visual: no prende fuego ni daña. */
-	private static void bolt(ServerWorld world, Vec3d at) {
+	static void bolt(ServerWorld world, Vec3d at) {
 		LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(world);
 		if (bolt == null) return;
 		bolt.refreshPositionAfterTeleport(at);

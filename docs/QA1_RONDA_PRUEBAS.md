@@ -55,6 +55,8 @@ Mejor con un segundo jugador.
 | ☐ | Chamán V103 fase 3: elegir Luz y Sombra | Bloqueadas antes del nivel 40; una al 40 y la otra al 50; entre esos niveles se cambian entre sí con un cambio, nunca por un base; las 7 tarjetas caben con la escala grande | «V103 fase 3», pasos 1, 2 y 7 |
 | ☐ | Chamán V103 fase 3: fusiones | Llama sagrada contra un zombi, Agua bendita con un compañero herido, Fosa contra un vex y Susurro contra un zombi y contra un jefe (no huye). **Vigila** Susurro contra élites: que no huyan sin parar | «V103 fase 3», paso 3 |
 | ☐ | Chamán V103 fase 3: pasivas y detección | Cura de Luz, daño por la espalda y de noche de Sombra, inmunidad a Ceguera, visión nocturna y detección reducida. **Vigila** la cura de Luz en grupo, sumada a la energía de la postura del Chamán | «V103 fase 3», pasos 4 a 6 |
+| ☐ | Chamán V103 fase 4: Técnica y supremas | Las siete técnicas a nivel 3 (aviso y sin gasto por debajo) y las tres supremas con sus bases a nivel 2. **Vigila** Tormenta contra un jefe solo (40 de daño) y la cura de Dualidad con muchos enemigos | «V103 fase 4», pasos 1, 2 y 7 |
+| ☐ | Chamán V103 fase 4: Tótem, Forma, Guarda y Reacción | Cada elemento hace lo suyo; la Forma se conserva al cambiar; no queda velocidad ni armadura al acabar. **Vigila** el daño con Reacción: ahora sí mejora los hechizos | «V103 fase 4», pasos 3 a 6 |
 | ☐ | Retirada de las runas | Un arma con runas de un mundo antiguo devuelve un fragmento de alma por runa; no quedan runas en ningún sitio | «Retirada de las runas» |
 
 ## Sesión 4 — Rendimiento con muchos efectos (≈ 20 min)

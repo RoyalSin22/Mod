@@ -310,6 +310,7 @@ public final class Ultimates {
 		REGISTRY.put(Role.ELEMENTALIST, (p, r) -> {
 			List<Element> elements = RoleManager.get(p).elements();
 			if (elements.isEmpty()) return false;
+			if (ElementArts.supreme(p)) return true; // V103: suprema en vez de Convergencia
 			for (Element element : elements) ElementEffects.burst(p, element, r);
 			sound(p, SoundEvents.ENTITY_ILLUSIONER_CAST_SPELL, 0.6f);
 			return true;

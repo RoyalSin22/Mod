@@ -1,8 +1,8 @@
-# V103 — Chamán: elementos, evolución y mezclas (diseño aprobado; fase 1 en código)
+# V103 — Chamán: elementos, evolución y mezclas (diseño aprobado; las cuatro fases en código)
 
 Rol `ELEMENTALIST` (el Chamán). El autor aprobó el diseño completo el 2026-12-22, incluidas las cifras marcadas **[propuesta]** y los nombres
-«Furia elemental» y «Marejada». Las **fases 1 a 3 están en código** (sin probar en partida). La fase 4 tiene el detalle propuesto en §11,
-**pendiente de aprobación del autor**. Las cifras viven en clases
+«Furia elemental» y «Marejada». Las **cuatro fases están en código** (sin probar en partida); el detalle de la fase 4 (§11) lo aprobó
+el 2026-12-23. Las cifras viven en clases
 puras con JUnit.
 
 ## 1. Idea
@@ -140,7 +140,7 @@ dentro de esa lista: se recalcula después de convertir.
 | 1 ✔ | Tabla, casillas, conversión, mezcla al vuelo, 10 fusiones físicas, ventajas, rueda | Sí |
 | 2 ✔ | Afinidad, tres niveles, pasivas, utilidad, entorno, aspecto por nivel | Sí |
 | 3 ✔ | Luz y Sombra con sus cuatro fusiones | Sí |
-| 4 | Técnica elemental, Tótem y Forma por elemento, reacciones, supremas | Sí |
+| 4 ✔ | Técnica elemental, Tótem y Forma por elemento, reacciones, supremas | Sí |
 
 ### Decisiones tomadas al programar la fase 1
 
@@ -181,6 +181,20 @@ dentro de esa lista: se recalcula después de convertir.
 - **Susurro:** la criatura huye y no ataca a **ningún** jugador durante 2 s. Los jefes no se asustan.
 - **Entorno:** el diseño no fija ninguno para Luz.
 
+### Decisiones tomadas al programar la fase 4
+
+- **Reacción elemental, fallo corregido:** su bonificación mágica no llegaba a los hechizos del propio Chamán, porque su daño cuenta como golpe directo. Ahora
+  sí llega. Con la espera de 12 s, el efecto real frente a antes hay que medirlo en partida.
+- **Tormenta:** cada rayo cae sobre el enemigo que menos ha recibido y, a igualdad, el más cercano. Contra uno solo caen los ocho (40 de daño).
+- **Océano:** tú estás en el origen de la ola y también te curas.
+- **Tótem de Tierra y de Sombra:** siguen disparando con el daño del rango, además de su efecto nuevo; solo Agua deja de atacar.
+- **Forma de Rayo:** el salto no se encadena consigo mismo.
+- **Guarda de Luz:** Minecraft aplica el veneno como daño mágico sin atacante; se reconoce porque el jugador está envenenado.
+- **Supremas:** no usan `extraSkillDamageScale`, igual que las demás definitivas. Desintegración hace daño del elemento activo; Diluvio, de Agua y Rayo;
+  Dualidad alterna Luz y Sombra. El rayo de Diluvio cae medio segundo después de la lluvia, para que la invulnerabilidad breve de Minecraft no lo anule.
+- **Dualidad:** cura la mitad de la vida que quita de verdad, sin tope: con muchos enemigos alrededor cura mucho.
+- **Efectos:** la Técnica usa partículas propias y el guion común de «explosión» de V97; el icono es provisional (un objeto del juego).
+
 ## 10. Riesgos
 
 - **Balance:** la mezcla añade daño sin gastar más maná. Medir con `/aptitudes telemetry` antes de tocar cifras.
@@ -188,9 +202,9 @@ dentro de esa lista: se recalcula después de convertir.
 - **PvP:** los efectos siguen siendo solo contra criaturas, como ahora.
 - **Textos:** muchos nombres nuevos en 11 idiomas; siempre por los catálogos de `tools/lang`.
 
-## 11. Fase 4: detalle propuesto (PENDIENTE DE APROBACIÓN, sin código)
+## 11. Fase 4: detalle (aprobado el 2026-12-23, en código)
 
-Las secciones 4 y 6 fijan qué piezas hay, pero no qué hace cada una por elemento. Todo este apartado es **[propuesta]**. El daño de Técnica,
+Las secciones 4 y 6 fijan qué piezas hay, pero no qué hace cada una por elemento. El daño de Técnica,
 Tótem y Forma pasa por `extraSkillDamageScale`, la ventaja elemental y las afinidades de MEC-2, como el resto del rol.
 
 ### Por elemento

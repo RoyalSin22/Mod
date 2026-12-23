@@ -278,7 +278,19 @@ EVOLUÇÃO: causar dano a inimigos com um elemento (ou curar um aliado) aumenta 
 AMBIENTE: +10%% de dano para Água na chuva, Fogo no Nether, Terra no subterrâneo e Sombra à noite.
 
 LUZ E SOMBRA: no nível 40 você escolhe um dos dois e no 50 ganha o outro, em espaços próprios. Não têm vantagem nem desvantagem, e só estas misturas.
-Luz+Fogo: Chama Sagrada · Luz+Água: Água Benta · Sombra+Terra: Fosso · Sombra+Vento: Sussurro.""",
+Luz+Fogo: Chama Sagrada · Luz+Água: Água Benta · Sombra+Terra: Fosso · Sombra+Vento: Sussurro.
+
+TÉCNICA (nível 40 da classe, elemento no nível 3)
+Supernova: após 1 s, explosão em 7 blocos, 18 de dano e 6 s de fogo. Oceano: onda de 10 blocos, 10 de dano, arrasta inimigos e cura 6 em você e nos aliados. Furacão: 4 s, 3 de dano por segundo, puxa inimigos. Tempestade: 8 raios de 5 em 4 s. Gaia: 8 blocos, 10 de dano, imobiliza por 2 s e dá Absorção II por 8 s. Sol: 6 s em 8 blocos, 3 de dano por segundo (dobro em mortos-vivos) e cura 1. Vazio: 5 s onde você olha, 3 de dano por segundo, Cegueira e Lentidão II.
+
+TOTEM
+Fogo e Luz atiram no inimigo mais próximo com o efeito normal. Água não ataca: cura 1 nos aliados a até 6 blocos. Vento empurra em 4 blocos. Relâmpago atinge 2 inimigos com 60%% do dano. Terra atira, desacelera e dá +2 de armadura aos aliados próximos. Sombra atira e causa Fraqueza e Cegueira.
+
+FORMA
+Fogo: imune ao fogo, e quem te acerta queima por 3 s. Água: 1 de vida a cada 2 s. Vento: +20%% de velocidade e pulos mais altos. Relâmpago: 25%% de chance de saltar para outro inimigo (3 de dano). Terra: Resistência II, mas −15%% de velocidade. Luz: seus golpes curam 1 nos aliados a até 6 blocos. Sombra: 15%% de chance de esquivar de criaturas.
+
+SUPREMAS (Definitiva, seus elementos no nível 2)
+Desintegração (Terra, Fogo, Vento): raio de 24 blocos, 24 de dano. Dilúvio celeste (Água, Relâmpago, Vento): 8 s em 10 blocos, 3 de dano por segundo, Lentidão, um raio de 4 por segundo e cura 1 nos aliados. Dualidade (Luz, Sombra): 6 s em 10 blocos, 3 de dano por segundo, metade repartida como cura, e uma explosão final de 10.""",
     """Le Chaman maîtrise jusqu'à 3 des 5 éléments de base (aux niveaux 1, 10 et 20) : Feu, Eau, Vent, Foudre et Terre. Tous les 5 niveaux, vous gagnez un échange pour remplacer un élément par un autre (J → Éléments).
 
 G change l'élément actif ; maintenez-la pour ouvrir la roue et en choisir un.
@@ -293,7 +305,19 @@ AVANTAGE : Feu > Vent > Foudre > Terre > Eau > Feu. Vous infligez 20%% de dégâ
 ENVIRONNEMENT : +10%% de dégâts pour l'Eau sous la pluie, le Feu dans le Nether, la Terre sous terre et l'Ombre la nuit.
 
 LUMIÈRE ET OMBRE : au niveau 40, vous choisissez l'un des deux et au niveau 50 vous obtenez l'autre, dans des emplacements à part. Ils n'ont ni avantage ni faiblesse, et seulement ces mélanges.
-Lumière+Feu : Flamme sacrée · Lumière+Eau : Eau bénite · Ombre+Terre : Fosse · Ombre+Vent : Murmure.""",
+Lumière+Feu : Flamme sacrée · Lumière+Eau : Eau bénite · Ombre+Terre : Fosse · Ombre+Vent : Murmure.
+
+TECHNIQUE (niveau 40 du rôle, élément au niveau 3)
+Supernova : après 1 s, explosion à 7 blocs, 18 dégâts et 6 s de feu. Océan : vague de 10 blocs, 10 dégâts, emporte les ennemis et vous rend 6, ainsi qu'aux alliés. Ouragan : 4 s, 3 dégâts par seconde, attire les ennemis. Orage : 8 éclairs de 5 en 4 s. Gaïa : 8 blocs, 10 dégâts, immobilise 2 s et donne Absorption II pendant 8 s. Soleil : 6 s à 8 blocs, 3 dégâts par seconde (le double aux morts-vivants) et soigne 1. Néant : 5 s là où vous regardez, 3 dégâts par seconde, Cécité et Lenteur II.
+
+TOTEM
+Feu et Lumière tirent sur l'ennemi le plus proche avec leur effet normal. Eau n'attaque pas : elle rend 1 aux alliés à 6 blocs. Vent repousse à 4 blocs. Foudre touche 2 ennemis avec 60%% des dégâts. Terre tire, ralentit et donne +2 d'armure aux alliés proches. Ombre tire et cause Faiblesse et Cécité.
+
+FORME
+Feu : immunisé au feu, et qui vous frappe brûle 3 s. Eau : 1 de santé toutes les 2 s. Vent : +20%% de vitesse et sauts plus hauts. Foudre : 25%% de chances de sauter vers un autre ennemi (3 dégâts). Terre : Résistance II, mais −15%% de vitesse. Lumière : vos coups rendent 1 aux alliés à 6 blocs. Ombre : 15%% de chances d'esquiver les créatures.
+
+SUPRÊMES (Ultime, leurs éléments au niveau 2)
+Désintégration (Terre, Feu, Vent) : rayon de 24 blocs, 24 dégâts. Déluge céleste (Eau, Foudre, Vent) : 8 s à 10 blocs, 3 dégâts par seconde, Lenteur, un éclair de 4 par seconde et soigne 1 aux alliés. Dualité (Lumière, Ombre) : 6 s à 10 blocs, 3 dégâts par seconde, la moitié partagée en soins, et une explosion finale de 10.""",
     """Der Schamane meistert bis zu 3 der 5 Grundelemente (auf Stufe 1, 10 und 20): Feuer, Wasser, Wind, Blitz und Erde. Alle 5 Stufen erhältst du einen Wechsel, um ein Element durch ein anderes zu ersetzen (J → Elemente).
 
 G wechselt das aktive Element; halte die Taste, um das Rad zu öffnen und eines zu wählen.
@@ -308,7 +332,19 @@ ENTWICKLUNG: Verletzt du Gegner mit einem Element (oder heilst einen Verbündete
 UMGEBUNG: +10%% Schaden für Wasser im Regen, Feuer im Nether, Erde unter Tage und Schatten bei Nacht.
 
 LICHT UND SCHATTEN: Auf Stufe 40 wählst du eines der beiden, auf Stufe 50 erhältst du das andere, in eigenen Plätzen. Sie haben weder Vor- noch Nachteil und nur diese Mischungen.
-Licht+Feuer: Heilige Flamme · Licht+Wasser: Weihwasser · Schatten+Erde: Grube · Schatten+Wind: Flüstern."""))
+Licht+Feuer: Heilige Flamme · Licht+Wasser: Weihwasser · Schatten+Erde: Grube · Schatten+Wind: Flüstern.
+
+TECHNIK (Rollenstufe 40, Element auf Stufe 3)
+Supernova: nach 1 s Explosion im Umkreis von 7 Blöcken, 18 Schaden und 6 s Feuer. Ozean: Welle über 10 Blöcke, 10 Schaden, reißt Feinde mit und heilt dich und Verbündete um 6. Hurrikan: 4 s, 3 Schaden pro Sekunde, zieht Feinde an. Gewitter: 8 Blitze zu je 5 in 4 s. Gaia: 8 Blöcke, 10 Schaden, hält 2 s fest und gibt 8 s Absorption II. Sonne: 6 s in 8 Blöcken, 3 Schaden pro Sekunde (doppelt gegen Untote) und heilt 1. Leere: 5 s dort, wohin du siehst, 3 Schaden pro Sekunde, Blindheit und Langsamkeit II.
+
+TOTEM
+Feuer und Licht schießen mit ihrem üblichen Effekt auf den nächsten Feind. Wasser greift nicht an: Es heilt Verbündete in 6 Blöcken um 1. Wind stößt in 4 Blöcken weg. Blitz trifft 2 Feinde mit 60%% des Schadens. Erde schießt, verlangsamt und gibt nahen Verbündeten +2 Rüstung. Schatten schießt und verursacht Schwäche und Blindheit.
+
+GESTALT
+Feuer: immun gegen Feuer, und wer dich trifft, brennt 3 s. Wasser: 1 Leben alle 2 s. Wind: +20%% Tempo und höhere Sprünge. Blitz: 25%% Chance, auf einen weiteren Feind überzuspringen (3 Schaden). Erde: Resistenz II, aber −15%% Tempo. Licht: Deine Treffer heilen Verbündete in 6 Blöcken um 1. Schatten: 15%% Chance, Kreaturen auszuweichen.
+
+HÖCHSTE FÄHIGKEITEN (Ultimative, ihre Elemente auf Stufe 2)
+Desintegration (Erde, Feuer, Wind): Strahl über 24 Blöcke, 24 Schaden. Himmelsflut (Wasser, Blitz, Wind): 8 s in 10 Blöcken, 3 Schaden pro Sekunde, Langsamkeit, ein Blitz zu 4 pro Sekunde und heilt Verbündete um 1. Dualität (Licht, Schatten): 6 s in 10 Blöcken, 3 Schaden pro Sekunde, die Hälfte als Heilung verteilt, und ein letzter Ausbruch von 10."""))
 
 chapter('armor', ('Armadura Ascendida', 'Armure ascendée', 'Aufgestiegene Rüstung'), (
     """Existe um único conjunto de 4 peças: a Armadura Ascendida, uma melhora da netherita. Para fabricá-la, use a MESA DE FERRARIA: Modelo de Ascensão + peça de netherita + Coração de Campeão (uma peça por vez).

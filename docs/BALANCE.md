@@ -809,6 +809,21 @@ ascensión garantizada, accesibles tras vencerlo. Los cofres distribuidos usan `
 hierro, libros, experiencia o fragmentos de alma); no conceden equipo de evolución ni poder nuevo. El monasterio activa un
 campeón opcional con las reglas habituales de élites. El botín y la dificultad requieren revisión en partida.
 
+## V103 fase 4: Técnica, Tótem, Forma y supremas (cifras aprobadas, sin medir en partida)
+
+| Fuente | Cifra | Freno |
+|---|---|---|
+| Técnica | De 10 a 18 de daño en área; Tormenta, 40 repartidos | 50 de maná, 40 s, elemento a nivel 3, `extraSkillDamageScale` |
+| Tótem de Agua | 1 de salud por segundo a 6 bloques, 8 s | No ataca |
+| Forma de Tierra | Resistencia II | −15 % de velocidad; 8–10 s |
+| Forma de Sombra | 15 % de esquivar criaturas | 8–10 s; se suma a otras esquivas |
+| Guarda | Hasta −60 %, o −30 % en los golpes corrientes | Solo contra lo del elemento activo |
+| Reacción | +30 / 45 / 60 % mágico, 5 s | Espera de 12 s (antes podía ser permanente) |
+| Desintegración / Diluvio / Dualidad | 24; 24 + 32 en rayos; 18 + 10 | Espera y coste de la definitiva; elementos a nivel 2 |
+
+- **Por vigilar:** Reacción, que ahora sí mejora los hechizos del Chamán (antes no, por un fallo); Tormenta contra un jefe solo; y la curación de Dualidad con
+  muchos enemigos, que no tiene tope.
+
 ## V103 fase 3: Luz y Sombra (cifras del diseño o propuestas al programar, sin medir en partida)
 
 | Fuente | Cifra | Freno |

@@ -760,5 +760,5 @@ Pendiente: comprobarlo en el juego (ver `docs/TESTING.md`, v39).
 - ✔ Fase 1 en código: 5 elementos base, cambios por nivel, mezcla al vuelo con 10 fusiones, ventaja y rueda. Falta la prueba en partida.
 - ✔ Fase 2 en código: afinidad por uso, tres niveles, pasivas, utilidad, entorno y aspecto. Falta la prueba en partida.
 - ✔ Fase 3 en código: Luz y Sombra a nivel 40 y 50, con sus pasivas y cuatro fusiones. Falta la prueba en partida.
-- Pendiente: fase 4 (Técnica, Tótem y Forma por elemento,
-  reacciones y supremas). Diseño en `docs/V103_CHAMAN_ELEMENTOS.md`.
+- ✔ Fase 4 en código: Técnica elemental, Tótem, Forma y Guarda por elemento, Reacción con espera y tres supremas. Falta la prueba en partida.
+- Pendiente: probar las cuatro fases y el icono definitivo de la Técnica. Diseño en `docs/V103_CHAMAN_ELEMENTOS.md`.

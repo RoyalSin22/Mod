@@ -5,6 +5,20 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (V103 fase 4: Técnica, Tótem, Forma, Guarda y supremas del Chamán)
+- **Técnica elemental** (nodo nuevo, nivel 40): Supernova, Océano, Huracán, Tormenta, Gea, Sol o Vacío, según el elemento activo, que debe estar a nivel 3.
+- **Tótem y Forma** actúan distinto con cada elemento. La Forma se queda con el elemento con el que se lanzó. El Tótem de Agua cura en vez de atacar.
+- **Tres supremas** sustituyen a la definitiva si sus elementos están a nivel 2: Desintegración, Diluvio celeste y Dualidad.
+- El capítulo Chamán del grimorio explica cada variante.
+
+### Cambiado (V103 fase 4)
+- **Guarda elemental** protege solo de lo que corresponde al elemento activo. **Reacción elemental** tiene 12 s de espera, con cuenta atrás en el HUD. La
+  **Forma** ya no da Resistencia I, salvo la de Tierra (Resistencia II).
+
+### Corregido (V103 fase 4)
+- La bonificación mágica de Reacción elemental no se aplicaba a los hechizos del propio Chamán.
+- Sin probar en partida.
+
 ### Corregido (FIX-07, sinergia Y4 desfasada)
 - El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura
   Ascendida no llegaba y al quitársela se quedaba puesto. Ahora se revisa cada segundo y sigue a la armadura puesta. El valor no cambia
