@@ -199,7 +199,7 @@ public final class CombatEvents {
 	 * V95: el jugador al que se atribuye un golpe: el propio jugador, el dueño de una invocación registrada ({@link AbilityState}) o el
 	 * dueño de una mascota domesticada. {@code null} si el atacante no es de ningún jugador.
 	 */
-	static ServerPlayerEntity ownerOf(net.minecraft.entity.Entity attacker) {
+	public static ServerPlayerEntity ownerOf(net.minecraft.entity.Entity attacker) {
 		if (attacker instanceof ServerPlayerEntity player) return player;
 		if (attacker == null) return null;
 		if (AbilityState.isTracked(attacker)) return AbilityState.ownerOf(attacker);
