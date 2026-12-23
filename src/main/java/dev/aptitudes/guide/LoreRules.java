@@ -1,5 +1,6 @@
 package dev.aptitudes.guide;
 
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -71,6 +72,23 @@ public final class LoreRules {
 			LORE_CAMP_CHAMPION_DEFEATED,
 			MARKER_ECLIPSE_SURVIVED
 	);
+
+	/**
+	 * MEM-1: aviso en el chat al desbloquear estas entradas por un evento (textos de {@code lore_catalog.py}, MESSAGES).
+	 * Las demás entradas se desbloquean sin aviso.
+	 */
+	private static final Map<String, String> NOTICES = Map.of(
+			LORE_SOUL_FOG_TRIGGER, "lore.aptitudes.soul_fog_trigger",
+			LORE_EMBER_RAIN_TRIGGER, "lore.aptitudes.ember_rain_trigger",
+			LORE_CUSTODIAN_DEFEATED, "lore.aptitudes.custodian_defeated",
+			LORE_ARTIFACT_FOUND, "lore.aptitudes.behelit_found",
+			LORE_ECLIPSE_SACRIFICE, "lore.aptitudes.eclipse_sacrifice",
+			LORE_ECLIPSE_AFTERMATH, "lore.aptitudes.eclipse_aftermath");
+
+	/** Clave del aviso que acompaña al desbloqueo de esa entrada, o {@code null} si no lleva aviso. */
+	public static String noticeKey(String loreId) {
+		return loreId == null ? null : NOTICES.get(loreId);
+	}
 
 	/** Valida que un id de lore sea válido. */
 	public static boolean isValidLoreId(String loreId) {

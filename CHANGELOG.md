@@ -5,6 +5,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Mantenimiento (MEM-1, claves de idioma sin usar y avisos del lore)
+- Nuevo `tools/lang/find_unused_keys.py`: clasifica las claves de `en_us.json` (literales, de registro, armadas en el código o sin
+  rastro) y escribe `docs/AUDITORIA_CLAVES_SIN_USAR.md`. Solo informa.
+- 51 claves revisadas a mano (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §6). Por decisión del autor, **45 borradas** de los 11 idiomas y de
+  sus generadores (restos de la antigua pantalla de sendas, de la de habilidades únicas y de la de roles anterior a v67, el aviso de
+  la espera para cambiar de rol, dos textos de estado del Eclipse, piedras angulares duplicadas del nodo S7, un logro que no existe
+  y restos del piloto de talentos) y **6 conectadas**:
+- **Avisos del lore:** al desbloquear por primera vez la Niebla, la Lluvia de brasas, la caída del Custodio, la cámara de diamante, el
+  sacrificio del Damnorath o el final del Eclipse, sale en el chat una línea morada en cursiva. No sale al migrar mundos antiguos.
+  `LoreRules.noticeKey` (`LoreNoticeRulesTest`). **Sin probar en partida.**
+
 ### Documentación (plan maestro, auditoría externa)
 - `docs/PLAN_MAESTRO_PENDIENTES.md` suma 26 puntos aprobados por el autor (de `ENT-1` a `PRO-1`), con diagnóstico, archivos y riesgo
   de balance en la ficha AUD, y dos decisiones pendientes en §5. Sin cambios de código.
@@ -50,12 +61,6 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   ti 1 por esbirro (máximo 3); **Fortuna** dobla la probabilidad de botín extra si matas al rematado en 5 s (jefes no).
 - Balance: con una de estas en el rol principal, la del secundario ya solo salta si la principal no hace nada. Sin opciones de
   configuración nuevas. Detalle en `docs/FIX02_REMATE_ANGULAR.md`. **Sin probar en partida.**
-
-### Eliminado (MEM-1 fase 2, claves de idioma sin usar)
-- 23 claves de idioma que el juego ya no usa, en los 11 idiomas: restos de la antigua pantalla de sendas, de la de habilidades únicas
-  y de la de roles anterior a v67, el aviso de la espera para cambiar de rol, dos textos de estado del Eclipse y dos de un piloto.
-  También se quitan de `tools/lang/ui_catalog.py` y `gen_path_lang.py`. Las claves que el código arma en tiempo de ejecución se
-  revisaron y se quedan (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §6).
 
 ### Cambiado (reparto del Gran Osario: daño de las invocaciones)
 - El daño de las invocaciones y mascotas de un jugador suma entero para el mínimo del trofeo (`osarioBossMinDamagePercent`) si él hizo
