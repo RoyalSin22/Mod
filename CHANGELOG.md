@@ -5,6 +5,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Mantenimiento (CI, marcadores de conflicto)
+- El CI falla si algún archivo versionado conserva marcadores de conflicto de Git, como llegó a pasar en `main` con `AGENTS.md` y
+  `CHANGELOG.md`. Sin cambios en el mod.
+
 ### Corregido (FIX-06, sinergia de movimiento Y1)
 - La bonificación de movimiento (`synergyBonusY1Radius`, ×1,20) solo llegaba a las activas que buscan enemigos alrededor. Ahora cada
   activa de movimiento mejora algo:
