@@ -375,6 +375,9 @@ también en el 15 % de los golpes; esquiva propia del +5 %). Fortuna aumenta el 
 (+25 % de media); si molesta en un servidor, baja `keystoneFortuneChance`. Con rol principal y secundario en el
 nivel 50 se pueden tener dos piedras angulares a la vez.
 
+En el remate de combo (Y5, una vez cada 20 s) salta la del rol principal o, si no hace nada, la del secundario: ver las cifras en
+`docs/FIX02_REMATE_ANGULAR.md`. La Detonación es la más fuerte contra grupos (4 de daño por enemigo a 3 bloques).
+
 Efecto de balance: con una sola senda, la suma de efectos de senda de un jugador al nivel 30 baja (antes 2
 sendas × 9 rangos = 18; ahora 1 senda, 9 rangos hasta S3); a partir del 26 la profundidad lo compensa y en el 50
 la senda completa da 18 rangos, con S6 al ×1,5. La piedra angular (S7) llega en la v46.1.
@@ -416,7 +419,7 @@ pendientes de ajuste tras la prueba en partida.
 
 **Pacto de almas:** con Errantes invocados vivos recibe un 35 por ciento menos de daño. Esos Errantes no dan Jirón ni XP. Aparece al 75 por ciento de la
 Niebla (una vez por sesión) y se disuelve a los 5 minutos de cerrarse, sin botín. Cada jugador con al menos el 10 por ciento
-de su vida en daño recibe 1 Cráneo del Gran Osario (material narrativo, sin efecto en armas) y de 6 a 10 fragmentos de alma.
+de su vida en daño (el de sus invocaciones suma si él hizo al menos el 2 %) recibe 1 Cráneo del Gran Osario (material narrativo, sin efecto en armas) y de 6 a 10 fragmentos de alma.
 
 Cada jefe deja un núcleo distinto. Aplicar un núcleo en la Mesa del gremio añade +0,5 de daño a un arma de evolución. Cada arma acepta una vez cada uno de los tres núcleos, hasta +1,5 total; no cambia la potencia de armas que no sean evolutivas.
 

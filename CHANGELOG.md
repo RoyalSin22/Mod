@@ -15,6 +15,36 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - El indicador (y la cuenta para «Sinergista») solo se activa si la Resonancia añade al menos 1 de XP. Antes se encendía aunque la
   ganancia fuese 0. La XP repartida no cambia (`PartyRulesTest`). **Sin probar en partida.**
 
+### Añadido (FIX-02 parte 2, seis piedras angulares más en el remate de combo)
+- Las 6 plantillas que no hacían nada en el remate de combo ya tienen efecto (cifras aprobadas por el autor), con la misma espera de
+  20 s: **Carnicería** cura un 10 % y da Prisa II 5 s; **Sobrecarga** adelanta en 1 la habilidad gratuita; **Detonación** hace 4 de
+  daño a 3 bloques del rematado; **Contagio** pasa sus efectos a 2 enemigos (máximo 5 s); **Legión** cura un 20 % a tus esbirros y a
+  ti 1 por esbirro (máximo 3); **Fortuna** dobla la probabilidad de botín extra si matas al rematado en 5 s (jefes no).
+- Balance: con una de estas en el rol principal, la del secundario ya solo salta si la principal no hace nada. Sin opciones de
+  configuración nuevas. Detalle en `docs/FIX02_REMATE_ANGULAR.md`. **Sin probar en partida.**
+
+### Eliminado (MEM-1 fase 2, claves de idioma sin usar)
+- 23 claves de idioma que el juego ya no usa, en los 11 idiomas: restos de la antigua pantalla de sendas, de la de habilidades únicas
+  y de la de roles anterior a v67, el aviso de la espera para cambiar de rol, dos textos de estado del Eclipse y dos de un piloto.
+  También se quitan de `tools/lang/ui_catalog.py` y `gen_path_lang.py`. Las claves que el código arma en tiempo de ejecución se
+  revisaron y se quedan (`docs/AUDITORIA_CODIGO_SIN_USAR.md` §6).
+
+### Cambiado (reparto del Gran Osario: daño de las invocaciones)
+- El daño de las invocaciones y mascotas de un jugador suma entero para el mínimo del trofeo (`osarioBossMinDamagePercent`) si él hizo
+  en persona al menos el 2 % de la vida del jefe (6,8 de 340); sin ese mínimo solo cuenta el suyo. Decisión del autor. Se atribuye con
+  `CombatEvents.ownerOf`, como en la telemetría, y se guarda aparte en el NBT del jefe (los ya guardados se leen sin problema).
+  Pruebas en `OsarioBossRulesTest`. **Sin probar en partida.**
+
+### Corregido (FIX-02 parte 1, piedra angular en el remate de combo)
+- El remate de combo (sinergia Y5) elegía la primera piedra angular por el orden interno de la lista. Con dos roles, 655 de las 1.230
+  combinaciones con alguna válida elegían una sin efecto en el remate. Ahora manda la del rol principal y, si no hace nada, se
+  prueba la del secundario (`role/ComboKeystoneRules`, puro, con `ComboKeystoneRulesTest`).
+- La sinergia solo se marca, y la espera de 20 s solo se gasta, si hubo efecto. Antes se gastaban siempre.
+- La chispa de Tempestad del remate ahora sí daña al enemigo rematado: la invulnerabilidad breve tras el golpe la anulaba. Tampoco
+  cuenta ya como primer golpe del combo siguiente.
+- Carnicería, Sobrecarga, Detonación, Contagio, Legión y Fortuna no tenían efecto en el remate: llegan en la parte 2.
+  **Sin probar en partida.**
+
 ### Corregido (FIX-07, sinergia Y4 desfasada)
 - El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura
   Ascendida no llegaba y al quitársela se quedaba puesto. Ahora se revisa cada segundo y sigue a la armadura puesta. El valor no cambia

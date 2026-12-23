@@ -11,7 +11,7 @@
 | Y2 | XP de grupo con Resonancia | `party/PartyManager.awardCombatXp` (línea 131) multiplica por `SynergyRules.groupResonanceBonus(killer)` |
 | Y3 | Daño de fusión con la runa correcta | `ability/ElementFusions.apply` (línea 79) calcula `SynergyRules.elementRuneSynergyBonus(...)` y lo aplica a Tormenta de fuego, Electrocución, etc. |
 | Y4 | Armadura ↔ senda | `ability/RolePassives` (`efa926b` retira el modificador al quitarse la armadura) |
-| Y5 | Combos ↔ piedras angulares | `ability/Keystones.triggerFromCombo` (línea 366), llamado desde `ability/Combos` (línea 173) con espera `synergyY5KeystoneCooldownSeconds` (`372bb81`) |
+| Y5 | Combos ↔ piedras angulares | `ability/Keystones.triggerFromCombo`, llamado desde `ability/Combos` con espera `synergyY5KeystoneCooldownSeconds` (`372bb81`); FIX-02 corrige la elección (`role/ComboKeystoneRules`) y da efecto a las 10 plantillas (`docs/FIX02_REMATE_ANGULAR.md`) |
 | Config | 8 opciones | `AptitudesConfig` (`enableSynergies`, `synergyBonusY1Radius/Damage/Energy`, `Y2Xp`, `Y3Damage`, `Y4Defense`, `Y5KeystoneCooldownSeconds`), con límites en `validated(...)` (`673aa09`) |
 | Idiomas | Textos de sinergias | 13 claves `synergy.aptitudes.*` en en_us, es_es, pt_br, fr_fr y de_de (`dc32b18`, `6b1b7ab`) |
 | HUD | Indicadores | `6b8c1f3`, `7e0ab82` |

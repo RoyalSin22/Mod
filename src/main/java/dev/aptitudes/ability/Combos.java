@@ -171,13 +171,13 @@ public final class Combos {
 		}
 		CastFx.screen(player, dev.aptitudes.network.ScreenFxPayload.SHAKE, color, 0.35f);
 		// v65 C5 Y5: Intentar disparar piedra angular si está disponible.
-		tryTriggerKeystoneOnCombo(player);
+		tryTriggerKeystoneOnCombo(player, target);
 	}
 
 	/**
 	 * v65 C5 Y5: Disparar piedra angular del jugador en remate de combo (si está disponible y cooldown expiró).
 	 */
-	private static void tryTriggerKeystoneOnCombo(ServerPlayerEntity player) {
+	private static void tryTriggerKeystoneOnCombo(ServerPlayerEntity player, LivingEntity finished) {
 		if (!Aptitudes.config().enableSynergies) return;
 		long now = player.getServer().getTicks();
 		UUID uuid = player.getUuid();
@@ -186,12 +186,15 @@ public final class Combos {
 		long cooldownUntil = KEYSTONE_COMBO_COOLDOWN.getOrDefault(uuid, 0L);
 		if (now < cooldownUntil) return; // Aún en cooldown.
 
-		// Verificar si el jugador tiene una piedra angular equipada.
-		java.util.Set<dev.aptitudes.role.KeystoneRules.Template> keystones = Keystones.active(player);
-		if (keystones.isEmpty()) return; // Sin piedra angular.
-
-		// Disparar la piedra angular sin coste de energía.
-		Keystones.triggerFromCombo(player);
+		// Disparar la piedra angular sin coste de energía. FIX-02: sin efecto, ni se marca la sinergia ni se gasta la espera.
+		boolean triggered;
+		finishing = true; // el daño de la piedra angular no cuenta como golpe de combo
+		try {
+			triggered = Keystones.triggerFromCombo(player, finished);
+		} finally {
+			finishing = false;
+		}
+		if (!triggered) return;
 		SynergyTracker.mark(player, 4);
 
 		// Establecer cooldown global para evitar spam.

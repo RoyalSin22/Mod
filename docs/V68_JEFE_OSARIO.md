@@ -15,7 +15,7 @@ Custodio **quedan fuera** (tarea posterior, con su propio diseño).
 | Nombre del jefe | **Gran Osario Quebrado** (`gran_osario_quebrado`). |
 | Nombre del trofeo | **Cráneo del Gran Osario** (`craneo_gran_osario`), en inglés «Great Ossuary Skull». |
 | Fin de la Niebla con el jefe vivo | Se disuelve a los 5 minutos (6000 ticks), sin botín ni XP. |
-| Reparto | Un trofeo por cada jugador que le hizo al menos el 10 % de su vida en daño. |
+| Reparto | Un trofeo por cada jugador que le hizo al menos el 10 % de su vida en daño. El de sus invocaciones y mascotas suma entero si él hizo en persona al menos el 2 % (decisión del autor, 2026-12-23). |
 
 Se aprobó el cambio de «Cráneo del Osario Mayor» a «Cráneo del Gran Osario» para que el objeto nombre al jefe.
 
@@ -80,7 +80,7 @@ granja del material de la Niebla. Se retiran con el jefe (mismo código de retir
 |---|---|
 | Objeto | `aptitudes:craneo_gran_osario`, «Cráneo del Gran Osario» / «Great Ossuary Skull». Apila hasta 16, rareza épica |
 | Función | Ninguna mecánica: se guarda para la receta futura. No se aplica a armas |
-| Reparto | `OsarioBossRules.eligible(daño, vidaMáx, 10 %)`. El jefe guarda el daño por jugador (UUID → daño, en NBT) y, al morir, cada elegible recibe 1 trofeo directo al inventario (si no cabe, cae a sus pies) |
+| Reparto | `OsarioBossRules.eligible(daño, vidaMáx, 10 %)`. El jefe guarda el daño por jugador (UUID → daño propio y de invocaciones, en NBT) y, al morir, cada elegible recibe 1 trofeo directo al inventario (si no cabe, cae a sus pies) |
 | Además | 6–10 `aptitudes:soul_shard` por jugador elegible. No suelta Núcleo del Osario |
 | Bestiario | Entrada `gran_osario_quebrado` (jefe, Overworld), botín trofeo y fragmento; se desbloquea con la primera muerte (los jefes enseñan todo salvo el lore ya en la primera) |
 

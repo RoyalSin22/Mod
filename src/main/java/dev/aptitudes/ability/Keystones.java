@@ -3,6 +3,7 @@ package dev.aptitudes.ability;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.config.AptitudesConfig;
 import dev.aptitudes.network.KeystonePayload;
+import dev.aptitudes.role.ComboKeystoneRules;
 import dev.aptitudes.role.KeystoneRules;
 import dev.aptitudes.role.KeystoneRules.Template;
 import dev.aptitudes.role.PathRules;
@@ -17,6 +18,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.MobEntity;
@@ -24,6 +26,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -52,13 +55,21 @@ public final class Keystones {
 	private static final Map<UUID, Long> SPECTER_UNTIL = new HashMap<>();
 	private static final Map<UUID, Long> TEMPEST_READY = new HashMap<>();
 	private static final Map<UUID, Long> SANCTUARY_NEXT = new HashMap<>();
+	/** Fortuna en el remate de combo: jugador → criatura marcada y último tick en que vale. */
+	private static final Map<UUID, FortuneMark> FORTUNE_MARK = new HashMap<>();
 	private static final Map<UUID, List<KeystonePayload.Entry>> LAST_SENT = new HashMap<>();
+	/** Efectos que pasa el Contagio (además del fuego). */
+	private static final List<RegistryEntry<StatusEffect>> CONTAGIOUS =
+			List.of(StatusEffects.POISON, StatusEffects.SLOWNESS, StatusEffects.WITHER);
 	private static final double DETONATION_RADIUS = 3.0;
 	private static final double CONTAGION_RADIUS = 4.0;
 	private static final double TEMPEST_RADIUS = 5.0;
 	private static final double SANCTUARY_RADIUS = 8.0;
 	/** Evita cadenas: una Detonación o una chispa no dispara otra en el mismo golpe. */
 	private static boolean inEffect;
+
+	private record FortuneMark(UUID target, long until) {
+	}
 
 	private Keystones() {
 	}
@@ -92,6 +103,7 @@ public final class Keystones {
 		SPECTER_UNTIL.remove(id);
 		TEMPEST_READY.remove(id);
 		SANCTUARY_NEXT.remove(id);
+		FORTUNE_MARK.remove(id);
 		LAST_SENT.remove(id);
 	}
 
@@ -116,13 +128,18 @@ public final class Keystones {
 	private static Set<Template> compute(RoleData data) {
 		Set<Template> out = EnumSet.noneOf(Template.class);
 		for (Role role : new Role[] {data.primary(), data.secondary()}) {
-			if (role == null) continue;
-			int path = PathRules.chosenPath(data::rank, role.key());
-			if (path <= 0 || data.rank(PathRules.nodeId(role.key(), path, PathRules.Step.S7)) <= 0) continue;
-			Template t = KeystoneRules.template(role.key(), path);
+			Template t = keystoneOf(data, role);
 			if (t != null) out.add(t);
 		}
 		return out;
+	}
+
+	/** Piedra angular aprendida de la senda elegida en {@code role}, o null si no hay rol, senda o S7. */
+	private static Template keystoneOf(RoleData data, Role role) {
+		if (role == null) return null;
+		int path = PathRules.chosenPath(data::rank, role.key());
+		if (path <= 0 || data.rank(PathRules.nodeId(role.key(), path, PathRules.Step.S7)) <= 0) return null;
+		return KeystoneRules.template(role.key(), path);
 	}
 
 	public static boolean has(ServerPlayerEntity player, Template template) {
@@ -223,12 +240,7 @@ public final class Keystones {
 		AptitudesConfig cfg = Aptitudes.config();
 		ServerWorld world = player.getServerWorld();
 		if (active.contains(Template.CARNAGE)) {
-			player.heal(KeystoneRules.carnageHeal(player.getMaxHealth(), cfg.keystoneCarnageHeal));
-			int ticks = (int) Math.round(cfg.keystoneCarnageHasteSeconds * 20);
-			if (ticks > 0) player.addStatusEffect(new StatusEffectInstance(StatusEffects.HASTE, ticks, 1, false, true, true));
-			world.spawnParticles(ParticleTypes.DAMAGE_INDICATOR, player.getX(), player.getBodyY(0.6), player.getZ(), 6, 0.3, 0.3, 0.3, 0.1);
-			sound(player, Template.CARNAGE, 0.7f);
-			fx(player, Template.CARNAGE);
+			carnage(player, cfg);
 		}
 		if (active.contains(Template.DETONATION) && !inEffect) {
 			inEffect = true;
@@ -247,10 +259,25 @@ public final class Keystones {
 		if (active.contains(Template.FORTUNE) && victim instanceof MobEntity mob) fortune(player, mob, source, cfg);
 	}
 
+	/** Cura y Prisa de la Carnicería (al matar y en el remate); devuelve si curó o mejoró la Prisa. */
+	private static boolean carnage(ServerPlayerEntity player, AptitudesConfig cfg) {
+		float heal = KeystoneRules.carnageHeal(player.getMaxHealth(), cfg.keystoneCarnageHeal);
+		boolean applied = heal > 0 && player.getHealth() < player.getMaxHealth();
+		player.heal(heal);
+		int ticks = (int) Math.round(cfg.keystoneCarnageHasteSeconds * 20);
+		if (ticks > 0 && player.addStatusEffect(new StatusEffectInstance(StatusEffects.HASTE, ticks, 1, false, true, true))) applied = true;
+		if (!applied) return false;
+		player.getServerWorld().spawnParticles(ParticleTypes.DAMAGE_INDICATOR, player.getX(), player.getBodyY(0.6), player.getZ(),
+				6, 0.3, 0.3, 0.3, 0.1);
+		sound(player, Template.CARNAGE, 0.7f);
+		fx(player, Template.CARNAGE);
+		return true;
+	}
+
 	/** Los efectos al golpear del objetivo (veneno, lentitud, marchitar y fuego) pasan a enemigos cercanos. */
 	private static void contagion(ServerPlayerEntity player, LivingEntity victim, int targets) {
 		List<StatusEffectInstance> carried = new ArrayList<>();
-		for (var effect : List.of(StatusEffects.POISON, StatusEffects.SLOWNESS, StatusEffects.WITHER)) {
+		for (var effect : CONTAGIOUS) {
 			StatusEffectInstance inst = victim.getStatusEffect(effect);
 			if (inst != null && inst.getDuration() > 0) carried.add(inst);
 		}
@@ -274,7 +301,8 @@ public final class Keystones {
 	private static void fortune(ServerPlayerEntity player, MobEntity mob, DamageSource source, AptitudesConfig cfg) {
 		ServerWorld world = player.getServerWorld();
 		boolean rolled = false;
-		if (player.getRandom().nextDouble() < cfg.keystoneFortuneChance) {
+		boolean marked = consumeFortuneMark(player, mob);
+		if (player.getRandom().nextDouble() < ComboKeystoneRules.fortuneChance(cfg.keystoneFortuneChance, marked)) {
 			var key = mob.getLootTable();
 			if (key != null) {
 				var table = world.getServer().getReloadableRegistries().getLootTable(key);
@@ -302,6 +330,14 @@ public final class Keystones {
 		}
 	}
 
+	/** ¿La víctima llevaba la marca vigente del remate de combo? La gasta. */
+	private static boolean consumeFortuneMark(ServerPlayerEntity player, MobEntity victim) {
+		FortuneMark mark = FORTUNE_MARK.get(player.getUuid());
+		if (mark == null || !mark.target().equals(victim.getUuid())) return false;
+		FORTUNE_MARK.remove(player.getUuid());
+		return ComboKeystoneRules.fortuneMarkActive(now(player), mark.until());
+	}
+
 	// ------------------------------------------------------------ Baluarte
 
 	private static void onHurt(ServerPlayerEntity player) {
@@ -311,16 +347,21 @@ public final class Keystones {
 		if (!KeystoneRules.bulwarkTriggers(player.getHealth(), player.getMaxHealth(), cfg.keystoneBulwarkThreshold, now,
 				BULWARK_READY.getOrDefault(player.getUuid(), 0L))) return;
 		BULWARK_READY.put(player.getUuid(), KeystoneRules.readyAt(now, cfg.keystoneBulwarkCooldownSeconds));
-		int ticks = (int) Math.round(cfg.keystoneBulwarkSeconds * 20);
-		int amp = KeystoneRules.absorptionAmplifier(cfg.keystoneBulwarkAbsorption);
-		if (ticks > 0) {
-			if (amp >= 0) player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, ticks, amp, false, true, true));
-			player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, ticks, 0, false, true, true));
-		}
+		bulwarkEffects(player, cfg);
 		player.getServerWorld().spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getBodyY(0.5),
 				player.getZ(), 24, 0.4, 0.6, 0.4, 0.15);
 		sound(player, Template.BULWARK, 1.0f);
 		fx(player, Template.BULWARK);
+	}
+
+	/** Absorción y resistencia del Baluarte; devuelve si alguna se aplicó o mejoró la que había. */
+	private static boolean bulwarkEffects(ServerPlayerEntity player, AptitudesConfig cfg) {
+		int ticks = (int) Math.round(cfg.keystoneBulwarkSeconds * 20);
+		if (ticks <= 0) return false;
+		int amp = KeystoneRules.absorptionAmplifier(cfg.keystoneBulwarkAbsorption);
+		boolean applied = amp >= 0
+				&& player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, ticks, amp, false, true, true));
+		return player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, ticks, 0, false, true, true)) || applied;
 	}
 
 	// ------------------------------------------------------------ Santuario y HUD (cada 10 ticks)
@@ -344,8 +385,13 @@ public final class Keystones {
 		}
 		if (now < next) return;
 		SANCTUARY_NEXT.put(player.getUuid(), KeystoneRules.readyAt(now, cfg.keystoneSanctuaryIntervalSeconds));
+		sanctuaryPulse(player, cfg);
+	}
+
+	/** Pulso del Santuario: cura al jugador y a los aliados cercanos heridos; devuelve si curó a alguien. */
+	private static boolean sanctuaryPulse(ServerPlayerEntity player, AptitudesConfig cfg) {
 		float heal = (float) cfg.keystoneSanctuaryHeal;
-		if (heal <= 0) return;
+		if (heal <= 0) return false;
 		boolean healed = false;
 		List<PlayerEntity> targets = new ArrayList<>(Targeting.playersAround(player, SANCTUARY_RADIUS));
 		if (!targets.contains(player)) targets.add(player);
@@ -359,6 +405,7 @@ public final class Keystones {
 			sound(player, Template.SANCTUARY, 0.5f);
 			fx(player, Template.SANCTUARY, player.getPos(), new Vec3d(SANCTUARY_RADIUS, 0, 0));
 		}
+		return healed;
 	}
 
 	private static void sync(ServerPlayerEntity player, Set<Template> active, AptitudesConfig cfg) {
@@ -393,88 +440,170 @@ public final class Keystones {
 	// ------------------------------------------------------------ v65 C5 Y5: Combo ↔ Keystones
 
 	/**
-	 * v65 C5 Y5: Disparar una piedra angular en remate de combo (sin coste de energía).
-	 * Elige la primera keystone activa y ejecuta su efecto principal.
+	 * v65 C5 Y5: dispara una piedra angular en el remate de combo (sin coste de energía). Elige
+	 * {@link ComboKeystoneRules}: primero la del rol principal y, si no hace efecto, la del secundario.
+	 *
+	 * @param finished criatura que recibió el remate (puede haber muerto con él)
+	 * @return si alguna produjo efecto; si no, el llamador no debe marcar la sinergia ni gastar la espera
 	 */
-	public static void triggerFromCombo(ServerPlayerEntity player) {
-		Set<Template> keystones = active(player);
-		if (keystones.isEmpty()) return;
+	public static boolean triggerFromCombo(ServerPlayerEntity player, LivingEntity finished) {
+		RoleData data = RoleManager.get(player);
+		return ComboKeystoneRules.trigger(keystoneOf(data, data.primary()), keystoneOf(data, data.secondary()),
+				template -> comboEffect(player, finished, template)) != null;
+	}
 
-		// Elegir la primera keystone (orden de enum).
-		Template template = keystones.iterator().next();
+	/** Efecto de la plantilla en el remate; devuelve si hizo algo. */
+	private static boolean comboEffect(ServerPlayerEntity player, LivingEntity finished, Template template) {
 		AptitudesConfig cfg = Aptitudes.config();
-		ServerWorld world = player.getServerWorld();
-		long now = now(player);
+		return switch (template) {
+			case TEMPEST -> comboTempest(player, cfg);
+			case BULWARK -> comboBulwark(player, cfg);
+			case SPECTER -> comboSpecter(player, cfg);
+			case SANCTUARY -> sanctuaryPulse(player, cfg);
+			case CARNAGE -> carnage(player, cfg);
+			case OVERLOAD -> comboOverload(player, cfg);
+			case DETONATION -> comboDetonation(player, finished, cfg);
+			case CONTAGION -> comboContagion(player, finished, cfg);
+			case LEGION -> comboLegion(player);
+			case FORTUNE -> comboFortune(player, finished, cfg);
+		};
+	}
 
-		switch (template) {
-			// Tempestad: daño y chispa a enemigo cercano.
-			case TEMPEST -> {
-				LivingEntity target = nearestHostile(player, player, TEMPEST_RADIUS);
-				if (target != null) {
-					damage(player, target, (float) cfg.keystoneTempestDamage);
-					Targeting.particleLine(world, ParticleTypes.ELECTRIC_SPARK,
-							player.getPos().add(0, player.getHeight() * 0.6, 0),
-							target.getPos().add(0, target.getHeight() * 0.6, 0));
-					sound(player, Template.TEMPEST, 0.7f);
-					fx(player, Template.TEMPEST, player.getPos(), target.getPos().subtract(player.getPos()));
-				}
-			}
-			// Baluarte: escudo defensivo temporal.
-			case BULWARK -> {
-				int ticks = (int) Math.round(cfg.keystoneBulwarkSeconds * 20);
-				int amp = KeystoneRules.absorptionAmplifier(cfg.keystoneBulwarkAbsorption);
-				if (ticks > 0) {
-					if (amp >= 0) player.addStatusEffect(new StatusEffectInstance(StatusEffects.ABSORPTION, ticks, amp, false, true, true));
-					player.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, ticks, 0, false, true, true));
-				}
-				world.spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getBodyY(0.5),
-						player.getZ(), 24, 0.4, 0.6, 0.4, 0.15);
-				sound(player, Template.BULWARK, 1.0f);
-				fx(player, Template.BULWARK);
-			}
-			// Espectro: crítico seguro en el siguiente golpe.
-			case SPECTER -> {
-				SPECTER_UNTIL.put(player.getUuid(), KeystoneRules.readyAt(now, cfg.keystoneSpecterSeconds));
-				world.spawnParticles(ParticleTypes.ENCHANT, player.getX(), player.getBodyY(0.6), player.getZ(),
-						12, 0.4, 0.5, 0.4, 0.05);
-				sound(player, Template.SPECTER, 0.6f);
-				fx(player, Template.SPECTER);
-			}
-			// Santuario: curación inmediata en área.
-			case SANCTUARY -> {
-				float heal = (float) cfg.keystoneSanctuaryHeal;
-				if (heal > 0) {
-					boolean healed = false;
-					List<PlayerEntity> targets = new ArrayList<>(Targeting.playersAround(player, SANCTUARY_RADIUS));
-					if (!targets.contains(player)) targets.add(player);
-					for (PlayerEntity p : targets) {
-						if (p.getHealth() < p.getMaxHealth()) {
-							p.heal(heal);
-							healed = true;
-							world.spawnParticles(ParticleTypes.HEART, p.getX(), p.getBodyY(1.0), p.getZ(), 2, 0.3, 0.2, 0.3, 0.0);
-						}
-					}
-					if (healed) {
-						sound(player, Template.SANCTUARY, 0.5f);
-						fx(player, Template.SANCTUARY, player.getPos(), new Vec3d(SANCTUARY_RADIUS, 0, 0));
-					}
-				}
-			}
-			// Sobrecarga: sin efecto combo (manejado aparte).
-			case OVERLOAD -> { }
-			// Otros: sin efecto combo específico.
-			default -> { }
+	/** Tempestad: daño y chispa al enemigo más cercano. */
+	private static boolean comboTempest(ServerPlayerEntity player, AptitudesConfig cfg) {
+		LivingEntity target = nearestHostile(player, player, TEMPEST_RADIUS);
+		if (target == null || cfg.keystoneTempestDamage <= 0) return false;
+		// El remate acaba de golpear: sin esto, la invulnerabilidad breve anularía la chispa, que hace menos daño.
+		target.timeUntilRegen = 0;
+		if (!damage(player, target, (float) cfg.keystoneTempestDamage)) return false;
+		Targeting.particleLine(player.getServerWorld(), ParticleTypes.ELECTRIC_SPARK,
+				player.getPos().add(0, player.getHeight() * 0.6, 0),
+				target.getPos().add(0, target.getHeight() * 0.6, 0));
+		sound(player, Template.TEMPEST, 0.7f);
+		fx(player, Template.TEMPEST, player.getPos(), target.getPos().subtract(player.getPos()));
+		return true;
+	}
+
+	/** Baluarte: escudo defensivo temporal. Sin efecto si ya tenía absorción y resistencia iguales o mejores. */
+	private static boolean comboBulwark(ServerPlayerEntity player, AptitudesConfig cfg) {
+		if (!bulwarkEffects(player, cfg)) return false;
+		player.getServerWorld().spawnParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getBodyY(0.5),
+				player.getZ(), 24, 0.4, 0.6, 0.4, 0.15);
+		sound(player, Template.BULWARK, 1.0f);
+		fx(player, Template.BULWARK);
+		return true;
+	}
+
+	/** Espectro: crítico seguro en el siguiente golpe. */
+	private static boolean comboSpecter(ServerPlayerEntity player, AptitudesConfig cfg) {
+		SPECTER_UNTIL.put(player.getUuid(), KeystoneRules.readyAt(now(player), cfg.keystoneSpecterSeconds));
+		player.getServerWorld().spawnParticles(ParticleTypes.ENCHANT, player.getX(), player.getBodyY(0.6), player.getZ(),
+				12, 0.4, 0.5, 0.4, 0.05);
+		sound(player, Template.SPECTER, 0.6f);
+		fx(player, Template.SPECTER);
+		return true;
+	}
+
+	/** Sobrecarga: adelanta en 1 el contador de la habilidad gratuita, salvo que la próxima ya lo sea. */
+	private static boolean comboOverload(ServerPlayerEntity player, AptitudesConfig cfg) {
+		int every = cfg.keystoneOverloadEvery;
+		int counter = OVERLOAD.getOrDefault(player.getUuid(), 0);
+		if (KeystoneRules.overloadReady(counter, every)) return false;
+		OVERLOAD.put(player.getUuid(), KeystoneRules.overloadAfterCast(counter, every));
+		sound(player, Template.OVERLOAD, 0.5f);
+		fx(player, Template.OVERLOAD);
+		return true;
+	}
+
+	/** Detonación: explosión en el rematado, que también la recibe si sigue vivo. {@code damage} evita las cadenas. */
+	private static boolean comboDetonation(ServerPlayerEntity player, LivingEntity finished, AptitudesConfig cfg) {
+		if (cfg.keystoneDetonationDamage <= 0) return false;
+		Vec3d center = finished.getPos();
+		List<LivingEntity> targets = hostilesNear(player, center, DETONATION_RADIUS, finished);
+		if (finished.isAlive()) targets.add(finished);
+		boolean hit = false;
+		for (LivingEntity e : targets) {
+			e.timeUntilRegen = 0; // el remate puede haberlos golpeado en este mismo tick (ver comboTempest)
+			hit |= damage(player, e, (float) cfg.keystoneDetonationDamage);
 		}
+		if (!hit) return false;
+		player.getServerWorld().spawnParticles(ParticleTypes.EXPLOSION, center.x, finished.getBodyY(0.5), center.z, 1, 0, 0, 0, 0);
+		sound(player, Template.DETONATION, 0.9f);
+		fx(player, Template.DETONATION, center, new Vec3d(DETONATION_RADIUS, 0, 0));
+		return true;
+	}
+
+	/** Contagio: los efectos del rematado pasan a enemigos cercanos, como mucho 5 s. Si murió, ya se encargó {@code onKill}. */
+	private static boolean comboContagion(ServerPlayerEntity player, LivingEntity finished, AptitudesConfig cfg) {
+		if (!finished.isAlive()) return false;
+		List<LivingEntity> near = hostilesNear(player, finished.getPos(), CONTAGION_RADIUS, finished);
+		near.sort(Comparator.comparingDouble(e -> e.squaredDistanceTo(finished)));
+		boolean spread = false;
+		for (LivingEntity e : near.subList(0, Math.min(Math.max(0, cfg.keystoneContagionTargets), near.size()))) {
+			boolean applied = false;
+			for (var effect : CONTAGIOUS) {
+				StatusEffectInstance inst = finished.getStatusEffect(effect);
+				int ticks = inst == null ? 0 : ComboKeystoneRules.contagionTicks(inst.getDuration());
+				if (ticks > 0) applied |= e.addStatusEffect(new StatusEffectInstance(effect, ticks, inst.getAmplifier()), player);
+			}
+			int fire = ComboKeystoneRules.contagionTicks(finished.getFireTicks());
+			if (fire > e.getFireTicks() && !e.isFireImmune()) {
+				e.setOnFireForTicks(fire);
+				applied = true;
+			}
+			if (!applied) continue;
+			spread = true;
+			Targeting.particleLine(player.getServerWorld(), ParticleTypes.SQUID_INK, finished.getPos().add(0, 0.8, 0), e.getPos().add(0, 0.8, 0));
+			fx(player, Template.CONTAGION, finished.getPos(), e.getPos().subtract(finished.getPos()));
+		}
+		if (spread) sound(player, Template.CONTAGION, 0.6f);
+		return spread;
+	}
+
+	/** Legión: los esbirros cercanos recuperan parte de su vida y curan a su dueño. */
+	private static boolean comboLegion(ServerPlayerEntity player) {
+		double r2 = ComboKeystoneRules.LEGION_RADIUS * ComboKeystoneRules.LEGION_RADIUS;
+		boolean healed = false;
+		int near = 0;
+		for (MobEntity minion : AbilityState.minionsOf(player)) {
+			if (minion.getWorld() != player.getWorld() || minion.squaredDistanceTo(player) > r2) continue;
+			near++;
+			if (minion.getHealth() >= minion.getMaxHealth()) continue;
+			minion.heal(ComboKeystoneRules.legionMinionHeal(minion.getMaxHealth()));
+			healed = true;
+			player.getServerWorld().spawnParticles(ParticleTypes.HEART, minion.getX(), minion.getBodyY(1.0), minion.getZ(), 2, 0.3, 0.2, 0.3, 0.0);
+		}
+		if (near > 0 && player.getHealth() < player.getMaxHealth()) {
+			player.heal(ComboKeystoneRules.legionOwnerHeal(near));
+			healed = true;
+		}
+		if (healed) {
+			sound(player, Template.LEGION, 0.6f);
+			fx(player, Template.LEGION);
+		}
+		return healed;
+	}
+
+	/** Fortuna: marca al rematado; si el jugador lo mata a tiempo, sube la probabilidad de botín extra. */
+	private static boolean comboFortune(ServerPlayerEntity player, LivingEntity finished, AptitudesConfig cfg) {
+		if (cfg.keystoneFortuneChance <= 0 || !finished.isAlive() || !(finished instanceof MobEntity mob)
+				|| mob.getLootTable() == null || Parry.isBoss(mob)) return false;
+		FORTUNE_MARK.put(player.getUuid(), new FortuneMark(mob.getUuid(), ComboKeystoneRules.fortuneMarkUntil(now(player))));
+		player.getServerWorld().spawnParticles(ParticleTypes.HAPPY_VILLAGER, mob.getX(), mob.getBodyY(0.8), mob.getZ(), 8, 0.4, 0.4, 0.4, 0.02);
+		sound(player, Template.FORTUNE, 0.6f);
+		fx(player, Template.FORTUNE, mob.getPos(), Vec3d.ZERO);
+		return true;
 	}
 
 	// ------------------------------------------------------------ Utilidades
 
-	private static void damage(ServerPlayerEntity player, LivingEntity target, float amount) {
-		if (amount <= 0) return;
+	/** Devuelve si el objetivo aceptó el daño. */
+	private static boolean damage(ServerPlayerEntity player, LivingEntity target, float amount) {
+		if (amount <= 0) return false;
 		boolean previous = inEffect;
 		inEffect = true;
 		try {
-			target.damage(player.getDamageSources().indirectMagic(player, player), amount);
+			return target.damage(player.getDamageSources().indirectMagic(player, player), amount);
 		} finally {
 			inEffect = previous;
 		}
