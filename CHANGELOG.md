@@ -5,6 +5,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (FIX-07, sinergia Y4 desfasada)
+- El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura
+  Ascendida no llegaba y al quitársela se quedaba puesto. Ahora se revisa cada segundo y sigue a la armadura puesta. El valor no cambia
+  (`synergyBonusY4Defense`). El aviso de sinergia sale al activarse, no cada segundo (`ArmorSynergyRulesTest`). **Sin probar en partida.**
+
 ### Añadido (CFG-1 fase 2, perfiles de dificultad)
 - Botón **Perfil…** en la pantalla de configuración (solo operadores): compara el valor actual con Casual, Normal y Souls y, tras
   confirmar, el servidor aplica de una vez 10 opciones de dificultad (XP base de habilidades y roles, pérdida al morir, élites,
