@@ -100,6 +100,10 @@ cmd.locate_partial¦Procurou-se até %s blocos sem encontrar %s. Execute o coman
 cmd.unknown_structure¦Estrutura desconhecida: %s¦Structure inconnue : %s¦Unbekannte Struktur: %s
 cmd.place_ok¦%s gerado em %s.¦%s généré en %s.¦%s erzeugt bei %s.
 cmd.place_fail¦Nenhum local plano e seco encontrado em %s blocos. Vá para um terreno plano (sem água nem montanhas) e tente de novo.¦Aucun site plat et sec trouvé dans un rayon de %s blocs. Allez sur un terrain plat (ni eau ni montagnes) et réessayez.¦Kein flacher, trockener Platz im Umkreis von %s Blöcken gefunden. Geh auf flaches Gelände (kein Wasser, keine Berge) und versuche es erneut.
+cmd.worldgen_header¦Relatório de geração: raio %s ao redor de x=%s, z=%s¦Rapport de génération : rayon %s autour de x=%s, z=%s¦Generierungsbericht: Radius %s um x=%s, z=%s
+cmd.worldgen_line¦%s: %s · vizinho mais próximo em média a %s blocos · colocação p50 %s ms, p95 %s ms (medidas: %s)¦%s : %s · plus proche voisin à %s blocs en moyenne · placement p50 %s ms, p95 %s ms (mesures : %s)¦%s: %s · nächster Nachbar im Mittel %s Blöcke · Platzierung p50 %s ms, p95 %s ms (gemessen: %s)
+cmd.worldgen_none¦%s: nenhuma¦%s : aucune¦%s: keine
+cmd.worldgen_note¦Só conta o que já foi gerado. Nas estruturas grandes, o tempo é a soma das partes geradas até agora.¦Seul ce qui est déjà généré est compté. Pour les grandes structures, le temps est la somme des parties générées jusqu'ici.¦Nur bereits Erzeugtes wird gezählt. Bei großen Strukturen ist die Zeit die Summe der bisher erzeugten Teile.
 structure.custodian_temple¦Templo do Custódio¦Temple du Gardien¦Tempel des Wächters
 structure.tower¦torre em ruínas¦tour en ruine¦Turmruine
 structure.bonfire_shrine¦santuário da Fogueira¦sanctuaire du Feu de camp¦Lagerfeuer-Schrein

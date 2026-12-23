@@ -5,6 +5,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (GEN-1, informe de generación)
+- `/aptitudes worldgen report <radio>` (operador; de 16 a 100 000 bloques): por cada tipo de estructura ya generada alrededor de quien
+  lo ejecuta, muestra el recuento, la distancia media a la vecina más cercana del mismo tipo y los percentiles 50 y 95 del tiempo de
+  colocación. En el Templo del Custodio y las Tres Torres el tiempo es la suma de sus trozos. `StructureIndex` guarda los tiempos en un
+  campo nuevo y opcional (`placement_times`); los índices anteriores se leen igual, sin tiempos. Cálculos en
+  `world/WorldgenReportRules` (puro), con `WorldgenReportRulesTest` y `StructureIndexNbtTest`. **Sin probar en partida.**
+
 ### Eliminado (MEM-1 fase 2, claves de idioma sin usar)
 - 23 claves de idioma que el juego ya no usa, en los 11 idiomas: restos de la antigua pantalla de sendas, de la de habilidades únicas
   y de la de roles anterior a v67, el aviso de la espera para cambiar de rol, dos textos de estado del Eclipse y dos de un piloto.

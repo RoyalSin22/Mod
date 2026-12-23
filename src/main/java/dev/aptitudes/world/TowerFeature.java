@@ -23,6 +23,7 @@ public class TowerFeature extends Feature<DefaultFeatureConfig> {
 	public TowerFeature(Codec<DefaultFeatureConfig> codec) { super(codec); }
 
 	@Override public boolean generate(FeatureContext<DefaultFeatureConfig> context) {
+		long start = System.nanoTime();
 		BlockPos origin = context.getOrigin();
 		var world = context.getWorld();
 		if (!StructureBuilder.suitable(world, origin, TowerCompoundLayout.R, 3)
@@ -94,6 +95,7 @@ public class TowerFeature extends Feature<DefaultFeatureConfig> {
 		b.boss(EntityType.WITHER_SKELETON, TowerCompoundLayout.CX + 1, 26, TowerCompoundLayout.CZ,
 				dev.aptitudes.boss.BossKind.TOWER_SENTINEL);
 		StructureIndex.record(world, "tower", origin);
+		StructureIndex.recordTime(world, "tower", origin, System.nanoTime() - start); // GEN-1
 		return true;
 	}
 

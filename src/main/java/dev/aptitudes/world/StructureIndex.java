@@ -26,10 +26,15 @@ public final class StructureIndex extends PersistentState {
 	private static final Type<StructureIndex> TYPE = new Type<>(StructureIndex::new, StructureIndex::fromNbt, null);
 	private static final ConcurrentLinkedQueue<Pending> QUEUE = new ConcurrentLinkedQueue<>();
 
-	private record Pending(String world, String kind, long pos) {
+	/** Clave opcional del NBT con los tiempos (GEN-1); no es un tipo de estructura. */
+	private static final String TIMES = "placement_times";
+
+	/** {@code nanos} = 0: alta de una estructura; mayor que 0: tiempo de colocación que se suma a su origen. */
+	private record Pending(String world, String kind, long pos, long nanos) {
 	}
 
 	private final Map<String, List<Long>> byKind = new LinkedHashMap<>();
+	private final Map<String, Map<Long, Long>> timesByKind = new LinkedHashMap<>();
 
 	public static StructureIndex get(ServerWorld world) {
 		return world.getPersistentStateManager().getOrCreate(TYPE, NAME);
@@ -38,7 +43,16 @@ public final class StructureIndex extends PersistentState {
 	/** Se llama desde la generación (cualquier hilo) al terminar de construir una estructura. */
 	public static void record(StructureWorldAccess world, String kind, BlockPos origin) {
 		if (!StructureLocateRules.isKind(kind)) return;
-		QUEUE.add(new Pending(world.toServerWorld().getRegistryKey().getValue().toString(), kind, origin.asLong()));
+		QUEUE.add(new Pending(world.toServerWorld().getRegistryKey().getValue().toString(), kind, origin.asLong(), 0));
+	}
+
+	/**
+	 * GEN-1: tiempo gastado en colocar (un trozo de) la estructura de {@code origin}. Cualquier hilo. Las estructuras grandes
+	 * llaman una vez por chunk, antes o después de {@link #record}, y los tiempos se suman.
+	 */
+	public static void recordTime(StructureWorldAccess world, String kind, BlockPos origin, long nanos) {
+		if (!StructureLocateRules.isKind(kind) || nanos <= 0) return;
+		QUEUE.add(new Pending(world.toServerWorld().getRegistryKey().getValue().toString(), kind, origin.asLong(), nanos));
 	}
 
 	/** Vuelca la cola en el estado persistente de cada mundo. Solo desde el hilo del servidor. */
@@ -48,7 +62,8 @@ public final class StructureIndex extends PersistentState {
 		while ((p = QUEUE.poll()) != null) {
 			for (ServerWorld world : server.getWorlds()) {
 				if (world.getRegistryKey().getValue().toString().equals(p.world())) {
-					get(world).add(p.kind(), p.pos());
+					if (p.nanos() > 0) get(world).addTime(p.kind(), p.pos(), p.nanos());
+					else get(world).add(p.kind(), p.pos());
 					break;
 				}
 			}
@@ -71,6 +86,16 @@ public final class StructureIndex extends PersistentState {
 		}
 	}
 
+	void addTime(String kind, long pos, long nanos) {
+		timesByKind.computeIfAbsent(kind, k -> new LinkedHashMap<>()).merge(pos, nanos, Long::sum);
+		markDirty();
+	}
+
+	/** Nanosegundos acumulados al colocar la estructura de esa posición (0 = sin medida). */
+	public long nanos(String kind, long pos) {
+		return timesByKind.getOrDefault(kind, Map.of()).getOrDefault(pos, 0L);
+	}
+
 	public long[] positions(String kind) {
 		List<Long> list = byKind.getOrDefault(kind, List.of());
 		long[] out = new long[list.size()];
@@ -85,16 +110,35 @@ public final class StructureIndex extends PersistentState {
 	@Override
 	public NbtCompound writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
 		for (Map.Entry<String, List<Long>> e : byKind.entrySet()) nbt.putLongArray(e.getKey(), positions(e.getKey()));
+		if (!timesByKind.isEmpty()) {
+			NbtCompound times = new NbtCompound();
+			for (Map.Entry<String, Map<Long, Long>> e : timesByKind.entrySet()) {
+				NbtCompound kind = new NbtCompound();
+				kind.putLongArray("positions", e.getValue().keySet().stream().mapToLong(Long::longValue).toArray());
+				kind.putLongArray("nanos", e.getValue().values().stream().mapToLong(Long::longValue).toArray());
+				times.put(e.getKey(), kind);
+			}
+			nbt.put(TIMES, times);
+		}
 		return nbt;
 	}
 
-	private static StructureIndex fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
+	static StructureIndex fromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup lookup) {
 		StructureIndex index = new StructureIndex();
 		for (String kind : StructureLocateRules.KINDS) {
 			if (!nbt.contains(kind)) continue;
 			List<Long> list = new ArrayList<>();
 			for (long p : nbt.getLongArray(kind)) list.add(p);
 			index.byKind.put(kind, list);
+		}
+		NbtCompound times = nbt.getCompound(TIMES); // vacío en los índices anteriores a GEN-1
+		for (String kind : StructureLocateRules.KINDS) {
+			long[] positions = times.getCompound(kind).getLongArray("positions");
+			long[] nanos = times.getCompound(kind).getLongArray("nanos");
+			if (positions.length == 0 || positions.length != nanos.length) continue;
+			Map<Long, Long> map = new LinkedHashMap<>();
+			for (int i = 0; i < positions.length; i++) map.put(positions[i], nanos[i]);
+			index.timesByKind.put(kind, map);
 		}
 		return index;
 	}
