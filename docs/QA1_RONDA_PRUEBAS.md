@@ -1,7 +1,7 @@
 # QA-1 — Ronda de pruebas en partida (guion único)
 
-**Para el autor.** Reúne en seis sesiones de juego todo lo que está en `main` **sin probar en partida** (2026-12-22, `main` en
-`2a6ccb6`). Cada sesión dice qué preparar, qué mirar y en qué sección de `docs/TESTING.md` están los pasos detallados. No repite
+**Para el autor.** Reúne en seis sesiones de juego todo lo que está en `main` **sin probar en partida** (2026-12-23, `main` en
+`7134b6c`). Cada sesión dice qué preparar, qué mirar y en qué sección de `docs/TESTING.md` están los pasos detallados. No repite
 esos pasos: aquí está el orden y lo que hay que vigilar. Marca cada casilla al probarla y apunta los fallos en §8.
 
 **Antes de empezar**
@@ -86,6 +86,7 @@ Preparación: **copia** de tu mundo de juego habitual.
 |---|---|---|---|
 | ☐ | Carga sin errores | El mundo abre, los roles y el progreso siguen, no hay errores en `latest.log` | — |
 | ☐ | Configuración por categorías (CFG-1 fase 1) | La pantalla de configuración muestra las 8 categorías y todas las opciones siguen ahí | Fila CFG-1 del plan maestro |
+| ☐ | Perfiles de dificultad (CFG-1 fase 2) | Botón «Perfil…» (solo operador): la tabla se lee con la escala grande; pide confirmación; tras aplicar Casual o Souls cambian solo esas 10 opciones en la lista y el resto queda igual; Normal deja los valores por defecto; sin permiso, botón inactivo | `CONFIGURATION.md`, «Perfiles de dificultad» |
 | ☐ | Eventos | `/aptitudes event start soul_fog`, `ember_rain` y `eclipse`: aparecen sus criaturas y sus jefes | «T1 — eventos por activación» |
 
 ---
