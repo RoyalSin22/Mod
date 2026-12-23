@@ -1,5 +1,10 @@
 # V84 — Osario Quebrado
 
+> **MEM-1 (2026-12-23):** los estudios de las fases 1–4 (`tools/models/blockbench/studies/osario_v84/fase1…fase4`) y las referencias
+> `ref/osario_v84_fase0` y `ref/osario_v65_codex` se borraron del árbol para aligerar el repositorio. Siguen en el historial de git
+> (`git show 7134b6c:<ruta>`); `ref/osario_v65_codex` se puede regenerar con `python tools/models/archive_osario_v84.py`. Se conservan la
+> fase 5 (la usa el editable `osario_quebrado.bbmodel`) y la fase 6 (entrega aprobada).
+
 **Fases 0–4 aprobadas. Integración de Fase 5 preparada para revisión.**
 Este archivo conserva el informe inicial de la Fase 0. El bloqueo nuevo, la revisión posterior del dossier
 completo y las resoluciones aplicadas se documentan en [V84_OSARIO_FASE1.md](V84_OSARIO_FASE1.md).
@@ -131,11 +136,11 @@ claves X sin considerar la anatomía podría corregir el torso e invertir una ro
 
 Evidencias con cámara fija:
 
-- [Neutro](../tools/models/blockbench/ref/osario_v84_fase0/00_neutro.png).
-- [Columna X +10°](../tools/models/blockbench/ref/osario_v84_fase0/01_columna_x_10.png).
-- [Cuerpo Y +10°](../tools/models/blockbench/ref/osario_v84_fase0/02_cuerpo_y_10.png).
-- [Cuerpo Z +10°](../tools/models/blockbench/ref/osario_v84_fase0/03_cuerpo_z_10.png).
-- [Frente norte](../tools/models/blockbench/ref/osario_v84_fase0/04_frente_north.png): la sonda **−X violeta
+- [Neutro](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/ref/osario_v84_fase0/00_neutro.png).
+- [Columna X +10°](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/ref/osario_v84_fase0/01_columna_x_10.png).
+- [Cuerpo Y +10°](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/ref/osario_v84_fase0/02_cuerpo_y_10.png).
+- [Cuerpo Z +10°](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/ref/osario_v84_fase0/03_cuerpo_z_10.png).
+- [Frente norte](https://github.com/RoyalSin22/Mod/blob/7134b6c/tools/models/blockbench/ref/osario_v84_fase0/04_frente_north.png): la sonda **−X violeta
   queda a la derecha de pantalla**; la **+X amarilla queda a la izquierda**. El frente mira a −Z.
 
 ### PROPUESTA — Correcciones para la Puerta 0

@@ -275,9 +275,10 @@ VANTAGEM: Fogo > Vento > Relâmpago > Terra > Água > Fogo. Você causa 20%% mai
 
 EVOLUÇÃO: causar dano a inimigos com um elemento (ou curar um aliado) aumenta a afinidade dele. Com 150 chega ao nível 2 e ganha uma passiva de combate que funciona com o elemento ativo; com 600, o nível 3 acrescenta uma utilidade que funciona sempre. Uma fusão dá metade a cada base, e repetir o mesmo alvo rende cada vez menos. Veja em J → Elementos.
 
-AMBIENTE: +10%% de dano para Água na chuva, Fogo no Nether e Terra no subterrâneo.
+AMBIENTE: +10%% de dano para Água na chuva, Fogo no Nether, Terra no subterrâneo e Sombra à noite.
 
-Luz e Sombra ainda não podem ser escolhidos; se você já os tinha, mantém-nos a partir dos níveis 40 e 50.""",
+LUZ E SOMBRA: no nível 40 você escolhe um dos dois e no 50 ganha o outro, em espaços próprios. Não têm vantagem nem desvantagem, e só estas misturas.
+Luz+Fogo: Chama Sagrada · Luz+Água: Água Benta · Sombra+Terra: Fosso · Sombra+Vento: Sussurro.""",
     """Le Chaman maîtrise jusqu'à 3 des 5 éléments de base (aux niveaux 1, 10 et 20) : Feu, Eau, Vent, Foudre et Terre. Tous les 5 niveaux, vous gagnez un échange pour remplacer un élément par un autre (J → Éléments).
 
 G change l'élément actif ; maintenez-la pour ouvrir la roue et en choisir un.
@@ -289,9 +290,10 @@ AVANTAGE : Feu > Vent > Foudre > Terre > Eau > Feu. Vous infligez 20%% de dégâ
 
 ÉVOLUTION : blesser des ennemis avec un élément (ou soigner un allié) augmente son affinité. À 150, il atteint le niveau 2 et gagne un passif de combat qui agit quand l'élément est actif ; à 600, le niveau 3 ajoute une utilité permanente. Une fusion donne la moitié à chaque base, et répéter la même cible rapporte de moins en moins. Tout est visible dans J → Éléments.
 
-ENVIRONNEMENT : +10%% de dégâts pour l'Eau sous la pluie, le Feu dans le Nether et la Terre sous terre.
+ENVIRONNEMENT : +10%% de dégâts pour l'Eau sous la pluie, le Feu dans le Nether, la Terre sous terre et l'Ombre la nuit.
 
-Lumière et Ombre ne peuvent pas encore être choisis ; si vous les aviez déjà, vous les gardez dès les niveaux 40 et 50.""",
+LUMIÈRE ET OMBRE : au niveau 40, vous choisissez l'un des deux et au niveau 50 vous obtenez l'autre, dans des emplacements à part. Ils n'ont ni avantage ni faiblesse, et seulement ces mélanges.
+Lumière+Feu : Flamme sacrée · Lumière+Eau : Eau bénite · Ombre+Terre : Fosse · Ombre+Vent : Murmure.""",
     """Der Schamane meistert bis zu 3 der 5 Grundelemente (auf Stufe 1, 10 und 20): Feuer, Wasser, Wind, Blitz und Erde. Alle 5 Stufen erhältst du einen Wechsel, um ein Element durch ein anderes zu ersetzen (J → Elemente).
 
 G wechselt das aktive Element; halte die Taste, um das Rad zu öffnen und eines zu wählen.
@@ -303,9 +305,10 @@ VORTEIL: Feuer > Wind > Blitz > Erde > Wasser > Feuer. Du verursachst 20%% mehr 
 
 ENTWICKLUNG: Verletzt du Gegner mit einem Element (oder heilst einen Verbündeten), steigt seine Affinität. Bei 150 erreicht es Stufe 2 und erhält eine Kampfpassive, die bei aktivem Element wirkt; bei 600 bringt Stufe 3 einen Nutzen, der immer wirkt. Eine Fusion gibt jeder Basis die Hälfte, und dasselbe Ziel bringt immer weniger. Du siehst es unter J → Elemente.
 
-UMGEBUNG: +10%% Schaden für Wasser im Regen, Feuer im Nether und Erde unter Tage.
+UMGEBUNG: +10%% Schaden für Wasser im Regen, Feuer im Nether, Erde unter Tage und Schatten bei Nacht.
 
-Licht und Schatten sind noch nicht wählbar; hattest du sie schon, behältst du sie ab Stufe 40 und 50."""))
+LICHT UND SCHATTEN: Auf Stufe 40 wählst du eines der beiden, auf Stufe 50 erhältst du das andere, in eigenen Plätzen. Sie haben weder Vor- noch Nachteil und nur diese Mischungen.
+Licht+Feuer: Heilige Flamme · Licht+Wasser: Weihwasser · Schatten+Erde: Grube · Schatten+Wind: Flüstern."""))
 
 chapter('armor', ('Armadura Ascendida', 'Armure ascendée', 'Aufgestiegene Rüstung'), (
     """Existe um único conjunto de 4 peças: a Armadura Ascendida, uma melhora da netherita. Para fabricá-la, use a MESA DE FERRARIA: Modelo de Ascensão + peça de netherita + Coração de Campeão (uma peça por vez).

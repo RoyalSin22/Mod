@@ -3,7 +3,7 @@ package dev.aptitudes.role;
 import dev.aptitudes.logic.XpDiminishing;
 
 /**
- * V103 (fase 2): afinidad de los elementos del Chamán. Cada elemento base sube de nivel 1 a 3 con el uso. Puro (sin
+ * V103 (fase 2): afinidad de los elementos del Chamán. Cada elemento sube de nivel 1 a 3 con el uso. Puro (sin
  * Minecraft), con pruebas; lo aplica {@code ability/ElementEvolution}.
  */
 public final class AffinityRules {
@@ -16,7 +16,7 @@ public final class AffinityRules {
 	public static final int FULL_CASTS_PER_TARGET = 10;
 	public static final double REPEAT_FLOOR = 0.1;
 
-	/** Entorno propicio (Agua bajo la lluvia, Fuego en el Nether, Tierra bajo tierra). */
+	/** Entorno propicio (Agua bajo la lluvia, Fuego en el Nether, Tierra bajo tierra, Sombra de noche). */
 	public static final double ENVIRONMENT = 1.10;
 
 	// Pasivas de combate (nivel 2, solo el elemento activo).
@@ -29,6 +29,9 @@ public final class AffinityRules {
 	public static final double LIGHTNING_RADIUS = 4;
 	public static final float LIGHTNING_DAMAGE = 0.5f;
 	public static final double EARTH_ARMOR = 2;
+	public static final float LIGHT_HEAL = 1f;
+	public static final double LIGHT_RADIUS = 6;
+	public static final float SHADOW_BACK_DAMAGE = 1.10f;
 
 	// Utilidad fuera de combate (nivel 3, cualquier elemento colocado).
 	public static final float SMELT_CHANCE = 0.20f;
@@ -41,6 +44,10 @@ public final class AffinityRules {
 	public static final double EARTH_BREAK_SPEED = 0.15;
 	public static final int CROP_TICKS = 200;
 	public static final int RAIN_DURATION_TICKS = 6000;
+	/** Parte de la distancia normal a la que te detectan las criaturas. */
+	public static final double SHADOW_DETECTION = 0.6;
+	/** Con esta luz o menos, Sombra ve en la oscuridad. */
+	public static final int SHADOW_LIGHT_LEVEL = 7;
 
 	private AffinityRules() {
 	}

@@ -767,31 +767,34 @@ public class RolesScreen extends Screen {
 		selectTabStart();
 	}
 
-	/** V103: los elementos que se pueden elegir y los que el jugador conserve de antes (Luz y Sombra). */
-	private static List<Element> shownElements(RoleSyncPayload data) {
-		List<Element> mastered = data.elementList();
-		return java.util.Arrays.stream(Element.values()).filter(e -> e.selectable() || mastered.contains(e)).toList();
+	/** V103: los elementos que se pueden elegir; primero los base y al final Luz y Sombra. */
+	private static final List<Element> SHOWN_ELEMENTS = java.util.Arrays.stream(Element.values()).filter(Element::selectable)
+			.sorted(java.util.Comparator.comparing(Element::advanced)).toList();
+
+	/** Elementos colocados del grupo base o del de Luz y Sombra. */
+	private static int placed(RoleSyncPayload data, boolean advanced) {
+		return (int) data.elementList().stream().filter(e -> e.advanced() == advanced).count();
 	}
 
-	private static int baseElements(RoleSyncPayload data) {
-		return (int) data.elementList().stream().filter(e -> !e.advanced()).count();
+	/** ¿Queda una casilla libre para {@code element}? */
+	private static boolean fits(RoleSyncPayload data, Element element) {
+		return placed(data, element.advanced()) < ElementSlotsRules.slotsFor(element.key(), data.level(Role.ELEMENTALIST));
 	}
 
-	/** Elemento base que se sustituiría: el activo o, si el activo es Luz o Sombra, el primero. */
+	/** Elemento que {@code element} sustituiría: el activo o, si el activo es del otro grupo, el primero del suyo. */
 	@org.jetbrains.annotations.Nullable
-	private static Element swapTarget(RoleSyncPayload data) {
+	private static Element swapTarget(RoleSyncPayload data, Element element) {
 		Element active = data.activeElementValue();
-		if (active != null && !active.advanced()) return active;
-		return data.elementList().stream().filter(e -> !e.advanced()).findFirst().orElse(null);
+		if (active != null && active.advanced() == element.advanced()) return active;
+		return data.elementList().stream().filter(e -> e.advanced() == element.advanced()).findFirst().orElse(null);
 	}
 
 	/** Dominado: se activa. Con casilla libre: se elige. Sin casilla: se cambia por el activo, con confirmación. */
 	private void clickElement(RoleSyncPayload data, Element element) {
-		Element old = swapTarget(data);
+		Element old = swapTarget(data, element);
 		if (data.elementList().contains(element)) {
 			ClientPlayNetworking.send(new RoleActionPayload(RoleActionPayload.SELECT_ELEMENT, element.ordinal(), ""));
-		} else if (baseElements(data) < ElementSlotsRules.slots(data.level(Role.ELEMENTALIST)) || data.elementSwaps() <= 0
-				|| old == null) {
+		} else if (fits(data, element) || data.elementSwaps() <= 0 || old == null) {
 			ClientPlayNetworking.send(new RoleActionPayload(RoleActionPayload.CHOOSE_ELEMENT, element.ordinal(), ""));
 		} else {
 			client.setScreen(new ConfirmScreen(ok -> {
@@ -811,12 +814,11 @@ public class RolesScreen extends Screen {
 		if (selected == Role.ELEMENTALIST) {
 			RoleSyncPayload data = ClientRoleState.data();
 			if (data == null) return false;
-			List<Element> elements = shownElements(data);
-			for (int i = 0; i < elements.size(); i++) {
+			for (int i = 0; i < SHOWN_ELEMENTS.size(); i++) {
 				int x = x0 + (i % 3) * stride;
 				int y = y0 + (i / 3) * 34;
 				if (mouseX >= x && mouseX < x + stride - 4 && mouseY >= y && mouseY < y + 30) {
-					clickElement(data, elements.get(i));
+					clickElement(data, SHOWN_ELEMENTS.get(i));
 					return true;
 				}
 			}
@@ -1494,14 +1496,12 @@ public class RolesScreen extends Screen {
 		Element active = data.activeElementValue();
 		int level = data.level(Role.ELEMENTALIST);
 		int allowed = ElementSlotsRules.slots(level);
-		int base = baseElements(data);
-		Element old = swapTarget(data);
+		int base = placed(data, false);
 		header(ctx, Text.translatable("screen.aptitudes.elements.header", base, allowed,
 				ElementSlotsRules.MAX_SLOTS), x0, top + 59 + frame(), 200);
 		List<Text> tooltip = null;
-		List<Element> elements = shownElements(data);
-		for (int i = 0; i < elements.size(); i++) {
-			Element e = elements.get(i);
+		for (int i = 0; i < SHOWN_ELEMENTS.size(); i++) {
+			Element e = SHOWN_ELEMENTS.get(i);
 			int x = x0 + (i % 3) * stride;
 			int y = y0 + (i / 3) * 34;
 			boolean own = mastered.contains(e);
@@ -1510,27 +1510,28 @@ public class RolesScreen extends Screen {
 			int elementLevel = data.elementLevel(e);
 			int points = data.affinity(e);
 			int threshold = AffinityRules.nextThreshold(points);
-			Text title = Text.translatable(e.translationKey());
-			if (e.selectable()) title = Text.translatable("screen.aptitudes.elements.level", title, Text.translatable(e.levelKey(elementLevel)));
+			Text title = Text.translatable("screen.aptitudes.elements.level", Text.translatable(e.translationKey()),
+					Text.translatable(e.levelKey(elementLevel)));
 			UiStyle.label(ctx, textRenderer, title, x + 6, y + 6, cardW - 12, 0xFF000000 | e.color(elementLevel));
 			Text state = Text.translatable(e == active ? "screen.aptitudes.elements.active"
 					: own ? "screen.aptitudes.elements.mastered"
-					: base < allowed ? "screen.aptitudes.elements.available"
-					: data.elementSwaps() > 0 && old != null ? "screen.aptitudes.elements.swap" : "screen.aptitudes.elements.locked");
-			if (own && e.selectable() && threshold > 0) state = Text.empty().append(state).append(" · " + points + "/" + threshold);
+					: fits(data, e) ? "screen.aptitudes.elements.available"
+					: data.elementSwaps() > 0 && swapTarget(data, e) != null ? "screen.aptitudes.elements.swap" : "screen.aptitudes.elements.locked");
+			if (!own && e.advanced() && ElementSlotsRules.advancedSlots(level) == 0) {
+				state = Text.translatable("screen.aptitudes.elements.unlock", ElementSlotsRules.ADVANCED_LEVEL);
+			}
+			if (own && threshold > 0) state = Text.empty().append(state).append(" · " + points + "/" + threshold);
 			UiStyle.label(ctx, textRenderer, state, x + 6, y + 18, cardW - 12, UiStyle.MUTED);
 			if (mouseX >= x && mouseX < x + stride - 4 && mouseY >= y && mouseY < y + 30) {
 				List<Text> lines = new ArrayList<>();
 				lines.add(Text.translatable(e.translationKey()).withColor(e.color()));
 				lines.add(Text.translatable(e.descriptionKey()).formatted(Formatting.GRAY));
-				if (e.selectable()) {
-					lines.add((threshold > 0 ? Text.translatable("screen.aptitudes.elements.affinity", points, threshold)
-							: Text.translatable("screen.aptitudes.elements.affinity_max")).formatted(Formatting.GOLD));
-					lines.add(Text.translatable("screen.aptitudes.elements.combat", Text.translatable(e.levelKey(2)),
-							Text.translatable(e.translationKey() + ".combat")).formatted(elementLevel >= 2 ? Formatting.GREEN : Formatting.DARK_GRAY));
-					lines.add(Text.translatable("screen.aptitudes.elements.utility", Text.translatable(e.levelKey(3)),
-							Text.translatable(e.translationKey() + ".utility")).formatted(elementLevel >= 3 ? Formatting.GREEN : Formatting.DARK_GRAY));
-				}
+				lines.add((threshold > 0 ? Text.translatable("screen.aptitudes.elements.affinity", points, threshold)
+						: Text.translatable("screen.aptitudes.elements.affinity_max")).formatted(Formatting.GOLD));
+				lines.add(Text.translatable("screen.aptitudes.elements.combat", Text.translatable(e.levelKey(2)),
+						Text.translatable(e.translationKey() + ".combat")).formatted(elementLevel >= 2 ? Formatting.GREEN : Formatting.DARK_GRAY));
+				lines.add(Text.translatable("screen.aptitudes.elements.utility", Text.translatable(e.levelKey(3)),
+						Text.translatable(e.translationKey() + ".utility")).formatted(elementLevel >= 3 ? Formatting.GREEN : Formatting.DARK_GRAY));
 				// Fusiones en las que participa este elemento
 				for (Fusion f : Fusion.values()) {
 					if (!f.involves(e.key())) continue;
@@ -1545,10 +1546,11 @@ public class RolesScreen extends Screen {
 				tooltip = lines;
 			}
 		}
-		Text hint = base < allowed ? Text.translatable("screen.aptitudes.elements.choose")
+		boolean free = base < allowed || placed(data, true) < ElementSlotsRules.advancedSlots(level);
+		Text hint = free ? Text.translatable("screen.aptitudes.elements.choose")
 				: Text.translatable("screen.aptitudes.elements.swaps", data.elementSwaps());
 		int next = ElementSlotsRules.nextSlotLevel(level);
-		if (base >= allowed && next > 0) {
+		if (!free && next > 0) {
 			hint = Text.empty().append(hint).append(" · ").append(Text.translatable("screen.aptitudes.elements.next", next));
 		}
 		UiStyle.label(ctx, textRenderer, hint, x0, infoBottom() - 16, canvasW() - 16, UiStyle.UP);

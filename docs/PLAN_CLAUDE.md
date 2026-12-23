@@ -21,7 +21,7 @@ validada en partida**, salvo que se indique.
 
 | Tarea | Estado | Evidencia | Qué falta |
 |---|---|---|---|
-| C1 Revisión de v42–v58 | **Hecha (auditoría transversal)** | `docs/C1_REVISION.md`, commit `446d2ab`: corrige `SynergyRules` (excepciones tragadas) y `Elites.BLINK_READY` (fuga) | No es una lectura línea a línea: Alquimia, tutorial, Maestría, Forja y remates 3D no se revisaron por dentro |
+| C1 Revisión de v42–v58 | **Hecha (auditoría transversal)** | `docs/historico/C1_REVISION.md`, commit `446d2ab`: corrige `SynergyRules` (excepciones tragadas) y `Elites.BLINK_READY` (fuga) | No es una lectura línea a línea: Alquimia, tutorial, Maestría, Forja y remates 3D no se revisaron por dentro |
 | C2 Rendimiento R1–R3 | **Hecho, sin medir** | `role/VersionedCache`, `RoleData.version()`, cachés en `PathEffects.all` y `Keystones.active`, índice en `RoleTree.keystone` (commit `5ee61c4`) | R4: medir con spark en un servidor con 5–10 jugadores (no se puede hacer aquí) |
 | C3 Convocar el Eclipse y Lluvia por portal | **Parcial** | Lluvia por portal: hecha dentro de T1 (`01ed9ff`, `WorldEventManager.watchPortalLighting`). Astrolabio del Ocaso: `ModItems.SUNSET_ASTROLABE`, `item/SunsetAstralabeItem`, receta `sunset_astrolabe.json`, integración en `BonfireBlock` (`747ef50`, `d9bd3ac`) | Ver abajo |
 | C4 ✔ GeckoLib | Hecho | Marcado en la tabla; `boss/AnimatedBossEntity` | — |

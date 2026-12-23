@@ -476,7 +476,7 @@ del tope ×6). Con 5 golpes, el siguiente es un remate según la categoría del 
 ejecución, descarga en cadena, golpe sagrado que cura, sobrecarga eléctrica), con espera de 4 s. Un golpe
 recibido de más de 6 de daño rompe el combo. Cada golpe carga el recurso de rol (+2; Asesino +4). Sin combos
 en PvP. HUD: «×N» junto a la mira y «¡REMATE!». `ability/Combos` + `logic/ComboCounter` (puro, 4 pruebas).
-Contratos (v30): ver `docs/V28_PROPUESTA.md`.
+Contratos (v30): ver `docs/historico/V28_PROPUESTA.md`.
 
 ### v29 — grupos (implementación en la rama `codex/v29-grupos-v2`)
 
@@ -759,5 +759,6 @@ Pendiente: comprobarlo en el juego (ver `docs/TESTING.md`, v39).
 
 - ✔ Fase 1 en código: 5 elementos base, cambios por nivel, mezcla al vuelo con 10 fusiones, ventaja y rueda. Falta la prueba en partida.
 - ✔ Fase 2 en código: afinidad por uso, tres niveles, pasivas, utilidad, entorno y aspecto. Falta la prueba en partida.
-- Pendiente: fase 3 (Luz y Sombra) y fase 4 (Técnica, Tótem y Forma por elemento,
+- ✔ Fase 3 en código: Luz y Sombra a nivel 40 y 50, con sus pasivas y cuatro fusiones. Falta la prueba en partida.
+- Pendiente: fase 4 (Técnica, Tótem y Forma por elemento,
   reacciones y supremas). Diseño en `docs/V103_CHAMAN_ELEMENTOS.md`.

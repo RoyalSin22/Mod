@@ -20,7 +20,7 @@ no se proponen en ningún punto.
 | C7 · S4 Estamina y rodar | **Aplazado por decisión del autor** (2026-11-08) | `docs/PLAN_CLAUDE.md` |
 | ~~C2 · Rendimiento R1–R3~~ | **Hecho** (`role/VersionedCache`, `RoleData.version()`); queda R4 | `docs/IDEAS_v47_v55.md` (R1–R3) |
 | R4 · Medir con spark | Servidor con 5–10 jugadores y eventos activos | `docs/IDEAS_v47_v55.md` (R4) |
-| ~~C1 · Revisión de código v42–v58~~ | **Hecha como auditoría transversal** (`docs/C1_REVISION.md`); allí se lista lo que no se revisó | `docs/PLAN_CLAUDE.md` |
+| ~~C1 · Revisión de código v42–v58~~ | **Hecha como auditoría transversal** (`docs/historico/C1_REVISION.md`); allí se lista lo que no se revisó | `docs/PLAN_CLAUDE.md` |
 | ~~T5 · Espera de 3 días del Damnorath~~ | **Hecha** como espera compartida con el Astrolabio: `event/EclipseSummoningRules`, `EclipseState.lastEndTick`, opción `eclipseSummonCooldownDays` (3). Se fusionó con la implementación paralela del otro chat y se retiró mi `BeheritRules`; sin validar en partida | `docs/lore/10_PLAN_DE_IMPLEMENTACION.md`, D-20/D-25 |
 | ~~T5 · Migración de configuración del calendario~~ | **Hecha** (revisión 84 de `ConfigMigration`; calendario apagado en `WorldEventManager`); los campos antiguos quedan solo por compatibilidad | `docs/lore/10_PLAN_DE_IMPLEMENTACION.md` (T5), `config/ConfigMigration` |
 | T6 · Migración de los 3 sellos | Retirados sin alias ni conversión (`fe4f766`); D-25/D-26 pedían migración | `docs/lore/10_PLAN_DE_IMPLEMENTACION.md` (T6) |
@@ -66,7 +66,7 @@ en la Niebla, y la Fase 6 del Osario Quebrado (V84).
 | Cadena narrativa T1–T7 (aldeano, portal, materiales, Templo del Custodio, llaves y cámaras, Damnorath, Crónicas) | `docs/lore/10_PLAN_DE_IMPLEMENTACION.md`, `docs/TESTING.md` |
 | V69 Cripta, V70 Templo hondo (también balance), V71 Crónicas, V72 | `docs/ROADMAP_APTITUDES.md` (v65) |
 | V68 Gran Osario y su trofeo; equilibrio estimado a partir del Coloso y el Autómata | `docs/V68_JEFE_OSARIO.md` (línea 137), `docs/TESTING.md` |
-| C5 sinergias Y1–Y5 | `docs/V65_C5_TESTING_PLAN.md` |
+| C5 sinergias Y1–Y5 | `docs/historico/V65_C5_TESTING_PLAN.md` |
 | v67 F1 árbol unificado y F2–F7 (habilidades nuevas), grimorio G1–G5, tooltips de configuración | `docs/ROADMAP_APTITUDES.md` (v67) |
 | v65: trance, pedidos, expediciones, arena y fase 3 de Guardián y Autómata; Coloso | `docs/ROADMAP_APTITUDES.md` (v65) |
 | V64 templos (placas II–V, guardián evocador), V62 con Sodium/Indium | `docs/ROADMAP_APTITUDES.md` (v64, v62) |
