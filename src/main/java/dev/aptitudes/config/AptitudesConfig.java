@@ -486,6 +486,11 @@ public class AptitudesConfig {
 			}
 		}
 		cfg = validated(cfg);
+		if (!dev.aptitudes.mob.SpawnTableRules.fogMaterialsAvailable(cfg.modSpawnScale)) { // FIX-03
+			Aptitudes.LOGGER.warn("[Aptitudes] Config 'modSpawnScale' = {}: con valores de 0 a 4 no salen el Osario ni el Errante en la "
+					+ "Niebla de almas y no se pueden conseguir los materiales del Ancla del Velo. Usa 5 o más (por defecto, 100)",
+					cfg.modSpawnScale);
+		}
 		save(cfg);
 		return cfg;
 	}

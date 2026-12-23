@@ -12,6 +12,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   campo nuevo y opcional (`placement_times`); los índices anteriores se leen igual, sin tiempos. Cálculos en
   `world/WorldgenReportRules` (puro), con `WorldgenReportRulesTest` y `StructureIndexNbtTest`. **Sin probar en partida.**
 
+### Aclarado (FIX-03, `modSpawnScale` muy bajo)
+- Con `modSpawnScale` de 0 a 4 no salen el Osario ni el Errante en la Niebla y no se consiguen los materiales del Ancla del Velo. Ahora lo
+  avisan el tooltip de la opción (todos los idiomas), `docs/CONFIGURATION.md` y el registro al cargar la configuración. Las apariciones y
+  el valor por defecto (100) no cambian (`SpawnTableRulesTest`).
+
+### Corregido (FIX-05, indicador de la Resonancia de grupo Y2)
+- La Resonancia multiplica la **bonificación** de XP de grupo, no la XP total: los comentarios del código decían «+15 % XP».
+- El indicador (y la cuenta para «Sinergista») solo se activa si la Resonancia añade al menos 1 de XP. Antes se encendía aunque la
+  ganancia fuese 0. La XP repartida no cambia (`PartyRulesTest`). **Sin probar en partida.**
+
 ### Añadido (DET-2, aviso antes del Eclipse convocado, 2026-12-23; decisiones del autor)
 - **F6:** el Eclipse convocado con el Astrolabio del Ocaso o con el sacrificio del Damnorath ya no empieza al instante: mensaje a todo el
   servidor, campana a quien está en el Overworld y cuenta atrás en 60, 30, 10 y 5–1 s. Mientras dura no se puede convocar otro, ni empiezan

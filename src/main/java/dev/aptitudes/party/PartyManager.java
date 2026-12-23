@@ -134,9 +134,10 @@ public final class PartyManager {
 		List<ServerPlayerEntity> members = onlineMembers(killer);
 		double bonus = PartyRules.bonus(members.size(), Aptitudes.config().partyXpBonusPerMember,
 				Aptitudes.config().partyXpBonusMax);
-		// v65 (C5 Y2): Resonancia de grupo (+15% si dos miembros comparten piedra angular).
+		// v65 (C5 Y2): Resonancia de grupo; multiplica la bonificación de grupo (×1,15 por defecto), no la XP total.
 		float resonanceBonus = dev.aptitudes.ability.SynergyRules.groupResonanceBonus(killer);
-		if (resonanceBonus > 1.0f) dev.aptitudes.ability.SynergyTracker.mark(killer, 1);
+		// FIX-05: solo se marca si añade XP (sin bonificación de grupo o con importes pequeños puede ser 0).
+		if (PartyRules.resonanceExtraXp(baseAmount, bonus, resonanceBonus) > 0) dev.aptitudes.ability.SynergyTracker.mark(killer, 1);
 		bonus *= resonanceBonus;
 		int bonusXp = PartyRules.bonusXp(baseAmount, bonus);
 		for (ServerPlayerEntity member : members) {
@@ -159,9 +160,10 @@ public final class PartyManager {
 		List<ServerPlayerEntity> members = onlineMembers(killer);
 		double bonus = PartyRules.bonus(members.size(), Aptitudes.config().partyXpBonusPerMember,
 				Aptitudes.config().partyXpBonusMax);
-		// v65 (C5 Y2): Resonancia de grupo (+15% si dos miembros comparten piedra angular).
+		// v65 (C5 Y2): Resonancia de grupo; multiplica la bonificación de grupo (×1,15 por defecto), no la XP total.
 		float resonanceBonus = dev.aptitudes.ability.SynergyRules.groupResonanceBonus(killer);
-		if (resonanceBonus > 1.0f) dev.aptitudes.ability.SynergyTracker.mark(killer, 1);
+		// FIX-05: solo se marca si añade XP (sin bonificación de grupo o con importes pequeños puede ser 0).
+		if (PartyRules.resonanceExtraXp(earned, bonus, resonanceBonus) > 0) dev.aptitudes.ability.SynergyTracker.mark(killer, 1);
 		bonus *= resonanceBonus;
 		int bonusXp = PartyRules.bonusXp(earned, bonus);
 		for (ServerPlayerEntity member : members) {
