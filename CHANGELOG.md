@@ -15,6 +15,20 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - El indicador (y la cuenta para «Sinergista») solo se activa si la Resonancia añade al menos 1 de XP. Antes se encendía aunque la
   ganancia fuese 0. La XP repartida no cambia (`PartyRulesTest`). **Sin probar en partida.**
 
+### Añadido (V103 fase 4: Técnica, Tótem, Forma, Guarda y supremas del Chamán)
+- **Técnica elemental** (nodo nuevo, nivel 40): Supernova, Océano, Huracán, Tormenta, Gea, Sol o Vacío, según el elemento activo, que debe estar a nivel 3.
+- **Tótem y Forma** actúan distinto con cada elemento. La Forma se queda con el elemento con el que se lanzó. El Tótem de Agua cura en vez de atacar.
+- **Tres supremas** sustituyen a la definitiva si sus elementos están a nivel 2: Desintegración, Diluvio celeste y Dualidad.
+- El capítulo Chamán del grimorio explica cada variante.
+
+### Cambiado (V103 fase 4)
+- **Guarda elemental** protege solo de lo que corresponde al elemento activo. **Reacción elemental** tiene 12 s de espera, con cuenta atrás en el HUD. La
+  **Forma** ya no da Resistencia I, salvo la de Tierra (Resistencia II).
+
+### Corregido (V103 fase 4)
+- La bonificación mágica de Reacción elemental no se aplicaba a los hechizos del propio Chamán.
+- Sin probar en partida.
+
 ### Añadido (FIX-02 parte 2, seis piedras angulares más en el remate de combo)
 - Las 6 plantillas que no hacían nada en el remate de combo ya tienen efecto (cifras aprobadas por el autor), con la misma espera de
   20 s: **Carnicería** cura un 10 % y da Prisa II 5 s; **Sobrecarga** adelanta en 1 la habilidad gratuita; **Detonación** hace 4 de

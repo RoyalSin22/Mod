@@ -16,7 +16,7 @@ public final class ExtraFxShapes {
 	private static final Map<String, Shape[]> TABLE = new HashMap<>();
 
 	static {
-		// Orden: N3, N4, N6, N8, N10.
+		// Orden: N3, N4, N6, N8, N10 (y N11, solo el Chamán).
 		row("berserker", Shape.BEAM, Shape.VORTEX, Shape.CONE, Shape.AURA, Shape.NOVA);
 		row("mage", Shape.BEAM, Shape.SHIELD, Shape.ZONE, Shape.AURA, Shape.NOVA);
 		row("assassin", Shape.NOVA, Shape.DASH, Shape.BEAM, Shape.AURA, Shape.AURA);
@@ -29,7 +29,7 @@ public final class ExtraFxShapes {
 		row("druid", Shape.CONE, Shape.HEAL, Shape.NOVA, Shape.AURA, Shape.ZONE);
 		row("merchant", Shape.BEAM, Shape.ZONE, Shape.SUMMON, Shape.AURA, Shape.NOVA);
 		row("monk", Shape.NOVA, Shape.CONE, Shape.BEAM, Shape.AURA, Shape.VORTEX);
-		row("elementalist", Shape.BEAM, Shape.ZONE, Shape.SUMMON, Shape.AURA, Shape.VORTEX);
+		row("elementalist", Shape.BEAM, Shape.ZONE, Shape.SUMMON, Shape.AURA, Shape.VORTEX, Shape.NOVA);
 		row("shapeshifter", Shape.DASH, Shape.AURA, Shape.CONE, Shape.AURA, Shape.DASH);
 		row("gunslinger", Shape.BEAM, Shape.ZONE, Shape.BEAM, Shape.AURA, Shape.BEAM);
 		row("weapon_summoner", Shape.BEAM, Shape.SHIELD, Shape.NOVA, Shape.SUMMON, Shape.ZONE);
@@ -39,7 +39,7 @@ public final class ExtraFxShapes {
 		row("tamer", Shape.SUMMON, Shape.AURA, Shape.SHIELD, Shape.AURA, Shape.SUMMON);
 	}
 
-	private static final int[] NUMBERS = {3, 4, 6, 8, 10};
+	private static final int[] NUMBERS = {3, 4, 6, 8, 10, 11};
 
 	private ExtraFxShapes() {
 	}
@@ -61,7 +61,7 @@ public final class ExtraFxShapes {
 		} catch (NumberFormatException e) {
 			return null;
 		}
-		for (int i = 0; i < NUMBERS.length; i++) if (NUMBERS[i] == n) return shapes[i];
+		for (int i = 0; i < shapes.length; i++) if (NUMBERS[i] == n) return shapes[i];
 		return null;
 	}
 

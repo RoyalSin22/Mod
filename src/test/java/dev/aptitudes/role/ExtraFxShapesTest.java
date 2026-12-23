@@ -19,7 +19,7 @@ class ExtraFxShapesTest {
 				assertNotNull(ExtraFxShapes.shapeOf(extra.id()), "falta la forma de " + extra.id());
 			}
 		}
-		assertEquals(100, actives);
+		assertEquals(101, actives); // 5 por rol y la Técnica del Chamán
 	}
 
 	@Test

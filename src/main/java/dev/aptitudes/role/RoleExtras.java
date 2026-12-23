@@ -38,7 +38,7 @@ public final class RoleExtras {
 			return section == Section.ASCENT ? Evolution.MASTER : Evolution.BASE;
 		}
 
-		/** Número del nodo (1–10), sacado del sufijo {@code _nX}. */
+		/** Número del nodo (1–11), sacado del sufijo {@code _nX}. */
 		public int number() {
 			return Integer.parseInt(id.substring(id.lastIndexOf("_n") + 2));
 		}
@@ -74,8 +74,13 @@ public final class RoleExtras {
 			case "druid" -> standard("druid", "growth", new int[]{20, 30, 45, 60, 80}, new int[]{12, 25, 30, 45, 90});
 			case "merchant" -> standard("merchant", "deep_pockets", new int[]{15, 30, 45, 60, 80}, new int[]{8, 20, 30, 45, 90});
 			case "monk" -> standard("monk", "evasion", new int[]{25, 30, 45, 60, 80}, new int[]{10, 14, 30, 45, 90});
-			case "elementalist" -> standard("elementalist", "elemental_dominion", new int[]{20, 30, 45, 60, 80},
-					new int[]{8, 18, 30, 45, 90});
+			case "elementalist" -> {
+				List<Extra> extras = new java.util.ArrayList<>(standard("elementalist", "elemental_dominion",
+						new int[]{20, 30, 45, 60, 80}, new int[]{8, 18, 30, 45, 90}));
+				// V103: Técnica elemental. Siempre al final: las ranuras equipadas se guardan por posición.
+				extras.add(bridge("elementalist_n11", RoleNode.Kind.ACTIVE, Section.VETERAN, 40, 1, 50, 40));
+				yield List.copyOf(extras);
+			}
 			case "shapeshifter" -> standard("shapeshifter", "trickster", new int[]{20, 25, 45, 60, 80},
 					new int[]{8, 20, 30, 45, 90});
 			case "gunslinger" -> standard("gunslinger", "eagle_eye", new int[]{20, 30, 45, 60, 80}, new int[]{10, 18, 30, 45, 90});

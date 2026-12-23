@@ -37,11 +37,16 @@ class RoleExtrasTest {
 				java.util.Map.entry("hunter", "tracker"), java.util.Map.entry("bard", "soothing_melody"),
 				java.util.Map.entry("warlock", "soul_link"), java.util.Map.entry("tamer", "pack_leader"));
 
+	/** El Chamán tiene una activa más, la Técnica elemental (N11, V103). */
+	private static int extraActives(String role) {
+		return role.equals("elementalist") ? 1 : 0;
+	}
+
 	@Test
 	void everyRoleHasTenNodesInOrder() {
 		for (String role : ROLES) {
 			List<Extra> extras = RoleExtras.of(role);
-			assertEquals(10, extras.size(), role);
+			assertEquals(10 + extraActives(role), extras.size(), role);
 			for (int i = 0; i < extras.size(); i++) {
 				assertEquals(role + "_n" + (i + 1), extras.get(i).id());
 				assertEquals(i + 1, extras.get(i).number());
@@ -54,7 +59,7 @@ class RoleExtrasTest {
 	void sectionsFollowTheDesign() {
 		for (String role : ROLES) {
 			for (Extra e : RoleExtras.of(role)) {
-				Section expected = e.number() <= 4 ? Section.TALENTS : e.number() <= 7 ? Section.VETERAN : Section.ASCENT;
+				Section expected = e.number() <= 4 ? Section.TALENTS : e.number() <= 7 || e.number() == 11 ? Section.VETERAN : Section.ASCENT;
 				assertEquals(expected, e.section(), e.id());
 				assertEquals(expected == Section.ASCENT ? Evolution.MASTER : Evolution.BASE, e.requiredTier(), e.id());
 			}
@@ -101,10 +106,21 @@ class RoleExtrasTest {
 					assertEquals(0, e.cooldownSecs(), e.id());
 				}
 			}
-			assertEquals(5, actives, role);
+			assertEquals(5 + extraActives(role), actives, role);
 			// 8 activas anteriores + estas: deben caber en el códec de equipamiento.
 			assertTrue(8 + actives <= LoadoutCodec.MAX_INDEX + 1, role);
 		}
+	}
+
+	@Test
+	void theTechniqueGoesLastSoSavedSlotsDoNotMove() {
+		Extra technique = RoleExtras.of("elementalist").getLast();
+		assertEquals("elementalist_n11", technique.id());
+		assertTrue(technique.active());
+		assertEquals(40, technique.level());
+		assertEquals(1, technique.ranks());
+		assertEquals(50, technique.energyCost());
+		assertEquals(40, technique.cooldownSecs());
 	}
 
 	@Test
