@@ -99,3 +99,26 @@ Sigue pendiente: claves de idioma sin usar (paso 2.6).
 | 16 planes, encargos y pruebas cerrados | **Movidos** a `docs/historico/` con `git mv` y enlaces actualizados. `PLAN_CODEX_2`, `PLAN_CLAUDE` y `PLAN_AVANCE` se quedan en `docs/` porque los enlaza `docs/lore/` |
 
 El historial de git no adelgaza (reescribirlo está prohibido): lo que baja es el árbol que se clona y se empaqueta.
+
+## 6. Fase 2, 3.ª parte: claves de idioma sin usar (2026-12-23, paso 2.6)
+
+Método: de las 4645 claves de `en_us.json`, 73 no aparecen literalmente en el código ni en los datos, ni las cubre un prefijo que el
+código arma (`"node.aptitudes." + id`, `createTranslationKey`…). Revisadas una a una:
+
+| Qué | Claves | Resultado |
+|---|---:|---|
+| Bloques (`block.aptitudes.*`) y efectos (`effect.aptitudes.*`) | 16 | **Se quedan**: el registro de Minecraft arma la clave |
+| `death.attack.aptitudes.unblockable_strike` y `.player` | 2 | **Se quedan**: las pide el tipo de daño (`message_id`) |
+| `key.aptitudes.ability_1…7` | 7 | **Se quedan**: `"key.aptitudes.ability_" + (i + 1)` |
+| `temple.aptitudes.trial.wave_*` y `crypt.wave_*` | 5 | **Se quedan**: `"…wave_" + n` en `TempleControllerBlockEntity` |
+| `keystone.aptitudes.<plantilla>` y `.desc` | 20 | **Se quedan**: no salen en el juego, pero son la fuente de la que `gen_path_lang.py` saca la descripción de cada S7 en pt/fr/de (vía `ui_catalog.py`) |
+| Antigua pantalla de sendas (`screen.aptitudes.paths.title`, `locked`, `branch`, `keystone`, `back`) | 5 | **Borradas** de `gen_path_lang.py` (que además las quita al regenerar) |
+| Antigua pantalla de habilidades únicas (`screen.aptitudes.uniques.*`, `tab.uniques`, `key.aptitudes.uniques`) | 5 | **Borradas** |
+| Pantalla de roles anterior a v67 (`screen.aptitudes.roles.change_cd`, `inactive_hint`, `active_info`, `needs`, `path.or`, `tree.paths`, `tree.either`, `shift_hint`) | 8 | **Borradas** |
+| `aptitudes.role.change_cooldown` (aviso de la espera para cambiar de rol, opción ya fuera de la pantalla) | 1 | **Borrada** |
+| `eclipse.aptitudes.status.next`, `status.disabled` (el estado se da hoy con `event.aptitudes.status.*`) | 2 | **Borradas** |
+| `talent.aptitudes_piloto.*` (restos de un piloto) | 2 | **Borradas** |
+
+Total: **23 claves menos en cada uno de los 11 idiomas** (4622 por idioma) y sus filas de `ui_catalog.py`. Comprobado con todos los
+`--check` de idioma del CI, `check_lang.py` y las pruebas Python de `tools/lang`.
+
