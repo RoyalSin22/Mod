@@ -1,5 +1,7 @@
 package dev.aptitudes.unique;
 
+import dev.aptitudes.ability.CombatEvents;
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.ability.Abilities;
 import dev.aptitudes.ability.Ability;
@@ -220,7 +222,7 @@ public final class UniqueEffects {
 			if (skill == null) return amount;
 			boolean melee = source.getSource() == attacker;
 			switch (skill) {
-				case PARASITE -> attacker.heal(amount * 0.10f);
+				case PARASITE -> CombatEvents.heal(attacker, attacker, amount * 0.10f, HealRules.Kind.LIFESTEAL);
 				case FUNGAL -> {
 					if (melee) {
 						target.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 80, 0));
@@ -376,7 +378,7 @@ public final class UniqueEffects {
 				AbilityState.repeat(server, 5, 20, i -> {
 					if (!p.isAlive() || !target.isAlive()) return;
 					target.damage(p.getDamageSources().indirectMagic(p, p), 2.0f);
-					p.heal(2.0f);
+					CombatEvents.heal(p, p, 2.0f, HealRules.Kind.LIFESTEAL);
 					Targeting.particleLine(world, ParticleTypes.DAMAGE_INDICATOR, target.getEyePos(), p.getEyePos());
 				});
 				return true;
@@ -525,7 +527,7 @@ public final class UniqueEffects {
 				AbilityState.repeat(server, 8, 20, i -> {
 					for (LivingEntity e : world.getEntitiesByClass(LivingEntity.class,
 							new net.minecraft.util.math.Box(center, center).expand(8), LivingEntity::isAlive)) {
-						if (e instanceof PlayerEntity) e.heal(2.0f);
+						if (e instanceof PlayerEntity) CombatEvents.heal(p, e, 2.0f, HealRules.Kind.SUPPORT);
 						else if (Targeting.isHostileTo(p, e)) effect(e, StatusEffects.SLOWNESS, 30, 3);
 					}
 					world.spawnParticles(ParticleTypes.CHERRY_LEAVES, center.x, center.y + 3, center.z, 60, 6, 1, 6, 0);

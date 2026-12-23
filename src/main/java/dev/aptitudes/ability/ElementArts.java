@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.mob.ElementAffinity;
 import dev.aptitudes.role.Element;
 import dev.aptitudes.role.RoleData;
@@ -97,7 +98,7 @@ final class ElementArts {
 		}
 		// Quien lanza está en el origen de la ola: también se cura.
 		List<PlayerEntity> allies = Targeting.playersInSupportArea(p, area).stream().filter(a -> inWave(p, a, facing, right)).toList();
-		heal(p, allies, WAVE_HEAL);
+		heal(p, allies, WAVE_HEAL, HealRules.Kind.SUPPORT);
 		allies.forEach(PlayerEntity::extinguish);
 		for (int step = 1; step <= WAVE_LENGTH; step++) {
 			Vec3d front = p.getPos().add(facing.multiply(step));
@@ -166,7 +167,7 @@ final class ElementArts {
 			for (LivingEntity e : Targeting.hostilesAround(p, SUN_RADIUS)) {
 				hit(p, Element.LIGHT, e, scaled(SUN_DAMAGE) * (e.getType().isIn(EntityTypeTags.UNDEAD) ? 2 : 1));
 			}
-			heal(p, Targeting.playersAround(p, SUN_RADIUS), SUN_HEAL);
+			heal(p, Targeting.playersAround(p, SUN_RADIUS), SUN_HEAL, HealRules.Kind.SUPPORT);
 		});
 		KitSupport.sound(p, SoundEvents.BLOCK_BEACON_ACTIVATE, 1.6f);
 	}
@@ -194,7 +195,7 @@ final class ElementArts {
 		Vec3d top = at.add(0, 1.2, 0);
 		world.spawnParticles(element.particle(), top.x, top.y, top.z, 6, 0.2, 0.6, 0.2, 0.02);
 		switch (element) {
-			case WATER -> heal(p, allies(p, at, TOTEM_SUPPORT_RADIUS), TOTEM_HEAL);
+			case WATER -> heal(p, allies(p, at, TOTEM_SUPPORT_RADIUS), TOTEM_HEAL, HealRules.Kind.SUPPORT_PERIODIC);
 			case WIND -> {
 				ParticleFx.ring(world, at.add(0, 0.3, 0), TOTEM_PUSH_RADIUS, element.particle(), 16);
 				for (LivingEntity e : nearest(p, at, TOTEM_PUSH_RADIUS, Integer.MAX_VALUE, null)) {
@@ -283,7 +284,7 @@ final class ElementArts {
 				hit(p, Element.WATER, e, FLOOD_DAMAGE);
 				KitSupport.effect(e, StatusEffects.SLOWNESS, 30, 0);
 			}
-			heal(p, Targeting.playersAround(p, SUPREME_RADIUS), FLOOD_HEAL);
+			heal(p, Targeting.playersAround(p, SUPREME_RADIUS), FLOOD_HEAL, HealRules.Kind.SUPPORT);
 			// A mitad del segundo: justo tras la lluvia, la invulnerabilidad breve de Minecraft se comería el rayo.
 			later(p, SECOND / 2, () -> {
 				List<LivingEntity> targets = Targeting.hostilesAround(p, SUPREME_RADIUS);
@@ -304,7 +305,7 @@ final class ElementArts {
 			float dealt = 0;
 			for (LivingEntity e : Targeting.hostilesAround(p, SUPREME_RADIUS)) dealt += hit(p, element, e, DUALITY_DAMAGE);
 			List<PlayerEntity> allies = Targeting.playersAround(p, SUPREME_RADIUS);
-			heal(p, allies, dualityHeal(dealt, allies.size()));
+			heal(p, allies, dualityHeal(dealt, allies.size()), HealRules.Kind.SUPPORT);
 		});
 		later(p, DUALITY_PULSES * SECOND, () -> {
 			ElementFx.burst(p, Element.LIGHT, TECHNIQUE_LEVEL, SUPREME_RADIUS);
@@ -323,10 +324,10 @@ final class ElementArts {
 		return Math.max(0, before - e.getHealth());
 	}
 
-	static void heal(ServerPlayerEntity p, Collection<PlayerEntity> allies, float amount) {
+	static void heal(ServerPlayerEntity p, Collection<PlayerEntity> allies, float amount, HealRules.Kind kind) {
 		if (amount <= 0) return;
 		for (PlayerEntity ally : allies) {
-			if (ally.getHealth() < ally.getMaxHealth()) CombatEvents.heal(p, ally, amount);
+			if (ally.getHealth() < ally.getMaxHealth()) CombatEvents.heal(p, ally, amount, kind);
 		}
 	}
 

@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffect;
@@ -115,7 +116,7 @@ public final class Abilities {
 		register("balm", (p, r) -> {
 			var allies = Targeting.playersAround(p, 6);
 			for (PlayerEntity ally : allies) {
-				CombatEvents.heal(p, ally, HerbalistKit.heal(p, 2 + 2 * r)); // V96
+				CombatEvents.heal(p, ally, HerbalistKit.heal(p, 2 + 2 * r), HealRules.Kind.SUPPORT); // V96
 				HerbalistKit.onHealed(p, ally);
 				effect(ally, StatusEffects.REGENERATION, 100, 0);
 			}
@@ -218,7 +219,7 @@ public final class Abilities {
 				e.damage(p.getDamageSources().indirectMagic(p, p), undead ? damage * 2 : damage);
 				Targeting.burst(world(p), ParticleTypes.END_ROD, e, 6, 0.3);
 			}
-			for (PlayerEntity ally : Targeting.playersAround(p, 5 + r)) ally.heal(2 + r);
+			for (PlayerEntity ally : Targeting.playersAround(p, 5 + r)) CombatEvents.heal(p, ally, 2 + r, HealRules.Kind.SUPPORT);
 			sound(p, SoundEvents.BLOCK_BELL_USE, 1.2f);
 			return true;
 		});
@@ -248,7 +249,7 @@ public final class Abilities {
 				drained += damage;
 			}
 			if (drained <= 0) return false;
-			p.heal(drained * 0.5f);
+			CombatEvents.heal(p, p, drained * 0.5f, HealRules.Kind.LIFESTEAL);
 			sound(p, SoundEvents.ENTITY_WITHER_SHOOT, 0.7f);
 			return true;
 		});
@@ -270,7 +271,7 @@ public final class Abilities {
 			effect(p, StatusEffects.RESISTANCE, ticks, 0);
 			effect(p, StatusEffects.HEALTH_BOOST, ticks, r - 1);
 			effect(p, StatusEffects.SLOWNESS, ticks, 0);
-			p.heal(4 * r);
+			CombatEvents.heal(p, p, 4 * r, HealRules.Kind.SELF);
 			Targeting.burst(world(p), ParticleTypes.CAMPFIRE_COSY_SMOKE, p, 8, 0.4);
 			sound(p, SoundEvents.ENTITY_POLAR_BEAR_WARNING, 1.0f);
 			return true;

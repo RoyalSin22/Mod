@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.Entity;
@@ -311,7 +312,7 @@ public final class BerserkerKit {
 	/** Tras calcular el daño final: robo de vida del Juramento de sangre mientras dura Furia. */
 	public static void afterOutgoing(ServerPlayerEntity p, float damage) {
 		State s = STATES.get(p.getUuid());
-		if (s != null && damage > 0 && windowOpen(now(p), s.oathUntil)) p.heal((float) (damage * OATH_LIFESTEAL));
+		if (s != null && damage > 0 && windowOpen(now(p), s.oathUntil)) CombatEvents.heal(p, p, (float) (damage * OATH_LIFESTEAL), HealRules.Kind.LIFESTEAL);
 	}
 
 	/** Tras lanzar una activa (id del nodo en {@code key}): Juramento de sangre y Eco de batalla. */

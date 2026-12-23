@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.config.AptitudesConfig;
 import dev.aptitudes.logic.ComboCounter;
@@ -153,10 +154,10 @@ public final class Combos {
 				case CRAFT -> chain(player, target, damage, 3, 0x7FDBFF, true);  // Sobrecarga eléctrica
 				case GUARDIAN -> { // Golpe sagrado: cura el 30 % del daño
 					target.damage(src, damage);
-					player.heal(damage * 0.3f);
+					CombatEvents.heal(player, player, damage * 0.3f, HealRules.Kind.LIFESTEAL);
 					for (ServerPlayerEntity ally : dev.aptitudes.party.PartyManager.onlineMembers(player)) {
 						if (ally != player && ally.getWorld() == world && ally.squaredDistanceTo(player) <= 9.0) {
-							ally.heal(damage * 0.3f);
+							CombatEvents.heal(player, ally, damage * 0.3f, HealRules.Kind.SUPPORT);
 						}
 					}
 					world.spawnParticles(ParticleTypes.END_ROD, target.getX(), target.getBodyY(0.5), target.getZ(),

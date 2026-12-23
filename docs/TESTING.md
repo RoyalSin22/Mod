@@ -2562,3 +2562,9 @@ seguidos.
 2. Propulsores, Estocada y Patada voladora: medir el avance; la altura de los Propulsores no cambia.
 3. Abalanzarse y Salto de espadachín a máximo alcance: el golpe debe seguir llegando.
 4. El tooltip del árbol dice «radio», «alcance» o «impulso» según la activa.
+
+## FIX-04: curaciones por tipo (sin probar)
+
+1. Con un rol de Apoyo en postura, curar a un aliado herido con una habilidad: +10 %, partículas y sonido.
+2. Drenaje de almas, Estus y regeneración pasiva: sin +10 % y sin señal de curación.
+3. `/aptitudes telemetry`: «curación de apoyo» solo sube con apoyo; el resto aparece en «otra» desglosado.

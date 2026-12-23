@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.Element;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
@@ -126,7 +127,7 @@ final class AbilitiesExtra {
 			AbilityState.repeat(server(p), 5, 20, i -> {
 				for (PlayerEntity ally : Targeting.playersInSupportArea(p,
 						new Box(center, center).expand(5 + r))) {
-					CombatEvents.heal(p, ally, HerbalistKit.heal(p, 1.0f + 0.5f * r)); // V96
+					CombatEvents.heal(p, ally, HerbalistKit.heal(p, 1.0f + 0.5f * r), HealRules.Kind.SUPPORT); // V96
 					HerbalistKit.onHealed(p, ally);
 				}
 			});
@@ -252,7 +253,7 @@ final class AbilitiesExtra {
 			AbilityState.repeat(server(p), 6, 20, i -> {
 				for (LivingEntity e : world(p).getEntitiesByClass(LivingEntity.class, new Box(center, center).expand(radius),
 						LivingEntity::isAlive)) {
-					if (e instanceof PlayerEntity) CombatEvents.heal(p, e, 1.0f); // V96
+					if (e instanceof PlayerEntity) CombatEvents.heal(p, e, 1.0f, HealRules.Kind.SUPPORT); // V96
 					else if (Targeting.isHostileTo(p, e)) {
 						e.damage(magic(p), (e.getType().isIn(EntityTypeTags.UNDEAD) ? 2 : 1) * (1.5f + 0.5f * r));
 					}
@@ -303,7 +304,7 @@ final class AbilitiesExtra {
 				total += dmg;
 				NecromancerFx.link(p, e); // V93
 			}
-			CombatEvents.heal(p, p, total * 0.5f); // V96
+			CombatEvents.heal(p, p, total * 0.5f, HealRules.Kind.LIFESTEAL); // V96
 			if (targets.isEmpty()) return false;
 			NecromancerFx.siphon(p, 5 + r);
 			return true;

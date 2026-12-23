@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.EvolvedTree;
 import dev.aptitudes.role.EvolvedTree.Active;
 import dev.aptitudes.role.EvolvedTree.Extra;
@@ -256,7 +257,7 @@ public final class EvolvedAbilities {
 		ServerWorld world = p.getServerWorld();
 		float amount = (spec.tier() >= dev.aptitudes.role.Evolution.ULTIMATE ? 8f : 4f) + 1.5f * rank;
 		for (LivingEntity a : allies(p, 8)) {
-			a.heal(amount);
+			CombatEvents.heal(p, a, amount, HealRules.Kind.SUPPORT);
 			KitSupport.cleanse(a);
 			world.spawnParticles(ParticleTypes.HEART, a.getX(), a.getBodyY(1.0), a.getZ(), 4, 0.4, 0.3, 0.4, 0);
 			ParticleFx.spiral(world, a.getPos(), 0.7, 2.0, ParticleTypes.HAPPY_VILLAGER, 16, 1.5);

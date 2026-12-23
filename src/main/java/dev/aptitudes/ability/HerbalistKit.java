@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -239,7 +240,7 @@ public final class HerbalistKit {
 
 	/** Cura a un aliado con Primavera y le aplica Polinización. */
 	private static void healAlly(ServerPlayerEntity p, ServerPlayerEntity ally, float amount) {
-		ally.heal(heal(p, amount));
+		CombatEvents.heal(p, ally, heal(p, amount), HealRules.Kind.SUPPORT);
 		onHealed(p, ally);
 	}
 

@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -185,7 +186,7 @@ public final class AssassinKit {
 		}
 		int harvest = RoleManager.activeRank(p, N + "9");
 		if (harvest > 0 && (p.isInvisible() || p.isSneaking())) {
-			p.heal(HARVEST_HEAL);
+			CombatEvents.heal(p, p, HARVEST_HEAL, HealRules.Kind.SELF);
 			StatusEffectInstance invisibility = p.getStatusEffect(StatusEffects.INVISIBILITY);
 			if (invisibility != null) {
 				p.addStatusEffect(new StatusEffectInstance(StatusEffects.INVISIBILITY,
