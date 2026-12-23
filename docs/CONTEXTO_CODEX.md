@@ -12,7 +12,7 @@ explicando las decisiones, ventajas, limitaciones y riesgos. Si te falta informa
 - Mod de Minecraft **Aptitudes** (sistema RPG): habilidades que suben con el uso, atributos estilo Souls
   comprados en una Hoguera, 20 roles con árbol de talentos, evoluciones, legendarias, accesorios, élites,
   estructuras y un grimorio interactivo.
-- Repositorio: `RoyalSin22/aptitudes` (rama principal `main`). La copia local del autor está en
+- Repositorio: `RoyalSin22/Mod` (rama principal `main`). La copia local del autor está en
   `C:\Users\Johan\Downloads\aptitudes\aptitudes` (Windows).
 - Paquete Java: `dev.aptitudes`. Id del mod: `aptitudes`.
 
@@ -55,21 +55,18 @@ explicando las decisiones, ventajas, limitaciones y riesgos. Si te falta informa
 
 - Puedes inspeccionar el repositorio, crear ramas, consultar el historial y usar `git add`.
 - **Trabaja siempre en una rama propia** (`codex/<tema>`), nunca directamente en `main`.
-- **Commit SOLO con autorización explícita del autor**, una autorización por commit. Antes de pedirla,
-  informa de:
-  1. archivos que se incluirán;
-  2. resumen de los cambios;
-  3. resultado REAL de compilación y pruebas;
-  4. mensaje de commit propuesto (convencional: `feat:`, `fix:`, `docs:`, `build:`…).
-- **Nunca** hagas `git push`, merge a `main` ni abras PR sin autorización explícita.
+- **Commit en tu rama de la tarea sin pedir autorización** (decisión del autor, 2026-12-22; la misma regla que
+  `AGENTS.md` §4). Antes de commitear, compila y ejecuta las pruebas. Mensaje convencional (`feat:`, `fix:`,
+  `docs:`, `build:`…); en el informe indica archivos, resumen, resultado REAL de compilación y pruebas y el hash.
+- **`git push`, abrir una PR y el merge a `main` solo con autorización explícita del autor para esa tarea.**
 - **Nunca** uses `reset`, `clean`, `checkout` ni `restore` para descartar cambios, ni sobrescribas
   trabajo existente. No reinicies el proyecto ni borres trabajo válido.
 - **Si `git commit` o `git push` fallan, no improvises**: no reintentes con otros comandos, no cambies la
   configuración de Git ni amplíes permisos. Copia el error exacto, deja los cambios preparados (`git add`)
   y avisa al autor, que hará el commit desde su terminal.
 - **Trabajas en un worktree propio** (la app de Codex lo crea en `%USERPROFILE%\.codex\worktrees\…`). Al
-  terminar, indica en el informe la **ruta del worktree** y la **rama**, para que el autor haga el commit
-  y el push ahí antes de cerrar la tarea (si la tarea se cierra sin commit, el trabajo se pierde).
+  terminar, haz el commit en tu rama e indica en el informe la **ruta del worktree** y la **rama**, para que el
+  autor autorice el push (si la tarea se cierra sin commit, el trabajo se pierde).
 - **Una versión por tarea y por rama.** No mezcles en el mismo directorio cambios de dos versiones.
 - **Formato**: respeta `.editorconfig` y `.gitattributes` (LF; Java con tabulación; idiomas JSON con
   2 espacios). **No reformatees archivos existentes**: un cambio de sangría convierte 17 claves nuevas en
@@ -94,7 +91,7 @@ retematizaron (p. ej., «Talismán maldito»).
 | Atributos Souls, Hoguera, mancha de XP, frascos | `souls/`, `logic/AttributeApplier`, `logic/AttributeScaling` |
 | 20 roles, árbol de 23 nodos + legendario, sendas, evoluciones, armas de evolución | `role/`, `ability/`, `item/weapon/` |
 | Filas de evolución del árbol (v23): +5 nodos con Maestro y +5 con Definitivo por rol (200 en total), bloqueadas visibles hasta evolucionar, +10/+5 puntos | `role/EvolvedTree` (datos), `ability/EvolvedAbilities` (10 plantillas: NOVA, BEAM, CONE, DASH, ZONE, VORTEX, AURA, HEAL, SHIELD, SUMMON) |
-| Activas equipadas: 8 por rol, se equipan 2 | `role/LoadoutCodec` (3 bits + bit de formato; lee el formato antiguo) |
+| Activas equipadas: 2 ranuras por rol, hasta 16 activas (v67) | `role/LoadoutCodec` (4 bits por ranura + marca de formato; lee los formatos de 2 y 3 bits) |
 | Colisión de las transformaciones (v26): caja y altura de ojos según la forma | `morph/MorphSize` + `MorphSizeRules`; mixin `PlayerEntity#getBaseDimensions` con `require = 0` |
 | Animaciones de lanzamiento de TODAS las habilidades (gesto, sello rúnico animado, remate por categoría de rol) e impactos | `ability/CastFx` (`onCast`, `impact`) — no dupliques estos efectos en cada habilidad |
 | Chamán (V103): 5 elementos base con afinidad por uso y 10 fusiones por mezcla al vuelo | `role/ElementTable`, `role/AffinityRules`, `ability/ElementEvolution`, `role/Fusion`, `ability/ElementMix`, `ability/ElementFusions`; ver `AGENTS.md` |
@@ -115,7 +112,7 @@ retematizaron (p. ej., «Talismán maldito»).
 | Nivel 50 y Sendas exclusivas (v46) | `role/PathRules` (puro, con prueba), `RoleTree.deeper/nodeLocked/prerequisiteMet` (nodos nuevos al final de la lista), árbol unificado de `screen/RolesScreen` (v67); textos con `tools/lang/gen_path_lang.py`; `config/ConfigMigration` |
 | Logros (v31) | `achievement/Achievement` (catálogo puro, con prueba), `achievement/Achievements` (`grant`, `checkState` al entrar); avances en `data/aptitudes/advancement/aptitudes/`, generados por `tools/advancements/gen_advancements.py` |
 | Contratos del gremio (v30) | `contract/ContractRules` (puro), `ContractData`, `ContractManager`, `ContractTargets`; tablón `aptitudes:contract_board`; pantalla `ContractBoardScreen` |
-| Fabricación en la Mesa del gremio (armaduras de rol) | `world/GuildCrafting` (tipo `aptitudes:guild_crafting`), `GuildShapedRecipe`, `GuildDeskScreenHandler`, `GuildDeskBlock`; cliente `GuildDeskScreen` |
+| Fabricación en la Mesa del gremio (objetos del mod; las armaduras de rol se borraron en V80 y la Armadura Ascendida va en la mesa de herrería) | `world/GuildCrafting` (tipo `aptitudes:guild_crafting`), `GuildShapedRecipe`, `GuildDeskScreenHandler`, `GuildDeskBlock`; cliente `GuildDeskScreen` |
 | Configuración validada al cargar | `config/AptitudesConfig.validated` |
 | Texturas de armas y objetos (generadas) | `tools/textures/gen_items.py` |
 | Texturas de la Armadura Ascendida (V80): 4 iconos, la plantilla y 2 capas del modelo (generadas) | `tools/textures/gen_ascended_armor.py` |
@@ -173,18 +170,13 @@ de armaduras, colisión de las transformaciones, Mesa del gremio, atributos −3
 
 ## 8. Pruebas
 
-- Pruebas existentes (no las sobrescribas ni crees otras con el **mismo nombre y paquete**):
-  `souls/SoulsMathTest`, `logic/AttributeScalingTest`, `logic/XpDiminishingTest`,
-  `logic/PlacedBlockLogTest`, `ability/CooldownBookTest`, `world/TemporaryBlockScheduleTest`,
-  `role/RoleRulesTest`, `role/LoadoutCodecTest`, `role/EvolutionPointsTest`, `morph/MorphSizeRulesTest`, `logic/ComboCounterTest`, `data/ProgressRulesTest`,
-  `boss/BossRulesTest`, `event/EclipseRulesTest`, `logic/PlacedBlockPersistenceTest`,
-  `config/ConfigFieldRulesTest`, `event/WorldEventRulesTest`, `party/PartyRulesTest`, `contract/ContractRulesTest`,
-  `achievement/AchievementCatalogTest`, `event/SoulFogRulesTest`, `event/StrongEventRulesTest`, `role/PathRulesTest`, `config/ConfigMigrationTest`, `role/KeystoneRulesTest`, `config/AptitudesConfigValidationTest`.
+- Pruebas existentes: la lista completa y al día está en `AGENTS.md` §6 (no la copies aquí, se desfasa). No las
+  sobrescribas ni crees otras con el **mismo nombre y paquete**; antes de crear una, búscala en `src/test/java`.
 - Puedes escribir pruebas en JUnit 5 o JUnit 4; ambos funcionan.
 - **No escribas pruebas que llamen a métodos que no existen.** Si una prueba necesita una API nueva,
   impleméntala en el código principal en el mismo cambio y explícalo (ya pasó una vez y rompió el build).
 - Prueba la lógica pura; las clases que cargan registros de Minecraft no se prueban con JUnit simple.
-- Las pruebas en partida se describen en `docs/TESTING.md` (puntos 1–18) y `docs/PLAYTEST_v15-v19.md`.
+- Las pruebas en partida se describen en `docs/TESTING.md` (una sección por versión o id del plan) y `docs/PLAYTEST_v15-v19.md`.
 
 ## 9. Documentación que debes mantener al día
 
@@ -195,7 +187,8 @@ de armaduras, colisión de las transformaciones, Mesa del gremio, atributos −3
 
 ## 10. Pendientes conocidos (consulta antes de empezar algo grande)
 
-**Siguiente trabajo**: v29–v31 ya están en `main`. Siguiente: v42–v45 (`docs/PLAN_v40_v45.md`).
+**Siguiente trabajo**: v29–v31 y v42–v45 ya están en `main`. Lo pendiente está en la tabla maestra de
+`docs/PLAN_MAESTRO_PENDIENTES.md`; el autor elige el punto.
 
 | Pendiente | Estado |
 |---|---|
@@ -207,7 +200,7 @@ de armaduras, colisión de las transformaciones, Mesa del gremio, atributos −3
 ## 11. Qué NO hacer (resumen)
 
 - No cambiar versiones ni añadir dependencias.
-- No hacer commit, push, merge ni PR sin autorización explícita.
+- No hacer push, merge ni PR sin autorización explícita del autor para esa tarea (el commit en tu rama sí).
 - No trabajar directamente en `main`.
 - No descartar ni sobrescribir cambios (`reset`, `clean`, `checkout`, `restore`).
 - No implementar ni proponer linajes, razas, pactos, herencias ni progresión por ascendencia.
@@ -229,4 +222,4 @@ de armaduras, colisión de las transformaciones, Mesa del gremio, atributos −3
 2. Archivos tocados.
 3. Resultado REAL de `gradlew build` / `gradlew test`.
 4. Riesgos, limitaciones y efectos de balance.
-5. Commit propuesto (sin ejecutarlo) y espera la autorización.
+5. Commit realizado en tu rama (hash y mensaje) y espera la autorización para subirlo e integrarlo.

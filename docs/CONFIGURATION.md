@@ -22,6 +22,23 @@ siguen siendo la referencia con límites y notas.
 Progresión, Combate, Roles, Eventos, Mundo, Jefes, Interfaz o Rendimiento, y se combina con la búsqueda. La tabla está en
 `config/ConfigCategoryRules`: **toda opción nueva necesita también su categoría allí** (`ConfigCategoryRulesTest` falla si falta).
 
+**Perfiles de dificultad (CFG-1 fase 2):** el botón «Perfil…» (abajo a la derecha, solo operadores) muestra el valor actual y el de
+cada perfil y, tras confirmar, el servidor aplica de una vez esas 10 opciones (las valida como cualquier edición; todo o nada). El
+resto de la configuración no cambia. Normal son los valores por defecto. Cifras aprobadas por el autor (2026-12-22):
+
+| Opción | Casual | Normal | Souls |
+|---|---:|---:|---:|
+| `xpBase` | 14 | 20 | 26 |
+| `roleXpBase` | 22 | 30 | 38 |
+| `soulStainLossPercent` | 0 | 25 | 50 |
+| `eliteChance` | 0,04 | 0,08 | 0,12 |
+| `eclipseMobHealthMultiplier` | 1,2 | 1,5 | 2,0 |
+| `eclipseMobDamageMultiplier` | 1,2 | 1,5 | 2,0 |
+| `threatHealthPerRing` | 0,15 | 0,25 | 0,40 |
+| `threatDamagePerRing` | 0,08 | 0,15 | 0,20 |
+| `parryLateTicks` | 6 | 4 | 2 |
+| `allowSelfRespec` | sí | no | no |
+
 ## Asalto del Eclipse (v47)
 
 | Campo del servidor | Defecto | Límites | Descripción |
