@@ -530,7 +530,8 @@ formato de equipamiento de 3 bits compatible con los mundos guardados (`LoadoutC
 (espada, mandoble, katana, daga, hacha, lanza, martillo, bastones, focos, armas de fuego, tomo, anillos,
 amuletos, frascos…), rampas de 5 tonos por material con desplazamiento de matiz, luz arriba-izquierda,
 contorno selectivo, brillos y halos. Armas de evolución con el color de su rol: Maestro con guarda dorada,
-Definitivo con mandoble de guarda alada o foco doble con destellos. Pendiente: las 80 piezas de armadura.
+Definitivo con mandoble de guarda alada o foco doble con destellos. (Las 80 piezas de armadura de rol que quedaban
+pendientes se borraron en V80: las sustituye la Armadura Ascendida.)
 
 ### v19 — interfaz y mobs con IA Brain
 | Área | Antes | Ahora |

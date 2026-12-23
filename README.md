@@ -493,7 +493,7 @@ A los 4 nodos propios de cada rol se suman 5:
 - **Visibilidad:** los demás jugadores **te ven como el mob**, sin tu nombre encima. La invisibilidad también oculta el disfraz.
 - **Bromista:** con rango 1 los monstruos te ignoran si pareces uno de ellos; con rango 2 emites los sonidos del mob.
 - **Trolleo sin límites:** la explosión del Creeper rompe bloques (`morphExplosionsBreakBlocks`, activado por defecto) y la Forma primordial (Warden) aplica Oscuridad a los jugadores cercanos.
-- **Limitación:** la caja de colisión sigue siendo la del jugador (un murciélago recibe golpes como un jugador). Solo ven la transformación los clientes que tienen el mod.
+- **Colisión:** desde la v26 la caja de colisión y la altura de los ojos cambian según la forma (ver «Resuelta en la v26» más abajo). **Limitación:** solo ven la transformación los clientes que tienen el mod.
 
 ## Habilidades únicas
 
