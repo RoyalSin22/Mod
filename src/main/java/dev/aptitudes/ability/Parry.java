@@ -166,7 +166,7 @@ public final class Parry {
 	}
 
 	/** Jefes con su propio sistema: los animados del mod, los de Aptitudes con etiqueta y los tres de vanilla. */
-	private static boolean isBoss(LivingEntity e) {
+	static boolean isBoss(LivingEntity e) {
 		return e instanceof AnimatedBossEntity || e instanceof WitherEntity || e instanceof EnderDragonEntity
 				|| e instanceof WardenEntity || e.getCommandTags().stream().anyMatch(tag -> BossKind.fromTag(tag) != null);
 	}

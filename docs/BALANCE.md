@@ -375,6 +375,9 @@ también en el 15 % de los golpes; esquiva propia del +5 %). Fortuna aumenta el 
 (+25 % de media); si molesta en un servidor, baja `keystoneFortuneChance`. Con rol principal y secundario en el
 nivel 50 se pueden tener dos piedras angulares a la vez.
 
+En el remate de combo (Y5, una vez cada 20 s) salta la del rol principal o, si no hace nada, la del secundario: ver las cifras en
+`docs/FIX02_REMATE_ANGULAR.md`. La Detonación es la más fuerte contra grupos (4 de daño por enemigo a 3 bloques).
+
 Efecto de balance: con una sola senda, la suma de efectos de senda de un jugador al nivel 30 baja (antes 2
 sendas × 9 rangos = 18; ahora 1 senda, 9 rangos hasta S3); a partir del 26 la profundidad lo compensa y en el 50
 la senda completa da 18 rangos, con S6 al ×1,5. La piedra angular (S7) llega en la v46.1.
