@@ -11,6 +11,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - El reparto se cierra una sola vez: `OsarioBossRules.settle` elige a los jugadores y vacía las cuentas de daño. Pruebas del umbral
   exacto en `OsarioBossRulesTest`. El daño de las invocaciones sigue sin contar. **Sin probar en partida.**
 
+### Documentación (ART-5, créditos y licencias)
+- `CREDITS.md` actualizado: procedencia de cada parte del arte (IA con su encargo, programa, Blockbench o «por confirmar»), audio,
+  textos y código; quita unas líneas del README que se habían colado en sus notas.
+- `LICENSES.md` nuevo: dependencias con versión, papel y licencia (incluida Player Animation Library) y aclaración de que el JAR
+  no lleva bibliotecas de terceros dentro.
+
 ### Añadido (V103 fase 3: Luz y Sombra)
 - **Luz y Sombra se pueden elegir:** una al nivel 40 del Chamán y la otra al 50, en casillas propias. Entre los dos niveles se puede cambiar una por otra
   gastando un cambio; no se pueden cambiar por un elemento base.
