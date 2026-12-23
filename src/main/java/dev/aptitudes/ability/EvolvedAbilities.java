@@ -6,7 +6,6 @@ import dev.aptitudes.role.EvolvedTree.Extra;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.MobEntity;
@@ -258,11 +257,7 @@ public final class EvolvedAbilities {
 		float amount = (spec.tier() >= dev.aptitudes.role.Evolution.ULTIMATE ? 8f : 4f) + 1.5f * rank;
 		for (LivingEntity a : allies(p, 8)) {
 			a.heal(amount);
-			List<net.minecraft.registry.entry.RegistryEntry<net.minecraft.entity.effect.StatusEffect>> bad = new ArrayList<>();
-			for (StatusEffectInstance inst : a.getStatusEffects()) {
-				if (inst.getEffectType().value().getCategory() == StatusEffectCategory.HARMFUL) bad.add(inst.getEffectType());
-			}
-			bad.forEach(a::removeStatusEffect);
+			KitSupport.cleanse(a);
 			world.spawnParticles(ParticleTypes.HEART, a.getX(), a.getBodyY(1.0), a.getZ(), 4, 0.4, 0.3, 0.4, 0);
 			ParticleFx.spiral(world, a.getPos(), 0.7, 2.0, ParticleTypes.HAPPY_VILLAGER, 16, 1.5);
 		}

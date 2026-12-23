@@ -6,18 +6,20 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * V103: elementos base del Chamán y su ciclo de ventaja. Puro (sin Minecraft), con pruebas; usa los ids en minúsculas de
+ * V103: elementos del Chamán y ciclo de ventaja de los cinco base. Puro (sin Minecraft), con pruebas; usa los ids en minúsculas de
  * {@link Element}. Las parejas de mezcla están en {@link Fusion}.
  */
 public final class ElementTable {
 	/** Ciclo de ventaja: cada elemento vence al siguiente y el último al primero. */
 	public static final List<String> BASES = List.of("fire", "wind", "lightning", "earth", "water");
-	/** Elementos avanzados, con casillas propias. Se podrán elegir en la fase 3; por ahora solo los conserva quien ya los tenía. */
+	/** Elementos avanzados, con casillas propias. Neutros en el ciclo de ventaja. */
 	public static final List<String> ADVANCED = List.of("light", "shadow");
 
 	/** Colores de los niveles 2 y 3; el del nivel 1 es el de {@link Element}. */
 	private static final Map<String, int[]> LEVEL_COLORS = Map.of(
 			"fire", new int[]{0xFF3D00, 0xFFD180},
+			"light", new int[]{0xFFE082, 0xFFB300},
+			"shadow", new int[]{0x7B1FA2, 0x5C6BC0},
 			"water", new int[]{0x00BCD4, 0x3D5AFE},
 			"wind", new int[]{0xA7FFEB, 0x80CBC4},
 			"lightning", new int[]{0xFFD600, 0xB388FF},
@@ -31,7 +33,7 @@ public final class ElementTable {
 
 	/** ¿Puede elegirse este elemento? */
 	public static boolean selectable(@Nullable String element) {
-		return element != null && BASES.contains(element);
+		return element != null && (BASES.contains(element) || ADVANCED.contains(element));
 	}
 
 	public static boolean isAdvanced(@Nullable String element) {

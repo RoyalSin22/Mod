@@ -8,6 +8,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.DamageTypeTags;
@@ -53,6 +54,12 @@ final class KitSupport {
 
 	static void effect(LivingEntity e, RegistryEntry<StatusEffect> effect, int ticks, int amplifier) {
 		e.addStatusEffect(new StatusEffectInstance(effect, ticks, Math.max(0, amplifier), true, true));
+	}
+
+	/** Quita todos los efectos perjudiciales. */
+	static void cleanse(LivingEntity e) {
+		e.getStatusEffects().stream().map(StatusEffectInstance::getEffectType)
+				.filter(type -> type.value().getCategory() == StatusEffectCategory.HARMFUL).toList().forEach(e::removeStatusEffect);
 	}
 
 	/** Suma maná (sin pasar del máximo) y avisa al cliente. */

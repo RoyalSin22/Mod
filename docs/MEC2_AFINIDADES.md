@@ -26,7 +26,7 @@ V103 dejó 5 elementos base, Luz, Sombra y 10 fusiones. La tabla en vigor es la 
 - **Fusiones:** usan su propia afinidad; si la criatura no la tiene, la media de sus dos elementos.
 - **Sin doble bonus:** contra estas criaturas no se aplica el ciclo de ventaja de V103 (+20 % / −15 %). El entorno (+10 %) sí.
 - **Dónde se abre ahora el ámbito:** `ElementEffects.bolt` y `burst` sin fusión, `ElementFusions.hit` y `ElementalistKit.applyElement`.
-- **Por vigilar:** Rayo es débil en cuatro de las ocho criaturas; Luz aún no se puede elegir (fase 3 de V103).
+- **Por vigilar:** Rayo es débil en cuatro de las ocho criaturas; Luz, elegible desde el nivel 40 (V103 fase 3), en tres.
 
 ## 1. Tabla original (antes de V103)
 
