@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (FIX-02 parte 1, piedra angular en el remate de combo)
+- El remate de combo (sinergia Y5) elegía la primera piedra angular por el orden interno de la lista. Con dos roles, 655 de las 1.230
+  combinaciones con alguna válida elegían una sin efecto en el remate. Ahora manda la del rol principal y, si no hace nada, se
+  prueba la del secundario (`role/ComboKeystoneRules`, puro, con `ComboKeystoneRulesTest`).
+- La sinergia solo se marca, y la espera de 20 s solo se gasta, si hubo efecto. Antes se gastaban siempre.
+- La chispa de Tempestad del remate ahora sí daña al enemigo rematado: la invulnerabilidad breve tras el golpe la anulaba. Tampoco
+  cuenta ya como primer golpe del combo siguiente.
+- Carnicería, Sobrecarga, Detonación, Contagio, Legión y Fortuna siguen sin efecto en el remate: la propuesta está en
+  `docs/FIX02_REMATE_ANGULAR.md`, pendiente de aprobación. **Sin probar en partida.**
+
 ### Añadido (CFG-1 fase 2, perfiles de dificultad)
 - Botón **Perfil…** en la pantalla de configuración (solo operadores): compara el valor actual con Casual, Normal y Souls y, tras
   confirmar, el servidor aplica de una vez 10 opciones de dificultad (XP base de habilidades y roles, pérdida al morir, élites,

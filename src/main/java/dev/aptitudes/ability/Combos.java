@@ -186,12 +186,15 @@ public final class Combos {
 		long cooldownUntil = KEYSTONE_COMBO_COOLDOWN.getOrDefault(uuid, 0L);
 		if (now < cooldownUntil) return; // Aún en cooldown.
 
-		// Verificar si el jugador tiene una piedra angular equipada.
-		java.util.Set<dev.aptitudes.role.KeystoneRules.Template> keystones = Keystones.active(player);
-		if (keystones.isEmpty()) return; // Sin piedra angular.
-
-		// Disparar la piedra angular sin coste de energía.
-		Keystones.triggerFromCombo(player);
+		// Disparar la piedra angular sin coste de energía. FIX-02: sin efecto, ni se marca la sinergia ni se gasta la espera.
+		boolean triggered;
+		finishing = true; // la chispa de Tempestad no cuenta como golpe de combo
+		try {
+			triggered = Keystones.triggerFromCombo(player);
+		} finally {
+			finishing = false;
+		}
+		if (!triggered) return;
 		SynergyTracker.mark(player, 4);
 
 		// Establecer cooldown global para evitar spam.
