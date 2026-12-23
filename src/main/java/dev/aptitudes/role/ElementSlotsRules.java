@@ -14,6 +14,8 @@ import java.util.Map;
 public final class ElementSlotsRules {
 	private static final int[] SLOT_LEVELS = {1, 10, 20};
 	private static final int[] ADVANCED_LEVELS = {40, 50};
+	/** Nivel del rol que abre Luz y Sombra. */
+	public static final int ADVANCED_LEVEL = ADVANCED_LEVELS[0];
 	public static final int MAX_SLOTS = SLOT_LEVELS.length;
 	/** Se gana un cambio de elemento cada tantos niveles del rol. */
 	public static final int LEVELS_PER_SWAP = 5;
@@ -44,10 +46,22 @@ public final class ElementSlotsRules {
 		return count;
 	}
 
-	/** Nivel de la siguiente casilla base (0 si ya están todas). */
+	/** Casillas del grupo de {@code element} (base, o Luz y Sombra) a ese nivel del rol. */
+	public static int slotsFor(String element, int level) {
+		return ElementTable.isAdvanced(element) ? advancedSlots(level) : slots(level);
+	}
+
+	/** Un cambio solo sustituye un elemento por otro de su mismo grupo: Luz y Sombra no ocupan casillas base, ni al revés. */
+	public static boolean canSwap(String old, String element) {
+		return ElementTable.selectable(old) && ElementTable.selectable(element)
+				&& ElementTable.isAdvanced(old) == ElementTable.isAdvanced(element);
+	}
+
+	/** Nivel de la siguiente casilla, base o avanzada (0 si ya están todas). */
 	public static int nextSlotLevel(int level) {
-		int have = slots(level);
-		return have < SLOT_LEVELS.length ? SLOT_LEVELS[have] : 0;
+		for (int required : SLOT_LEVELS) if (level < required) return required;
+		for (int required : ADVANCED_LEVELS) if (level < required) return required;
+		return 0;
 	}
 
 	public static int swapsLeft(int level, int used) {
@@ -59,7 +73,7 @@ public final class ElementSlotsRules {
 	public static String convertKey(String saved) {
 		String key = saved.toLowerCase(Locale.ROOT);
 		key = HEIRS.getOrDefault(key, key);
-		return ElementTable.BASES.contains(key) || ElementTable.isAdvanced(key) ? key : null;
+		return ElementTable.selectable(key) ? key : null;
 	}
 
 	/**

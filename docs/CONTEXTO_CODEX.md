@@ -94,7 +94,7 @@ retematizaron (p. ej., «Talismán maldito»).
 | Activas equipadas: 2 ranuras por rol, hasta 16 activas (v67) | `role/LoadoutCodec` (4 bits por ranura + marca de formato; lee los formatos de 2 y 3 bits) |
 | Colisión de las transformaciones (v26): caja y altura de ojos según la forma | `morph/MorphSize` + `MorphSizeRules`; mixin `PlayerEntity#getBaseDimensions` con `require = 0` |
 | Animaciones de lanzamiento de TODAS las habilidades (gesto, sello rúnico animado, remate por categoría de rol) e impactos | `ability/CastFx` (`onCast`, `impact`) — no dupliques estos efectos en cada habilidad |
-| Chamán (V103): 5 elementos base con afinidad por uso y 10 fusiones por mezcla al vuelo | `role/ElementTable`, `role/AffinityRules`, `ability/ElementEvolution`, `role/Fusion`, `ability/ElementMix`, `ability/ElementFusions`; ver `AGENTS.md` |
+| Chamán (V103): 5 elementos base más Luz y Sombra (nivel 40/50), afinidad por uso y 14 fusiones por mezcla al vuelo | `role/ElementTable`, `role/AffinityRules`, `ability/ElementEvolution`, `role/Fusion`, `ability/ElementMix`, `ability/ElementFusions`; ver `AGENTS.md` |
 | Legendarias (exclusividad opcional `legendaryExclusive`) | `unique/` |
 | Esbirros y torretas | `ability/Minions`, `ability/MinionBrain`, `ability/AbilityState` |
 | Filtro de objetivos (regla única) | `AbilityState.shouldBlockTarget` + `MobEntityMixin` + `BrainTargetFilter` |

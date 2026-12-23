@@ -1,7 +1,7 @@
 package dev.aptitudes.ability;
 
 /**
- * V103: cifras de las diez fusiones del Chamán. Lógica pura (sin Minecraft), con pruebas; la usa {@link ElementFusions}.
+ * V103: cifras de las catorce fusiones del Chamán. Lógica pura (sin Minecraft), con pruebas; la usa {@link ElementFusions}.
  * Los multiplicadores se aplican al daño de la activa que lanza la fusión; {@code r} es su rango efectivo.
  */
 public final class FusionRules {
@@ -33,7 +33,23 @@ public final class FusionRules {
 	// Imán
 	public static final float MAGNET_DAMAGE = 0.9f;
 	public static final double MAGNET_RADIUS = 5;
-	/** Pulsos del charco y de la zona: uno por segundo, después del golpe inicial. */
+	// Llama sagrada: igual que Luz sola contra no-muertos, más el fuego
+	public static final float HOLY_UNDEAD_DAMAGE = 2f;
+	// Agua bendita
+	public static final float HOLY_WATER_DAMAGE = 0.8f;
+	public static final double HOLY_WATER_RADIUS = 6;
+	// Fosa: zona que hunde
+	public static final double PIT_RADIUS = 3;
+	public static final int PIT_PULSES = 4;
+	/** Velocidad vertical con la que arrastra al suelo, también a los que vuelan. */
+	public static final double PIT_PULL = -0.6;
+	// Susurro: miedo
+	public static final float WHISPER_DAMAGE = 0.9f;
+	public static final int FEAR_TICKS = 40;
+	public static final double FEAR_DISTANCE = 8;
+	public static final double FEAR_SPEED = 1.3;
+	public static final int WHISPER_INVISIBILITY_TICKS = 60;
+	/** Pulsos del charco y de las zonas: uno por segundo, después del golpe inicial. */
 	public static final int PULSE_TICKS = 20;
 	/** «Fusión estable» no se repite antes de este tiempo (15 s). */
 	public static final int STEADY_COOLDOWN_TICKS = 300;
@@ -52,6 +68,15 @@ public final class FusionRules {
 	/** Curación de Madera, una vez por lanzamiento. */
 	public static float woodHeal(int r) {
 		return 2 + r;
+	}
+
+	/** Curación de Agua bendita a cada aliado, una vez por lanzamiento. */
+	public static float holyHeal(int r) {
+		return 2 + r;
+	}
+
+	public static float holyFlame(boolean undead) {
+		return undead ? HOLY_UNDEAD_DAMAGE : 1;
 	}
 
 	public static float plasma(boolean main) {
