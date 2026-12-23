@@ -20,7 +20,7 @@
 
 ## Sigue abierto (opcional)
 
-- [ ] **Validar en partida** Y1–Y5 (plan en `docs/V65_C5_TESTING_PLAN.md`, sección «En partida»). Sin datos reales.
+- [ ] **Validar en partida** Y1–Y5 (plan en `docs/historico/V65_C5_TESTING_PLAN.md`, sección «En partida»). Sin datos reales.
 - [ ] Logro «Resonancia perfecta» (grupo de 3+ con la misma piedra angular): no existe; solo está «Sinergista».
 - [ ] Estadística de «total de bonificadores aplicados»: no existe.
 - [ ] Tutorial: no menciona las sinergias (`tutorial/` no tiene referencias).

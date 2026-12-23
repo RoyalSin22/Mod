@@ -1,6 +1,6 @@
 # V90 — Catálogo de decoración y variantes: Torre en ruinas y Campamentos
 
-Estado: **banco de ideas concretas para elegir; sin código.** Desarrolla `docs/V90_DISENO_TORRE_Y_CAMPAMENTOS.md` (decisiones en su §1 y §8). Todos los bloques son **vanilla**;
+Estado: **banco de ideas concretas para elegir; sin código.** Desarrolla `docs/historico/V90_DISENO_TORRE_Y_CAMPAMENTOS.md` (decisiones en su §1 y §8). Todos los bloques son **vanilla**;
 lo que no se menciona lo decide Codex al proponer. Sin linajes, razas ni pactos (`AGENTS.md` §3): «culto», «ritual» y «orden» son solo ambientación.
 
 ## 1. Paletas (anillo de Amenaza × bioma)
