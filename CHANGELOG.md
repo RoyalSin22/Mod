@@ -5,6 +5,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Documentación (plan maestro, auditoría externa)
+- `docs/PLAN_MAESTRO_PENDIENTES.md` suma 26 puntos aprobados por el autor (de `ENT-1` a `PRO-1`), con diagnóstico, archivos y riesgo
+  de balance en la ficha AUD, y dos decisiones pendientes en §5. Sin cambios de código.
+
 ### Corregido (FIX-02 parte 1, piedra angular en el remate de combo)
 - El remate de combo (sinergia Y5) elegía la primera piedra angular por el orden interno de la lista. Con dos roles, 655 de las 1.230
   combinaciones con alguna válida elegían una sin efecto en el remate. Ahora manda la del rol principal y, si no hace nada, se

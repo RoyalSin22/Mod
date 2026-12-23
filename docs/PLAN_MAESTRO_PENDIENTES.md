@@ -109,6 +109,34 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | ART-1…5 | Arte y sonido | Iconos F2–F7, iconos de objetos, aldeano, efectos, sonidos y créditos | Encargos escritos | ChatGPT + Codex | Sí | P2–P3 | — |
 | QA-1 | Pruebas | Ronda en partida de todo lo «sin validar» | Guion listo (2026-12-22): `docs/QA1_RONDA_PRUEBAS.md` reúne en seis sesiones todo lo que está en `main` sin probar; falta que el autor juegue | Autor | Capturas | **P1** | INT-1, INT-2 |
 | QA-2 | Balance | Balance con datos reales | Sin hacer | Autor + Claude | No | P2 | QA-1, OPT-2 |
+| ENT-1 | Pruebas | Muñeco de entrenamiento con lectura de daño, sin XP ni botín | Sin hacer | Claude | Sí | P1 | — |
+| COOP-1 | Multijugador | Criterio único de contribución: daño, invocaciones, curación, mitigación y objetivos | Sin hacer | Claude | No | P1 | FIX-04, Autor |
+| CMB-1 | Combate | Ruptura de postura visible, aviso sonoro de ataques, interrumpir canalizaciones y resistencia progresiva al control en criaturas | Sin hacer | Claude | No | P2 | QA-1, ANI-2 |
+| BES-1 | Bestiario | Revelado por rareza: el Custodio pasa de 10 bajas a 2 para el lore | Sin hacer | Claude | No | P2 | — |
+| SIN-1 | Sinergias | Estados compartidos entre roles, empezando por 3 o 4 | Sin hacer | Claude | No | P2 | ENT-1, QA-2 |
+| SIN-2 | Sinergias | Primeras 6 parejas de roles y ataques coordinados con aliados | Sin hacer | ChatGPT (diseño) → Claude | No | P2 | SIN-1 |
+| SIN-3 | Sinergias | Reacciones ambientales del Chamán | Sin hacer | Claude | No | P3 | SIN-1, V103 fase 4 |
+| CAD-1 | Combate | Encadenamiento propio para los 16 roles que faltan | Sin hacer | Claude | No | P2 | QA-1 |
+| ROL-1 | Roles | Ficha y recursos visibles de los otros 15 roles | Sin hacer | Claude | No | P2 | — |
+| ROL-2 | Roles | Huecos mecánicos por rol, en tandas | Sin hacer | Claude | No | P3 | ROL-1, QA-2 |
+| INV-1 | Roles | Órdenes para esbirros y mascotas (defender, seguir, atacar, retirarse) y especialización | Sin hacer | Claude | No | P2 | QA-1 |
+| EVO-1 | Roles | Pruebas de Maestro propias de cada rol | Sin hacer | ChatGPT (diseño) → Claude | No | P3 | ROL-1 |
+| MOB-7 | Mobs | Modelos propios de Centinela, Oráculo, Campeón y Heraldo | Sin hacer | Autor/Codex + Claude | Sí | P2 | MOB-4 |
+| MOB-8 | Mobs | Criaturas intermedias de Niebla, Vigilia y templo; primero 2 o 3 | Sin hacer | Claude + autor | Sí | P3 | MOB-7, IA-3 |
+| MOB-9 | Mobs | Criaturas ambientales y neutrales | Sin hacer | Claude + autor | Sí | P3 | OPT-2 |
+| EVT-1 | Eventos | Niebla de almas en cinco etapas perceptibles | Sin hacer | Claude | No | P2 | FIX-03 |
+| EVT-2 | Eventos | Lluvia de brasas: restos, grietas, zonas y expedición | Sin hacer | Claude | Sí | P3 | MOB-6 |
+| EVT-3 | Eventos | Eclipse: sonido ambiente y consecuencias temporales | Sin hacer | Claude | No | P3 | DET-2, MOB-6 |
+| LOR-4 | Lore | Pistas parciales de las 4 entradas que hoy exigen la cripta | Sin hacer | Claude | No | P2 | — |
+| LOR-5 | Lore | Documento único de coherencia: Hoguera, élites, manchas, Vasos, dos roles, Amenaza | Sin hacer | Claude | No | P2 | — |
+| LOR-6 | Lore | Documentos y reliquias por rol | Sin hacer | Claude | No | P3 | LOR-5 |
+| ECO-1 | Economía | Inventario de fuentes y usos de cada material | Sin hacer | Claude | No | P2 | — |
+| ECO-2 | Economía | Usos para sobrantes, trofeos y contratos encadenados; sin monedas nuevas | Sin hacer | Claude | Sí | P3 | ECO-1 |
+| STR-4 | Estructuras | Restauración de estructuras | Sin hacer | Claude | Sí (concepto) | P3 | STR-1 |
+| HAB-1 | Habilidades | Variantes nuevas en los hitos 40 y 50 | Sin hacer | Claude | No | P3 | QA-2 |
+| PRO-1 | Progresión | Presentar mejor los niveles 25–50 | Sin hacer | Codex | No | P3 | UI-1 |
+
+Los 26 puntos desde `ENT-1` salen de la auditoría externa (2026-12-23, aprobados por el autor); detalle en §3, ficha AUD.
 
 ### Orden recomendado
 
@@ -116,6 +144,8 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 2. **OPT-1** y **IA-1** en paralelo con **STR-1/QA-1** (el autor prueba mientras Claude programa; no comparten archivos).
 3. MOB-1/3/5 sobre el marco de IA-1, con Codex en paralelo en UI-1, LOR-3 y GEN-1.
 4. El resto por prioridad.
+5. De la auditoría externa: cerrar QA-1 y los FIX abiertos; después ENT-1, BES-1, ECO-1 y ROL-1; COOP-1 cuando esté FIX-04.
+   SIN-1 y ROL-2 esperan a tener datos (QA-2).
 
 ---
 
@@ -518,6 +548,53 @@ QA-1 sigue el encargo **Q1** de `docs/PROMPTS_REDISENO.md`, ampliado con STR-1 y
 ningún valor por defecto cambia sin datos y sin permiso del autor. Ejecutor: el autor juega; Claude prepara los guiones, lee
 `run/logs/latest.log` y los informes de spark, y propone cambios con tabla antes/después.
 
+### AUD — Puntos de la auditoría externa
+
+Auditoría externa §3–17 sobre el commit `2a6ccb6`, contrastada con el código el 2026-12-23. Aquí están los 26 puntos nuevos; los
+errores FIX-01 a FIX-08 van aparte. Lo que ya cubren otros puntos (ANI-2, MOB-2/4/5/6, DET-2, QA-2, V101, V102) no se repite. Antes de empezar un
+punto hay que completar su ficha con el formato de §1.4 (implementación, imágenes y prompt). Las rutas parten de
+`src/main/java/dev/aptitudes/`; **(n)** es un archivo nuevo.
+
+| ID | Diagnóstico | Archivos | Riesgo de balance |
+|---|---|---|---|
+| ENT-1 | No existe. La telemetría V94 ya mide daño por habilidad, derivado, vanilla e invocaciones | `ability/CombatTelemetry`, bloque o entidad (n) | Bajo |
+| COOP-1 | Los criterios difieren: el Gran Osario exige daño propio y no cuenta invocaciones ni apoyo; el bestiario exige 64 bloques y la misma dimensión; los contratos avanzan para todo miembro conectado. La telemetría no registra mitigación | `boss/OsarioBossRules`, `party/PartyManager`, `contract/ContractManager`, `guide/GrimoireManager` | Medio: curación artificial y acciones repetidas |
+| CMB-1 | La postura (MEC-1) y los avisos de partículas dorado/rojo (INT-2) existen; el aviso común no tiene sonido. La resistencia entre jugadores es de V102, no de este punto | `mob/MobPosture`, `mob/ai/TelegraphedAttackGoal` | Medio |
+| BES-1 | `custodio` es `Kind.CREATURE` (1/3/5/10). Propuesta: raro 1/2/3/5, guardián 1/1/1/2, jefe excepcional 1/1/1/1 | `guide/BestiaryRules` | Nulo |
+| SIN-1 | Sangrado y marcas existen, pero aislados en cada rol. Deben tener duración, tope de acumulación y corte de recursión con `CombatEvents.MAX_DEPTH` | `ability/CombatEvents`, `BerserkerKit`, `NewRoles`, `Signatures`, reglas puras (n) | **Alto** |
+| SIN-2 | Encargo ya escrito: `docs/PROMPT_CHATGPT_SINERGIAS_ROLES.md` (Tabla A). Sin roles nuevos ni un bono para cada una de las 190 parejas | `ability/ExtraKits`, `ability/SynergyRules` | **Alto** |
+| SIN-3 | Hay 14 fusiones y ventaja por agua o lluvia; faltan coberturas, propagación del fuego por viento y similares | `ability/ElementFusions`, `ability/ElementEvolution` | Medio |
+| CAD-1 | `ChainStyles` solo distingue Bersérker, Lancero, Monje y Arcanista | `logic/ChainRules`, `ability/ChainStyles` | Medio |
+| ROL-1 | V99 §5 lo dejó pendiente tras los 5 pilotos; solo visibilidad | `ability/ExtraKits`, `ability/*Kit`, `docs/` | Nulo |
+| ROL-2 | V99 condiciona las mecánicas nuevas a tener datos. Lista de huecos debajo de esta tabla | `ability/*Kit`, `ability/*Rules` | **Alto** |
+| INV-1 | `MinionBrain` solo sigue y ataca; hay orden de ataque del Nigromante y silbato del Domador. Se conserva el presupuesto de 16 puntos (V95) | `ability/MinionBrain`, `item/BeastWhistleItem`, paquete C2S (n) | Medio |
+| EVO-1 | Hoy son recuentos (bajas, usos, almas). Tabla B de `docs/PROMPT_CHATGPT_SINERGIAS_ROLES.md` | `role/Evolution` | Bajo |
+| MOB-7 | Usan modelos vanilla y no están en MOB-4 | `boss/BossManager`, `boss/BossEntities`, modelos (n) | Medio |
+| MOB-8 | No hay capa intermedia propia. Contrastar con `docs/ENEMIGOS_DISENO.md` y `docs/IDEAS_v47_v55.md` §3 (Tejedor de Ecos) | `mob/SpawnTableRules`, `mob/ai/MobMoves`, entidades (n) | Medio |
+| MOB-9 | No existen | `mob/ModSpawns`, entidades (n) | Bajo |
+| EVT-1 | La Niebla no tiene etapas; el Gran Osario aparece al porcentaje configurado | `event/WorldEventManager`, `event/SoulFogRules` | Bajo si no cambia apariciones |
+| EVT-2 | Hoy son meteoritos con botín mineral. Las expediciones ya existen (`event/ExpeditionRules`) | `event/WorldEventManager`, `event/StrongEventRules` | Medio: botín |
+| EVT-3 | El oscurecimiento progresivo ya existe (`EclipseRules.intensity`) y el presagio es DET-2 | `event/EclipseManager` | Bajo |
+| LOR-4 | `chronology.council_three_ways`, `faction.concordance`, `cosmology.veil_frontier` y `faction.permanence` dependen de una cripta opcional | `guide/LoreCatalog`, `guide/LoreRules` | Nulo |
+| LOR-5 | Las respuestas están repartidas o sin escribir | `docs/lore/` | Nulo |
+| LOR-6 | La función histórica y las 60 sendas ya están en `docs/lore/03_GREMIOS.md` y `04_DOCTRINAS_Y_SENDAS.md`. Solo oficio o gremio (`AGENTS.md` §3) | `guide/LoreCatalog`, idiomas | Nulo |
+| ECO-1 | `tower_core`, `shrine_sigil` y `warlord_medallion` no tienen receta | `docs/BALANCE.md`, recetas y botín | Nulo |
+| ECO-2 | Los contratos no se encadenan | `contract/ContractRules`, recetas | Medio |
+| STR-4 | No existe | `world/`, estado persistente (n) | Bajo |
+| HAB-1 | Las 10 habilidades ya tienen hitos 10–50; sería contenido encima, no sustitución | `logic/SkillMilestones` | Medio |
+| PRO-1 | Ya hay nodos en 34/36/38 y 42/45/48; solo cambia la presentación | cliente `screen/RolesScreen`, idiomas | Nulo |
+
+**Huecos de ROL-2:** Marcial: Katas con resultados distintos, estilo Tortuga y combate montado. Arcana y Sombra: gasto variable de
+cargas, recarga anticipada, tramos de Corrupción y forma favorita. Guardián y Artesanía: melodías del Bardo, modos de torre y
+formaciones del arsenal.
+
+**Descartado o aplazado:** esquiva perfecta, Grulla con esquiva y disparo tras esquiva (EST-2 aplazado); un bono por cada pareja y
+roles nuevos; ritmo sincronizado del Bardo; cancelar habilidades y ataques descendentes; lore de rol basado en origen o herencia.
+
+**Para QA-2:** la telemetría no registra el daño mitigado ni las veces que se alcanza `maxDamageMultiplier` (×6). Por cálculo, con las tasas por
+defecto, reunir los materiales de criatura del Ancla pide unas 65 bajas de la Niebla con un 90 % de probabilidad, y 108 si se suma
+la Llave del Velo; falta medir cuántas permite un evento real.
+
 ---
 
 ## 4. Cómo pedirle ayuda a Codex
@@ -549,3 +626,6 @@ Reparto inicial propuesto para trabajar **en paralelo sin chocar**:
 3. **MOB-6:** ¿criaturas propias para Eclipse y Lluvia de brasas, o vanilla con afijos?
 4. **MEM:** ¿«liberar memoria» se refiere al servidor del juego (OPT-1), a tu equipo de desarrollo, o a otra cosa?
 5. **CFG-2:** ¿SOFTCAP es el valor por defecto definitivo?
+6. **Mercader (ECO-1):** `docs/PLAN_IDENTIDAD_ROLES.md` dice que ninguna habilidad puede generar esmeraldas, pero `MerchantKit` las
+   suelta al matar élites y campeones (N9) y entrega una periódica (N2). ¿Son excepciones o se corrigen?
+7. **COOP-1:** ¿los contratos de grupo deben exigir cercanía, como el bestiario?
