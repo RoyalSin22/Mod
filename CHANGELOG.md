@@ -5,6 +5,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (FIX-01, reparto del Gran Osario)
+- El golpe que mata al Gran Osario ya cuenta para el mínimo de `osarioBossMinDamagePercent`. Antes se anotaba después del reparto y
+  quien llegaba al mínimo justo con ese golpe se quedaba sin trofeo. Ahora el daño se anota en `applyDamage`, antes de `onDeath`.
+- El reparto se cierra una sola vez: `OsarioBossRules.settle` elige a los jugadores y vacía las cuentas de daño. Pruebas del umbral
+  exacto en `OsarioBossRulesTest`. El daño de las invocaciones sigue sin contar. **Sin probar en partida.**
+
 ### Documentación (ART-5, créditos y licencias)
 - `CREDITS.md` actualizado: procedencia de cada parte del arte (IA con su encargo, programa, Blockbench o «por confirmar»), audio,
   textos y código; quita unas líneas del README que se habían colado en sus notas.
