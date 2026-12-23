@@ -4474,7 +4474,7 @@
   "config.aptitudes.field.mobTactics": "Le Gardien et le Scorificateur de fer tournent autour de vous en attendant leur tour, vous prennent de flanc ; le Gardien garde ses distances.",
   "config.aptitudes.field.mobPosture": "Ossuaire, Errant, Gardien et Scorificateur ont une posture : brisée, ils sont étourdis 2 s et exposés. Leur point faible en retire le double.",
   "config.aptitudes.field.elementAffinities": "Les créatures du mod subissent un quart de dégâts en plus de leurs éléments faibles et un quart en moins de ceux qu’elles résistent.",
-  "config.aptitudes.field.modSpawnScale": "Fréquence des créatures du mod dans la nature, la Brume, la Pluie et la Crypte (100 = normal, 0 = aucune, 200 = double). Nature : redémarrer.",
+  "config.aptitudes.field.modSpawnScale": "Créatures du mod dans la nature, la Brume, la Pluie et la Crypte (100 = normal, 0 = aucune ; nature : redémarrer). De 0 à 4, aucun matériau pour l’Ancre du voile.",
   "config.aptitudes.field.primaryAffinityBonus": "Bonus quand un attribut correspond à votre classe principale.",
   "config.aptitudes.field.secondaryAffinityBonus": "Bonus quand un attribut correspond à une classe secondaire.",
   "config.aptitudes.field.soulsBloodstain": "En mourant, votre XP reste dans une tache récupérable là où vous êtes tombé.",

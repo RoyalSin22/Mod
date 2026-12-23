@@ -49,6 +49,8 @@ el Osario y el Errante naturales son más raros que una bruja.
 
 Entero de 0 a 200, por defecto 100 (las cifras de la tabla). Escala la parte de los mobs del mod en las apariciones
 naturales, la Niebla, la Lluvia y la Cripta. 0 los quita de esas fuentes y 200 los duplica.
+- **De 0 a 4 (FIX-03):** el 10 % del Osario y del Errante en la Niebla redondea a 0 y no se consiguen los materiales del Ancla
+  del Velo. Lo avisan el tooltip de la opción y el registro al cargar la configuración.
 - **Niebla y Cripta:** si los dos porcentajes escalados pasan de 100, se reparten en proporción, así que el resto vanilla
   nunca es negativo.
 - **Lluvia de brasas:** se escala solo el peso del Escorificador; la tirada usa el nuevo total.
