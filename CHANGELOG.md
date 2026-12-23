@@ -11,6 +11,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   Eclipse, Amenaza, parada tardía y reinicio propio). Normal son exactamente los valores por defecto; nada se sale de los límites
   (`ConfigProfileRulesTest`). El resto de la configuración no cambia y no se cambia ningún valor por defecto. **Sin probar en partida.**
 
+### Corregido (FIX-08, pruebas de Herbolista y Druida en bucle)
+- **Flores y brotes con rendimiento decreciente**, el mismo del Ingeniero (`xpDiminishing*`): a partir de 20 por minuto la XP de rol baja.
+- **La prueba de Maestro no cuenta repeticiones:** ni romper una flor que colocó un jugador, ni plantar donde ya se plantó sin que
+  después se talara un árbol allí. Antes bastaba con colocar y romper la misma flor (500) o el mismo brote (300).
+- Cultivos maduros, antorcha brillante y bayas siguen dando XP completa y cuentan siempre.
+- `PlacementTracker` ahora marca también las flores (antes ninguna planta) y la marca se consulta una sola vez por rotura, en `XpEvents`,
+  que pasa el resultado a `RoleEvents.onHarvest`. Los huecos plantados se guardan solo en memoria: reiniciar el servidor los olvida.
+- Pruebas: `GatherRulesTest`. **Sin probar en partida.**
+
 ### Añadido (EST-1, postura del Chamán, 2026-12-22)
 - Con el rediseño V103 ya en `main` (su arma sigue siendo el orbe elemental), el Chamán tiene postura de **Foco arcano**: orbe a la altura del pecho
   entre las dos manos (`stance_elementalist`) y la mecánica de esa plantilla (+10 % de energía y −2 de armadura en combate; +25 % de energía fuera
