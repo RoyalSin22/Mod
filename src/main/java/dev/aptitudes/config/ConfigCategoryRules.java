@@ -70,7 +70,7 @@ public final class ConfigCategoryRules {
 				eclipseMobDamageMultiplier eclipseEliteChance eclipseChampionChance eclipseHeraldEnabled eclipseSurvivorRoleXp
 				eclipseSurvivorCombatXp eclipseTotalityBonus eclipseMobArmor eclipseArmorChance eclipsePenumbraWaveSize
 				eclipseTotalityWaveSize eclipseMinElitesPerWave eclipseMinChampionsTotality eclipseGuaranteedEliteArmor
-				eclipseSummonCooldownDays worldEventWeightEclipse worldEventWeightSoulFog worldEventWeightEmberRain
+				eclipseSummonCooldownDays eclipseSummonWarningSeconds worldEventWeightEclipse worldEventWeightSoulFog worldEventWeightEmberRain
 				emberRainLargeChance emberRainHugeChance emberRainMobChance emberRainCooldownDays fogCooldownDays fogDurationTicks
 				expeditionZoneRadius expeditionTimeLimitMinutes expeditionRewardEmeralds expeditionRewardSoulShards
 				""");
