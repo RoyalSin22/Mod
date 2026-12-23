@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.item.AscendedArmor;
 import dev.aptitudes.item.AscendedRules;
@@ -139,7 +140,7 @@ public final class RoleArmorSets {
 				case HERBALIST -> {
 					p.removeStatusEffect(StatusEffects.POISON);
 					p.removeStatusEffect(StatusEffects.HUNGER);
-					if (server.getTicks() % 100 < 20 && p.getHealth() < p.getMaxHealth()) p.heal(1.0f);
+					if (server.getTicks() % 100 < 20 && p.getHealth() < p.getMaxHealth()) CombatEvents.heal(p, p, 1.0f, HealRules.Kind.REGEN);
 				}
 				case NECROMANCER -> p.removeStatusEffect(StatusEffects.WITHER);
 				case DRUID -> {
@@ -261,10 +262,10 @@ public final class RoleArmorSets {
 	/** Tras calcular el daño saliente: robo de vida del Nigromante. */
 	public static void afterOutgoing(ServerPlayerEntity player, float damage) {
 		if (damage > 0 && has(player, Role.NECROMANCER) && player.getHealth() < player.getMaxHealth()) {
-			player.heal(damage * 0.10f);
+			CombatEvents.heal(player, player, damage * 0.10f, HealRules.Kind.LIFESTEAL);
 		}
 		if (damage > 0 && has(player, Role.WARLOCK) && player.getHealth() < player.getMaxHealth()) {
-			player.heal(damage * 0.08f);
+			CombatEvents.heal(player, player, damage * 0.08f, HealRules.Kind.LIFESTEAL);
 		}
 	}
 

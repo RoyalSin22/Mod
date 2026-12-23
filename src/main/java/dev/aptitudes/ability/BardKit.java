@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.party.PartyManager;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleManager;
@@ -125,11 +126,11 @@ public final class BardKit {
 				e.damage(KitSupport.magic(p), damage);
 				KitSupport.effect(e, StatusEffects.WEAKNESS, 40, 0);
 			}
-			p.heal(FINALE_HEAL);
+			CombatEvents.heal(p, p, FINALE_HEAL, HealRules.Kind.SUPPORT);
 			KitSupport.effect(p, StatusEffects.STRENGTH, 40, 0);
 			for (var ally : Targeting.playersAround(p, FINALE_RADIUS)) {
 				if (ally == p) continue;
-				ally.heal(FINALE_HEAL);
+				CombatEvents.heal(p, ally, FINALE_HEAL, HealRules.Kind.SUPPORT);
 				KitSupport.effect(ally, StatusEffects.STRENGTH, 40, 0);
 			}
 			ParticleFx.ring(p.getServerWorld(), p.getPos().add(0, 0.3, 0), FINALE_RADIUS, ParticleTypes.NOTE, 40);
@@ -191,7 +192,7 @@ public final class BardKit {
 	/** Pulso del compás: matar cura a los aliados cercanos. */
 	public static void onKill(ServerPlayerEntity p, LivingEntity victim) {
 		if (RoleManager.activeRank(p, N + "7") <= 0) return;
-		for (var ally : Targeting.playersAround(p, BEAT_RADIUS)) ally.heal(BEAT_HEAL);
+		for (var ally : Targeting.playersAround(p, BEAT_RADIUS)) CombatEvents.heal(p, ally, BEAT_HEAL, HealRules.Kind.SUPPORT);
 		Targeting.burst(p.getServerWorld(), ParticleTypes.NOTE, p, 6, 0.5);
 	}
 

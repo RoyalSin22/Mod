@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.logic.AttributeApplier;
 import dev.aptitudes.role.Element;
@@ -94,7 +95,7 @@ public final class ElementEffects {
 			case WATER -> {
 				target.damage(source, damage);
 				target.extinguish();
-				p.heal(1 + r);
+				CombatEvents.heal(p, p, 1 + r, HealRules.Kind.SELF);
 			}
 			case SHADOW -> {
 				target.damage(source, damage);
@@ -160,7 +161,7 @@ public final class ElementEffects {
 			}
 			case WATER -> {
 				for (PlayerEntity ally : Targeting.playersAround(p, radius)) {
-					CombatEvents.heal(p, ally, 2 + r);
+					CombatEvents.heal(p, ally, 2 + r, HealRules.Kind.SUPPORT);
 					ally.extinguish();
 				}
 				hostiles.forEach(e -> {
@@ -177,7 +178,7 @@ public final class ElementEffects {
 				effect(p, StatusEffects.INVISIBILITY, 60, 0);
 			}
 			case LIGHT -> {
-				for (PlayerEntity ally : Targeting.playersAround(p, radius)) CombatEvents.heal(p, ally, 2 + r);
+				for (PlayerEntity ally : Targeting.playersAround(p, radius)) CombatEvents.heal(p, ally, 2 + r, HealRules.Kind.SUPPORT);
 				hostiles.forEach(e -> {
 					e.damage(source, e.getType().isIn(EntityTypeTags.UNDEAD) ? damage * 2 : damage);
 					effect(e, StatusEffects.GLOWING, 100, 0);

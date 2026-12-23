@@ -248,6 +248,9 @@ sincronización va y vuelve completo y rechaza tamaños absurdos), `LoreCatalogT
 6 idiomas). En partida (pendiente): 1) abrir el Grimorio y ver «Crónicas» con 3/18; 2) iniciar la Niebla con el aldeano y
 comprobar que aparecen «La Huella de los Caídos» y su crónica; 3) sobrevivir a dos Eclipses para revelar «El juramento sin cumplir»; lo mismo con la Lluvia de brasas, la caída del Custodio, la
 cámara de diamante, el Eclipse (inicio y final) y la Cripta; 4) comprobar el desplazamiento de textos largos y el botón Volver.
+5) **Avisos (MEM-1):** al convocar la Niebla o la Lluvia, al caer el Custodio, al completar la cámara de diamante, al sacrificar el
+Damnorath y al terminar el Eclipse sale una línea morada en cursiva en el chat (una sola vez por jugador); al entrar con un
+mundo antiguo no sale ninguna. Prueba automática: `guide/LoreNoticeRulesTest`.
 
 ## V70 — Templo del Custodio hondo
 
@@ -2566,3 +2569,16 @@ seguidos.
 9. **Contagio:** remata a un enemigo envenenado o ardiendo junto a otros dos: se contagian, como mucho 5 s.
 10. **Legión:** con esbirros heridos cerca, se curan, y tú también si te falta vida. Sin esbirros no salta.
 11. **Fortuna:** el rematado muestra partículas verdes; matarlo en 5 s da botín extra la mitad de las veces. Un jefe no se marca.
+
+## FIX-06: sinergia de movimiento (sin probar)
+
+1. Con senda de velocidad o esquiva, comparar con y sin sinergia la distancia de Parpadeo (8/10/12 → 9,6/12/14,4) y el alcance de Paso sombrío y Garfio.
+2. Propulsores, Estocada y Patada voladora: medir el avance; la altura de los Propulsores no cambia.
+3. Abalanzarse y Salto de espadachín a máximo alcance: el golpe debe seguir llegando.
+4. El tooltip del árbol dice «radio», «alcance» o «impulso» según la activa.
+
+## FIX-04: curaciones por tipo (sin probar)
+
+1. Con un rol de Apoyo en postura, curar a un aliado herido con una habilidad: +10 %, partículas y sonido.
+2. Drenaje de almas, Estus y regeneración pasiva: sin +10 % y sin señal de curación.
+3. `/aptitudes telemetry`: «curación de apoyo» solo sube con apoyo; el resto aparece en «otra» desglosado.

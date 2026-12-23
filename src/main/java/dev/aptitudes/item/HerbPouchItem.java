@@ -1,5 +1,7 @@
 package dev.aptitudes.item;
 
+import dev.aptitudes.ability.CombatEvents;
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.effect.StatusEffects;
@@ -39,7 +41,7 @@ public class HerbPouchItem extends Item {
 		if (!world.isClient() && user instanceof ServerPlayerEntity player) {
 			var data = RoleManager.get(player);
 			int level = data.isActive(Role.HERBALIST) ? data.level(Role.HERBALIST) : 0;
-			player.heal(4.0f + level * 0.2f);
+			CombatEvents.heal(player, player, 4.0f + level * 0.2f, HealRules.Kind.ITEM);
 			player.removeStatusEffect(StatusEffects.POISON);
 			player.getItemCooldownManager().set(this, COOLDOWN_TICKS);
 			stack.decrementUnlessCreative(1, player);

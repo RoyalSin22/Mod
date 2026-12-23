@@ -7,9 +7,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class Y1RulesTest {
-	private static final PathProfile SPEED = new PathProfile(true, false, false, false, false, false, false);
-	private static final PathProfile CRIT = new PathProfile(false, true, false, false, false, false, false);
-	private static final PathProfile MINION = new PathProfile(false, false, false, true, false, false, false);
+	private static final PathProfile SPEED = new PathProfile(true, false, false, false, false, false, false, false);
+	private static final PathProfile CRIT = new PathProfile(false, true, false, false, false, false, false, false);
+	private static final PathProfile MINION = new PathProfile(false, false, false, true, false, false, false, false);
 
 	@Test
 	void classifiesBaseExtraAndEvolvedActives() {
@@ -56,8 +56,32 @@ class Y1RulesTest {
 
 	@Test
 	void energyNeedsBothEffects() {
-		assertEquals(0.9f, Y1Rules.energy(new PathProfile(false, false, false, false, true, false, true), 0.9), 1e-6);
-		assertEquals(1.0f, Y1Rules.energy(new PathProfile(false, false, false, false, true, false, false), 0.9));
-		assertEquals(1.0f, Y1Rules.energy(new PathProfile(false, false, false, false, false, false, true), 0.9));
+		assertEquals(0.9f, Y1Rules.energy(new PathProfile(false, false, false, false, true, false, true, false), 0.9), 1e-6);
+		assertEquals(1.0f, Y1Rules.energy(new PathProfile(false, false, false, false, true, false, false, false), 0.9));
+		assertEquals(1.0f, Y1Rules.energy(new PathProfile(false, false, false, false, false, false, true, false), 0.9));
+	}
+
+	@Test
+	void dodgePathsAlsoImproveMovement() {
+		PathProfile dodge = new PathProfile(false, false, false, false, false, false, false, true);
+		assertEquals(1.2f, Y1Rules.radius(dodge, "shadow_step", null, 1.2), 1e-6);
+		assertEquals(1.0f, Y1Rules.radius(dodge, "whirlwind", null, 1.2));
+		assertEquals(1.0f, Y1Rules.damage(dodge, "whirlwind", null, 1.15));
+	}
+
+	@Test
+	void everyMovementActiveSaysWhatItImproves() {
+		for (String id : new String[]{"leap_slam", "dragon_leap"}) {
+			assertEquals(Y1Rules.Improvement.RADIUS, Y1Rules.improvement(id, null), id);
+		}
+		assertEquals(Y1Rules.Improvement.RADIUS, Y1Rules.improvement("berserker_m5", "DASH"));
+		for (String id : new String[]{"shadow_step", "blink", "grapple", "pounce", "assassin_n4", "assassin_n6", "swordsman_n6",
+				"berserker_n10"}) {
+			assertEquals(Y1Rules.Improvement.REACH, Y1Rules.improvement(id, null), id);
+		}
+		for (String id : new String[]{"thrusters", "lunge", "flying_kick"}) {
+			assertEquals(Y1Rules.Improvement.IMPULSE, Y1Rules.improvement(id, null), id);
+		}
+		assertNull(Y1Rules.improvement("whirlwind", null));
 	}
 }

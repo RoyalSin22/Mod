@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.logic.AttributeApplier;
 import dev.aptitudes.morph.MorphForm;
@@ -63,7 +64,7 @@ public final class ShapeshifterKit {
 		LivingEntity target = Targeting.raycastLiving(p, BITE_RANGE);
 		if (target == null || !Targeting.isHostileImpactTarget(p, target)) return false;
 		target.damage(p.getDamageSources().playerAttack(p), (float) biteDamage(rank, KitSupport.scale()));
-		p.heal(biteHeal(rank));
+		CombatEvents.heal(p, p, biteHeal(rank), HealRules.Kind.SELF);
 		p.getServerWorld().spawnParticles(ParticleTypes.DAMAGE_INDICATOR, target.getX(), target.getBodyY(0.6), target.getZ(), 6, 0.3, 0.3, 0.3, 0.1);
 		KitSupport.sound(p, SoundEvents.ENTITY_WOLF_GROWL, 1.0f);
 		return true;
@@ -192,7 +193,7 @@ public final class ShapeshifterKit {
 			}
 			s.wasMorphed = morphed;
 			if (morphed && now % 60 == 0 && RoleManager.activeRank(p, N + "1") > 0) {
-				p.heal(metabolismHeal(RoleManager.activeRank(p, N + "1")));
+				CombatEvents.heal(p, p, metabolismHeal(RoleManager.activeRank(p, N + "1")), HealRules.Kind.REGEN);
 			}
 			if (s.furyUntil > 0 && !windowOpen(now, s.furyUntil)) {
 				s.furyUntil = 0;
