@@ -81,6 +81,7 @@ public final class ExtraKits {
 		amount = WeaponSummonerKit.incoming(p, source, amount);
 		amount = BardKit.incoming(p, source, amount);
 		MonkKit.onHurt(p, amount);
+		ElementForm.onHurt(p, source, amount); // V103: Forma de Fuego
 		amount = SwordsmanKit.incoming(p, source, amount);
 		return SwordsmanKit.lethal(p, amount);
 	}
