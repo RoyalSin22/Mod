@@ -152,7 +152,7 @@ final class AbilitiesExtra {
 		// Garfio: te impulsa hacia el bloque que miras (hasta 24 bloques).
 		Abilities.register("grapple", (p, r) -> {
 			Vec3d eye = p.getEyePos();
-			Vec3d end = eye.add(p.getRotationVec(1.0f).multiply(16 + 4 * r));
+			Vec3d end = eye.add(p.getRotationVec(1.0f).multiply((16 + 4 * r) * Targeting.movement(p)));
 			BlockHitResult hit = p.getWorld().raycast(new RaycastContext(eye, end, RaycastContext.ShapeType.COLLIDER,
 					RaycastContext.FluidHandling.NONE, p));
 			if (hit.getType() != HitResult.Type.BLOCK) return false;
@@ -366,15 +366,16 @@ final class AbilitiesExtra {
 		// Patada voladora: te lanzas y el primer enemigo sale despedido.
 		Abilities.register("flying_kick", (p, r) -> {
 			Vec3d facing = Targeting.horizontalFacing(p);
-			push(p, facing.multiply(1.5).add(0, 0.25, 0));
-			Box path = p.getBoundingBox().stretch(facing.multiply(5)).expand(0.5);
+			float k = Targeting.movement(p);
+			push(p, facing.multiply(1.5 * k).add(0, 0.25, 0));
+			Box path = p.getBoundingBox().stretch(facing.multiply(5 * k)).expand(0.5);
 			LivingEntity first = p.getWorld().getEntitiesByClass(LivingEntity.class, path, e -> Targeting.isHostileTo(p, e))
 					.stream().min(Comparator.comparingDouble(p::squaredDistanceTo)).orElse(null);
 			if (first != null) {
 				first.damage(p.getDamageSources().playerAttack(p), 5 + 2 * r);
 				first.takeKnockback(1.5 + 0.3 * r, -facing.x, -facing.z);
 			}
-			MonkFx.kick(p, facing.multiply(5), first != null); // V93
+			MonkFx.kick(p, facing.multiply(5 * k), first != null); // V93
 			return true;
 		});
 		// Cien puños: 8 golpes rápidos al objetivo cercano.
@@ -414,10 +415,11 @@ final class AbilitiesExtra {
 		// ---------------- Cambiaformas ----------------
 		// Abalanzarse: saltas hacia el objetivo y lo golpeas al llegar.
 		Abilities.register("pounce", (p, r) -> {
-			LivingEntity target = Targeting.raycastLiving(p, 14);
+			float k = Targeting.movement(p);
+			LivingEntity target = Targeting.raycastLiving(p, 14 * k);
 			if (target == null) return false;
 			Vec3d delta = target.getPos().subtract(p.getPos());
-			push(p, delta.normalize().multiply(Math.min(2.2, 0.8 + delta.length() * 0.12)).add(0, 0.35, 0));
+			push(p, delta.normalize().multiply(Math.min(2.2, 0.8 + delta.length() * 0.12) * k).add(0, 0.35, 0));
 			AbilityState.schedule(server(p), 8, () -> {
 				if (target.isAlive() && p.squaredDistanceTo(target) < 9) {
 					target.damage(p.getDamageSources().playerAttack(p), 4 + 2 * r);

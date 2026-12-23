@@ -76,7 +76,7 @@ public final class AssassinKit {
 
 	/** N4 Corte relámpago: te lanzas a la espalda del enemigo más cercano y lo golpeas. */
 	private static boolean lightningSlash(ServerPlayerEntity p, int rank) {
-		LivingEntity target = Targeting.raycastLiving(p, SLASH_RANGE);
+		LivingEntity target = Targeting.raycastLiving(p, SLASH_RANGE * Targeting.movement(p));
 		if (target == null || !Targeting.isHostileImpactTarget(p, target)) {
 			target = Targeting.hostilesAround(p, SLASH_RANGE).stream()
 					.min(Comparator.comparingDouble(e -> e.squaredDistanceTo(p))).orElse(null);
@@ -95,7 +95,7 @@ public final class AssassinKit {
 		for (int i = 0; i < CHAIN_JUMPS; i++) {
 			Vec3d at = from;
 			LivingEntity next = p.getServerWorld().getEntitiesByClass(LivingEntity.class,
-							new Box(at, at).expand(CHAIN_RANGE), e -> !chain.contains(e) && Targeting.isHostileImpactTarget(p, e))
+							new Box(at, at).expand(CHAIN_RANGE * Targeting.movement(p)), e -> !chain.contains(e) && Targeting.isHostileImpactTarget(p, e))
 					.stream().min(Comparator.comparingDouble(e -> e.squaredDistanceTo(at))).orElse(null);
 			if (next == null) break;
 			chain.add(next);

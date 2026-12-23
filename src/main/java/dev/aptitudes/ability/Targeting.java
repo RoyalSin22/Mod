@@ -63,6 +63,11 @@ public final class Targeting {
 						&& (!grouped || dev.aptitudes.party.PartyManager.isAlly(player, p)));
 	}
 
+	/** FIX-06: factor de sinergia de movimiento del lanzamiento en curso (1 fuera de él). Lo usan alcances e impulsos. */
+	public static float movement(ServerPlayerEntity player) {
+		return AbilityManager.synergyContext(player).radiusBonus();
+	}
+
 	/** Primera entidad viva en la línea de visión, sin atravesar bloques. */
 	@Nullable
 	public static LivingEntity raycastLiving(ServerPlayerEntity player, double range) {

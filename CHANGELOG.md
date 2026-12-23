@@ -14,6 +14,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   comparte esa espera. La cura por golpe fuera de la Forma no cambia.
 - **Sin probar en partida.**
 
+### Corregido (FIX-06, sinergia de movimiento Y1)
+- La bonificación de movimiento (`synergyBonusY1Radius`, ×1,20) solo llegaba a las activas que buscan enemigos alrededor. Ahora cada
+  activa de movimiento mejora algo:
+  - **Alcance**: Paso sombrío, Parpadeo, Garfio, Abalanzarse (también su impulso), Corte relámpago, Cadena de sombras (distancia entre
+    saltos), Salto de espadachín (también su tope de impulso) y Ragnarök.
+  - **Impulso**: Propulsores (solo horizontal), Estocada y Patada voladora (también el recorrido que golpea).
+  - **Radio**: Salto aplastante, Salto del dragón y las embestidas de Maestro/Definitivo, como hasta ahora.
+- **Cambio de equilibrio:** las sendas con **esquiva** activan también la mejora de movimiento (Mago C, Monje A y B, Espadachín A,
+  Cambiaformas B).
+- El tooltip del árbol dice «radio», «alcance» o «impulso» según la activa. **Sin probar en partida**: las distancias recorridas hay
+  que medirlas en el juego.
+
 ### Corregido (FIX-04, curaciones por el punto común)
 - `CombatEvents.heal()` ahora pide el **tipo** de curación (`logic/HealRules`, puro, con `HealRulesTest`), que separa tres decisiones:
   - **Bono de la postura de Apoyo (+10 %)**: solo el apoyo por una acción (habilidades, firmas, definitivas, combos de apoyo) y las dos
