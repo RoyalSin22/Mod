@@ -779,6 +779,7 @@ unavailable¦Você não pode escolher esse elemento.¦Vous ne pouvez pas choisir
 no_swaps¦Você não tem mais trocas de elemento. Ganha uma a cada 5 níveis.¦Il ne vous reste aucun échange d'élément. Vous en gagnez un tous les 5 niveaux.¦Du hast keine Elementwechsel mehr. Du erhältst alle 5 Stufen einen.
 swapped¦%s trocado por %s. Trocas restantes: %s¦%s remplacé par %s. Échanges restants : %s¦%s durch %s ersetzt. Verbleibende Wechsel: %s
 evolved¦%s evolui para %s!¦%s évolue en %s !¦%s entwickelt sich zu %s!
+technique_locked¦A técnica precisa de %s no nível 3.¦La technique demande %s au niveau 3.¦Die Technik braucht %s auf Stufe 3.
 rain_called¦O céu responde: começa a chover.¦Le ciel répond : il se met à pleuvoir.¦Der Himmel antwortet: Es beginnt zu regnen.
 rain_used¦Você já chamou a chuva hoje.¦Vous avez déjà appelé la pluie aujourd'hui.¦Du hast den Regen heute schon gerufen.
 rain_unavailable¦Você não pode chamar a chuva aqui agora.¦Vous ne pouvez pas appeler la pluie ici pour l'instant.¦Du kannst den Regen hier gerade nicht rufen.
@@ -861,7 +862,7 @@ merchant.desc¦Roleta: prêmio máximo, poder, cura completa, chuva de ouro, mal
 monk¦Nirvana¦Nirvana¦Nirwana
 monk.desc¦10 s intocável por criaturas, com Velocidade III, Força II e Supersalto.¦10 s intouchable par les créatures, avec Vitesse III, Force II et Sauts améliorés.¦10 s lang unantastbar für Kreaturen, mit Schnelligkeit III, Stärke II und Sprungkraft.
 elementalist¦Convergência Elemental¦Convergence élémentaire¦Elementare Konvergenz
-elementalist.desc¦Libera a explosão de todos os elementos dominados de uma só vez.¦Déchaîne l'explosion de tous vos éléments maîtrisés à la fois.¦Entfesselt den Ausbruch aller gemeisterten Elemente zugleich.
+elementalist.desc¦Libera todos os seus elementos de uma vez. Com os elementos dela no nível 2 ou mais, seu elemento ativo a transforma em uma suprema: Desintegração (Terra, Fogo, Vento), Dilúvio celeste (Água, Relâmpago, Vento) ou Dualidade (Luz, Sombra).¦Libère tous vos éléments à la fois. Si ses éléments sont au niveau 2 ou plus, votre élément actif la change en suprême : Désintégration (Terre, Feu, Vent), Déluge céleste (Eau, Foudre, Vent) ou Dualité (Lumière, Ombre).¦Entfesselt alle deine Elemente zugleich. Sind ihre Elemente auf Stufe 2 oder höher, macht dein aktives Element daraus eine höchste Fähigkeit: Desintegration (Erde, Feuer, Wind), Himmelsflut (Wasser, Blitz, Wind) oder Dualität (Licht, Schatten).
 shapeshifter¦Forma Primordial¦Forme primordiale¦Urgestalt
 shapeshifter.desc¦Torna-se um Defensor por 20 s: +20 de vida, Força II, Resistência II, Escuridão em jogadores próximos e Estrondo Sônico como poder.¦Devient un Warden pendant 20 s : +20 de santé, Force II, Résistance II, Ténèbres aux joueurs proches et Bang sonique comme pouvoir.¦Werde für 20 s zum Warden: +20 Leben, Stärke II, Resistenz II, Dunkelheit für nahe Spieler und Schallknall als Kraft.
 gunslinger¦Duelo ao Meio-Dia¦Duel à midi¦Zwölf Uhr mittags
@@ -878,6 +879,11 @@ tamer¦Rei das Feras¦Roi des bêtes¦König der Bestien
 tamer.desc¦Invoca um golem de ferro e 3 lobos aliados por 30 s.¦Invoque un golem de fer et 3 loups alliés pendant 30 s.¦Beschwört einen Eisengolem und 3 verbündete Wölfe für 30 s.
 """)
 
+add('supreme.aptitudes.', """
+disintegration¦Desintegração¦Désintégration¦Desintegration
+celestial_flood¦Dilúvio celeste¦Déluge céleste¦Himmelsflut
+duality¦Dualidade¦Dualité¦Dualität
+""")
 add('signature.aptitudes.', """
 berserker¦Rugido do Julgamento¦Rugissement du jugement¦Urteilsgebrüll
 berserker.desc¦Criaturas em 8 blocos perdem METADE da vida atual; você ganha Força III e Velocidade II (15 s).¦Les créatures dans un rayon de 8 blocs perdent la MOITIÉ de leur santé actuelle ; vous gagnez Force III et Vitesse II (15 s).¦Kreaturen im Umkreis von 8 Blöcken verlieren die HÄLFTE ihres aktuellen Lebens; du erhältst Stärke III und Schnelligkeit II (15 s).
@@ -1173,6 +1179,7 @@ crane¦Garça¦Grue¦Kranich
 neutral¦Sem postura¦Aucune posture¦Keine Haltung
 reaction_on¦Reação %ss¦Réaction %ss¦Reaktion %ss
 reaction_ready¦Troque de elemento¦Changez d'élément¦Element wechseln
+reaction_wait¦Reação em %ss¦Réaction dans %ss¦Reaktion in %ss
 """)
 
 add('fusion.aptitudes.', """
