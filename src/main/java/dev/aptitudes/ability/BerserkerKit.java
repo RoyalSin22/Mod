@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.Entity;
@@ -193,7 +194,7 @@ public final class BerserkerKit {
 
 	/** N10 Ragnarök: salta al punto señalado; al caer abre una fisura en línea que lanza y quema. */
 	private static boolean ragnarok(ServerPlayerEntity p, int rank) {
-		Vec3d target = Targeting.lookEnd(p, RAGNAROK_RANGE);
+		Vec3d target = Targeting.lookEnd(p, RAGNAROK_RANGE * Targeting.movement(p));
 		Vec3d flat = target.subtract(p.getPos()).multiply(1, 0, 1);
 		State s = state(p);
 		s.leapStarted = now(p);
@@ -311,7 +312,7 @@ public final class BerserkerKit {
 	/** Tras calcular el daño final: robo de vida del Juramento de sangre mientras dura Furia. */
 	public static void afterOutgoing(ServerPlayerEntity p, float damage) {
 		State s = STATES.get(p.getUuid());
-		if (s != null && damage > 0 && windowOpen(now(p), s.oathUntil)) p.heal((float) (damage * OATH_LIFESTEAL));
+		if (s != null && damage > 0 && windowOpen(now(p), s.oathUntil)) CombatEvents.heal(p, p, (float) (damage * OATH_LIFESTEAL), HealRules.Kind.LIFESTEAL);
 	}
 
 	/** Tras lanzar una activa (id del nodo en {@code key}): Juramento de sangre y Eco de batalla. */

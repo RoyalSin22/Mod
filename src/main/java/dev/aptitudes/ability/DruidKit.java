@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.logic.AttributeApplier;
 import dev.aptitudes.role.RoleManager;
@@ -79,7 +80,7 @@ public final class DruidKit {
 		float perPulse = (float) (regrowFraction(rank) * p.getMaxHealth() / REGROW_PULSES);
 		AbilityState.repeat(p.getServer(), REGROW_PULSES, REGROW_INTERVAL_TICKS, i -> {
 			if (!p.isAlive()) return;
-			p.heal(perPulse);
+			CombatEvents.heal(p, p, perPulse, HealRules.Kind.SELF);
 			Targeting.burst(p.getServerWorld(), ParticleTypes.HAPPY_VILLAGER, p, 8, 0.5);
 		});
 		KitSupport.sound(p, SoundEvents.BLOCK_GRASS_BREAK, 0.8f);
@@ -118,9 +119,9 @@ public final class DruidKit {
 				e.damage(KitSupport.magic(p), damage);
 				KitSupport.effect(e, StatusEffects.SLOWNESS, AWAKEN_ROOT_TICKS, 6);
 			}
-			p.heal(AWAKEN_HEAL);
+			CombatEvents.heal(p, p, AWAKEN_HEAL, HealRules.Kind.SUPPORT);
 			for (var ally : Targeting.playersAround(p, AWAKEN_RADIUS)) {
-				if (ally != p) ally.heal(AWAKEN_HEAL);
+				if (ally != p) CombatEvents.heal(p, ally, AWAKEN_HEAL, HealRules.Kind.SUPPORT);
 			}
 			ParticleFx.ring(p.getServerWorld(), p.getPos().add(0, 0.2, 0), AWAKEN_RADIUS, ParticleTypes.HAPPY_VILLAGER, 40);
 		});
@@ -153,13 +154,13 @@ public final class DruidKit {
 			});
 		}
 		State s = STATES.get(p.getUuid());
-		if (s != null && windowOpen(now, s.direUntil)) p.heal(DIRE_HEAL);
+		if (s != null && windowOpen(now, s.direUntil)) CombatEvents.heal(p, p, DIRE_HEAL, HealRules.Kind.SELF);
 		int season = RoleManager.activeRank(p, N + "9");
 		if (season > 0) {
 			s = state(p);
 			if (seasonReady(now, s.lastHurt, s.lastProc)) {
 				s.lastProc = now;
-				p.heal(seasonHeal(season));
+				CombatEvents.heal(p, p, seasonHeal(season), HealRules.Kind.SELF);
 				Targeting.burst(p.getServerWorld(), ParticleTypes.HAPPY_VILLAGER, p, 10, 0.5);
 			}
 		}
@@ -180,7 +181,7 @@ public final class DruidKit {
 			float heal = (float) (lethargyHeal(lethargy) * p.getMaxHealth());
 			AbilityState.schedule(p.getServer(), 1, () -> {
 				if (p.isAlive()) {
-					p.heal(heal);
+					CombatEvents.heal(p, p, heal, HealRules.Kind.SELF);
 					Targeting.burst(p.getServerWorld(), ParticleTypes.HAPPY_VILLAGER, p, 20, 0.6);
 				}
 			});

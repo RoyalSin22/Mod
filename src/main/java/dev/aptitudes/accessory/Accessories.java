@@ -1,5 +1,7 @@
 package dev.aptitudes.accessory;
 
+import dev.aptitudes.ability.CombatEvents;
+import dev.aptitudes.logic.HealRules;
 import com.mojang.serialization.Codec;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.elite.Elites;
@@ -118,7 +120,7 @@ public final class Accessories {
 			EnumSet<Accessory> eq = equipped(attacker);
 			if (eq.contains(Accessory.HUNTERS_TROPHY) && Elites.isElite(target)) amount *= 1.25f;
 			if (eq.contains(Accessory.RING_OF_THE_VAMPIRE) && attacker.getHealth() < attacker.getMaxHealth()) {
-				attacker.heal(amount * 0.05f);
+				CombatEvents.heal(attacker, attacker, amount * 0.05f, HealRules.Kind.LIFESTEAL);
 			}
 		}
 		return amount;
@@ -148,7 +150,7 @@ public final class Accessories {
 			if (!p.isAlive()) continue;
 			if (has(p, Accessory.AMULET_OF_THE_GROVE) && now - LAST_HURT.getOrDefault(p.getUuid(), -10_000) > 100
 					&& p.getHealth() < p.getMaxHealth()) {
-				p.heal(1.0f);
+				CombatEvents.heal(p, p, 1.0f, HealRules.Kind.REGEN);
 			}
 		}
 	}

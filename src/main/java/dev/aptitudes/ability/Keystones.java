@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.config.AptitudesConfig;
 import dev.aptitudes.network.KeystonePayload;
@@ -87,7 +88,7 @@ public final class Keystones {
 			if (attacker != null && AbilityState.isMinion(attacker)) {
 				ServerPlayerEntity owner = AbilityState.ownerOf(attacker);
 				if (owner != null && owner.isAlive() && has(owner, Template.LEGION)) {
-					owner.heal(KeystoneRules.legionHeal(damageTaken, Aptitudes.config().keystoneLegionLifesteal));
+					CombatEvents.heal(owner, owner, KeystoneRules.legionHeal(damageTaken, Aptitudes.config().keystoneLegionLifesteal), HealRules.Kind.LIFESTEAL);
 				}
 			}
 		});
@@ -263,7 +264,7 @@ public final class Keystones {
 	private static boolean carnage(ServerPlayerEntity player, AptitudesConfig cfg) {
 		float heal = KeystoneRules.carnageHeal(player.getMaxHealth(), cfg.keystoneCarnageHeal);
 		boolean applied = heal > 0 && player.getHealth() < player.getMaxHealth();
-		player.heal(heal);
+		CombatEvents.heal(player, player, heal, HealRules.Kind.SELF);
 		int ticks = (int) Math.round(cfg.keystoneCarnageHasteSeconds * 20);
 		if (ticks > 0 && player.addStatusEffect(new StatusEffectInstance(StatusEffects.HASTE, ticks, 1, false, true, true))) applied = true;
 		if (!applied) return false;
@@ -397,7 +398,7 @@ public final class Keystones {
 		if (!targets.contains(player)) targets.add(player);
 		for (PlayerEntity p : targets) {
 			if (p.getHealth() >= p.getMaxHealth()) continue;
-			p.heal(heal);
+			CombatEvents.heal(player, p, heal, HealRules.Kind.SUPPORT_PERIODIC);
 			healed = true;
 			player.getServerWorld().spawnParticles(ParticleTypes.HEART, p.getX(), p.getBodyY(1.0), p.getZ(), 2, 0.3, 0.2, 0.3, 0.0);
 		}
@@ -569,12 +570,12 @@ public final class Keystones {
 			if (minion.getWorld() != player.getWorld() || minion.squaredDistanceTo(player) > r2) continue;
 			near++;
 			if (minion.getHealth() >= minion.getMaxHealth()) continue;
-			minion.heal(ComboKeystoneRules.legionMinionHeal(minion.getMaxHealth()));
+			CombatEvents.heal(player, minion, ComboKeystoneRules.legionMinionHeal(minion.getMaxHealth()), HealRules.Kind.PET);
 			healed = true;
 			player.getServerWorld().spawnParticles(ParticleTypes.HEART, minion.getX(), minion.getBodyY(1.0), minion.getZ(), 2, 0.3, 0.2, 0.3, 0.0);
 		}
 		if (near > 0 && player.getHealth() < player.getMaxHealth()) {
-			player.heal(ComboKeystoneRules.legionOwnerHeal(near));
+			CombatEvents.heal(player, player, ComboKeystoneRules.legionOwnerHeal(near), HealRules.Kind.SELF);
 			healed = true;
 		}
 		if (healed) {

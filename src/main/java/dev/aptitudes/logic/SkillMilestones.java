@@ -1,5 +1,7 @@
 package dev.aptitudes.logic;
 
+import dev.aptitudes.ability.CombatEvents;
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.data.PlayerProgress;
 import dev.aptitudes.data.Skill;
@@ -327,7 +329,7 @@ public final class SkillMilestones {
 		PlayerProgress prog = ProgressManager.get(p);
 		boolean melee = source.getSource() == p;
 		boolean vanillaCrit = melee && p.fallDistance > 0 && !p.isOnGround() && !p.isClimbing() && !p.isTouchingWater();
-		if (vanillaCrit && prog.getLevel(Skill.COMBAT) >= 20) p.heal(2.0f);
+		if (vanillaCrit && prog.getLevel(Skill.COMBAT) >= 20) CombatEvents.heal(p, p, 2.0f, HealRules.Kind.SELF);
 		if (source.getSource() instanceof PersistentProjectileEntity) {
 			int archery = prog.getLevel(Skill.ARCHERY);
 			if (archery >= 10) target.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, 100, 0));

@@ -1766,6 +1766,8 @@ synergy.aptitudes.name.5¦Combos ↔ Pedras angulares¦Combos ↔ Clés de voût
 synergy.aptitudes.seen¦ativa¦active¦aktiv
 synergy.aptitudes.unseen¦ainda não¦pas encore¦noch nicht
 synergy.aptitudes.tip.radius¦Sinergia de trilha: +%s%% de raio¦Synergie de voie : +%s%% de rayon¦Pfadsynergie: +%s%% Radius
+synergy.aptitudes.tip.reach¦Sinergia de trilha: +%s%% de alcance¦Synergie de voie : +%s%% de portée¦Pfadsynergie: +%s%% Reichweite
+synergy.aptitudes.tip.impulse¦Sinergia de trilha: +%s%% de impulso¦Synergie de voie : +%s%% d'élan¦Pfadsynergie: +%s%% Schwung
 synergy.aptitudes.tip.damage¦Sinergia de trilha: +%s%% de dano¦Synergie de voie : +%s%% de dégâts¦Pfadsynergie: +%s%% Schaden
 synergy.aptitudes.tip.energy¦Sinergia de trilha: -%s%% de custo de mana¦Synergie de voie : -%s%% de coût en mana¦Pfadsynergie: -%s%% Manakosten
 """)

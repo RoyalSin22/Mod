@@ -53,7 +53,7 @@ public final class PathSynergyRules {
 	public static PathProfile profile(java.util.function.ToIntFunction<String> rankOf, Role role) {
 		int path = PathRules.chosenPath(rankOf, role.key());
 		if (path <= 0) return PathProfile.EMPTY;
-		boolean speed = false, crit = false, execute = false, minion = false, mana = false, health = false, resource = false;
+		boolean speed = false, crit = false, execute = false, minion = false, mana = false, health = false, resource = false, dodge = false;
 		for (PathRules.Step step : PathRules.Step.values()) {
 			String id = PathRules.nodeId(role.key(), path, step);
 			RoleTree.PathSpec spec = RoleTree.pathSpecs().get(id);
@@ -61,6 +61,7 @@ public final class PathSynergyRules {
 			PathEffect effect = spec.effect();
 			switch (effect) {
 				case SPEED -> speed = true;
+				case DODGE -> dodge = true;
 				case CRIT -> crit = true;
 				case EXECUTE -> execute = true;
 				case MINION_POWER -> minion = true;
@@ -70,6 +71,6 @@ public final class PathSynergyRules {
 				default -> { }
 			}
 		}
-		return new PathProfile(speed, crit, execute, minion, mana, health, resource);
+		return new PathProfile(speed, crit, execute, minion, mana, health, resource, dodge);
 	}
 }
