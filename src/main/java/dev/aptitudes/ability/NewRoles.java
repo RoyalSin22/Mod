@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.network.MechanicPayload;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleData;
@@ -250,7 +251,7 @@ public final class NewRoles {
 		Abilities.register("song_of_valor", (p, r) -> {
 			for (PlayerEntity ally : allies(p, 10)) {
 				effect(ally, StatusEffects.STRENGTH, 200, r >= 3 ? 1 : 0);
-				ally.heal(2.0f);
+				CombatEvents.heal(p, ally, 2.0f, HealRules.Kind.SUPPORT);
 			}
 			BardFx.song(p, BardFx.VALOR, 10); // V93
 			return true;
@@ -351,7 +352,7 @@ public final class NewRoles {
 				effect(pet, StatusEffects.ABSORPTION, 600, 0);
 				TamerFx.pet(p, pet, true); // V93
 			}
-			p.heal(Math.min(8, 2 * pets.size()));
+			CombatEvents.heal(p, p, Math.min(8, 2 * pets.size()), HealRules.Kind.SELF);
 			TamerFx.command(p, TamerFx.BOND, 24);
 			return true;
 		});
@@ -465,7 +466,9 @@ public final class NewRoles {
 		});
 		Ultimates.register(Role.BARD, (p, r) -> { // Himno de los héroes
 			for (PlayerEntity ally : allies(p, 20)) {
+				float before = ally.getHealth();
 				ally.setHealth(ally.getMaxHealth());
+				CombatEvents.measureHeal(p, ally, before, HealRules.Kind.SUPPORT_MEASURED);
 				effect(ally, StatusEffects.STRENGTH, 300, 1);
 				effect(ally, StatusEffects.RESISTANCE, 300, 1);
 				effect(ally, StatusEffects.ABSORPTION, 300, 3);
@@ -599,8 +602,8 @@ public final class NewRoles {
 	static void afterOutgoing(ServerPlayerEntity p, float damage, boolean direct) {
 		if (damage <= 0 || p.getHealth() >= p.getMaxHealth()) return;
 		int link = rank(p, "soul_link");
-		if (link > 0 && !direct) p.heal(damage * 0.04f * link);
-		if (state(p).avatarUntil > now(p)) p.heal(damage * 0.20f);
+		if (link > 0 && !direct) CombatEvents.heal(p, p, damage * 0.04f * link, HealRules.Kind.LIFESTEAL);
+		if (state(p).avatarUntil > now(p)) CombatEvents.heal(p, p, damage * 0.20f, HealRules.Kind.LIFESTEAL);
 	}
 
 	// ======================================================== Pasivas (recibir)
@@ -639,7 +642,7 @@ public final class NewRoles {
 		int ward = rank(p, "demonic_ward");
 		if (ward > 0 && attacker != null && p.getRandom().nextFloat() < 0.1f * ward) {
 			effect(attacker, StatusEffects.WITHER, 40, 0);
-			p.heal(1.0f);
+			CombatEvents.heal(p, p, 1.0f, HealRules.Kind.SELF);
 		}
 		// Domador – Instinto protector
 		int protect = rank(p, "protective_instinct");
@@ -665,11 +668,11 @@ public final class NewRoles {
 		if (trophy > 0) p.getInventory().insertStack(new ItemStack(Items.ARROW, 1 + trophy));
 		int feast = rank(p, "soul_feast");
 		if (feast > 0) {
-			p.heal(2 * feast);
+			CombatEvents.heal(p, p, 2 * feast, HealRules.Kind.SELF);
 			addEnergy(p, 10);
 		}
 		int feral = rank(p, "feral_feast");
-		if (feral > 0) for (TameableEntity pet : pets(p, 16)) pet.heal(2 * feral);
+		if (feral > 0) for (TameableEntity pet : pets(p, 16)) CombatEvents.heal(p, pet, 2 * feral, HealRules.Kind.SUPPORT);
 		MARKS.remove(victim.getUuid());
 	}
 
@@ -756,7 +759,7 @@ public final class NewRoles {
 		}
 		int melody = rank(p, "soothing_melody");
 		if (melody > 0 && now % 100 < 20) {
-			for (PlayerEntity ally : allies(p, 8)) ally.heal(0.5f * melody);
+			for (PlayerEntity ally : allies(p, 8)) CombatEvents.heal(p, ally, 0.5f * melody, HealRules.Kind.SUPPORT_PERIODIC);
 		}
 		// Brujo – la corrupción se pierde a los 10 s sin lanzar.
 		if (s.corruptionUntil <= now) s.corruption = 0;

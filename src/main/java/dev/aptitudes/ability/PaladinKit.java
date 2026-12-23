@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.party.PartyManager;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.Entity;
@@ -65,7 +66,7 @@ public final class PaladinKit {
 		ServerWorld world = p.getServerWorld();
 		Vec3d end = target.getPos().add(0, target.getHeight() / 2, 0);
 		if (target instanceof ServerPlayerEntity ally && PartyManager.isAlly(p, ally)) {
-			ally.heal(rayHeal(rank));
+			CombatEvents.heal(p, ally, rayHeal(rank), HealRules.Kind.SUPPORT);
 			Targeting.particleLine(world, ParticleFx.dust(0xFFF59D, 1.3f), p.getEyePos(), end);
 			Targeting.burst(world, ParticleTypes.HAPPY_VILLAGER, ally, 14, 0.5);
 		} else if (Targeting.isHostileImpactTarget(p, target)) {
@@ -161,7 +162,7 @@ public final class PaladinKit {
 				boolean undead = e.getType().isIn(EntityTypeTags.UNDEAD);
 				e.damage(KitSupport.magic(p), (float) pillarDamage(undead, KitSupport.scale()));
 			}
-			for (ServerPlayerEntity ally : alliesAround(p, spot, PILLAR_RADIUS)) ally.heal(PILLAR_HEAL);
+			for (ServerPlayerEntity ally : alliesAround(p, spot, PILLAR_RADIUS)) CombatEvents.heal(p, ally, PILLAR_HEAL, HealRules.Kind.SUPPORT);
 			ParticleFx.column(world, spot, 8, ParticleTypes.END_ROD, 24);
 			ParticleFx.ring(world, spot.add(0, 0.1, 0), PILLAR_RADIUS, ParticleTypes.END_ROD, 32);
 		});
@@ -213,7 +214,7 @@ public final class PaladinKit {
 		if (rank <= 0) return;
 		float heal = triumphHeal(rank);
 		for (ServerPlayerEntity ally : alliesAround(p, p.getPos(), TRIUMPH_RADIUS)) {
-			ally.heal(heal);
+			CombatEvents.heal(p, ally, heal, HealRules.Kind.SUPPORT);
 			Targeting.burst(p.getServerWorld(), ParticleTypes.HAPPY_VILLAGER, ally, 6, 0.4);
 		}
 	}
@@ -233,7 +234,7 @@ public final class PaladinKit {
 			s.lastPos = p.getPos();
 			if (s.stillTicks >= PRAYER_STILL_TICKS && s.stillTicks % 20 == 0) {
 				for (ServerPlayerEntity ally : alliesAround(p, p.getPos(), PRAYER_RADIUS)) {
-					ally.heal(prayerHeal(prayer));
+					CombatEvents.heal(p, ally, prayerHeal(prayer), HealRules.Kind.SUPPORT_PERIODIC);
 					Targeting.burst(p.getServerWorld(), ParticleTypes.HAPPY_VILLAGER, ally, 4, 0.3);
 				}
 				ParticleFx.ring(p.getServerWorld(), p.getPos().add(0, 0.1, 0), PRAYER_RADIUS, ParticleTypes.END_ROD, 24);
