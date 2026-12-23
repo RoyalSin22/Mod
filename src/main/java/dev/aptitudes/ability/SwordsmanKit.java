@@ -107,7 +107,7 @@ public final class SwordsmanKit {
 
 	/** N6 Salto de espadachín: saltas sobre un enemigo y lo golpeas desde arriba al caer. */
 	private static boolean swordLeap(ServerPlayerEntity p, int rank) {
-		LivingEntity target = Targeting.raycastLiving(p, LEAP_RANGE);
+		LivingEntity target = Targeting.raycastLiving(p, LEAP_RANGE * Targeting.movement(p));
 		if (target == null || !Targeting.isHostileImpactTarget(p, target)) {
 			target = Targeting.hostilesAround(p, LEAP_RANGE).stream()
 					.min(Comparator.comparingDouble(e -> e.squaredDistanceTo(p))).orElse(null);
@@ -116,7 +116,8 @@ public final class SwordsmanKit {
 		LivingEntity victim = target;
 		Vec3d delta = victim.getPos().subtract(p.getPos()).multiply(1, 0, 1);
 		Vec3d velocity = delta.multiply(1 / 8.0);
-		if (velocity.length() > 1.3) velocity = velocity.normalize().multiply(1.3);
+		double cap = 1.3 * Targeting.movement(p);
+		if (velocity.length() > cap) velocity = velocity.normalize().multiply(cap);
 		p.setVelocity(velocity.x, 0.7, velocity.z);
 		p.velocityModified = true;
 		p.fallDistance = 0;
