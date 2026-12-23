@@ -1,7 +1,8 @@
 # V103 — Chamán: elementos, evolución y mezclas (diseño aprobado; fase 1 en código)
 
 Rol `ELEMENTALIST` (el Chamán). El autor aprobó el diseño completo el 2026-12-22, incluidas las cifras marcadas **[propuesta]** y los nombres
-«Furia elemental» y «Marejada». La **fase 1 está en código** (sin probar en partida); las fases 2–4, pendientes. Las cifras viven en clases
+«Furia elemental» y «Marejada». Las **fases 1 a 3 están en código** (sin probar en partida). La fase 4 tiene el detalle propuesto en §11,
+**pendiente de aprobación del autor**. Las cifras viven en clases
 puras con JUnit.
 
 ## 1. Idea
@@ -186,3 +187,48 @@ dentro de esa lista: se recalcula después de convertir.
 - **Conversión:** es el punto delicado; necesita pruebas JUnit con cada elemento antiguo y una copia de un mundo real.
 - **PvP:** los efectos siguen siendo solo contra criaturas, como ahora.
 - **Textos:** muchos nombres nuevos en 11 idiomas; siempre por los catálogos de `tools/lang`.
+
+## 11. Fase 4: detalle propuesto (PENDIENTE DE APROBACIÓN, sin código)
+
+Las secciones 4 y 6 fijan qué piezas hay, pero no qué hace cada una por elemento. Todo este apartado es **[propuesta]**. El daño de Técnica,
+Tótem y Forma pasa por `extraSkillDamageScale`, la ventaja elemental y las afinidades de MEC-2, como el resto del rol.
+
+### Por elemento
+
+| Elemento | Técnica (activa nueva) | Tótem (8 s, un pulso por segundo) | Forma (8 / 10 s) | Guarda (elemento activo; rango 1 / 2 / 3) |
+|---|---|---|---|---|
+| Fuego | **Supernova:** tras 1 s, explosión a 7 bloques: 18 de daño y 6 s ardiendo | Dispara al más cercano y lo prende (como ahora) | Inmune al fuego; quien te golpea arde 3 s | −20 / 40 / 60 % de fuego |
+| Agua | **Océano:** ola frontal de 10 bloques: 10 de daño, arrastra y cura 6 a los aliados que toca | No ataca: cura 1 a los aliados a 6 bloques | Recuperas 1 de salud cada 2 s | −20 / 40 / 60 % de congelación y de magia |
+| Viento | **Huracán:** 4 s a tu alrededor: 3 de daño por segundo y atrae a los enemigos | Empuja a los enemigos a 4 bloques; 1 de daño | +20 % de velocidad y salto mejorado | −10 / 20 / 30 % de proyectiles |
+| Rayo | **Tormenta:** 8 rayos en 4 s, 5 de daño cada uno, repartidos entre los cercanos | Alcanza a 2 enemigos con el 60 % del daño | 25 % de que un golpe salte a otro enemigo (3 de daño) | −20 / 40 / 60 % de rayo y de explosiones |
+| Tierra | **Gea:** 8 bloques: 10 de daño, inmoviliza 2 s y da Absorción II a los aliados durante 8 s | Ralentiza a los enemigos; +2 de armadura a los aliados cercanos | Resistencia II, pero −15 % de velocidad | −10 / 20 / 30 % de golpes cuerpo a cuerpo |
+| Luz | **Sol:** 6 s: 3 de daño por segundo a 8 bloques (doble a no muertos) y cura 1 por segundo a los aliados | Dispara al más cercano; doble a no muertos y los marca | Tus golpes curan 1 a los aliados a 6 bloques (una vez por segundo) | −20 / 40 / 60 % de Wither y de veneno |
+| Sombra | **Vacío:** zona de 5 s donde miras: 3 de daño por segundo, Ceguera y Lentitud II | Aplica Debilidad I y Ceguera breve al más cercano | 15 % de esquivar golpes de criaturas | −10 / 20 / 30 % por la espalda |
+
+### Reglas
+
+- **Técnica elemental:** nodo nuevo `elementalist_n11`, en Veterano: nivel 40, un rango, 50 de maná, 40 s de espera. Exige el elemento activo a nivel 3; si
+  no, avisa y no gasta nada. No se mezcla ni gasta la carga. Sería la activa 14 de las 16 posibles y va al final de la lista, para no mover las
+  ranuras guardadas.
+- **Forma:** se queda con el elemento que tenías al lanzarla, aunque cambies después. Así se puede mezclar durante la Forma. Tus golpes
+  siguen aplicando el efecto del elemento; la Resistencia I común pasa a ser solo de Tierra (Resistencia II).
+- **Reacción elemental:** misma bonificación (+30 / 45 / 60 % mágico durante 5 s), con **12 s de espera** desde que se activa. Hoy basta cambiar de elemento
+  cada 5 s para tenerla siempre.
+
+### Supremas (sustituyen a la definitiva)
+
+El elemento **activo** decide cuál sale, sin menú nuevo. Hacen falta todas sus bases colocadas y a nivel 2 o más; si no, sale la Convergencia de ahora.
+
+| Suprema | Con qué activo sale | Efecto |
+|---|---|---|
+| Desintegración (Tierra + Fuego + Viento) | Cualquiera de los tres | Rayo de 24 bloques: 24 de daño a todos los que atraviesa |
+| Diluvio celeste (Agua + Rayo + Viento) | Cualquiera de los tres | 8 s, 10 bloques a tu alrededor: 3 de daño por segundo y Lentitud; un rayo de 4 por segundo a un enemigo; cura 1 por segundo a los aliados |
+| Dualidad (Luz + Sombra) | Luz o Sombra | 6 s: 3 de daño por segundo a 10 bloques; la mitad se reparte como curación entre los aliados. Acaba con un estallido de 10 |
+
+Con tres casillas base solo cabe una de las dos primeras, así que nunca hay duda.
+
+### Efectos de balance
+
+- **Bajan:** Reacción (deja de ser permanente), Forma sin Tierra (pierde Resistencia I) y Guarda (protege de una cosa, no de tres).
+- **Suben:** la definitiva con suprema y el tope del rol, que gana una activa más.
+- El Tótem de Agua deja de hacer daño: cambia ataque por curación.
