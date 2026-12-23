@@ -217,6 +217,21 @@ Flujo práctico con la app de Codex y worktrees: `docs/FLUJO_GIT.md`.
 Entrega un informe breve con: qué cambiaste y por qué, archivos tocados, resultado real de
 `gradlew build`, riesgos o efectos de balance, y el commit realizado (hash y mensaje).
 
+### Reparto de agentes (solo Claude Code; decisión del autor, 2026-12-23)
+
+| Modelo | Se encarga de |
+|---|---|
+| **Opus** (sesión principal) | Dividir la tarea, diseñar, escribir los encargos, revisar el diff, ejecutar el build y hacer el commit |
+| **Sonnet** | Código, pruebas, textos de idioma y generadores |
+| **Haiku** | Localizar código, leer documentos y registros, y resumir; no edita archivos |
+
+- Cada agente de código recibe una lista cerrada de archivos. Dos agentes no tocan a la vez el mismo archivo (atención a los JSON de
+  idioma y a `AptitudesConfig`). Los agentes no hacen commit ni push.
+- La sesión principal revisa el diff y ejecuta ella misma `./gradlew build` antes del commit; el informe del agente no basta.
+- Si Sonnet falla, reintenta una vez con el error delante; si vuelve a fallar, lo asume la sesión principal.
+- Los cambios de pocas líneas los hace la sesión principal, sin agentes.
+- La regla de §4 no cambia: los commits, las PRs y el código no nombran el modelo que los hizo.
+
 ## 9. Herramientas del proyecto (plugins, skills y conectores)
 
 Lista revisada el 2026-11-09. Úsalas cuando encajen; el resto de herramientas instaladas (Vercel, Expo, Figma,
