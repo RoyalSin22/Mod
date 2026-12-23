@@ -16,6 +16,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   sacrificio del Damnorath o el final del Eclipse, sale en el chat una línea morada en cursiva. No sale al migrar mundos antiguos.
   `LoreRules.noticeKey` (`LoreNoticeRulesTest`). **Sin probar en partida.**
 
+### Añadido (DET-2, aviso antes del Eclipse convocado, 2026-12-23; decisiones del autor)
+- **F6:** el Eclipse convocado con el Astrolabio del Ocaso o con el sacrificio del Damnorath ya no empieza al instante: mensaje a todo el
+  servidor, campana a quien está en el Overworld y cuenta atrás en 60, 30, 10 y 5–1 s. Mientras dura no se puede convocar otro, ni empiezan
+  la Niebla de almas (el contrato la da por ocupada), la Lluvia de brasas o `/aptitudes event start`. La cuenta
+  atrás se guarda con el mundo (`summon_at` en `aptitudes_eclipse`), así que sobrevive a un reinicio; si al llegar el momento el Eclipse está
+  desactivado o ya empezó otro por comando, la convocatoria se pierde. El logro `eclipse_caller` se concede al convocar. Opción
+  `eclipseSummonWarningSeconds` (60; 0 = al instante, como antes). Regla pura `event/EclipseCountdownRules` (`EclipseCountdownRulesTest`).
+- **D5:** el Astrolabio se sigue fabricando como hasta ahora (receta en la Mesa del gremio con un Fragmento de eclipse); no se añade botín
+  ni trueque. **Sin probar en partida.**
+
 ### Añadido (V103 fase 4: Técnica, Tótem, Forma, Guarda y supremas del Chamán)
 - **Técnica elemental** (nodo nuevo, nivel 40): Supernova, Océano, Huracán, Tormenta, Gea, Sol o Vacío, según el elemento activo, que debe estar a nivel 3.
 - **Tótem y Forma** actúan distinto con cada elemento. La Forma se queda con el elemento con el que se lanzó. El Tótem de Agua cura en vez de atacar.
