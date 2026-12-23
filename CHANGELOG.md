@@ -5,6 +5,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Mantenimiento (MEM-1, claves de idioma sin usar)
+- Nuevo `tools/lang/find_unused_keys.py`: clasifica las claves de `en_us.json` (literales, de registro, armadas en el código o sin
+  rastro) y escribe `docs/AUDITORIA_CLAVES_SIN_USAR.md`. Solo informa.
+- 51 claves candidatas revisadas a mano en `docs/AUDITORIA_CODIGO_SIN_USAR.md` §6 (piedras angulares duplicadas, pantallas anteriores
+  a v67, avisos de lore que nunca se envían…), con el generador que crea cada grupo. No se borra ninguna sin el visto bueno del autor.
+
 ### Añadido (V103 fase 3: Luz y Sombra)
 - **Luz y Sombra se pueden elegir:** una al nivel 40 del Chamán y la otra al 50, en casillas propias. Entre los dos niveles se puede cambiar una por otra
   gastando un cambio; no se pueden cambiar por un elemento base.

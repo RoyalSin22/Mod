@@ -86,7 +86,7 @@ Revisión contra `main` del 2026-12-22: 22 métodos públicos estáticos solo lo
 | `TempleRecurrenceRules` | Se queda mientras D-35 pueda reabrirse |
 | `SynergyRules.damageModifierForPath`, `radiusModifierForPath`; `PieceBossRules.coreDamage`, `deflectedSpeed` | **Pendiente de decisión del autor**: conectar o borrar |
 
-Sigue pendiente: claves de idioma sin usar (paso 2.6).
+Claves de idioma sin usar (paso 2.6): lista en el §6.
 
 ## 5. Fase 2, 2.ª parte (2026-12-23, aprobada por el autor)
 
@@ -99,3 +99,25 @@ Sigue pendiente: claves de idioma sin usar (paso 2.6).
 | 16 planes, encargos y pruebas cerrados | **Movidos** a `docs/historico/` con `git mv` y enlaces actualizados. `PLAN_CODEX_2`, `PLAN_CLAUDE` y `PLAN_AVANCE` se quedan en `docs/` porque los enlaza `docs/lore/` |
 
 El historial de git no adelgaza (reescribirlo está prohibido): lo que baja es el árbol que se clona y se empaqueta.
+
+## 6. Claves de idioma sin usar (paso 2.6, 2026-12-23): lista para revisar
+
+`python3 tools/lang/find_unused_keys.py --out docs/AUDITORIA_CLAVES_SIN_USAR.md` clasifica las 4 645 claves de `en_us.json`. Se cuentan
+como usadas las que aparecen tal cual (819), las que pone el juego por el id de registro (145) y las que el código arma con un
+prefijo más un id que existe (3 630; incluye `config.aptitudes.field.<campo>`, las sendas `<rol>_<senda><escalón>` y `boss_<jefe>`).
+Quedan **51 candidatas**, revisadas a mano una por una. **No se ha borrado ninguna**: falta el visto bueno del autor.
+
+| Grupo | Claves | Por qué sobran | Las genera |
+|---|---|---|---|
+| `keystone.aptitudes.<plantilla>` y `.desc` | 20 | El juego muestra la piedra angular con las claves del nodo S7 (`node.aptitudes.<rol>_<senda>7`); estas nunca se leen | `gen_path_lang.py` (tabla `TEMPLATE`) y `ui_catalog.py` |
+| `screen.aptitudes.paths.*`, `path.or` | 6 | Eran de la pantalla de Sendas, borrada en v67 (el árbol unificado usa `paths.button`, `confirm_*` y `learn`) | `gen_path_lang.py` |
+| `screen.aptitudes.roles.*`, `uniques.*`, `tab.uniques`, `tree.*`, `shift_hint` | 11 | Textos de las pantallas anteriores al árbol unificado de v67 (roles, pestaña de legendarias y árbol antiguo) | `ui_catalog.py` y otros catálogos |
+| `aptitudes.role.change_cooldown` | 1 | La opción `roleChangeCooldownMinutes` ya no avisa (MEM-1, 1.ª parte) | `ui_catalog.py` |
+| `lore.aptitudes.<aviso>` (6) | 6 | Avisos de desbloqueo del lore que nunca se envían: `LoreManager` solo sincroniza el grimorio | `lore_catalog.py` / `gen_lore_lang.py` |
+| `advancement.aptitudes.summon_eclipse` y `.description` | 2 | El logro real es `eclipse_caller`; no hay avance `summon_eclipse` | `ui_catalog.py` |
+| `eclipse.aptitudes.status.next`, `.disabled` | 2 | El estado sale de `event.aptitudes.status.*` desde los eventos rotativos | `ui_catalog.py` |
+| `key.aptitudes.uniques` | 1 | No hay tecla registrada con ese nombre | `ui_catalog.py` |
+| `talent.aptitudes_piloto.*` | 2 | Restos del piloto de talentos | `ui_catalog.py` |
+
+Para borrarlas hay que quitarlas **de su generador** y regenerar los 11 idiomas; si solo se quitan del JSON, los `--check` del CI
+fallan. Los avisos del lore (6) quizá convenga **conectarlos** en vez de borrarlos: decide el autor.
