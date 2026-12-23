@@ -71,7 +71,7 @@ public final class Abilities {
 			return true;
 		});
 		register("blink", (p, r) -> {
-			double distance = 6 + 2 * r;
+			double distance = (6 + 2 * r) * Targeting.movement(p);
 			Vec3d direction = p.getRotationVec(1.0f);
 			Vec3d eyeTarget = Targeting.lookEnd(p, distance).subtract(direction.multiply(0.6));
 			Vec3d feet = eyeTarget.subtract(0, p.getStandingEyeHeight(), 0);
@@ -98,7 +98,7 @@ public final class Abilities {
 			return true;
 		});
 		register("shadow_step", (p, r) -> {
-			LivingEntity target = Targeting.raycastLiving(p, 12 + 4 * r);
+			LivingEntity target = Targeting.raycastLiving(p, (12 + 4 * r) * Targeting.movement(p));
 			if (target == null) return false;
 			Vec3d behind = target.getPos().subtract(Targeting.horizontalFacing(target).multiply(1.2));
 			Vec3d spot = Targeting.findFreeSpot(p, behind);
@@ -159,7 +159,7 @@ public final class Abilities {
 		});
 		register("thrusters", (p, r) -> {
 			Vec3d facing = Targeting.horizontalFacing(p);
-			Vec3d velocity = facing.multiply(1.2 + 0.3 * r).add(0, 0.5, 0);
+			Vec3d velocity = facing.multiply((1.2 + 0.3 * r) * Targeting.movement(p)).add(0, 0.5, 0);
 			p.setVelocity(velocity);
 			p.velocityModified = true; // envía la nueva velocidad al cliente
 			p.fallDistance = 0;
@@ -172,9 +172,10 @@ public final class Abilities {
 		// ---------------- Lancero ----------------
 		register("lunge", (p, r) -> {
 			Vec3d facing = Targeting.horizontalFacing(p);
-			p.setVelocity(facing.multiply(1.4 + 0.2 * r).add(0, 0.1, 0));
+			float k = Targeting.movement(p);
+			p.setVelocity(facing.multiply((1.4 + 0.2 * r) * k).add(0, 0.1, 0));
 			p.velocityModified = true;
-			Box path = p.getBoundingBox().stretch(facing.multiply(4)).expand(0.5);
+			Box path = p.getBoundingBox().stretch(facing.multiply(4 * k)).expand(0.5);
 			for (LivingEntity e : p.getWorld().getEntitiesByClass(LivingEntity.class, path,
 					e -> Targeting.isHostileTo(p, e))) {
 				e.damage(p.getDamageSources().playerAttack(p), 4 + 2 * r);

@@ -5,6 +5,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (FIX-06, sinergia de movimiento Y1)
+- La bonificación de movimiento (`synergyBonusY1Radius`, ×1,20) solo llegaba a las activas que buscan enemigos alrededor. Ahora cada
+  activa de movimiento mejora algo:
+  - **Alcance**: Paso sombrío, Parpadeo, Garfio, Abalanzarse (también su impulso), Corte relámpago, Cadena de sombras (distancia entre
+    saltos), Salto de espadachín (también su tope de impulso) y Ragnarök.
+  - **Impulso**: Propulsores (solo horizontal), Estocada y Patada voladora (también el recorrido que golpea).
+  - **Radio**: Salto aplastante, Salto del dragón y las embestidas de Maestro/Definitivo, como hasta ahora.
+- **Cambio de equilibrio:** las sendas con **esquiva** activan también la mejora de movimiento (Mago C, Monje A y B, Espadachín A,
+  Cambiaformas B).
+- El tooltip del árbol dice «radio», «alcance» o «impulso» según la activa. **Sin probar en partida**: las distancias recorridas hay
+  que medirlas en el juego.
+
 ### Eliminado (MEM-1 fase 2, claves de idioma sin usar)
 - 23 claves de idioma que el juego ya no usa, en los 11 idiomas: restos de la antigua pantalla de sendas, de la de habilidades únicas
   y de la de roles anterior a v67, el aviso de la espera para cambiar de rol, dos textos de estado del Eclipse y dos de un piloto.

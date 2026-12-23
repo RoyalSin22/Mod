@@ -193,7 +193,7 @@ public final class BerserkerKit {
 
 	/** N10 Ragnarök: salta al punto señalado; al caer abre una fisura en línea que lanza y quema. */
 	private static boolean ragnarok(ServerPlayerEntity p, int rank) {
-		Vec3d target = Targeting.lookEnd(p, RAGNAROK_RANGE);
+		Vec3d target = Targeting.lookEnd(p, RAGNAROK_RANGE * Targeting.movement(p));
 		Vec3d flat = target.subtract(p.getPos()).multiply(1, 0, 1);
 		State s = state(p);
 		s.leapStarted = now(p);

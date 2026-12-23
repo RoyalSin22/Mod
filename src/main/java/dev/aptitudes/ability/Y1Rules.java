@@ -12,12 +12,17 @@ public final class Y1Rules {
 
 	/** Efectos de senda relevantes para Y1 que tiene el rol (nodos de su senda con rango). */
 	public record PathProfile(boolean speed, boolean crit, boolean execute, boolean minionPower,
-							  boolean manaRegen, boolean maxHealth, boolean resourceGain) {
-		public static final PathProfile EMPTY = new PathProfile(false, false, false, false, false, false, false);
+							  boolean manaRegen, boolean maxHealth, boolean resourceGain, boolean dodge) {
+		public static final PathProfile EMPTY = new PathProfile(false, false, false, false, false, false, false, false);
 	}
 
 	private static final Set<String> MOVEMENT = Set.of("shadow_step", "blink", "thrusters", "grapple", "leap_slam",
 			"lunge", "dragon_leap", "pounce", "flying_kick", "assassin_n4", "assassin_n6", "swordsman_n6", "berserker_n10");
+	/** FIX-06: qué mejora la bonificación en cada activa de movimiento; decide la palabra del tooltip. */
+	public enum Improvement { RADIUS, REACH, IMPULSE }
+
+	private static final Set<String> IMPROVES_RADIUS = Set.of("leap_slam", "dragon_leap");
+	private static final Set<String> IMPROVES_IMPULSE = Set.of("thrusters", "lunge", "flying_kick");
 	private static final Set<String> DAMAGE = Set.of("whirlwind", "fireball", "arcane_missiles", "fan_of_knives",
 			"shuriken", "pulse_grenade", "sweep", "piercing_thrust", "elemental_bolt", "elemental_burst",
 			"elemental_barrage", "arcane_shot", "fan_the_hammer", "ricochet", "deadeye", "arrow_volley", "falcon_strike",
@@ -63,9 +68,16 @@ public final class Y1Rules {
 		};
 	}
 
-	/** SPEED en la senda: más radio en las activas de movimiento. */
+	/** Qué mejora en una activa de movimiento ({@code null} si no lo es). Las evolucionadas de embestida son de radio. */
+	public static Improvement improvement(String abilityId, String template) {
+		if (!has(abilityId, template, Category.MOVEMENT)) return null;
+		if (template != null || IMPROVES_RADIUS.contains(abilityId)) return Improvement.RADIUS;
+		return IMPROVES_IMPULSE.contains(abilityId) ? Improvement.IMPULSE : Improvement.REACH;
+	}
+
+	/** SPEED o DODGE en la senda: más radio, alcance o impulso (según {@link #improvement}) en las activas de movimiento. */
 	public static float radius(PathProfile p, String abilityId, String template, double configured) {
-		return p.speed() && has(abilityId, template, Category.MOVEMENT) ? (float) configured : 1.0f;
+		return (p.speed() || p.dodge()) && has(abilityId, template, Category.MOVEMENT) ? (float) configured : 1.0f;
 	}
 
 	/** CRIT o EXECUTE: más daño en las ofensivas; MINION_POWER: más daño en las invocaciones. Se aplican los dos si valen. */

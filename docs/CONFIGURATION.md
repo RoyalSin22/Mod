@@ -448,7 +448,7 @@ desde que el evento **empieza** (provisional) y no las consumen los comandos `/a
 | `osarioBossLingerTicks` | 6000 | [0, 72000] | V68: ticks que sigue vivo tras cerrarse la Niebla antes de disolverse sin botín ni XP. 6000 = 5 minutos. |
 | `osarioBossMinDamagePercent` | 10 | [1, 100] | V68: daño mínimo (porcentaje de su vida) que debe hacer un jugador para recibir el trofeo. El daño de sus invocaciones y mascotas suma entero si él hizo en persona al menos el 2 % (`OsarioBossRules.SUMMON_OWN_PERCENT`). |
 | `enableSynergies` | true | — | v65 C5: interruptor general de las sinergias Y1–Y5. |
-| `synergyBonusY1Radius` | 1.20 | [1.0, 2.0] | Y1: multiplicador de radio de activas de movimiento con senda coincidente. |
+| `synergyBonusY1Radius` | 1.20 | [1.0, 2.0] | Y1: multiplicador de radio, alcance o impulso (según la activa) de las activas de movimiento, en sendas con velocidad o esquiva. |
 | `synergyBonusY1Damage` | 1.15 | [1.0, 2.0] | Y1: multiplicador de daño de activas ofensivas con senda coincidente. |
 | `synergyBonusY1Energy` | 0.90 | [0.5, 1.0] | Y1: multiplicador del coste de energía (menor es más barato). |
 | `synergyBonusY2Xp` | 1.15 | [1.0, 2.0] | Y2: multiplicador de la bonificación de XP de grupo con piedra angular compartida. |
