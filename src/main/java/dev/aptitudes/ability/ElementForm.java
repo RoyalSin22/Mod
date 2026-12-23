@@ -78,6 +78,17 @@ final class ElementForm {
 	static void onHit(ServerPlayerEntity p, LivingEntity target) {
 		Element element = active(p);
 		if (element == null || jumping) return;
+		if (element == Element.WATER) {
+			// No pasa por applyElement: allí el Agua cura en cada golpe y a cada enemigo.
+			target.extinguish();
+			Targeting.burst(p.getServerWorld(), element.particle(), target, 6, 0.3);
+			Form form = FORMS.get(p.getUuid());
+			long now = KitSupport.now(p);
+			if (now < form.nextHeal) return;
+			form.nextHeal = now + SECOND;
+			p.heal(1f);
+			return;
+		}
 		ElementalistKit.applyElement(p, element, target, 0f);
 		if (element == Element.LIGHTNING && p.getRandom().nextFloat() < FORM_JUMP_CHANCE) {
 			jumping = true;
