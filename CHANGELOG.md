@@ -16,6 +16,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   sacrificio del Damnorath o el final del Eclipse, sale en el chat una línea morada en cursiva. No sale al migrar mundos antiguos.
   `LoreRules.noticeKey` (`LoreNoticeRulesTest`). **Sin probar en partida.**
 
+### Añadido (FIX-02 parte 2, seis piedras angulares más en el remate de combo)
+- Las 6 plantillas que no hacían nada en el remate de combo ya tienen efecto (cifras aprobadas por el autor), con la misma espera de
+  20 s: **Carnicería** cura un 10 % y da Prisa II 5 s; **Sobrecarga** adelanta en 1 la habilidad gratuita; **Detonación** hace 4 de
+  daño a 3 bloques del rematado; **Contagio** pasa sus efectos a 2 enemigos (máximo 5 s); **Legión** cura un 20 % a tus esbirros y a
+  ti 1 por esbirro (máximo 3); **Fortuna** dobla la probabilidad de botín extra si matas al rematado en 5 s (jefes no).
+- Balance: con una de estas en el rol principal, la del secundario ya solo salta si la principal no hace nada. Sin opciones de
+  configuración nuevas. Detalle en `docs/FIX02_REMATE_ANGULAR.md`. **Sin probar en partida.**
+
 ### Cambiado (reparto del Gran Osario: daño de las invocaciones)
 - El daño de las invocaciones y mascotas de un jugador suma entero para el mínimo del trofeo (`osarioBossMinDamagePercent`) si él hizo
   en persona al menos el 2 % de la vida del jefe (6,8 de 340); sin ese mínimo solo cuenta el suyo. Decisión del autor. Se atribuye con
@@ -29,8 +37,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - La sinergia solo se marca, y la espera de 20 s solo se gasta, si hubo efecto. Antes se gastaban siempre.
 - La chispa de Tempestad del remate ahora sí daña al enemigo rematado: la invulnerabilidad breve tras el golpe la anulaba. Tampoco
   cuenta ya como primer golpe del combo siguiente.
-- Carnicería, Sobrecarga, Detonación, Contagio, Legión y Fortuna siguen sin efecto en el remate: la propuesta está en
-  `docs/FIX02_REMATE_ANGULAR.md`, pendiente de aprobación. **Sin probar en partida.**
+- Carnicería, Sobrecarga, Detonación, Contagio, Legión y Fortuna no tenían efecto en el remate: llegan en la parte 2.
+  **Sin probar en partida.**
 
 ### Corregido (FIX-07, sinergia Y4 desfasada)
 - El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura
