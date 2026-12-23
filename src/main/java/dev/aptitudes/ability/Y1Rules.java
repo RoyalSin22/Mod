@@ -41,7 +41,7 @@ public final class Y1Rules {
 			"gunslinger_n4", "gunslinger_n6", "gunslinger_n10", "weapon_summoner_n3", "weapon_summoner_n4",
 			"weapon_summoner_n6", "weapon_summoner_n10", "hunter_n4", "hunter_n6", "hunter_n10", "bard_n3", "bard_n6",
 			"bard_n10", "warlock_n3", "warlock_n6", "warlock_n10", "elementalist_n3", "elementalist_n4", "elementalist_n6",
-			"elementalist_n10");
+			"elementalist_n10", "elementalist_n11");
 	private static final Set<String> SUMMON = Set.of("raise_minions", "summon_wolves", "summon_imps", "turret", "sic_em",
 			"stampede", "engineer_n4", "tamer_n4");
 	/** Plantillas de las activas evolucionadas (Maestro y Definitivo) según su naturaleza. */

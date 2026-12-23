@@ -17,6 +17,38 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - El tooltip del árbol dice «radio», «alcance» o «impulso» según la activa. **Sin probar en partida**: las distancias recorridas hay
   que medirlas en el juego.
 
+### Añadido (DET-2, aviso antes del Eclipse convocado, 2026-12-23; decisiones del autor)
+- **F6:** el Eclipse convocado con el Astrolabio del Ocaso o con el sacrificio del Damnorath ya no empieza al instante: mensaje a todo el
+  servidor, campana a quien está en el Overworld y cuenta atrás en 60, 30, 10 y 5–1 s. Mientras dura no se puede convocar otro, ni empiezan
+  la Niebla de almas (el contrato la da por ocupada), la Lluvia de brasas o `/aptitudes event start`. La cuenta
+  atrás se guarda con el mundo (`summon_at` en `aptitudes_eclipse`), así que sobrevive a un reinicio; si al llegar el momento el Eclipse está
+  desactivado o ya empezó otro por comando, la convocatoria se pierde. El logro `eclipse_caller` se concede al convocar. Opción
+  `eclipseSummonWarningSeconds` (60; 0 = al instante, como antes). Regla pura `event/EclipseCountdownRules` (`EclipseCountdownRulesTest`).
+- **D5:** el Astrolabio se sigue fabricando como hasta ahora (receta en la Mesa del gremio con un Fragmento de eclipse); no se añade botín
+  ni trueque. **Sin probar en partida.**
+
+### Añadido (V103 fase 4: Técnica, Tótem, Forma, Guarda y supremas del Chamán)
+- **Técnica elemental** (nodo nuevo, nivel 40): Supernova, Océano, Huracán, Tormenta, Gea, Sol o Vacío, según el elemento activo, que debe estar a nivel 3.
+- **Tótem y Forma** actúan distinto con cada elemento. La Forma se queda con el elemento con el que se lanzó. El Tótem de Agua cura en vez de atacar.
+- **Tres supremas** sustituyen a la definitiva si sus elementos están a nivel 2: Desintegración, Diluvio celeste y Dualidad.
+- El capítulo Chamán del grimorio explica cada variante.
+
+### Cambiado (V103 fase 4)
+- **Guarda elemental** protege solo de lo que corresponde al elemento activo. **Reacción elemental** tiene 12 s de espera, con cuenta atrás en el HUD. La
+  **Forma** ya no da Resistencia I, salvo la de Tierra (Resistencia II).
+
+### Corregido (V103 fase 4)
+- La bonificación mágica de Reacción elemental no se aplicaba a los hechizos del propio Chamán.
+- Sin probar en partida.
+
+### Añadido (FIX-02 parte 2, seis piedras angulares más en el remate de combo)
+- Las 6 plantillas que no hacían nada en el remate de combo ya tienen efecto (cifras aprobadas por el autor), con la misma espera de
+  20 s: **Carnicería** cura un 10 % y da Prisa II 5 s; **Sobrecarga** adelanta en 1 la habilidad gratuita; **Detonación** hace 4 de
+  daño a 3 bloques del rematado; **Contagio** pasa sus efectos a 2 enemigos (máximo 5 s); **Legión** cura un 20 % a tus esbirros y a
+  ti 1 por esbirro (máximo 3); **Fortuna** dobla la probabilidad de botín extra si matas al rematado en 5 s (jefes no).
+- Balance: con una de estas en el rol principal, la del secundario ya solo salta si la principal no hace nada. Sin opciones de
+  configuración nuevas. Detalle en `docs/FIX02_REMATE_ANGULAR.md`. **Sin probar en partida.**
+
 ### Eliminado (MEM-1 fase 2, claves de idioma sin usar)
 - 23 claves de idioma que el juego ya no usa, en los 11 idiomas: restos de la antigua pantalla de sendas, de la de habilidades únicas
   y de la de roles anterior a v67, el aviso de la espera para cambiar de rol, dos textos de estado del Eclipse y dos de un piloto.
@@ -36,8 +68,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - La sinergia solo se marca, y la espera de 20 s solo se gasta, si hubo efecto. Antes se gastaban siempre.
 - La chispa de Tempestad del remate ahora sí daña al enemigo rematado: la invulnerabilidad breve tras el golpe la anulaba. Tampoco
   cuenta ya como primer golpe del combo siguiente.
-- Carnicería, Sobrecarga, Detonación, Contagio, Legión y Fortuna siguen sin efecto en el remate: la propuesta está en
-  `docs/FIX02_REMATE_ANGULAR.md`, pendiente de aprobación. **Sin probar en partida.**
+- Carnicería, Sobrecarga, Detonación, Contagio, Legión y Fortuna no tenían efecto en el remate: llegan en la parte 2.
+  **Sin probar en partida.**
 
 ### Corregido (FIX-07, sinergia Y4 desfasada)
 - El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura

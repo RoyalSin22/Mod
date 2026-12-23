@@ -2192,6 +2192,17 @@ Con dos jugadores (o F5 en tercera persona), cada rol con su arma base y luego c
    y reaparece: igual.
 5. `stanceMechanics = false`: nada de lo anterior cambia los atributos; las posturas siguen viéndose.
 
+# DET-2 — Aviso antes del Eclipse convocado (verificación manual, pendiente)
+
+1. Con permiso de operador, clic derecho con el Astrolabio del Ocaso en una Hoguera encendida, en el Overworld: mensaje en el chat para
+   todos («… ha convocado el Eclipse. Empieza en 60 segundos»), campana, y avisos a los 30, 10 y 5–1 s. A los 60 s empieza el Eclipse.
+2. Durante la cuenta atrás, otro Astrolabio o un Damnorath se rechaza con «Ya hay otro evento del mundo en curso» y no se gasta.
+3. Sal del mundo a mitad de la cuenta atrás y vuelve a entrar: sigue por donde iba y el Eclipse empieza a su hora.
+4. `eclipseSummonWarningSeconds = 0`: empieza al instante, como antes. Con el sacrificio del Damnorath la cuenta atrás es la misma y, al
+   empezar, se anota su crónica.
+5. Durante la cuenta atrás, el contrato de la Niebla de almas, encender un portal al Nether y `/aptitudes event start soul_fog` no
+   inician ningún evento.
+
 # INT-2 · Fase D — Respuesta de los mobs avisados (verificación manual, pendiente)
 
 Invoca un Custodio de las Cuatro Llaves y un Escorificador de Hierro (`/summon aptitudes:custodio_cuatro_llaves`,
@@ -2364,6 +2375,22 @@ sueltas en el inventario y en un cofre, y un arma con Fuerza y otra runa engarza
 7. **Sinergias:** `/aptitudes synergy` muestra cuatro (Y1, Y2, Y4 e Y5) y «Sinergista» se consigue con ellas.
 8. **Registro:** sin errores por ids `aptitudes:rune_*`. El libro de recetas puede avisar una vez de recetas desconocidas.
 
+# V103 fase 4: Técnica, Tótem, Forma y supremas (verificación manual, pendiente)
+
+Pruebas automáticas: `ability/ElementArtsRulesTest`, `role/SupremeTest`, `role/RoleExtrasTest` y `role/MixRulesTest`. Para subir un elemento:
+`/roles admin affinity <jugador> <elemento> 600` (nivel 3) o `150` (nivel 2).
+
+1. **Técnica:** aprende el nodo en Veterano (nivel 40) y equípalo. Con el elemento a nivel 2 avisa y no gasta maná ni espera. A nivel 3, prueba las siete. Con
+   un elemento cargado, la Técnica no gasta la carga.
+2. **Ranuras guardadas:** en un mundo anterior, las activas equipadas del Chamán son las mismas.
+3. **Tótem:** Agua cura y no ataca; Viento empuja; Rayo alcanza a dos; Tierra ralentiza y da +2 de armadura, que se va al alejarte; Sombra debilita y ciega.
+4. **Forma:** lánzala con Tierra y cambia de elemento: siguen Resistencia II y la lentitud. Al acabar, o al morir, la velocidad vuelve a lo normal
+   (`/attribute @s minecraft:generic.movement_speed get`). Con Rayo, un golpe salta como mucho una vez.
+5. **Guarda:** con Fuego activo la lava daña menos y las flechas igual; con Viento, al revés. Con Luz, prueba Veneno y Wither.
+6. **Reacción:** cambia de elemento: el HUD cuenta 5 s y después la espera hasta completar 12. Un Proyectil durante la ventana hace más daño.
+7. **Supremas:** con las bases a nivel 2, la definitiva sale como suprema y su nombre aparece sobre la barra; con una base a nivel 1 sale Convergencia.
+8. **Pantallas:** los cuatro nodos de Veterano y el capítulo Chamán del grimorio se leen sin cortes.
+
 # V103 fase 3: Luz y Sombra (verificación manual, pendiente)
 
 Pruebas automáticas: `role/ElementTableTest`, `role/ElementSlotsRulesTest`, `ability/FusionRulesTest` y `mixin/DetectionTargetTest`.
@@ -2515,7 +2542,13 @@ seguidos.
 
 1. **Un solo enemigo:** con Tempestad (p. ej., Lancero senda A), remata a un único enemigo. Salta la chispa y recibe su daño.
 2. **Rol principal:** con Tempestad en el principal y Baluarte en el secundario salta la chispa, no el escudo. Al revés, el escudo.
-3. **Secundario:** con Carnicería en el principal y Tempestad en el secundario salta la chispa.
+3. **Secundario:** con Legión en el principal, sin esbirros, y Tempestad en el secundario salta la chispa.
 4. **Sin efecto, sin espera:** con solo Santuario y la vida llena, remata: no aparece el aviso de sinergia. Pierde vida y remata otra
    vez antes de 20 s: ahora sí cura y avisa.
 5. **Espera:** tras un remate con efecto, el siguiente antes de 20 s no dispara nada.
+6. **Carnicería:** el remate cura un 10 % y da Prisa II aunque el enemigo no muera.
+7. **Sobrecarga:** el indicador del HUD avanza un paso. Si la próxima habilidad ya es gratuita, no cambia ni gasta la espera.
+8. **Detonación:** en un grupo, el rematado y los que estén a 3 bloques reciben daño. Las muertes no provocan otra explosión.
+9. **Contagio:** remata a un enemigo envenenado o ardiendo junto a otros dos: se contagian, como mucho 5 s.
+10. **Legión:** con esbirros heridos cerca, se curan, y tú también si te falta vida. Sin esbirros no salta.
+11. **Fortuna:** el rematado muestra partículas verdes; matarlo en 5 s da botín extra la mitad de las veces. Un jefe no se marca.
