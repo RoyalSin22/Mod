@@ -2190,6 +2190,15 @@ Con dos jugadores (o F5 en tercera persona), cada rol con su arma base y luego c
    y reaparece: igual.
 5. `stanceMechanics = false`: nada de lo anterior cambia los atributos; las posturas siguen viéndose.
 
+# DET-2 — Aviso antes del Eclipse convocado (verificación manual, pendiente)
+
+1. Con permiso de operador, clic derecho con el Astrolabio del Ocaso en una Hoguera encendida, en el Overworld: mensaje en el chat para
+   todos («… ha convocado el Eclipse. Empieza en 60 segundos»), campana, y avisos a los 30, 10 y 5–1 s. A los 60 s empieza el Eclipse.
+2. Durante la cuenta atrás, otro Astrolabio o un Damnorath se rechaza con «Ya hay otro evento del mundo en curso» y no se gasta.
+3. Sal del mundo a mitad de la cuenta atrás y vuelve a entrar: sigue por donde iba y el Eclipse empieza a su hora.
+4. `eclipseSummonWarningSeconds = 0`: empieza al instante, como antes. Con el sacrificio del Damnorath la cuenta atrás es la misma y, al
+   empezar, se anota su crónica.
+
 # INT-2 · Fase D — Respuesta de los mobs avisados (verificación manual, pendiente)
 
 Invoca un Custodio de las Cuatro Llaves y un Escorificador de Hierro (`/summon aptitudes:custodio_cuatro_llaves`,

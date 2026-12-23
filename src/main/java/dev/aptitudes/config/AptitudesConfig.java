@@ -222,6 +222,8 @@ public class AptitudesConfig {
 	public int summonBudget = 16;
 	/** Días de juego de espera, por mundo y desde el fin del último Eclipse, para volver a convocarlo (Astrolabio o Damnorath). 0 = sin espera. */
 	public int eclipseSummonCooldownDays = 3;
+	/** DET-2 (F6): segundos de aviso con campana antes del Eclipse convocado (Astrolabio o Damnorath); 0 = empieza al instante. */
+	public int eclipseSummonWarningSeconds = dev.aptitudes.event.EclipseCountdownRules.DEFAULT_SECONDS;
 	// ---------- Las Tres Torres Señoriales (V86) ----------
 	/** Permite que se generen las Tres Torres Señoriales en mundos nuevos o en chunks sin generar. */
 	public boolean threeTowersEnabled = true;
@@ -672,6 +674,7 @@ public class AptitudesConfig {
 				dev.aptitudes.event.EventTriggerRules.MAX_FOG_TICKS);
 		c.emberRainCooldownDays = clamp(c.emberRainCooldownDays, 1, 365);
 		c.eclipseSummonCooldownDays = clamp(c.eclipseSummonCooldownDays, 0, 365);
+		c.eclipseSummonWarningSeconds = clamp(c.eclipseSummonWarningSeconds, 0, dev.aptitudes.event.EclipseCountdownRules.MAX_SECONDS);
 		c.summonBudget = dev.aptitudes.logic.SummonBudgetRules.clamp(c.summonBudget);
 		c.deathEchoLifetimeSeconds = clamp(c.deathEchoLifetimeSeconds, 10, 1800);
 		c.deathEchoMaxActive = clamp(c.deathEchoMaxActive, 1, 50);

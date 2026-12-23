@@ -5,6 +5,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (DET-2, aviso antes del Eclipse convocado, 2026-12-23; decisiones del autor)
+- **F6:** el Eclipse convocado con el Astrolabio del Ocaso o con el sacrificio del Damnorath ya no empieza al instante: mensaje a todo el
+  servidor, campana a quien está en el Overworld y cuenta atrás en 60, 30, 10 y 5–1 s. Mientras dura no se puede convocar otro. La cuenta
+  atrás se guarda con el mundo (`summon_at` en `aptitudes_eclipse`), así que sobrevive a un reinicio; si al llegar el momento el Eclipse está
+  desactivado o ya empezó otro por comando, la convocatoria se pierde. El logro `eclipse_caller` se concede al convocar. Opción
+  `eclipseSummonWarningSeconds` (60; 0 = al instante, como antes). Regla pura `event/EclipseCountdownRules` (`EclipseCountdownRulesTest`).
+- **D5:** el Astrolabio se sigue fabricando como hasta ahora (receta en la Mesa del gremio con un Fragmento de eclipse); no se añade botín
+  ni trueque. **Sin probar en partida.**
+
 ### Corregido (FIX-07, sinergia Y4 desfasada)
 - El bono de **armadura y senda (Y4)** solo se recalculaba al cambiar de rol, aprender un nodo o reaparecer: al ponerse la Armadura
   Ascendida no llegaba y al quitársela se quedaba puesto. Ahora se revisa cada segundo y sigue a la armadura puesta. El valor no cambia
