@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.logic.AttributeApplier;
 import dev.aptitudes.role.Role;
@@ -248,7 +249,7 @@ public final class RoleMechanics {
 							target.getBoundingBox().expand(3), e -> Targeting.isHostileTo(p, e) && e != target)) {
 						e.damage(p.getDamageSources().indirectMagic(p, p), 3 + holy);
 					}
-					p.heal(2 + holy);
+					CombatEvents.heal(p, p, 2 + holy, HealRules.Kind.SELF);
 					ParticleFx.ring(p.getServerWorld(), target.getPos().add(0, 0.2, 0), 3, ParticleFx.dust(0xFFE082, 1.4f), 30);
 					p.getServerWorld().spawnParticles(ParticleTypes.END_ROD, target.getX(), target.getBodyY(0.5), target.getZ(),
 							20, 0.5, 0.7, 0.5, 0.05);
@@ -384,7 +385,7 @@ public final class RoleMechanics {
 		if (purify > 0 && p.getRandom().nextFloat() < 0.1f * purify) {
 			p.removeStatusEffect(StatusEffects.WITHER);
 			p.removeStatusEffect(StatusEffects.POISON);
-			p.heal(1.0f);
+			CombatEvents.heal(p, p, 1.0f, HealRules.Kind.SELF);
 			particles(p, p, ParticleTypes.END_ROD, 6);
 		}
 		// Nigromante – Escudo de hueso
@@ -409,7 +410,7 @@ public final class RoleMechanics {
 		ExtraKits.onKill(p, victim); // v67
 		State s = state(p);
 		int carnage = rank(p, "carnage");
-		if (carnage > 0) p.heal(1 + carnage);
+		if (carnage > 0) CombatEvents.heal(p, p, 1 + carnage, HealRules.Kind.SELF);
 		int echo = rank(p, "spell_echo");
 		if (echo > 0 && source.getSource() != p) addEnergy(p, 8 * echo);
 		int vanish = rank(p, "vanish_on_kill");
@@ -433,13 +434,13 @@ public final class RoleMechanics {
 		int peace = rank(p, "inner_peace");
 		if (peace > 0) {
 			p.getHungerManager().add(2, 0.5f);
-			p.heal(peace);
+			CombatEvents.heal(p, p, peace, HealRules.Kind.SELF);
 		}
 		int resonant = rank(p, "resonant_kill");
 		if (resonant > 0) addEnergy(p, 8 * resonant);
 		int devour = rank(p, "devour");
 		if (devour > 0) {
-			p.heal(devour);
+			CombatEvents.heal(p, p, devour, HealRules.Kind.SELF);
 			p.getHungerManager().add(1, 0.3f);
 		}
 		NewRoles.onKill(p, victim);
@@ -567,7 +568,7 @@ public final class RoleMechanics {
 				for (PlayerEntity ally : Targeting.playersAround(p, 8)) {
 					if (ally == p || ally.getHealth() >= ally.getMaxHealth() * 0.3f) continue;
 					if (!ready(p, s, "intercession", 600)) break;
-					ally.heal(2 + 2 * intercession);
+					CombatEvents.heal(p, ally, 2 + 2 * intercession, HealRules.Kind.SUPPORT);
 					Targeting.particleLine(p.getServerWorld(), ParticleTypes.END_ROD, p.getEyePos(), ally.getEyePos());
 					sound(p, SoundEvents.BLOCK_AMETHYST_BLOCK_CHIME, 1.2f);
 					break;
@@ -580,7 +581,7 @@ public final class RoleMechanics {
 			}
 			// Druida – Ciclo (de día): cura 0,5 × rango cada 3 s.
 			int cycle = rank(p, "day_night_cycle");
-			if (cycle > 0 && p.getWorld().isDay() && now % 60 < 20) p.heal(0.5f * cycle);
+			if (cycle > 0 && p.getWorld().isDay() && now % 60 < 20) CombatEvents.heal(p, p, 0.5f * cycle, HealRules.Kind.REGEN);
 			// Mercader – Interés compuesto: suerte por cada 10 esmeraldas.
 			int interest = rank(p, "compound_interest");
 			int stacks = interest > 0 ? Math.min(2 + interest, p.getInventory().count(Items.EMERALD) / 10) : 0;

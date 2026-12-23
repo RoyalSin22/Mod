@@ -6,6 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.aptitudes.ability.CombatTelemetry;
 import dev.aptitudes.logic.CombatTelemetryRules.Sample;
+import dev.aptitudes.logic.HealRules.Kind;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
@@ -36,9 +37,11 @@ public final class TelemetryCommand {
 
 	private static String line(String name, Sample s) {
 		return String.format(Locale.ROOT,
-				"%s: %.1f dps · %.0f %% habilidad (%.0f %% derivada) · %.0f %% autónomo · %.2f dmg/energía · %d bajas · %.1f s por baja · %.1f vida/s · PvP %.0f · curación %.0f (%.0f %% sobra) · %d usos",
+				"%s: %.1f dps · %.0f %% habilidad (%.0f %% derivada) · %.0f %% autónomo · %.2f dmg/energía · %d bajas · %.1f s por baja · %.1f vida/s · PvP %.0f · curación de apoyo %.0f (%.0f %% sobra) · otra: propia %.0f, robo %.0f, regeneración %.0f, objetos %.0f, mascotas %.0f · %d usos",
 				name, s.dps(), s.abilityShare() * 100, s.derivedShare() * 100, s.summonShare() * 100, s.damagePerEnergy(), s.kills,
-				s.averageTimeToKillSeconds(), s.hpKilledPerSecond(), s.pvpDamage, s.healEffective, s.overhealShare() * 100, s.casts);
+				s.averageTimeToKillSeconds(), s.hpKilledPerSecond(), s.pvpDamage, s.healEffective, s.overhealShare() * 100,
+				s.otherHeal(Kind.SELF), s.otherHeal(Kind.LIFESTEAL), s.otherHeal(Kind.REGEN), s.otherHeal(Kind.ITEM), s.otherHeal(Kind.PET),
+				s.casts);
 	}
 
 	private static int me(CommandContext<ServerCommandSource> context) throws CommandSyntaxException {

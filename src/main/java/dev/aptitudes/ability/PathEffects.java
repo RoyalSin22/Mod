@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.logic.AttributeApplier;
 import dev.aptitudes.role.EvolvedTree;
@@ -91,7 +92,7 @@ public final class PathEffects {
 			result *= 1.0f + v.getOrDefault(PathEffect.EXECUTE, 0.0).floatValue();
 		}
 		double lifesteal = v.getOrDefault(PathEffect.LIFESTEAL, 0.0);
-		if (lifesteal > 0) player.heal(result * (float) lifesteal);
+		if (lifesteal > 0) CombatEvents.heal(player, player, result * (float) lifesteal, HealRules.Kind.LIFESTEAL);
 		if (direct) {
 			onHit(player, target, v, PathEffect.ON_HIT_POISON, StatusEffects.POISON);
 			onHit(player, target, v, PathEffect.ON_HIT_SLOW, StatusEffects.SLOWNESS);
@@ -139,7 +140,7 @@ public final class PathEffects {
 			EnumMap<PathEffect, Double> v = all(p);
 			if (v.isEmpty()) continue;
 			double regen = v.getOrDefault(PathEffect.REGEN, 0.0);
-			if (regen > 0 && ticks % 60 == 0 && p.getHealth() < p.getMaxHealth()) p.heal((float) regen);
+			if (regen > 0 && ticks % 60 == 0 && p.getHealth() < p.getMaxHealth()) CombatEvents.heal(p, p, (float) regen, HealRules.Kind.REGEN);
 			double mana = v.getOrDefault(PathEffect.MANA_REGEN, 0.0);
 			if (mana > 0) {
 				RoleData data = RoleManager.get(p);

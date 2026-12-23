@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.logic.AttributeApplier;
 import dev.aptitudes.role.Evolution;
@@ -133,7 +134,7 @@ public final class RolePassives {
 			// Herbolista – Savia vital: 1 de vida cada 9/6/3 s (cada 1 s con rango efectivo ≥ 4).
 			int sap = RoleManager.activeRank(player, "vital_sap");
 			if (sap > 0 && player.getHealth() < player.getMaxHealth() && ticks % (Math.max(1, 12 - 3 * sap) * 20) == 0) {
-				player.heal(1.0f);
+				CombatEvents.heal(player, player, 1.0f, HealRules.Kind.REGEN);
 			}
 
 			// Herbolista – Inmunidad herbal: veneno (r1), hambre (r2), descomposición (r3).
@@ -247,7 +248,7 @@ public final class RolePassives {
 			if (owner != null) {
 				drain(owner, amount);
 				// Nigromante Maestro+: el daño de tus esbirros te cura un 25 % adicional.
-				if (RoleManager.get(owner).tier(Role.NECROMANCER) >= Evolution.MASTER) owner.heal(amount * 0.25f);
+				if (RoleManager.get(owner).tier(Role.NECROMANCER) >= Evolution.MASTER) CombatEvents.heal(owner, owner, amount * 0.25f, HealRules.Kind.LIFESTEAL);
 			}
 			return amount;
 		}
@@ -322,7 +323,7 @@ public final class RolePassives {
 	/** Nigromante – Drenaje vital: cura el 5/10/15 % del daño infligido. */
 	private static void drain(ServerPlayerEntity player, float damage) {
 		int rank = RoleManager.activeRank(player, "life_drain");
-		if (rank > 0 && player.getHealth() < player.getMaxHealth()) player.heal(damage * 0.05f * rank);
+		if (rank > 0 && player.getHealth() < player.getMaxHealth()) CombatEvents.heal(player, player, damage * 0.05f * rank, HealRules.Kind.LIFESTEAL);
 	}
 
 	// ------------------------------------------------------- Daño entrante
@@ -398,7 +399,7 @@ public final class RolePassives {
 			if (rank <= 0) continue;
 			RoleData data = RoleManager.get(player);
 			data.setEnergy(Math.min(AbilityManager.maxEnergy(player), data.energy() + 2 * rank));
-			player.heal(1.0f);
+			CombatEvents.heal(player, player, 1.0f, HealRules.Kind.SELF);
 			AbilityManager.sendEnergy(player, false);
 			player.getServerWorld().spawnParticles(ParticleTypes.SOUL, dead.getX(), dead.getBodyY(0.5), dead.getZ(),
 					5, 0.2, 0.2, 0.2, 0.02);

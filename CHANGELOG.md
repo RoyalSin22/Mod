@@ -5,6 +5,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (FIX-04, curaciones por el punto común)
+- `CombatEvents.heal()` ahora pide el **tipo** de curación (`logic/HealRules`, puro, con `HealRulesTest`), que separa tres decisiones:
+  - **Bono de la postura de Apoyo (+10 %)**: solo el apoyo por una acción (habilidades, firmas, definitivas, combos de apoyo) y las dos
+    curaciones de mascotas del Domador y del festín feral.
+  - **Señal** (partículas y sonido): solo el apoyo, incluido el periódico.
+  - **Telemetría**: todas. `/aptitudes telemetry` mantiene la «curación de apoyo» comparable y desglosa aparte la propia, el robo de vida,
+    la regeneración, los objetos y las mascotas.
+- **Cambio de equilibrio:** *Drenaje de almas* deja de llevar el +10 % (es robo de vida). El Estus, la regeneración pasiva y el robo de
+  vida siguen sin bono.
+- Las curaciones de `ability/Keystones` y `ability/Combos` se migran después de FIX-02 parte 2, para no chocar con ella.
+  **Sin probar en partida.**
+
 ### Eliminado (MEM-1 fase 2, claves de idioma sin usar)
 - 23 claves de idioma que el juego ya no usa, en los 11 idiomas: restos de la antigua pantalla de sendas, de la de habilidades únicas
   y de la de roles anterior a v67, el aviso de la espera para cambiar de rol, dos textos de estado del Eclipse y dos de un piloto.

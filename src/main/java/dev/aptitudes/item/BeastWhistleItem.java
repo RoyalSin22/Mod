@@ -1,5 +1,7 @@
 package dev.aptitudes.item;
 
+import dev.aptitudes.ability.CombatEvents;
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleManager;
 import dev.aptitudes.role.RoleResources;
@@ -40,7 +42,7 @@ public class BeastWhistleItem extends Item {
 			for (TameableEntity pet : pets) {
 				if (pet.isSitting()) continue;
 				if (pet.squaredDistanceTo(player) > 64) pet.requestTeleport(player.getX(), player.getY(), player.getZ());
-				pet.heal(4.0f);
+				CombatEvents.heal(player, pet, 4.0f, HealRules.Kind.PET);
 				pet.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 200, 1));
 				player.getServerWorld().spawnParticles(ParticleTypes.HEART, pet.getX(), pet.getBodyY(0.8), pet.getZ(),
 						3, 0.3, 0.3, 0.3, 0);

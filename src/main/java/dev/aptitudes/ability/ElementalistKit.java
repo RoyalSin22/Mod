@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.Element;
 import dev.aptitudes.role.Fusion;
 import dev.aptitudes.role.MixRules;
@@ -270,7 +271,7 @@ public final class ElementalistKit {
 			case WIND -> e.takeKnockback(1.4, -dir.x, -dir.z);
 			case WATER -> {
 				e.extinguish();
-				p.heal(1f);
+				CombatEvents.heal(p, p, 1f, HealRules.Kind.SELF);
 			}
 			case SHADOW -> {
 				KitSupport.effect(e, StatusEffects.WITHER, 60, 0);

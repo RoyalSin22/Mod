@@ -1,5 +1,7 @@
 package dev.aptitudes.item;
 
+import dev.aptitudes.ability.CombatEvents;
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.ability.AbilityManager;
 import dev.aptitudes.ability.ParticleFx;
 import dev.aptitudes.role.RoleData;
@@ -82,7 +84,7 @@ public class SoulFlaskItem extends Item {
 		if (!world.isClient() && user instanceof ServerPlayerEntity player && player.isAlive() && !player.isSpectator()
 				&& FlaskRules.remaining(rank, stack.getDamage()) > 0) {
 			if (kind == Kind.ESTUS) {
-				player.heal(FlaskRules.estusHealing(rank));
+				CombatEvents.heal(player, player, FlaskRules.estusHealing(rank), HealRules.Kind.ITEM);
 				player.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, 60, 0));
 				ParticleFx.spiral(player.getServerWorld(), player.getPos(), 0.6, 2.0, ParticleFx.dust(0xFFA726, 1.0f), 30, 2);
 			} else {

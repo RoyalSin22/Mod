@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleManager;
 import dev.aptitudes.role.RoleNode;
@@ -126,7 +127,7 @@ public final class WarlockKit {
 				e.damage(KitSupport.magic(p), damage);
 				KitSupport.effect(e, StatusEffects.WITHER, 40, 0);
 				KitSupport.effect(e, StatusEffects.SLOWNESS, 40, 0);
-				p.heal(PIT_HEAL);
+				CombatEvents.heal(p, p, PIT_HEAL, HealRules.Kind.SELF);
 			}
 			ParticleFx.ring(world, at.add(0, 0.2, 0), PIT_RADIUS, ParticleTypes.SOUL, 36);
 		});
@@ -167,7 +168,7 @@ public final class WarlockKit {
 		int blood = RoleManager.activeRank(p, N + "2");
 		if (blood > 0 && RoleManager.activeRank(p, "demonic_pact") > 0) KitSupport.addEnergy(p, bloodMana(blood));
 		State s = STATES.get(p.getUuid());
-		if (s != null && windowOpen(KitSupport.now(p), s.demonUntil) && !key.equals(N + "8")) p.heal(DEMON_HEAL);
+		if (s != null && windowOpen(KitSupport.now(p), s.demonUntil) && !key.equals(N + "8")) CombatEvents.heal(p, p, DEMON_HEAL, HealRules.Kind.SELF);
 	}
 
 	/** Ansia de alma y Cosecha oscura. */

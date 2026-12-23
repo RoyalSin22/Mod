@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.data.ModAttachments;
 import dev.aptitudes.logic.AttributeApplier;
@@ -114,9 +115,9 @@ public final class ElementEvolution {
 			}
 
 			@Override
-			public void onHeal(ServerPlayerEntity healer, LivingEntity target, double effective, double over, int tick) {
+			public void onHeal(ServerPlayerEntity healer, LivingEntity target, HealRules.Kind kind, double effective, double over, int tick) {
 				CombatEvents.Scope scope = CombatEvents.current();
-				if (effective > 0 && target != healer && scope != null && !scope.derived() && scope.owner().equals(healer.getUuid())) {
+				if (kind.support() && effective > 0 && target != healer && scope != null && !scope.derived() && scope.owner().equals(healer.getUuid())) {
 					reached(healer, scope.cast(), target);
 				}
 			}
@@ -176,7 +177,7 @@ public final class ElementEvolution {
 		if (combat(p, Element.WIND)) s.windUntil = KitSupport.now(p) + AffinityRules.WIND_TICKS;
 		if (combat(p, Element.LIGHT)) {
 			for (PlayerEntity ally : Targeting.playersAround(p, AffinityRules.LIGHT_RADIUS)) {
-				if (ally.getHealth() < ally.getMaxHealth()) CombatEvents.heal(p, ally, AffinityRules.LIGHT_HEAL);
+				if (ally.getHealth() < ally.getMaxHealth()) CombatEvents.heal(p, ally, AffinityRules.LIGHT_HEAL, HealRules.Kind.SUPPORT);
 			}
 		}
 	}
@@ -229,7 +230,7 @@ public final class ElementEvolution {
 			long now = KitSupport.now(p);
 			if (now >= s.waterReadyAt) {
 				s.waterReadyAt = now + AffinityRules.WATER_COOLDOWN_TICKS;
-				p.heal(AffinityRules.WATER_HEAL);
+				CombatEvents.heal(p, p, AffinityRules.WATER_HEAL, HealRules.Kind.SELF);
 			}
 		}
 		if (combat(p, Element.LIGHTNING) && p.getRandom().nextFloat() < AffinityRules.LIGHTNING_CHANCE) {
@@ -344,7 +345,7 @@ public final class ElementEvolution {
 			if (utility(p, Element.WATER)) {
 				if (p.isSubmergedInWater()) p.addStatusEffect(new StatusEffectInstance(StatusEffects.WATER_BREATHING, 60, 0, true, false));
 				if (now % AffinityRules.RAIN_HEAL_TICKS == 0 && p.getHealth() < p.getMaxHealth()
-						&& p.getServerWorld().hasRain(p.getBlockPos())) p.heal(1f);
+						&& p.getServerWorld().hasRain(p.getBlockPos())) CombatEvents.heal(p, p, 1f, HealRules.Kind.REGEN);
 			}
 			if (earth && now % AffinityRules.CROP_TICKS == 0) RolePassives.growAround(p, 4, 1);
 		}
