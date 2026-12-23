@@ -132,6 +132,11 @@ public class ConfigScreen extends Screen {
 			scroll = 0;
 			clearAndInit();
 		}).dimensions(left + 10, top + h - 24, Math.min(130, w / 2 - 60), 18).build());
+		// CFG-1 fase 2: perfiles de dificultad, a la derecha de «Hecho» (confirmación en la pantalla del perfil).
+		ButtonWidget profiles = ButtonWidget.builder(Text.translatable("screen.aptitudes.config.profile.button"),
+				b -> client.setScreen(new ConfigProfileScreen(this))).dimensions(left + w / 2 + 54, top + h - 24, Math.min(130, w / 2 - 64), 18).build();
+		profiles.active = editable;
+		addDrawableChild(profiles);
 		addDrawableChild(ButtonWidget.builder(ScreenTexts.DONE, b -> close())
 				.dimensions(width / 2 - 50, top + h - 24, 100, 18).build());
 	}
