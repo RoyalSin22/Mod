@@ -70,7 +70,7 @@ public final class RoleMechanics {
 	/** Estado en memoria por jugador (se pierde al salir: son efectos de combate). */
 	private static final class State {
 		int frenzy, lastHit = -1000, lastTarget = -1, combo, kata, lastKata = -1000;
-		int mageCharges, heat, overdriveUntil, holy, souls, lastSoulGain, instinct, reactionUntil;
+		int mageCharges, heat, overdriveUntil, holy, souls, lastSoulGain, instinct, reactionUntil, reactionReadyAt;
 		int sprintSeconds, stillSeconds;
 		boolean counterReady, overheated;
 		Vec3d lastPos = Vec3d.ZERO;
@@ -161,6 +161,8 @@ public final class RoleMechanics {
 						: p.isSneaking() ? "mech.aptitudes.crane" : "mech.aptitudes.neutral");
 				case "elemental_reaction" -> s.reactionUntil > now
 						? new MechanicPayload.Entry(node, (s.reactionUntil - now + 19) / 20, 0, "mech.aptitudes.reaction_on")
+						: s.reactionReadyAt > now
+						? new MechanicPayload.Entry(node, (s.reactionReadyAt - now + 19) / 20, 0, "mech.aptitudes.reaction_wait")
 						: new MechanicPayload.Entry(node, 0, 0, "mech.aptitudes.reaction_ready");
 				case "instinct" -> entry(node, s.instinct, 2 + r);
 				default -> NewRoles.mechanic(p, node, r);
@@ -275,7 +277,7 @@ public final class RoleMechanics {
 		if (interest > 0) bonus += 0.02f * Math.min(2 + interest, p.getInventory().count(Items.EMERALD) / 10);
 		// Elementalista – Reacción (5 s tras cambiar de elemento; daño mágico)
 		int reaction = rank(p, "elemental_reaction");
-		if (reaction > 0 && !direct && s.reactionUntil > now) bonus += 0.15f + 0.15f * reaction;
+		if (reaction > 0 && KitSupport.isMagic(source, direct) && s.reactionUntil > now) bonus += 0.15f + 0.15f * reaction;
 		// Cambiaformas – Instinto
 		if (rank(p, "instinct") > 0) bonus += 0.05f * s.instinct;
 		bonus += NewRoles.outgoing(p, target, source, direct, amount); // roles nuevos (v11)
@@ -327,12 +329,8 @@ public final class RoleMechanics {
 		// Lancero – Caída del dragontino
 		int fall = rank(p, "dragoon_fall");
 		if (fall > 0 && source.isOf(DamageTypes.FALL)) amount *= Math.max(0.1f, 1f - 0.3f * fall);
-		// Elementalista – Guarda elemental
-		int ward = rank(p, "elemental_ward");
-		if (ward > 0 && (source.isIn(DamageTypeTags.IS_FIRE) || source.isIn(DamageTypeTags.IS_FREEZING)
-				|| source.isIn(DamageTypeTags.IS_LIGHTNING))) {
-			amount *= Math.max(0.1f, 1f - 0.2f * ward);
-		}
+		// Elementalista – Guarda elemental (V103: según el elemento activo)
+		amount *= ElementForm.guard(p, source, rank(p, "elemental_ward"));
 		// Mercader – Seguro: golpes fuertes cuestan 1 esmeralda y se reducen.
 		int insurance = rank(p, "insurance");
 		if (insurance > 0 && amount >= 6 && (p.isCreative() || AbilitiesExtra.consume(p, Items.EMERALD, 1))) {
@@ -497,13 +495,16 @@ public final class RoleMechanics {
 		sync(p);
 	}
 
-	/** Elementalista – Reacción: cambiar de elemento abre una ventana de 5 s. */
+	/** Elementalista – Reacción: cambiar de elemento abre una ventana de 5 s, una vez cada 12 s (V103). */
 	public static void onElementSwitch(ServerPlayerEntity p) {
-		if (rank(p, "elemental_reaction") <= 0) {
+		State s = state(p);
+		int now = now(p);
+		if (rank(p, "elemental_reaction") <= 0 || !ElementArtsRules.reactionReady(now, s.reactionReadyAt)) {
 			sync(p); // V103: el HUD muestra la fusión que queda lista
 			return;
 		}
-		state(p).reactionUntil = now(p) + 100;
+		s.reactionUntil = now + ElementArtsRules.REACTION_TICKS;
+		s.reactionReadyAt = now + ElementArtsRules.REACTION_COOLDOWN_TICKS;
 		sync(p);
 		ParticleFx.ring(p.getServerWorld(), p.getPos().add(0, 0.1, 0), 1.0, ParticleTypes.ELECTRIC_SPARK, 14);
 	}

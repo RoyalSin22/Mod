@@ -397,6 +397,7 @@ Stable Fusion¦Fusão estável¦Fusion stable¦Stabile Fusion
 Elemental Form¦Forma elemental¦Forme élémentaire¦Elementargestalt
 Elemental Harmony¦Harmonia elemental¦Harmonie élémentaire¦Elementare Harmonie
 Elements Unleashed¦Elementos desencadeados¦Éléments déchaînés¦Entfesselte Elemente
+Elemental Technique¦Técnica elemental¦Technique élémentaire¦Elementartechnik
 Animal Metabolism¦Metabolismo animal¦Métabolisme animal¦Tierischer Stoffwechsel
 Cold-Blooded Form¦Sangue frio animal¦Sang-froid bestial¦Kaltblütige Gestalt
 Savage Bite¦Mordida selvagem¦Morsure sauvage¦Wilder Biss

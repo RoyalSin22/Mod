@@ -369,6 +369,9 @@ public final class RolePassives {
 		// Sendas – Esquiva.
 		if (PathEffects.dodges(player)) return false;
 
+		// Chamán – Forma de Sombra (V103).
+		if (ElementForm.dodges(player, attacker)) return false;
+
 		// Monje – Esquiva: 7/14/21 % de evitar cualquier ataque de una criatura (también proyectiles).
 		int evasion = RoleManager.activeRank(player, "evasion");
 		if (evasion > 0 && player.getRandom().nextFloat() < 0.07f * evasion) {

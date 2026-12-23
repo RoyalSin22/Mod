@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.config.AptitudesConfig;
 import dev.aptitudes.logic.ComboCounter;
@@ -153,10 +154,10 @@ public final class Combos {
 				case CRAFT -> chain(player, target, damage, 3, 0x7FDBFF, true);  // Sobrecarga eléctrica
 				case GUARDIAN -> { // Golpe sagrado: cura el 30 % del daño
 					target.damage(src, damage);
-					player.heal(damage * 0.3f);
+					CombatEvents.heal(player, player, damage * 0.3f, HealRules.Kind.LIFESTEAL);
 					for (ServerPlayerEntity ally : dev.aptitudes.party.PartyManager.onlineMembers(player)) {
 						if (ally != player && ally.getWorld() == world && ally.squaredDistanceTo(player) <= 9.0) {
-							ally.heal(damage * 0.3f);
+							CombatEvents.heal(player, ally, damage * 0.3f, HealRules.Kind.SUPPORT);
 						}
 					}
 					world.spawnParticles(ParticleTypes.END_ROD, target.getX(), target.getBodyY(0.5), target.getZ(),
@@ -171,13 +172,13 @@ public final class Combos {
 		}
 		CastFx.screen(player, dev.aptitudes.network.ScreenFxPayload.SHAKE, color, 0.35f);
 		// v65 C5 Y5: Intentar disparar piedra angular si está disponible.
-		tryTriggerKeystoneOnCombo(player);
+		tryTriggerKeystoneOnCombo(player, target);
 	}
 
 	/**
 	 * v65 C5 Y5: Disparar piedra angular del jugador en remate de combo (si está disponible y cooldown expiró).
 	 */
-	private static void tryTriggerKeystoneOnCombo(ServerPlayerEntity player) {
+	private static void tryTriggerKeystoneOnCombo(ServerPlayerEntity player, LivingEntity finished) {
 		if (!Aptitudes.config().enableSynergies) return;
 		long now = player.getServer().getTicks();
 		UUID uuid = player.getUuid();
@@ -188,9 +189,9 @@ public final class Combos {
 
 		// Disparar la piedra angular sin coste de energía. FIX-02: sin efecto, ni se marca la sinergia ni se gasta la espera.
 		boolean triggered;
-		finishing = true; // la chispa de Tempestad no cuenta como golpe de combo
+		finishing = true; // el daño de la piedra angular no cuenta como golpe de combo
 		try {
-			triggered = Keystones.triggerFromCombo(player);
+			triggered = Keystones.triggerFromCombo(player, finished);
 		} finally {
 			finishing = false;
 		}

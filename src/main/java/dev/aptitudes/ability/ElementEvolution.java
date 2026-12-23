@@ -357,7 +357,7 @@ public final class ElementEvolution {
 	}
 
 	/** Solo toca el atributo si cambia, para no enviarlo al cliente cinco veces por segundo. */
-	private static void modifier(ServerPlayerEntity p, RegistryEntry<EntityAttribute> attribute, Identifier id, double value,
+	static void modifier(ServerPlayerEntity p, RegistryEntry<EntityAttribute> attribute, Identifier id, double value,
 								 Operation operation) {
 		EntityAttributeInstance instance = p.getAttributeInstance(attribute);
 		if (instance == null) return;

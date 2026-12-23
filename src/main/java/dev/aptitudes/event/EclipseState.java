@@ -30,6 +30,15 @@ public final class EclipseState extends PersistentState {
 	boolean heraldSpawned;
 	/** Tiempo de juego del mundo ({@code getTime}) en que terminó el último Eclipse; -1 = nunca (espera de convocatoria, C3). */
 	long lastEndTick = EventTriggerRules.NEVER;
+	/** DET-2 (F6): tick del Overworld en que empieza un Eclipse convocado con aviso ({@link EclipseCountdownRules#NONE} si no hay). */
+	long summonAt = EclipseCountdownRules.NONE;
+	/** La convocatoria pendiente es el sacrificio del Damnorath (anota además su crónica). */
+	boolean summonSacrifice;
+
+	/** DET-2: el Eclipse está ocupado si está en marcha o si hay una convocatoria en cuenta atrás. */
+	boolean occupied() {
+		return active || summonAt != EclipseCountdownRules.NONE;
+	}
 	/** Jugadores que murieron durante el eclipse en curso (no reciben la recompensa de superviviente). */
 	final Set<UUID> fallen = new HashSet<>();
 
@@ -46,6 +55,8 @@ public final class EclipseState extends PersistentState {
 		nbt.putLong("announced_day", announcedDay);
 		nbt.putBoolean("herald", heraldSpawned);
 		nbt.putLong("last_end", lastEndTick);
+		nbt.putLong("summon_at", summonAt);
+		nbt.putBoolean("summon_sacrifice", summonSacrifice);
 		NbtList list = new NbtList();
 		for (UUID id : fallen) list.add(NbtString.of(id.toString()));
 		nbt.put("fallen", list);
@@ -61,6 +72,8 @@ public final class EclipseState extends PersistentState {
 		s.announcedDay = nbt.contains("announced_day") ? nbt.getLong("announced_day") : -1;
 		s.heraldSpawned = nbt.getBoolean("herald");
 		s.lastEndTick = nbt.contains("last_end") ? nbt.getLong("last_end") : EventTriggerRules.NEVER;
+		s.summonAt = nbt.contains("summon_at") ? nbt.getLong("summon_at") : EclipseCountdownRules.NONE;
+		s.summonSacrifice = nbt.getBoolean("summon_sacrifice");
 		NbtList list = nbt.getList("fallen", NbtElement.STRING_TYPE);
 		for (int i = 0; i < list.size() && i < 10_000; i++) {
 			try {
