@@ -5,6 +5,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Cambiado (reparto del Gran Osario: daño de las invocaciones)
+- El daño de las invocaciones y mascotas de un jugador suma entero para el mínimo del trofeo (`osarioBossMinDamagePercent`) si él hizo
+  en persona al menos el 2 % de la vida del jefe (6,8 de 340); sin ese mínimo solo cuenta el suyo. Decisión del autor. Se atribuye con
+  `CombatEvents.ownerOf`, como en la telemetría, y se guarda aparte en el NBT del jefe (los ya guardados se leen sin problema).
+  Pruebas en `OsarioBossRulesTest`. **Sin probar en partida.**
+
 ### Corregido (FIX-02 parte 1, piedra angular en el remate de combo)
 - El remate de combo (sinergia Y5) elegía la primera piedra angular por el orden interno de la lista. Con dos roles, 655 de las 1.230
   combinaciones con alguna válida elegían una sin efecto en el remate. Ahora manda la del rol principal y, si no hace nada, se
