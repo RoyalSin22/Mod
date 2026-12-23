@@ -1,14 +1,15 @@
 # QA-1 — Ronda de pruebas en partida (guion único)
 
 **Para el autor.** Reúne en seis sesiones de juego todo lo que está en `main` **sin probar en partida** (2026-12-23, `main` en
-`7134b6c`). Cada sesión dice qué preparar, qué mirar y en qué sección de `docs/TESTING.md` están los pasos detallados. No repite
+`e3fc80b`). Cada sesión dice qué preparar, qué mirar y en qué sección de `docs/TESTING.md` están los pasos detallados. No repite
 esos pasos: aquí está el orden y lo que hay que vigilar. Marca cada casilla al probarla y apunta los fallos en §8.
 
 **Antes de empezar**
 - Compila `main` (`.\gradlew.bat build --no-daemon`) y arranca con el mod recién compilado.
 - Usa un **mundo nuevo** (Creativo para preparar y Supervivencia para probar) y una copia de tu mundo habitual para la sesión 6.
 - Comandos de operador que se usan aquí: `/gamemode`, `/summon`, `/attribute`, `/time`, `/roles primary <rol>`,
-  `/roles admin setlevel <jugador> <rol> <nivel>`, `/roles admin settier <jugador> <rol> 1` (Maestro), `/aptitudes event start <eclipse|soul_fog|ember_rain>`,
+  `/roles admin setlevel <jugador> <rol> <nivel>`, `/roles admin settier <jugador> <rol> 1` (Maestro),
+  `/roles admin affinity <jugador> <elemento> <puntos>` (150 = nivel 2, 600 = nivel 3), `/aptitudes event start <eclipse|soul_fog|ember_rain>`,
   `/aptitudes place <custodian_temple|three_towers|tower|camp|bonfire_shrine>`, `/aptitudes locate <…>`, `/aptitudes telemetry me`
   y `/aptfx budget` (cliente).
 - Si algo falla, guarda `logs/latest.log` y, si se puede, una captura (F2). Con eso Claude puede buscar la causa.
@@ -40,7 +41,7 @@ Preparación: `/summon aptitudes:custodio_cuatro_llaves`, `aptitudes:escorificad
 | ☐ | Afinidades elementales (MEC-2) | Con el Chamán: debilidades +25 % y resistencias −25 % en las 8 criaturas; visible en el bestiario | «MEC-2» |
 | ☐ | Gran Osario por fases (MOB-5) | `/summon aptitudes:gran_osario_quebrado`: núcleos y brazos por fase, máscara emisiva, fisuras en la fase III, clips de aparición, golpe y muerte | «MOB-5» |
 
-## Sesión 3 — Roles: posturas, efectos y el Chamán (≈ 45 min)
+## Sesión 3 — Roles: posturas, efectos y el Chamán (≈ 60 min)
 
 Preparación: F5 en tercera persona; para cada rol, `/roles primary <rol>` y su arma (y `/roles admin settier @s <rol> 1` para la de Maestro).
 Mejor con un segundo jugador.
@@ -51,6 +52,9 @@ Mejor con un segundo jugador.
 | ☐ | Ángulos de las posturas | Las 16 posturas nuevas tienen ángulos orientativos: anota cuáles se ven raras (brazo cruzado, arma atravesando el cuerpo) | Captura por rol |
 | ☐ | Efectos de batalla de los 20 roles (INT-1, V92–V99) | Una habilidad, la firma y la definitiva de cada rol; el gesto del cuerpo encaja con el efecto; nada se dibuja dos veces | Fila «Efectos de batalla» de `AGENTS.md` |
 | ☐ | Chamán V103 fases 1 y 2 | Elementos base, mezcla al vuelo, rueda (mantener G), afinidad por uso | «V103 fase 1» y «V103 fase 2» |
+| ☐ | Chamán V103 fase 3: elegir Luz y Sombra | Bloqueadas antes del nivel 40; una al 40 y la otra al 50; entre esos niveles se cambian entre sí con un cambio, nunca por un base; las 7 tarjetas caben con la escala grande | «V103 fase 3», pasos 1, 2 y 7 |
+| ☐ | Chamán V103 fase 3: fusiones | Llama sagrada contra un zombi, Agua bendita con un compañero herido, Fosa contra un vex y Susurro contra un zombi y contra un jefe (no huye). **Vigila** Susurro contra élites: que no huyan sin parar | «V103 fase 3», paso 3 |
+| ☐ | Chamán V103 fase 3: pasivas y detección | Cura de Luz, daño por la espalda y de noche de Sombra, inmunidad a Ceguera, visión nocturna y detección reducida. **Vigila** la cura de Luz en grupo, sumada a la energía de la postura del Chamán | «V103 fase 3», pasos 4 a 6 |
 | ☐ | Retirada de las runas | Un arma con runas de un mundo antiguo devuelve un fragmento de alma por runa; no quedan runas en ningún sitio | «Retirada de las runas» |
 
 ## Sesión 4 — Rendimiento con muchos efectos (≈ 20 min)
