@@ -16,6 +16,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   sacrificio del Damnorath o el final del Eclipse, sale en el chat una línea morada en cursiva. No sale al migrar mundos antiguos.
   `LoreRules.noticeKey` (`LoreNoticeRulesTest`). **Sin probar en partida.**
 
+### Documentación (plan maestro, auditoría externa)
+- `docs/PLAN_MAESTRO_PENDIENTES.md` suma 26 puntos aprobados por el autor (de `ENT-1` a `PRO-1`), con diagnóstico, archivos y riesgo
+  de balance en la ficha AUD, y dos decisiones pendientes en §5. Sin cambios de código.
+
 ### Aclarado (FIX-03, `modSpawnScale` muy bajo)
 - Con `modSpawnScale` de 0 a 4 no salen el Osario ni el Errante en la Niebla y no se consiguen los materiales del Ancla del Velo. Ahora lo
   avisan el tooltip de la opción (todos los idiomas), `docs/CONFIGURATION.md` y el registro al cargar la configuración. Las apariciones y
