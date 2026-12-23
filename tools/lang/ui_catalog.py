@@ -6,17 +6,20 @@ de interfaz se mantienen en UI de gen_evolved_lang y gen_path_lang.
 
 LOCALES = ('pt_br', 'fr_fr', 'de_de')
 TRANSLATIONS = {}
+# MEM-1: nombres y descripciones de las piedras angulares. No van a los JSON (el juego usa el nodo S7);
+# gen_path_lang.py los toma para escribir la descripción de ese nodo en pt/fr/de.
+KEYSTONE_TEXT = {}
 
 
-def add(prefix, rows):
+def add(prefix, rows, target=TRANSLATIONS):
     for row in rows.strip().splitlines():
         if not row.strip():
             continue
         key, *values = row.split('¦')
         key = prefix + key
-        if len(values) != 3 or key in TRANSLATIONS:
+        if len(values) != 3 or key in target:
             raise ValueError(f'Fila inválida o duplicada: {key}')
-        TRANSLATIONS[key] = tuple(v.replace('\\n', '\n') for v in values)
+        target[key] = tuple(v.replace('\\n', '\n') for v in values)
 
 
 add('', """
@@ -1333,8 +1336,6 @@ contract_veteran.title¦Veterano da Guilda¦Vétéran de la guilde¦Gildenvetera
 contract_veteran.description¦Resgate 10 contratos da guilda¦Réclamez 10 contrats de guilde¦Rechne 10 Gildenaufträge ab
 guild_master.title¦Mestre da Guilda¦Maître de guilde¦Gildenmeister
 guild_master.description¦Alcance o grau Mestre na guilda (700 de reputação)¦Atteignez le rang Maître dans la guilde (700 de réputation)¦Erreiche den Gildenrang Meister (700 Ruf)
-summon_eclipse¦Invocador do Eclipse¦Invocateur de l'Éclipse¦Beschwörer der Finsternis
-summon_eclipse.description¦Convoque o Eclipse usando o Astrolábio do Crepúsculo em uma Fogueira¦Invoquez l'Éclipse avec l'Astrolabe du Crépuscule à un Feu de camp¦Beschwöre die Finsternis mit dem Astrolabium der Abenddämmerung an einem Lagerfeuer
 """)
 
 add('aptitudes.', """
@@ -1476,7 +1477,7 @@ tempest¦Tempestade¦Tempête¦Sturm
 tempest.desc¦Seus críticos (e 15% dos seus outros golpes) lançam uma faísca que causa 3 de dano a outro inimigo próximo (1 s de recarga).¦Vos coups critiques (et 15% de vos autres coups) lancent une étincelle qui inflige 3 dégâts à un autre ennemi proche (recharge de 1 s).¦Deine kritischen Treffer (und 15% deiner übrigen Treffer) schleudern einen Funken, der einem weiteren nahen Feind 3 Schaden zufügt (1 s Abklingzeit).
 sanctuary¦Santuário¦Sanctuaire¦Zuflucht
 sanctuary.desc¦A cada 5 s, você e os aliados do grupo a até 8 blocos recuperam 2 de vida.¦Toutes les 5 s, vous et les alliés du groupe à moins de 8 blocs récupérez 2 points de santé.¦Alle 5 s heilen du und Gruppenverbündete im Umkreis von 8 Blöcken 2 Leben.
-""")
+""", KEYSTONE_TEXT)
 
 add('tutorial.aptitudes.', """
 step.guide¦Obtenha o Grimório de Aptitudes¦Obtenez le Grimoire d'Aptitudes¦Erhalte das Aptitudes-Grimoire
