@@ -31,7 +31,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Cambio de equilibrio:** *Drenaje de almas* deja de llevar el +10 % (es robo de vida). El Estus, la regeneración pasiva y el robo de
   vida siguen sin bono.
 - Incluye las curaciones de piedras angulares y remates de combo (FIX-02) y las del Chamán (V103 fase 4). En el Chamán, el **tótem de
-  Agua** y la **forma de Luz** pasan a ser apoyo periódico y dejan de llevar el +10 %. **Sin probar en partida.**
+  Agua** y la **forma de Luz** siguen llevando el +10 %, como antes (decisión del autor). **Sin probar en partida.**
 
 ### Mantenimiento (MEM-1, claves de idioma sin usar y avisos del lore)
 - Nuevo `tools/lang/find_unused_keys.py`: clasifica las claves de `en_us.json` (literales, de registro, armadas en el código o sin
