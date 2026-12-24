@@ -84,7 +84,8 @@ Revisión contra `main` del 2026-12-22: 22 métodos públicos estáticos solo lo
 | `CustodianTempleLayout.shuffledPlateOrder`, `TempleKeyRules.isOpened` | **Se quedan**: ayudan a probar el plano histórico (`build`) y `withOpened` |
 | `ParryRules.finisherDamage`, `FxMath.ringPoint`, `KScreenLayout.card`, `StructureLocateRules.pack`, `LoreRules.validLoreIds`, `AscendedRules.totalDefense` | Se quedan (ayudas de prueba) |
 | `TempleRecurrenceRules` | Se queda mientras D-35 pueda reabrirse |
-| `SynergyRules.damageModifierForPath`, `radiusModifierForPath`; `PieceBossRules.coreDamage`, `deflectedSpeed` | **Pendiente de decisión del autor**: conectar o borrar |
+| `SynergyRules.damageModifierForPath`, `radiusModifierForPath` | **Borrados** (2026-12-24, decisión del autor): devolvían siempre 1.0; el radio y el daño por senda ya se aplican desde `PathSynergyRules` |
+| `PieceBossRules.coreDamage`, `deflectedSpeed` | **Pendiente de decisión del autor**: conectar o borrar |
 
 Claves de idioma sin usar (paso 2.6): lista en el §6.
 

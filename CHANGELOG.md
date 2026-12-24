@@ -5,6 +5,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (V103 fase 4: Huracán, recurso potenciado y Forma de Agua)
+- **Huracán** expulsaba a los enemigos: el retroceso del golpe ganaba a la atracción. Ahora la velocidad hacia ti se fija después del
+  golpe (a menos de 1,5 bloques se quedan sin velocidad horizontal).
+- La **Técnica elemental** y las **tres supremas** ya no gastan el recurso del rol ni salen como potenciadas, porque no usan el rango
+  extra. La Convergencia (sin suprema disponible) lo sigue usando.
+- La **Forma de Agua** curaba 1 por cada golpe y cada enemigo. Ahora cura como mucho 1 por segundo; la cura pasiva de cada 2 s
+  comparte esa espera. La cura por golpe fuera de la Forma no cambia.
+- **Sin probar en partida.**
+
 ### Mantenimiento (CI, marcadores de conflicto)
 - El CI falla si algún archivo versionado conserva marcadores de conflicto de Git, como llegó a pasar en `main` con `AGENTS.md` y
   `CHANGELOG.md`. Sin cambios en el mod.
@@ -31,7 +40,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Cambio de equilibrio:** *Drenaje de almas* deja de llevar el +10 % (es robo de vida). El Estus, la regeneración pasiva y el robo de
   vida siguen sin bono.
 - Incluye las curaciones de piedras angulares y remates de combo (FIX-02) y las del Chamán (V103 fase 4). En el Chamán, el **tótem de
-  Agua** y la **forma de Luz** pasan a ser apoyo periódico y dejan de llevar el +10 %. **Sin probar en partida.**
+  Agua** y la **forma de Luz** siguen llevando el +10 %, como antes (decisión del autor). **Sin probar en partida.**
 
 ### Mantenimiento (MEM-1, claves de idioma sin usar y avisos del lore)
 - Nuevo `tools/lang/find_unused_keys.py`: clasifica las claves de `en_us.json` (literales, de registro, armadas en el código o sin
@@ -1532,12 +1541,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   campo nuevo y opcional (`placement_times`); los índices anteriores se leen igual, sin tiempos. Cálculos en
   `world/WorldgenReportRules` (puro), con `WorldgenReportRulesTest` y `StructureIndexNbtTest`. **Sin probar en partida.**
 
+### Mantenimiento (MEM-1, sinergias por senda)
+- Borrados `SynergyRules.radiusModifierForPath` y `damageModifierForPath` y sus pruebas: devolvían siempre 1.0 y nada en el juego los
+  llamaba. La sinergia de radio y daño por senda sigue igual (`PathSynergyRules`). Sin cambios en el juego.
+
 ### Cambiado (BES-1, revelado del bestiario por rareza)
 - El revelado de las cartas del bestiario depende ahora de la rareza de la entrada (`BestiaryRules.Rarity`, `rarityOf`), no solo de su
   tipo. Muertes para ver identidad / estadísticas / consejos / lore: común 1/3/5/10, raro 1/2/3/5, guardián 1/1/1/2 y jefe excepcional
   1/1/1/1. El Custodio pasa a raro (el lore, de 10 a 5 muertes) y el Gran Osario Quebrado a excepcional; el resto de jefes siguen como
   guardianes y las demás criaturas como comunes. Las sobrecargas por tipo se conservan y `GuideScreen` usa las nuevas por entrada.
   Pruebas en `BestiaryRevealRulesTest`. **Sin probar en partida.**
+
 
 ## [1.4.0] — 2026-11-06
 

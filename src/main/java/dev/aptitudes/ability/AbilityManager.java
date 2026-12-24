@@ -144,6 +144,12 @@ public final class AbilityManager {
 		return null;
 	}
 
+	/** La Técnica elemental y las supremas del Chamán no usan el rango extra. La Convergencia (sin suprema) sí. */
+	private static boolean ignoresEmpower(ServerPlayerEntity player, Role role, String cooldownKey, int slot) {
+		return cooldownKey.equals(ElementArts.TECHNIQUE_ID)
+				|| slot == ULTIMATE_SLOT && role == Role.ELEMENTALIST && ElementArts.availableSupreme(player) != null;
+	}
+
 	/** Comprobaciones comunes (enfriamiento y coste), ejecución y cobro. */
 	private static void execute(ServerPlayerEntity player, Role role, String cooldownKey, Text name, int energyCost,
 								int cooldown, int slot, java.util.function.BiPredicate<ServerPlayerEntity, Integer> action,
@@ -184,7 +190,8 @@ public final class AbilityManager {
 			}
 		}
 		// Recurso de rol al 50 % o más → habilidad potenciada (+1 rango). Se decide ANTES de lanzarla.
-		boolean empowered = RoleResources.canEmpower(player, role);
+		// Lo que ignora el rango extra no lo gasta.
+		boolean empowered = !ignoresEmpower(player, role, cooldownKey, slot) && RoleResources.canEmpower(player, role);
 
 		// v65: Establecer contexto de sinergia ANTES de invocar la habilidad.
 		setSynergyContext(player, synergy);

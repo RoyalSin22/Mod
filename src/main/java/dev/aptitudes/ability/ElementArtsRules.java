@@ -83,6 +83,11 @@ public final class ElementArtsRules {
 	public static final float DUALITY_BURST = 10;
 	public static final float DUALITY_HEAL_SHARE = 0.5f;
 
+	/** Huracán: velocidad horizontal hacia el lanzador según la distancia horizontal; muy cerca, 0 (ni empuja ni se pasa). */
+	public static double hurricanePull(double distance) {
+		return distance < 1.5 ? 0 : Math.min(0.9, 0.2 * distance);
+	}
+
 	/** De qué viene un golpe, para la Guarda. */
 	public enum Threat { FIRE, COLD_OR_MAGIC, PROJECTILE, LIGHTNING_OR_BLAST, MELEE, WITHER_OR_POISON, BACKSTAB }
 
