@@ -4,7 +4,7 @@ package dev.aptitudes.logic;
  * Qué cosechas y plantaciones dan XP completa y cuentan para la prueba de Maestro de Herbolista y Druida. Pura (FIX-08).
  *
  * <p>La XP de flores y brotes pasa por {@link XpDiminishing}, como la del Ingeniero. La prueba no cuenta las repeticiones:
- * romper una flor que colocó un jugador o plantar otra vez donde ya se plantó y no creció ningún árbol.</p>
+ * romper una flor que colocó un jugador. La del Druida cuenta árboles crecidos ({@link PlantedSaplings}).</p>
  */
 public final class GatherRules {
 	public enum Harvest {

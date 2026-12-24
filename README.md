@@ -892,7 +892,7 @@ esbirros.
 **Resueltas en la v17 (anti-granjas de colocar y romper):** romper un bloque colocado por un jugador no
 da XP de habilidad ni activa los extras de los hitos (p. ej., Veta rica ya no duplica minerales colocados);
 la XP de Ingeniero y de Druida por colocar solo cuenta colocaciones confirmadas, con rendimiento
-decreciente. Las flores colocadas y los brotes replantados sin talar un árbol no cuentan para la prueba de Maestro (FIX-08). Sin mixins (`logic/PlacementTracker`). El registro (100 000
+decreciente. Las flores colocadas no cuentan para la prueba de Maestro (FIX-08), y la del Druida cuenta los árboles crecidos de brotes plantados por él, no la plantación. Sin mixins (`logic/PlacementTracker`). El registro (100 000
 posiciones por mundo) se guarda con el mundo desde la v36; un bloque movido con pistón deja de estar marcado.
 
 **Resueltas en la v18 (persistencia):** los tiempos de espera de habilidades, definitivas, firmas,
