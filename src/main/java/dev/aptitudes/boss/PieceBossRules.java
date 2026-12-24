@@ -49,12 +49,6 @@ public final class PieceBossRules {
 	/** Resultado de un golpe a una pieza: nuevo estado y si la pieza se rompió. */
 	public record Result(Guardian state, boolean broke) {}
 
-	/** Daño al núcleo: x1,5 cuando está expuesto. Un golpe a una pieza no daña al núcleo. */
-	public static double coreDamage(Guardian state, double damage) {
-		if (!state.coreExposed() || damage <= 0) return 0;
-		return damage * CORE_DAMAGE_MULTIPLIER;
-	}
-
 	/** Piezas que flotan alrededor en el orden de anillo, para las animaciones y el reparto de la pieza activa. */
 	public static List<Piece> remaining(Guardian state) {
 		List<Piece> out = new ArrayList<>();
@@ -67,7 +61,6 @@ public final class PieceBossRules {
 	public static final int STUN_TICKS = 100;
 	public static final double STUN_DAMAGE_MULTIPLIER = 2.0;
 	public static final double ORB_SPEED = 0.35;
-	public static final double ORB_DEFLECT_BONUS = 1.5;
 
 	/** Estado de aturdimiento: ticks restantes (0 = activo). */
 	public record Stun(int ticksLeft) {
@@ -93,13 +86,5 @@ public final class PieceBossRules {
 	public static double automatonDamage(Stun stun, double damage) {
 		if (damage <= 0) return 0;
 		return stun.stunned() ? damage * STUN_DAMAGE_MULTIPLIER : damage;
-	}
-
-	/**
-	 * Velocidad de la esfera devuelta: el golpe del jugador la invierte y la acelera, pero nunca supera {@code maxSpeed}.
-	 */
-	public static double deflectedSpeed(double speed, double maxSpeed) {
-		double v = Math.abs(speed) * ORB_DEFLECT_BONUS;
-		return Math.min(Math.max(0, maxSpeed), v);
 	}
 }

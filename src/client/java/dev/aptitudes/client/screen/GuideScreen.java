@@ -793,7 +793,7 @@ public class GuideScreen extends Screen {
 
 		// Estadísticas.
 		int y = cy + card.statsY();
-		if (BestiaryRules.revealed(kind, BestiaryRules.Section.STATS, kills)) {
+		if (BestiaryRules.revealed(entry, BestiaryRules.Section.STATS, kills)) {
 			int shown = 0;
 			for (Text fact : facts(entry)) {
 				if (shown >= GuideCardLayout.STATS_LINES) break;
@@ -801,12 +801,12 @@ public class GuideScreen extends Screen {
 				shown++;
 			}
 		} else {
-			locked(ctx, tx, y, tw, kind, BestiaryRules.Section.STATS, kills);
+			locked(ctx, tx, y, tw, entry, BestiaryRules.Section.STATS, kills);
 		}
 		GuideUi.divider(ctx, tx, cy + card.tipsY() - 2, tw);
 
 		// Consejos y botín.
-		boolean tipsOpen = BestiaryRules.revealed(kind, BestiaryRules.Section.TIPS, kills);
+		boolean tipsOpen = BestiaryRules.revealed(entry, BestiaryRules.Section.TIPS, kills);
 		ctx.drawText(textRenderer, Text.translatable("bestiary.aptitudes.section.tips"), tx, cy + card.tipsY(), UiStyle.GOLD, false);
 		if (tipsOpen) {
 			int ty = cy + card.tipsY() + line, n = 0;
@@ -824,7 +824,7 @@ public class GuideScreen extends Screen {
 				ty += line;
 			}
 		} else {
-			locked(ctx, tx, cy + card.tipsY() + line, tw, kind, BestiaryRules.Section.TIPS, kills);
+			locked(ctx, tx, cy + card.tipsY() + line, tw, entry, BestiaryRules.Section.TIPS, kills);
 		}
 		ctx.drawText(textRenderer, Text.translatable("bestiary.aptitudes.drops"), tx, cy + card.lootY(), UiStyle.GOLD, false);
 		if (tipsOpen) {
@@ -841,13 +841,13 @@ public class GuideScreen extends Screen {
 				dx += 20;
 			}
 		} else {
-			locked(ctx, tx, cy + card.lootY() + line, tw, kind, BestiaryRules.Section.TIPS, kills);
+			locked(ctx, tx, cy + card.lootY() + line, tw, entry, BestiaryRules.Section.TIPS, kills);
 		}
 
 		// Lore.
 		GuideUi.divider(ctx, tx, cy + card.loreY() - 2, tw);
 		ctx.drawText(textRenderer, Text.translatable("bestiary.aptitudes.section.lore"), tx, cy + card.loreY(), UiStyle.GOLD, false);
-		if (BestiaryRules.revealed(kind, BestiaryRules.Section.LORE, kills)) {
+		if (BestiaryRules.revealed(entry, BestiaryRules.Section.LORE, kills)) {
 			int ly = cy + card.loreY() + line, n = 0;
 			for (OrderedText l : textRenderer.wrapLines(Text.translatable(entry.loreKey()).formatted(Formatting.ITALIC), tw)) {
 				if (n++ >= card.loreLines()) break;
@@ -855,13 +855,13 @@ public class GuideScreen extends Screen {
 				ly += line;
 			}
 		} else {
-			locked(ctx, tx, cy + card.loreY() + line, tw, kind, BestiaryRules.Section.LORE, kills);
+			locked(ctx, tx, cy + card.loreY() + line, tw, entry, BestiaryRules.Section.LORE, kills);
 		}
 	}
 
 	/** Pista de una parte aún no revelada: cuántas muertes faltan. */
-	private void locked(DrawContext ctx, int x, int y, int w, BestiaryRules.Kind kind, BestiaryRules.Section section, int kills) {
-		int missing = BestiaryRules.killsMissing(kind, section, kills);
+	private void locked(DrawContext ctx, int x, int y, int w, BestiaryRules.Entry entry, BestiaryRules.Section section, int kills) {
+		int missing = BestiaryRules.killsMissing(entry, section, kills);
 		Text hint = Text.translatable(missing == 1 ? "bestiary.aptitudes.reveal.one" : "bestiary.aptitudes.reveal", missing);
 		ctx.drawText(textRenderer, UiStyle.fit(textRenderer, hint, w), x, y, UiStyle.MUTED, false);
 	}

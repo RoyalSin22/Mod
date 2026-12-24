@@ -16,7 +16,7 @@ public class PieceBossRulesTest {
 	@Test public void piecesBreakInOrderAndOnlyTheActiveOneTakesDamage() {
 		Guardian g = Guardian.fresh();
 		assertEquals(Piece.HELM, g.active());
-		assertEquals(0, PieceBossRules.coreDamage(g, 10), 1e-9);
+		assertFalse(g.coreExposed());
 		// Un golpe a la pieza que no está activa no hace nada.
 		assertFalse(g.hit(Piece.SHIELD, 50, 40).broke());
 		PieceBossRules.Result first = g.hit(Piece.HELM, 50, 40);
@@ -32,13 +32,10 @@ public class PieceBossRulesTest {
 		assertEquals(Piece.HELM, r.state().active());
 	}
 
-	@Test public void coreIsExposedOnlyAfterAllPiecesAndTakesMoreDamage() {
+	@Test public void coreIsExposedOnlyAfterAllPieces() {
 		Guardian g = new Guardian(0);
 		assertTrue(g.coreExposed());
 		assertNull(g.active());
-		assertEquals(15, PieceBossRules.coreDamage(g, 10), 1e-9);
-		assertEquals(0, PieceBossRules.coreDamage(Guardian.fresh(), 10), 1e-9);
-		assertEquals(0, PieceBossRules.coreDamage(g, -3), 1e-9);
 	}
 
 	@Test public void guardianStateIsClamped() {
@@ -55,11 +52,5 @@ public class PieceBossRulesTest {
 		assertFalse(done.stunned());
 		assertEquals(0, new Stun(0).tick().ticksLeft());
 		assertEquals(0, PieceBossRules.automatonDamage(s, -5), 1e-9);
-	}
-
-	@Test public void deflectedOrbsAreFasterButCapped() {
-		assertEquals(0.525, PieceBossRules.deflectedSpeed(0.35, 1.0), 1e-9);
-		assertEquals(1.0, PieceBossRules.deflectedSpeed(0.9, 1.0), 1e-9);
-		assertEquals(0.0, PieceBossRules.deflectedSpeed(-0.2, 0.0), 1e-9);
 	}
 }
