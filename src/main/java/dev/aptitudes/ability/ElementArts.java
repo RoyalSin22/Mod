@@ -195,7 +195,7 @@ final class ElementArts {
 		Vec3d top = at.add(0, 1.2, 0);
 		world.spawnParticles(element.particle(), top.x, top.y, top.z, 6, 0.2, 0.6, 0.2, 0.02);
 		switch (element) {
-			case WATER -> heal(p, allies(p, at, TOTEM_SUPPORT_RADIUS), TOTEM_HEAL, HealRules.Kind.SUPPORT_PERIODIC);
+			case WATER -> heal(p, allies(p, at, TOTEM_SUPPORT_RADIUS), TOTEM_HEAL, HealRules.Kind.SUPPORT);
 			case WIND -> {
 				ParticleFx.ring(world, at.add(0, 0.3, 0), TOTEM_PUSH_RADIUS, element.particle(), 16);
 				for (LivingEntity e : nearest(p, at, TOTEM_PUSH_RADIUS, Integer.MAX_VALUE, null)) {

@@ -95,7 +95,7 @@ final class ElementForm {
 			long now = KitSupport.now(p);
 			if (now < form.nextHeal) return;
 			form.nextHeal = now + SECOND;
-			ElementArts.heal(p, Targeting.playersAround(p, FORM_LIGHT_RADIUS), 1f, HealRules.Kind.SUPPORT_PERIODIC);
+			ElementArts.heal(p, Targeting.playersAround(p, FORM_LIGHT_RADIUS), 1f, HealRules.Kind.SUPPORT);
 		}
 	}
 
