@@ -16,7 +16,7 @@ public class PieceBossRulesTest {
 	@Test public void piecesBreakInOrderAndOnlyTheActiveOneTakesDamage() {
 		Guardian g = Guardian.fresh();
 		assertEquals(Piece.HELM, g.active());
-		assertEquals(0, PieceBossRules.coreDamage(g, 10), 1e-9);
+		assertFalse(g.coreExposed());
 		// Un golpe a la pieza que no está activa no hace nada.
 		assertFalse(g.hit(Piece.SHIELD, 50, 40).broke());
 		PieceBossRules.Result first = g.hit(Piece.HELM, 50, 40);
@@ -32,13 +32,18 @@ public class PieceBossRulesTest {
 		assertEquals(Piece.HELM, r.state().active());
 	}
 
-	@Test public void coreIsExposedOnlyAfterAllPiecesAndTakesMoreDamage() {
+	@Test public void coreIsExposedOnlyAfterAllPieces() {
 		Guardian g = new Guardian(0);
 		assertTrue(g.coreExposed());
 		assertNull(g.active());
-		assertEquals(15, PieceBossRules.coreDamage(g, 10), 1e-9);
-		assertEquals(0, PieceBossRules.coreDamage(Guardian.fresh(), 10), 1e-9);
-		assertEquals(0, PieceBossRules.coreDamage(g, -3), 1e-9);
+	}
+
+	@Test public void coreTakesMoreDamageWhenExposed() {
+		Guardian intact = Guardian.fresh();
+		Guardian exposed = new Guardian(0);
+		assertEquals(0, PieceBossRules.coreDamage(intact, 10), 1e-9);
+		assertEquals(15, PieceBossRules.coreDamage(exposed, 10), 1e-9);
+		assertEquals(0, PieceBossRules.coreDamage(exposed, -3), 1e-9);
 	}
 
 	@Test public void guardianStateIsClamped() {
