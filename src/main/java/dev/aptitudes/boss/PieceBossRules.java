@@ -67,7 +67,6 @@ public final class PieceBossRules {
 	public static final int STUN_TICKS = 100;
 	public static final double STUN_DAMAGE_MULTIPLIER = 2.0;
 	public static final double ORB_SPEED = 0.35;
-	public static final double ORB_DEFLECT_BONUS = 1.5;
 
 	/** Estado de aturdimiento: ticks restantes (0 = activo). */
 	public record Stun(int ticksLeft) {
@@ -93,13 +92,5 @@ public final class PieceBossRules {
 	public static double automatonDamage(Stun stun, double damage) {
 		if (damage <= 0) return 0;
 		return stun.stunned() ? damage * STUN_DAMAGE_MULTIPLIER : damage;
-	}
-
-	/**
-	 * Velocidad de la esfera devuelta: el golpe del jugador la invierte y la acelera, pero nunca supera {@code maxSpeed}.
-	 */
-	public static double deflectedSpeed(double speed, double maxSpeed) {
-		double v = Math.abs(speed) * ORB_DEFLECT_BONUS;
-		return Math.min(Math.max(0, maxSpeed), v);
 	}
 }
