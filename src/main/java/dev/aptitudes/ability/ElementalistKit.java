@@ -38,6 +38,8 @@ import static dev.aptitudes.ability.ElementalistRules.*;
  */
 public final class ElementalistKit {
 	private static final String N = "elementalist_n";
+	/** N10, que no usa el rango extra del recurso del rol. */
+	static final String COLLAPSE_ID = N + "10";
 
 	private static final class State {
 		Element last;
@@ -57,7 +59,7 @@ public final class ElementalistKit {
 		Abilities.register(N + "4", ElementalistKit::elementalWall);
 		Abilities.register(N + "6", ElementalistKit::elementalTotem);
 		Abilities.register(N + "8", ElementalistKit::elementalForm);
-		Abilities.register(N + "10", ElementalistKit::elementalCollapse);
+		Abilities.register(COLLAPSE_ID, ElementalistKit::elementalCollapse);
 		Abilities.register(N + "11", ElementArts::technique);
 	}
 
@@ -178,7 +180,9 @@ public final class ElementalistKit {
 		ElementForm.onHit(p, target);
 		int echo = RoleManager.activeRank(p, N + "2");
 		if (echo > 0 && p.getRandom().nextDouble() < echoChance(echo)) {
-			applyElement(p, element, target, 0f);
+			// Con la Forma de Agua, la cura del eco se saltaría su límite de 1 por segundo: solo apaga.
+			if (element == Element.WATER && ElementForm.active(p) == Element.WATER) target.extinguish();
+			else applyElement(p, element, target, 0f);
 			Targeting.burst(p.getServerWorld(), element.particle(), target, 8, 0.4);
 		}
 	}

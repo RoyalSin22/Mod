@@ -3,6 +3,7 @@ package dev.aptitudes.ability;
 import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.role.Element;
+import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleManager;
 import dev.aptitudes.util.SessionCleanup;
 import net.minecraft.entity.LivingEntity;
@@ -10,9 +11,12 @@ import net.minecraft.entity.attribute.EntityAttributeModifier.Operation;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.damage.DamageTypes;
+import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -68,11 +72,36 @@ final class ElementForm {
 		}
 	}
 
-	/** Elemento de la Forma en curso, o {@code null}. */
+	/** Elemento de la Forma en curso, o {@code null}. Sin el rol de Chamán activo no hay Forma. */
 	@Nullable
 	static Element active(ServerPlayerEntity p) {
 		Form form = FORMS.get(p.getUuid());
-		return form != null && KitSupport.now(p) < form.until ? form.element : null;
+		return form != null && KitSupport.now(p) < form.until && elementalist(p) ? form.element : null;
+	}
+
+	private static boolean elementalist(ServerPlayerEntity p) {
+		return RoleManager.get(p).isActive(Role.ELEMENTALIST);
+	}
+
+	/** Al dejar de ser Chamán con la Forma en curso, quita los efectos que dio (no las pociones). */
+	private static void revoke(ServerPlayerEntity p, Form form, long now) {
+		long remaining = form.until - now;
+		switch (form.element) {
+			case FIRE -> revoke(p, StatusEffects.FIRE_RESISTANCE, 0, remaining);
+			case WIND -> {
+				revoke(p, StatusEffects.SPEED, 0, remaining);
+				revoke(p, StatusEffects.JUMP_BOOST, 1, remaining);
+			}
+			case EARTH -> revoke(p, StatusEffects.RESISTANCE, 1, remaining);
+			default -> { }
+		}
+	}
+
+	private static void revoke(ServerPlayerEntity p, RegistryEntry<StatusEffect> type, int amplifier, long remaining) {
+		StatusEffectInstance effect = p.getStatusEffect(type);
+		if (effect != null && grantedByForm(effect.isAmbient(), effect.getAmplifier(), amplifier, effect.getDuration(), remaining)) {
+			p.removeStatusEffect(type);
+		}
 	}
 
 	/** Golpe directo con la Forma: efecto del elemento, salto de Rayo y curación de Luz. */
@@ -157,7 +186,8 @@ final class ElementForm {
 		long now = server.getTicks();
 		for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
 			Form form = FORMS.get(p.getUuid());
-			if (form != null && (now >= form.until || !p.isAlive())) {
+			if (form != null && (now >= form.until || !p.isAlive() || !elementalist(p))) {
+				if (now < form.until && p.isAlive()) revoke(p, form, now);
 				FORMS.remove(p.getUuid());
 				form = null;
 			}

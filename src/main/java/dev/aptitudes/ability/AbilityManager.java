@@ -144,9 +144,10 @@ public final class AbilityManager {
 		return null;
 	}
 
-	/** La Técnica elemental y las supremas del Chamán no usan el rango extra. La Convergencia (sin suprema) sí. */
+	/** La Técnica elemental, el Colapso y las supremas del Chamán no usan el rango extra. La Convergencia (sin suprema) sí. */
 	private static boolean ignoresEmpower(ServerPlayerEntity player, Role role, String cooldownKey, int slot) {
 		return cooldownKey.equals(ElementArts.TECHNIQUE_ID)
+				|| cooldownKey.equals(ElementalistKit.COLLAPSE_ID)
 				|| slot == ULTIMATE_SLOT && role == Role.ELEMENTALIST && ElementArts.availableSupreme(player) != null;
 	}
 

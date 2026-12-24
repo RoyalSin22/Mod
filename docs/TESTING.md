@@ -2403,7 +2403,7 @@ Pruebas automáticas: `ability/ElementArtsRulesTest`, `role/SupremeTest`, `role/
 3. **Tótem:** Agua cura y no ataca; Viento empuja; Rayo alcanza a dos; Tierra ralentiza y da +2 de armadura, que se va al alejarte; Sombra debilita y ciega.
 4. **Forma:** lánzala con Tierra y cambia de elemento: siguen Resistencia II y la lentitud. Al acabar, o al morir, la velocidad vuelve a lo normal
    (`/attribute @s minecraft:generic.movement_speed get`). Con Rayo, un golpe salta como mucho una vez.
-5. **Guarda:** con Fuego activo la lava daña menos y las flechas igual; con Viento, al revés. Con Luz, prueba Veneno y Wither.
+5. **Guarda:** sin **Afinidad elemental** aprendida (con ella ya tienes Resistencia al fuego permanente y no se nota), con Fuego activo la lava daña menos y las flechas igual; con Viento, al revés. Con Luz, prueba Veneno y Wither.
 6. **Reacción:** cambia de elemento: el HUD cuenta 5 s y después la espera hasta completar 12. Un Proyectil durante la ventana hace más daño.
 7. **Supremas:** con las bases a nivel 2, la definitiva sale como suprema y su nombre aparece sobre la barra; con una base a nivel 1 sale Convergencia.
 8. **Pantallas:** los cuatro nodos de Veterano y el capítulo Chamán del grimorio se leen sin cortes.
@@ -2416,6 +2416,20 @@ Pruebas automáticas: `ability/ElementArtsRulesTest`, `role/SupremeTest`, `role/
 3. **Definitiva sin suprema** (una base a nivel 1): sale la Convergencia, gasta 50 del recurso y avisa como antes.
 4. **Forma de Agua:** con poca salud, golpea a varios enemigos seguidos (también en llamas): se apagan y recuperas como mucho 1 por
    segundo. Sin golpear, sigues recuperando 1 cada 2 s. Fuera de la Forma, los hechizos de Agua curan como antes.
+
+## Correcciones: Dualidad, Vacío, Reacción, Colapso, Eco y Forma (pendiente, sin probar en partida)
+
+1. **Dualidad:** con las bases a nivel 2 y en solitario, lánzala contra unos 10 zombis con poca salud: recuperas como mucho 4 (2 corazones) por
+   segundo.
+2. **Vacío:** apunta a un zombi a unos 8 bloques y lanza la Técnica: la zona aparece a sus pies. Apunta a un aliado, a un esbirro tuyo o al aire:
+   la zona aparece donde termina la mirada.
+3. **Reacción:** cambia de elemento, desconéctate y vuelve a entrar antes de 12 s: el HUD sigue contando la espera y un nuevo cambio no abre la
+   ventana.
+4. **Colapso:** con el recurso del rol al 50 % o más, lánzalo: la barra no baja y no sale el aviso de habilidad potenciada.
+5. **Eco con Agua:** en la Forma de Agua y con poca salud, golpea hasta que salte el Eco: apaga y hace partículas, pero no curas más de 1 por
+   segundo. Fuera de la Forma, el Eco cura como antes.
+6. **Cambio de rol:** lanza la Forma (prueba Fuego, Viento, Tierra y Sombra) y cambia de rol antes de que acabe: desaparecen sus efectos, la
+   lentitud y la esquiva. Repite con una poción de Resistencia al fuego activa: la poción se conserva.
 
 # V103 fase 3: Luz y Sombra (verificación manual, pendiente)
 

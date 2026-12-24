@@ -70,7 +70,7 @@ public final class RoleMechanics {
 	/** Estado en memoria por jugador (se pierde al salir: son efectos de combate). */
 	private static final class State {
 		int frenzy, lastHit = -1000, lastTarget = -1, combo, kata, lastKata = -1000;
-		int mageCharges, heat, overdriveUntil, holy, souls, lastSoulGain, instinct, reactionUntil, reactionReadyAt;
+		int mageCharges, heat, overdriveUntil, holy, souls, lastSoulGain, instinct, reactionUntil;
 		int sprintSeconds, stillSeconds;
 		boolean counterReady, overheated;
 		Vec3d lastPos = Vec3d.ZERO;
@@ -78,6 +78,9 @@ public final class RoleMechanics {
 	}
 
 	private static final Map<UUID, State> STATES = new HashMap<>();
+	/** Espera de la Reacción elemental (tick del servidor): sobrevive a desconectar. */
+	private static final Map<UUID, Integer> REACTION_READY_AT =
+			dev.aptitudes.util.SessionCleanup.global().readyAtMap("role_mechanics.elemental_reaction_ready", new HashMap<>());
 	/** Último estado enviado al HUD de cada jugador (para no reenviar lo mismo). */
 	private static final Map<UUID, List<MechanicPayload.Entry>> LAST_SENT = new HashMap<>();
 	/** Último tick en que se calculó el estado del HUD de cada jugador (como mucho una vez por tick). */
@@ -124,6 +127,10 @@ public final class RoleMechanics {
 		return nodes.size() > 18 ? nodes.get(18).id() : ""; // orden fijo: 9 clásicos, 9 de senda, mecánica…
 	}
 
+	private static int reactionReadyAt(ServerPlayerEntity p) {
+		return REACTION_READY_AT.getOrDefault(p.getUuid(), 0);
+	}
+
 	/** Envía al HUD el estado de las mecánicas de los roles activos (solo si cambió). */
 	public static void sync(ServerPlayerEntity p) {
 		if (!ServerPlayNetworking.canSend(p, MechanicPayload.ID)) return;
@@ -161,8 +168,8 @@ public final class RoleMechanics {
 						: p.isSneaking() ? "mech.aptitudes.crane" : "mech.aptitudes.neutral");
 				case "elemental_reaction" -> s.reactionUntil > now
 						? new MechanicPayload.Entry(node, (s.reactionUntil - now + 19) / 20, 0, "mech.aptitudes.reaction_on")
-						: s.reactionReadyAt > now
-						? new MechanicPayload.Entry(node, (s.reactionReadyAt - now + 19) / 20, 0, "mech.aptitudes.reaction_wait")
+						: reactionReadyAt(p) > now
+						? new MechanicPayload.Entry(node, (reactionReadyAt(p) - now + 19) / 20, 0, "mech.aptitudes.reaction_wait")
 						: new MechanicPayload.Entry(node, 0, 0, "mech.aptitudes.reaction_ready");
 				case "instinct" -> entry(node, s.instinct, 2 + r);
 				default -> NewRoles.mechanic(p, node, r);
@@ -499,12 +506,12 @@ public final class RoleMechanics {
 	public static void onElementSwitch(ServerPlayerEntity p) {
 		State s = state(p);
 		int now = now(p);
-		if (rank(p, "elemental_reaction") <= 0 || !ElementArtsRules.reactionReady(now, s.reactionReadyAt)) {
+		if (rank(p, "elemental_reaction") <= 0 || !ElementArtsRules.reactionReady(now, reactionReadyAt(p))) {
 			sync(p); // V103: el HUD muestra la fusión que queda lista
 			return;
 		}
 		s.reactionUntil = now + ElementArtsRules.REACTION_TICKS;
-		s.reactionReadyAt = now + ElementArtsRules.REACTION_COOLDOWN_TICKS;
+		REACTION_READY_AT.put(p.getUuid(), now + ElementArtsRules.REACTION_COOLDOWN_TICKS);
 		sync(p);
 		ParticleFx.ring(p.getServerWorld(), p.getPos().add(0, 0.1, 0), 1.0, ParticleTypes.ELECTRIC_SPARK, 14);
 	}
