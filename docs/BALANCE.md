@@ -12,6 +12,9 @@ Herramienta de medida, sin cambios de cifras de balance: vida 1024 repuesta tras
 - Siempre tiene la vida al máximo: las bonificaciones de ejecución o de blanco herido se miden como contra un blanco intacto.
 - El combo y los contadores que cambian el daño siguen corriendo; el Eco de puño, el barrido de Kata y la Luz sagrada no saltan
   al golpearlo, así que su daño de área no entra en la medida.
+- Lo que daña según un porcentaje de la vida del blanco sale inflado por sus 1024 puntos: la firma del Bersérker le quita la mitad
+  de su vida (512 antes de defensas) y Heraldo de la Muerte, el 50 % de la máxima (512).
+- Las invocaciones, el dron y la torre Tesla lo atacan solo si no tienen un enemigo real.
 - No tiene armadura: el daño real contra criaturas con armadura será menor. Sin probar en partida.
 
 ## Torre menor y campamentos (V90)

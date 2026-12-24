@@ -451,7 +451,7 @@ public final class UniqueEffects {
 			}
 			case MIRROR -> {
 				LivingEntity target = Targeting.raycastLiving(p, 16);
-				if (target == null || target instanceof PlayerEntity) return false;
+				if (target == null || target instanceof PlayerEntity || Targeting.isDummy(target)) return false; // ENT-1
 				MorphManager.morph(p, target.getType(), 30 * 20, Math.min(20.0f, target.getMaxHealth() / 2));
 				return true;
 			}

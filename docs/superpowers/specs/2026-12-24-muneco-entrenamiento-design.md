@@ -31,6 +31,8 @@ Medir daño recibido, configurar armadura o vida del muñeco, comparar sesiones 
 - Excepción: algunos efectos de área que se disparan **por golpear** (Eco de puño del Monje, el barrido de Kata del Espadachín y la
   Luz sagrada del Paladín) se cortan si el blanco golpeado es el muñeco: esos golpes no avanzan su contador, así que su salpicadura
   sobre otras criaturas no se mide con el muñeco.
+- Las invocaciones, las mascotas, el dron y la torre Tesla pueden atacarlo, siempre como último recurso: un enemigo real tiene
+  preferencia, y las invocaciones y mascotas lo sueltan si su dueño se aleja más de 16 bloques.
 - No tiene gravedad: si se rompe el bloque de debajo, se queda flotando.
 - Se corta lo que depende de golpearlo. Las curas y efectos que una habilidad da **por lanzarse**, acierte a lo que acierte (p. ej., Sacrificio, Gran final o Consagración), se mantienen.
 - Del remate de combo solo saltan las piedras angulares de daño (Tempestad, Detonación y Contagio).

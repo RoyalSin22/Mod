@@ -157,6 +157,8 @@ public final class NecromancerKit {
 		double range = orderRange(rank);
 		for (MobEntity minion : AbilityState.minionsOf(p)) {
 			if (minion == target || minion.getTarget() == target || minion.squaredDistanceTo(p) > range * range) continue;
+			LivingEntity current = minion.getTarget();
+			if (Targeting.isDummy(target) && current != null && current.isAlive()) continue; // ENT-1: no abandona a un enemigo
 			minion.setTarget(target);
 		}
 		return 0f;

@@ -2603,8 +2603,13 @@ Prueba automática: `logic/DummyMeterRulesTest` (lectura) y `world/GuildRecipeRe
    marca como mucho 1024.
 2. **Eliminación:** `/kill @e[type=aptitudes:training_dummy]` lo quita, y también el vacío (en el End).
 3. **Dos jugadores a la vez:** cada uno ve en su barra de acción solo su propia cuenta; tras 5 s sin golpear empieza de cero.
-4. **Mobs:** con gólems de hierro y otros mobs cerca, ninguno lo ataca.
+4. **Mobs:** con gólems de hierro naturales y monstruos comunes cerca, no lo atacan. No está garantizado para todos: el Wither o
+   el Warden pueden hacerlo.
 5. **Robo de vida y recursos:** con la vida incompleta y un rol que cure o cargue recurso al golpear, pégale: no cura ni carga nada,
    y no da XP ni avance de contratos. El combo sí sigue contando.
 6. **Recogida:** agachado y con la mano vacía suelta el objeto; una habilidad de área lanzada agachado no lo recoge.
 7. **Sin gravedad:** rompe el bloque de debajo; se queda flotando.
+8. **Invocaciones y mascotas:** junto al muñeco, prueba esbirros, diablillos, torreta, lobos y una mascota domada (pégale para que
+   ataque). Sin enemigos cerca, le pegan y la lectura sale a su dueño. Invoca o acerca un monstruo y pégate con él: en menos de un
+   segundo dejan el muñeco y te defienden. Aléjate más de 16 bloques: lo sueltan y los que te siguen vuelven contigo.
+9. **Efectos:** con Espejo no puedes copiar su forma, y el efecto de Infestación no se le aplica.

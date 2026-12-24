@@ -1,5 +1,6 @@
 package dev.aptitudes.training;
 
+import dev.aptitudes.ability.AbilityState;
 import dev.aptitudes.ability.CombatEvents;
 import dev.aptitudes.item.ModItems;
 import dev.aptitudes.logic.DummyMeterRules;
@@ -8,7 +9,10 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
@@ -52,6 +56,25 @@ public class TrainingDummyEntity extends MobEntity {
 	public void readCustomDataFromNbt(NbtCompound nbt) {
 		super.readCustomDataFromNbt(nbt);
 		setAiDisabled(true);
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (getWorld().isClient() || age % 10 != 0) return;
+		// Las mascotas domadas no invocadas no pasan por el tick de invocaciones: se sueltan desde aquí.
+		for (TameableEntity pet : getWorld().getEntitiesByClass(TameableEntity.class, getBoundingBox().expand(32),
+				t -> t.getTarget() == this && !AbilityState.isSummon(t))) {
+			if (pet.getOwner() instanceof ServerPlayerEntity owner && owner.getWorld() == getWorld()) {
+				AbilityState.leaveDummy(pet, owner);
+			}
+		}
+	}
+
+	/** Sin infestación: si no, golpearlo sería una granja de lepismas. */
+	@Override
+	public boolean canHaveStatusEffect(StatusEffectInstance effect) {
+		return !effect.getEffectType().equals(StatusEffects.INFESTED) && super.canHaveStatusEffect(effect);
 	}
 
 	@Override

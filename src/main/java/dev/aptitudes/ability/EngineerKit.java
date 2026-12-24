@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.SummonTargetRules;
 import dev.aptitudes.party.PartyManager;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleManager;
@@ -25,7 +26,6 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -98,7 +98,7 @@ public final class EngineerKit {
 			Vec3d drone = p.getPos().add(0, 2.4, 0);
 			world.spawnParticles(ParticleTypes.END_ROD, drone.x, drone.y, drone.z, 1, 0.05, 0.05, 0.05, 0);
 			LivingEntity target = Targeting.hostilesAround(p, DRONE_RANGE).stream()
-					.min(Comparator.comparingDouble(e -> e.squaredDistanceTo(p))).orElse(null);
+					.min(SummonTargetRules.order(Targeting::isDummy, e -> e.squaredDistanceTo(p))).orElse(null);
 			if (target == null) return;
 			markGadgetHit(target);
 			target.timeUntilRegen = 0;
@@ -144,7 +144,7 @@ public final class EngineerKit {
 			if (!p.isAlive()) return;
 			List<LivingEntity> targets = world.getEntitiesByClass(LivingEntity.class, new Box(base, base).expand(TESLA_RADIUS, 4, TESLA_RADIUS),
 					e -> Targeting.isHostileImpactTarget(p, e));
-			targets.sort(Comparator.comparingDouble(e -> e.squaredDistanceTo(base)));
+			targets.sort(SummonTargetRules.order(Targeting::isDummy, e -> e.squaredDistanceTo(base))); // ENT-1
 			for (int n = 0; n < Math.min(TESLA_TARGETS, targets.size()); n++) {
 				LivingEntity e = targets.get(n);
 				markGadgetHit(e);
