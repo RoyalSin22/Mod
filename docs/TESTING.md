@@ -2594,3 +2594,17 @@ seguidos.
 1. Con un rol de Apoyo en postura, curar a un aliado herido con una habilidad: +10 %, partículas y sonido.
 2. Drenaje de almas, Estus y regeneración pasiva: sin +10 % y sin señal de curación.
 3. `/aptitudes telemetry`: «curación de apoyo» solo sube con apoyo; el resto aparece en «otra» desglosado.
+
+## ENT-1: muñeco de entrenamiento (sin probar)
+
+Prueba automática: `logic/DummyMeterRulesTest` (lectura) y `world/GuildRecipeResourcesTest` (receta).
+
+1. **Golpe mayor que su vida:** acumula supremas o sube el daño hasta superar su vida (1024). No muere ni suelta nada, y la lectura
+   marca como mucho 1024.
+2. **Eliminación:** `/kill @e[type=aptitudes:training_dummy]` lo quita, y también el vacío (en el End).
+3. **Dos jugadores a la vez:** cada uno ve en su barra de acción solo su propia cuenta; tras 5 s sin golpear empieza de cero.
+4. **Mobs:** con gólems de hierro y otros mobs cerca, ninguno lo ataca.
+5. **Robo de vida y recursos:** con la vida incompleta y un rol que cure o cargue recurso al golpear, pégale: no cura ni carga nada,
+   y no da XP ni avance de contratos. El combo sí sigue contando.
+6. **Recogida:** agachado y con la mano vacía suelta el objeto; una habilidad de área lanzada agachado no lo recoge.
+7. **Sin gravedad:** rompe el bloque de debajo; se queda flotando.

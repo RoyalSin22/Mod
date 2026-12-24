@@ -109,7 +109,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | ART-1…5 | Arte y sonido | Iconos F2–F7, iconos de objetos, aldeano, efectos, sonidos y créditos | Encargos escritos | ChatGPT + Codex | Sí | P2–P3 | — |
 | QA-1 | Pruebas | Ronda en partida de todo lo «sin validar» | Guion listo (2026-12-22): `docs/QA1_RONDA_PRUEBAS.md` reúne en seis sesiones todo lo que está en `main` sin probar; falta que el autor juegue | Autor | Capturas | **P1** | INT-1, INT-2 |
 | QA-2 | Balance | Balance con datos reales | Sin hacer | Autor + Claude | No | P2 | QA-1, OPT-2 |
-| ENT-1 | Pruebas | Muñeco de entrenamiento con lectura de daño, sin XP ni botín | Sin hacer | Claude | Sí | P1 | — |
+| ENT-1 | Pruebas | Muñeco de entrenamiento con lectura de daño, sin XP ni botín | En código, sin probar | Claude | Sí | P1 | — |
 | COOP-1 | Multijugador | Criterio único de contribución: daño, invocaciones, curación, mitigación y objetivos | Sin hacer | Claude | No | P1 | FIX-04, Autor |
 | CMB-1 | Combate | Ruptura de postura visible, aviso sonoro de ataques, interrumpir canalizaciones y resistencia progresiva al control en criaturas | Sin hacer | Claude | No | P2 | QA-1, ANI-2 |
 | BES-1 | Bestiario | Revelado por rareza: el Custodio (raro, 1/2/3/5) pasa de 10 a 5 bajas para el lore | Hecho en rama `claude/bes-1-revelado-rareza` (2026-12-23); falta probar en partida | Claude | No | P2 | — |

@@ -1565,6 +1565,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   guardianes y las demás criaturas como comunes. Las sobrecargas por tipo se conservan y `GuideScreen` usa las nuevas por entrada.
   Pruebas en `BestiaryRevealRulesTest`. **Sin probar en partida.**
 
+### Añadido (ENT-1, muñeco de entrenamiento, 2026-12-24)
+- Objeto y entidad `aptitudes:training_dummy`: se fabrica en la Mesa del gremio (1 bloque de heno y 3 palos), se coloca con clic
+  y se recoge golpeándolo agachado con la mano vacía. No se mueve, no ataca, no tiene armadura ni muere; `/kill` y el vacío sí lo
+  eliminan.
+- La barra de acción muestra a cada jugador su último golpe, su daño total y su DPS; la cuenta se reinicia tras 5 s sin golpes. El
+  daño de invocaciones y mascotas cuenta para su dueño.
+- Las habilidades lo tratan como enemigo, pero golpearlo no da XP, botín, avance de contratos, curas ni recurso de rol. Las
+  excepciones están en «Límites conocidos» de `docs/superpowers/specs/2026-12-24-muneco-entrenamiento-design.md`.
+- La regla de lectura tiene prueba (`DummyMeterRulesTest`). **Sin probar en partida.**
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,

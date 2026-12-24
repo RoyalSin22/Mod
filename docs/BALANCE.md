@@ -3,6 +3,17 @@
 Documento de referencia de las fórmulas de progresión. Cada cambio indica fórmula anterior, nueva,
 justificación, valores de ejemplo e impacto, como pide la política del proyecto.
 
+## Muñeco de entrenamiento (ENT-1)
+
+Herramienta de medida, sin cambios de cifras de balance: vida 1024 repuesta tras cada golpe, armadura 0. DPS = daño de la racha /
+(segundos desde el primer golpe + 1); la racha se cierra tras 5 s sin golpes. Al leerlo, ten en cuenta que:
+
+- Un golpe mayor que 1024 se lee como 1024.
+- Siempre tiene la vida al máximo: las bonificaciones de ejecución o de blanco herido se miden como contra un blanco intacto.
+- El combo y los contadores que cambian el daño siguen corriendo; el Eco de puño, el barrido de Kata y la Luz sagrada no saltan
+  al golpearlo, así que su daño de área no entra en la medida.
+- No tiene armadura: el daño real contra criaturas con armadura será menor. Sin probar en partida.
+
 ## Torre menor y campamentos (V90)
 
 Las tiradas siguen siendo 1/240 chunks para `tower` y 1/200 para `camp`; no cambian vida, daño ni

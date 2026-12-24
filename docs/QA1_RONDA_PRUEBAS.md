@@ -26,6 +26,7 @@ Preparación: Supervivencia, escudo, espada, `/roles primary berserker`. Zombis 
 | ☐ | Golpe cargado (fase B) | Quieto 1 s con el arma: destello y golpe más fuerte; con un hacha y con una lanza; rompe el escudo de otro jugador si hay PvP | «INT-2 · Fase B» |
 | ☐ | Encadenamiento (fase C) | El golpe de gracia cuenta 2 en el combo; con combo alto carga en la mitad; la parada da recurso; matices de Bersérker, Lancero, Monje y Mago | «INT-2 · Fase C» |
 | ☐ | Feedback común (V96) | Señales de golpe pesado, crítico, bloqueo y curación sin saturar el sonido | «C7 · S3», paso 10 |
+| ☐ | Muñeco de entrenamiento (ENT-1) | Lectura de daño por jugador; no muere con golpes enormes; `/kill` lo quita; los gólems no lo atacan; pegarle no cura ni carga recurso | «ENT-1» |
 
 ## Sesión 2 — Mobs del mod (≈ 40 min)
 

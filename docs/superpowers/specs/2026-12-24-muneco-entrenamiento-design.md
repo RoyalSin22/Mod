@@ -28,6 +28,10 @@ Medir daño recibido, configurar armadura o vida del muñeco, comparar sesiones 
 - Un Monje que pegue agachado y sin arma lo recoge en vez de medir.
 - Los contadores que **cambian el daño** siguen corriendo sobre el muñeco, como el combo: Frenesí, Ritmo letal, La caza, combo del Monje, Cilindro arcano, racha y Cambio de filos del Invocador, entre otros. Algunos pueden pasar al siguiente blanco (Cilindro y Cambio de filos no caducan). Las cargas que un golpe **gasta** también se gastan.
 - Los golpes añadidos que salen del muñeco hacia otras criaturas (hendiduras, ondas, arcos de rayo, Tempestad, Detonación, Contagio) se mantienen.
+- Excepción: algunos efectos de área que se disparan **por golpear** (Eco de puño del Monje, el barrido de Kata del Espadachín y la
+  Luz sagrada del Paladín) se cortan si el blanco golpeado es el muñeco: esos golpes no avanzan su contador, así que su salpicadura
+  sobre otras criaturas no se mide con el muñeco.
+- No tiene gravedad: si se rompe el bloque de debajo, se queda flotando.
 - Se corta lo que depende de golpearlo. Las curas y efectos que una habilidad da **por lanzarse**, acierte a lo que acierte (p. ej., Sacrificio, Gran final o Consagración), se mantienen.
 - Del remate de combo solo saltan las piedras angulares de daño (Tempestad, Detonación y Contagio).
 - Pegarle cuenta como «en combate» para las posturas y aparece en `/aptitudes telemetry`.
