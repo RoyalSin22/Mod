@@ -85,7 +85,8 @@ Revisión contra `main` del 2026-12-22: 22 métodos públicos estáticos solo lo
 | `ParryRules.finisherDamage`, `FxMath.ringPoint`, `KScreenLayout.card`, `StructureLocateRules.pack`, `LoreRules.validLoreIds`, `AscendedRules.totalDefense` | Se quedan (ayudas de prueba) |
 | `TempleRecurrenceRules` | Se queda mientras D-35 pueda reabrirse |
 | `SynergyRules.damageModifierForPath`, `radiusModifierForPath` | **Borrados** (2026-12-24, decisión del autor): devolvían siempre 1.0; el radio y el daño por senda ya se aplican desde `PathSynergyRules` |
-| `PieceBossRules.coreDamage`, `deflectedSpeed` | **Borrados** (2026-12-24, decisión del autor): el Guardián ya aplica ×1,5 al núcleo en `GuardianEntity` y la esfera devuelta del Autómata acelera ×1,3 en `AutomatonOrbEntity` |
+| `PieceBossRules.coreDamage` | **Conectado** (2026-12-24, decisión del autor): `GuardianEntity.damage` calculaba el mismo ×1,5 al núcleo expuesto en línea; ahora llama a la regla pura. Mismo resultado de siempre |
+| `PieceBossRules.deflectedSpeed`, `ORB_DEFLECT_BONUS` | **Borrados** (2026-12-24, decisión del autor): la esfera del Autómata devuelta por un jugador solo se devuelve una vez (sin toma y daca que se acelere), y sigue multiplicando su velocidad por 1,3 fijo en `AutomatonOrbEntity`, tal y como se probó en partida. El tope con velocidad máxima no se usaba |
 
 Claves de idioma sin usar (paso 2.6): lista en el §6.
 
