@@ -49,6 +49,12 @@ public final class PieceBossRules {
 	/** Resultado de un golpe a una pieza: nuevo estado y si la pieza se rompió. */
 	public record Result(Guardian state, boolean broke) {}
 
+	/** Daño al núcleo: x1,5 cuando está expuesto. Un golpe a una pieza no daña al núcleo. */
+	public static double coreDamage(Guardian state, double damage) {
+		if (!state.coreExposed() || damage <= 0) return 0;
+		return damage * CORE_DAMAGE_MULTIPLIER;
+	}
+
 	/** Piezas que flotan alrededor en el orden de anillo, para las animaciones y el reparto de la pieza activa. */
 	public static List<Piece> remaining(Guardian state) {
 		List<Piece> out = new ArrayList<>();

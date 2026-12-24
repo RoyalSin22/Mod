@@ -15,6 +15,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   la lentitud y la inmunidad). Las pociones no se tocan.
 - **Sin probar en partida.**
 
+### Mantenimiento (MEM-1, mecánicas del Guardián Desmontado y el Autómata)
+- `PieceBossRules.coreDamage` se **conecta**: `GuardianEntity.damage` calculaba el mismo ×1,5 al núcleo expuesto repetido en línea;
+  ahora llama a la regla pura. Mismo resultado de siempre, sin cambio de balance.
+- `PieceBossRules.deflectedSpeed` y `ORB_DEFLECT_BONUS` se **borran** con su prueba (decisión del autor): la esfera del Autómata
+  devuelta por un jugador solo se devuelve una vez, sin un toma y daca que la acelere, así que el tope de velocidad no se usaba; la
+  devolución sigue multiplicando por 1,3 fijo en `AutomatonOrbEntity`, tal y como se probó en partida. Cierra MEM-1 (fase 2).
+
 ### Corregido (V103 fase 4: Huracán, recurso potenciado y Forma de Agua)
 - **Huracán** expulsaba a los enemigos: el retroceso del golpe ganaba a la atracción. Ahora la velocidad hacia ti se fija después del
   golpe (a menos de 1,5 bloques se quedan sin velocidad horizontal).
@@ -1567,10 +1574,6 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   1/1/1/1. El Custodio pasa a raro (el lore, de 10 a 5 muertes) y el Gran Osario Quebrado a excepcional; el resto de jefes siguen como
   guardianes y las demás criaturas como comunes. Las sobrecargas por tipo se conservan y `GuideScreen` usa las nuevas por entrada.
   Pruebas en `BestiaryRevealRulesTest`. **Sin probar en partida.**
-
-### Mantenimiento (MEM-1, reglas duplicadas de jefes)
-- Borrados `PieceBossRules.coreDamage` y `deflectedSpeed`, con la constante `ORB_DEFLECT_BONUS` y sus pruebas: nada en el juego los
-  llamaba. El daño al núcleo del Guardián (×1,5) y la devolución de la esfera del Autómata (×1,3) siguen igual. Sin cambios en el juego.
 
 ## [1.4.0] — 2026-11-06
 

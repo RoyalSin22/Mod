@@ -38,6 +38,14 @@ public class PieceBossRulesTest {
 		assertNull(g.active());
 	}
 
+	@Test public void coreTakesMoreDamageWhenExposed() {
+		Guardian intact = Guardian.fresh();
+		Guardian exposed = new Guardian(0);
+		assertEquals(0, PieceBossRules.coreDamage(intact, 10), 1e-9);
+		assertEquals(15, PieceBossRules.coreDamage(exposed, 10), 1e-9);
+		assertEquals(0, PieceBossRules.coreDamage(exposed, -3), 1e-9);
+	}
+
 	@Test public void guardianStateIsClamped() {
 		assertEquals(3, new Guardian(9).intact());
 		assertEquals(0, new Guardian(-2).intact());

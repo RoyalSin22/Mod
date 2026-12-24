@@ -91,7 +91,7 @@ public class GuardianEntity extends AnimatedBossEntity {
 	public boolean damage(DamageSource source, float amount) {
 		if (amount <= 0) return false;
 		if (pieces.coreExposed()) {
-			return super.damage(source, (float) (amount * PieceBossRules.CORE_DAMAGE_MULTIPLIER));
+			return super.damage(source, (float) PieceBossRules.coreDamage(pieces, amount));
 		}
 		// Con piezas puestas, solo un jugador rompe piezas; el resto de fuentes no hace nada.
 		if (!(source.getAttacker() instanceof PlayerEntity player)) return false;
