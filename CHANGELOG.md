@@ -1532,6 +1532,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   campo nuevo y opcional (`placement_times`); los índices anteriores se leen igual, sin tiempos. Cálculos en
   `world/WorldgenReportRules` (puro), con `WorldgenReportRulesTest` y `StructureIndexNbtTest`. **Sin probar en partida.**
 
+### Mantenimiento (MEM-1, sinergias por senda)
+- Borrados `SynergyRules.radiusModifierForPath` y `damageModifierForPath` y sus pruebas: devolvían siempre 1.0 y nada en el juego los
+  llamaba. La sinergia de radio y daño por senda sigue igual (`PathSynergyRules`). Sin cambios en el juego.
+
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,

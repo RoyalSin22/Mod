@@ -51,25 +51,6 @@ public final class SynergyRules {
 	}
 
 	/**
-	 * Bonificador de radio para activas basado en la senda actual.
-	 * Delega a PathSynergyRules (v65 C5 Y1).
-	 */
-	public static float radiusModifierForPath(ServerPlayerEntity player, Role role) {
-		// Nota: se necesita el abilityNodeId para cálculos reales.
-		// Por ahora, retorna valor por defecto; contextForAbility() lo usa.
-		return 1.0f;
-	}
-
-	/**
-	 * Bonificador de daño para activas basado en la senda actual.
-	 * Delega a PathSynergyRules (v65 C5 Y1).
-	 */
-	public static float damageModifierForPath(ServerPlayerEntity player, Role role) {
-		// Nota: se necesita el abilityNodeId para cálculos reales.
-		return 1.0f;
-	}
-
-	/**
 	 * Bonificador de coste energético para activas.
 	 * Integra PathSynergyRules (v65 C5 Y1).
 	 */
