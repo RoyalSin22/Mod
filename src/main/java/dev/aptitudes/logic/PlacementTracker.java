@@ -34,15 +34,14 @@ public final class PlacementTracker {
 	public static final PlacedBlockLog LOG = new PlacedBlockLog(100_000);
 
 	/**
-	 * Posiciones donde se plantó un brote y aún no se ha talado un árbol (FIX-08): replantar ahí no cuenta para la prueba
-	 * del Druida. Va aparte de {@link #LOG} porque el brote acaba siendo un tronco natural. Solo en memoria.
+	 * Posiciones donde se plantó un brote y aún no se ha talado un árbol (FIX-08): para saber que un brote lo colocó un
+	 * jugador. Va aparte de {@link #LOG} porque el brote acaba siendo un tronco natural. Solo en memoria.
 	 */
 	private static final PlacedBlockLog PLANTED = new PlacedBlockLog(20_000);
 
 	/** Oyente de colocaciones confirmadas. */
 	public interface Listener {
-		/** @param repeated brote plantado donde ya se había plantado otro sin que se talara un árbol */
-		void onPlaced(ServerPlayerEntity player, Item item, BlockPos pos, boolean repeated);
+		void onPlaced(ServerPlayerEntity player, Item item, BlockPos pos);
 	}
 
 	private record Pending(ServerPlayerEntity player, ServerWorld world, BlockPos pos, Item item, Block block,
@@ -100,10 +99,10 @@ public final class PlacementTracker {
 			} else {
 				consumePlaced(p.world(), p.pos()); // marca vieja de un bloque que no rompió un jugador
 			}
-			boolean repeated = sapling && !PLANTED.markNew(key(p.world()), p.pos().asLong());
+			if (sapling) PLANTED.mark(key(p.world()), p.pos().asLong());
 			for (Listener l : LISTENERS) {
 				try {
-					l.onPlaced(p.player(), p.item(), p.pos(), repeated);
+					l.onPlaced(p.player(), p.item(), p.pos());
 				} catch (RuntimeException e) {
 					Aptitudes.LOGGER.error("[Aptitudes] Error en un oyente de colocación", e);
 				}
@@ -122,7 +121,7 @@ public final class PlacementTracker {
 		boolean placed = consumePlaced(world, upper ? pos.down() : pos);
 		if (state.isIn(BlockTags.SAPLINGS)) return placed || PLANTED.contains(key(world), pos.asLong());
 		if (!placed && state.isIn(BlockTags.LOGS)) {
-			// Árbol crecido y talado: se puede replantar. Con los vecinos, por los troncos de 2×2 que Tala derriba sin
+			// Árbol crecido y talado: la posición ya no tiene un brote colocado. Con los vecinos, por los troncos de 2×2 que Tala derriba sin
 			// evento, y hacia abajo, porque el mangle crece sobre raíces y se puede empezar a talar por arriba.
 			for (BlockPos near : BlockPos.iterate(pos.add(-1, -8, -1), pos.add(1, 0, 1))) {
 				PLANTED.consume(key(world), near.asLong());

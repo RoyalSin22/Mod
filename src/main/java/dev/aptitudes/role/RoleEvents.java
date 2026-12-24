@@ -198,17 +198,20 @@ public final class RoleEvents {
 
 		// Ingeniero: colocar redstone y mecanismos. Druida: plantar retoños. v17: solo colocaciones
 		// confirmadas (PlacementTracker) y con rendimiento decreciente (colocar y romper la misma pieza
-		// en bucle deja de dar XP). FIX-08: replantar sin que haya crecido un árbol no cuenta para la prueba.
-		dev.aptitudes.logic.PlacementTracker.addListener((sp, item, pos, repeated) -> {
+		// en bucle deja de dar XP). La prueba del Druida no cuenta la plantación, sino el árbol crecido.
+		dev.aptitudes.logic.PlacementTracker.addListener((sp, item, pos) -> {
 			if (TECH_ITEMS.contains(item)) {
 				int xp = diminished(sp, "engineer/place", 1);
 				if (xp > 0) RoleManager.addRoleXp(sp, Role.ENGINEER, xp);
 			}
 			if (item.getRegistryEntry().isIn(ItemTags.SAPLINGS)) {
 				RoleManager.addRoleXp(sp, Role.DRUID, diminished(sp, "druid/plant", Aptitudes.config().roleXpPerAction));
-				if (!repeated) RoleManager.recordTrial(sp, Role.DRUID, Evolution.TrialType.ROLE_ACTIONS, 1);
+				dev.aptitudes.logic.SaplingGrowth.track(sp, pos);
 			}
 		});
+
+		dev.aptitudes.logic.SaplingGrowth.register(
+				sp -> RoleManager.recordTrial(sp, Role.DRUID, Evolution.TrialType.ROLE_ACTIONS, 1));
 
 		// Mercader: el Sello del gremio repone las ofertas (antes de que se abra el comercio).
 		UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {

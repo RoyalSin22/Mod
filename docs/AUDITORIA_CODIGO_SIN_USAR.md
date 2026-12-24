@@ -85,7 +85,7 @@ Revisión contra `main` del 2026-12-22: 22 métodos públicos estáticos solo lo
 | `ParryRules.finisherDamage`, `FxMath.ringPoint`, `KScreenLayout.card`, `StructureLocateRules.pack`, `LoreRules.validLoreIds`, `AscendedRules.totalDefense` | Se quedan (ayudas de prueba) |
 | `TempleRecurrenceRules` | Se queda mientras D-35 pueda reabrirse |
 | `SynergyRules.damageModifierForPath`, `radiusModifierForPath` | **Borrados** (2026-12-24, decisión del autor): devolvían siempre 1.0; el radio y el daño por senda ya se aplican desde `PathSynergyRules` |
-| `PieceBossRules.coreDamage`, `deflectedSpeed` | **Pendiente de decisión del autor**: conectar o borrar |
+| `PieceBossRules.coreDamage`, `deflectedSpeed` | **Borrados** (2026-12-24, decisión del autor): el Guardián ya aplica ×1,5 al núcleo en `GuardianEntity` y la esfera devuelta del Autómata acelera ×1,3 en `AutomatonOrbEntity` |
 
 Claves de idioma sin usar (paso 2.6): lista en el §6.
 
