@@ -5,6 +5,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (V103 fase 4: Huracán, recurso potenciado y Forma de Agua)
+- **Huracán** expulsaba a los enemigos: el retroceso del golpe ganaba a la atracción. Ahora la velocidad hacia ti se fija después del
+  golpe (a menos de 1,5 bloques se quedan sin velocidad horizontal).
+- La **Técnica elemental** y las **tres supremas** ya no gastan el recurso del rol ni salen como potenciadas, porque no usan el rango
+  extra. La Convergencia (sin suprema disponible) lo sigue usando.
+- La **Forma de Agua** curaba 1 por cada golpe y cada enemigo. Ahora cura como mucho 1 por segundo; la cura pasiva de cada 2 s
+  comparte esa espera. La cura por golpe fuera de la Forma no cambia.
+- **Sin probar en partida.**
+
 ### Mantenimiento (CI, marcadores de conflicto)
 - El CI falla si algún archivo versionado conserva marcadores de conflicto de Git, como llegó a pasar en `main` con `AGENTS.md` y
   `CHANGELOG.md`. Sin cambios en el mod.

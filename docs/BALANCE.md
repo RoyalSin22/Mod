@@ -818,6 +818,7 @@ campeón opcional con las reglas habituales de élites. El botín y la dificulta
 |---|---|---|
 | Técnica | De 10 a 18 de daño en área; Tormenta, 40 repartidos | 50 de maná, 40 s, elemento a nivel 3, `extraSkillDamageScale` |
 | Tótem de Agua | 1 de salud por segundo a 6 bloques, 8 s | No ataca |
+| Forma de Agua | Cura 1 al golpear y 1 cada 2 s, 8–10 s | Espera compartida: como mucho 1 por segundo |
 | Forma de Tierra | Resistencia II | −15 % de velocidad; 8–10 s |
 | Forma de Sombra | 15 % de esquivar criaturas | 8–10 s; se suma a otras esquivas |
 | Guarda | Hasta −60 %, o −30 % en los golpes corrientes | Solo contra lo del elemento activo |

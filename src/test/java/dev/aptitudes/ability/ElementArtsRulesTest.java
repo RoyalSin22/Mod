@@ -60,4 +60,14 @@ class ElementArtsRulesTest {
 		assertEquals(0f, ElementArtsRules.dualityHeal(12, 0), 1e-6);
 		assertEquals(0f, ElementArtsRules.dualityHeal(0, 2), 1e-6);
 	}
+
+	@Test
+	void hurricanePullNeverPushesAndStopsUpClose() {
+		assertEquals(0, ElementArtsRules.hurricanePull(0), 1e-9);
+		assertEquals(0, ElementArtsRules.hurricanePull(1.49), 1e-9);
+		assertEquals(0.3, ElementArtsRules.hurricanePull(1.5), 1e-9);
+		assertEquals(0.6, ElementArtsRules.hurricanePull(3), 1e-9);
+		assertEquals(0.9, ElementArtsRules.hurricanePull(4.5), 1e-9);
+		assertEquals(0.9, ElementArtsRules.hurricanePull(7), 1e-9);
+	}
 }

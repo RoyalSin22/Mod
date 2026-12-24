@@ -2408,6 +2408,15 @@ Pruebas automáticas: `ability/ElementArtsRulesTest`, `role/SupremeTest`, `role/
 7. **Supremas:** con las bases a nivel 2, la definitiva sale como suprema y su nombre aparece sobre la barra; con una base a nivel 1 sale Convergencia.
 8. **Pantallas:** los cuatro nodos de Veterano y el capítulo Chamán del grimorio se leen sin cortes.
 
+## Correcciones de la fase 4 (pendiente, sin probar en partida)
+
+1. **Huracán:** con Viento a nivel 3, lanza la Técnica rodeado de zombis a unos 5 bloques: se acercan en cada pulso, no salen
+   despedidos. Repite con la Forma de Viento activa. Los que estén pegados a ti (menos de 1,5 bloques) no se desplazan en horizontal.
+2. **Recurso del rol al 50 % o más:** lanza la Técnica y una suprema: la barra no baja y no sale el aviso de habilidad potenciada.
+3. **Definitiva sin suprema** (una base a nivel 1): sale la Convergencia, gasta 50 del recurso y avisa como antes.
+4. **Forma de Agua:** con poca salud, golpea a varios enemigos seguidos (también en llamas): se apagan y recuperas como mucho 1 por
+   segundo. Sin golpear, sigues recuperando 1 cada 2 s. Fuera de la Forma, los hechizos de Agua curan como antes.
+
 # V103 fase 3: Luz y Sombra (verificación manual, pendiente)
 
 Pruebas automáticas: `role/ElementTableTest`, `role/ElementSlotsRulesTest`, `ability/FusionRulesTest` y `mixin/DetectionTargetTest`.

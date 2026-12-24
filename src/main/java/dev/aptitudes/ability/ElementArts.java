@@ -38,6 +38,9 @@ final class ElementArts {
 	private ElementArts() {
 	}
 
+	/** Nodo N11, que lanza {@link #technique}. */
+	static final String TECHNIQUE_ID = "elementalist_n11";
+
 	// ------------------------------------------------------------------ Técnica elemental
 
 	/** N11: cambia con el elemento activo, que debe estar a nivel 3. Sin ese nivel avisa y no gasta nada. */
@@ -123,10 +126,10 @@ final class ElementArts {
 			ElementFx.burst(p, Element.WIND, TECHNIQUE_LEVEL, HURRICANE_RADIUS);
 			for (LivingEntity e : Targeting.hostilesAround(p, HURRICANE_RADIUS)) {
 				hit(p, Element.WIND, e, scaled(HURRICANE_DAMAGE));
+				// Se fija (no se suma): así anula el retroceso del golpe, que si no expulsaría.
 				Vec3d pull = p.getPos().subtract(e.getPos()).multiply(1, 0, 1);
-				if (pull.lengthSquared() < 2.25) continue;
-				pull = pull.normalize().multiply(Math.min(0.9, 0.2 * pull.length()));
-				e.addVelocity(pull.x, 0.2, pull.z);
+				pull = pull.normalize().multiply(hurricanePull(pull.length()));
+				e.setVelocity(pull.x, 0.2, pull.z);
 				e.velocityModified = true;
 			}
 		});
@@ -244,14 +247,21 @@ final class ElementArts {
 
 	// ------------------------------------------------------------------ Supremas
 
-	/** Lanza la suprema del elemento activo. {@code false} si no hay ninguna disponible. */
-	static boolean supreme(ServerPlayerEntity p) {
+	/** Suprema que saldría ahora en lugar de la Convergencia, o {@code null}. */
+	@Nullable
+	static Supreme availableSupreme(ServerPlayerEntity p) {
 		RoleData data = RoleManager.get(p);
 		Element active = data.activeElement();
-		if (active == null) return false;
-		Supreme supreme = Supreme.of(active.key(), data.elements().stream().map(Element::key).toList(),
+		if (active == null) return null;
+		return Supreme.of(active.key(), data.elements().stream().map(Element::key).toList(),
 				RoleManager.elementProgress(p)::level);
+	}
+
+	/** Lanza la suprema del elemento activo. {@code false} si no hay ninguna disponible. */
+	static boolean supreme(ServerPlayerEntity p) {
+		Supreme supreme = availableSupreme(p);
 		if (supreme == null) return false;
+		Element active = RoleManager.get(p).activeElement();
 		switch (supreme) {
 			case DISINTEGRATION -> disintegration(p, active);
 			case CELESTIAL_FLOOD -> flood(p);
