@@ -147,6 +147,52 @@ public final class BestiaryRules {
 		return (kind == Kind.BOSS ? REVEAL_BOSS : REVEAL_COMMON)[section.ordinal()];
 	}
 
+	/** Rareza de una entrada: decide cuántas muertes hacen falta para revelar cada parte (BES-1). */
+	public enum Rarity {
+		COMMON(new int[] {1, 3, 5, 10}),
+		RARE(new int[] {1, 2, 3, 5}),
+		GUARDIAN(new int[] {1, 1, 1, 2}),
+		EXCEPTIONAL(new int[] {1, 1, 1, 1});
+
+		private final int[] thresholds;
+
+		Rarity(int[] thresholds) {
+			this.thresholds = thresholds;
+		}
+
+		/** Muertes necesarias para ver {@code section}. */
+		public int at(Section section) {
+			return thresholds[section.ordinal()];
+		}
+	}
+
+	/** Excepciones por id a la regla por tipo. */
+	private static final Map<String, Rarity> RARITY_OVERRIDES = Map.of(
+			"custodio", Rarity.RARE,
+			"gran_osario_quebrado", Rarity.EXCEPTIONAL);
+
+	/** Rareza de una entrada: excepción por id, si no los jefes son guardianes y el resto comunes. */
+	public static Rarity rarityOf(Entry entry) {
+		Rarity override = RARITY_OVERRIDES.get(entry.id());
+		if (override != null) return override;
+		return entry.kind() == Kind.BOSS ? Rarity.GUARDIAN : Rarity.COMMON;
+	}
+
+	/** Muertes necesarias para ver {@code section} en la carta de esa entrada. */
+	public static int revealAt(Entry entry, Section section) {
+		return rarityOf(entry).at(section);
+	}
+
+	/** ¿Con {@code kills} muertes se ve esa parte de la carta de la entrada? */
+	public static boolean revealed(Entry entry, Section section, int kills) {
+		return kills >= revealAt(entry, section);
+	}
+
+	/** Muertes que faltan para ver esa parte de la entrada (0 si ya se ve). */
+	public static int killsMissing(Entry entry, Section section, int kills) {
+		return Math.max(0, revealAt(entry, section) - Math.max(0, kills));
+	}
+
 	/** ¿Con {@code kills} muertes se ve esa parte de la carta? */
 	public static boolean revealed(Kind kind, Section section, int kills) {
 		return kills >= revealAt(kind, section);
