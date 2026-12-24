@@ -111,7 +111,7 @@ public final class ElementFusions {
 					e.velocityModified = true;
 					KitSupport.effect(e, StatusEffects.SLOWNESS, ROOT_TICKS, 6);
 				}
-				if (full && main != null) CombatEvents.heal(p, p, woodHeal(r), HealRules.Kind.SELF);
+				if (full && main != null && !Targeting.isDummy(main)) CombatEvents.heal(p, p, woodHeal(r), HealRules.Kind.SELF);
 			}
 			case DISCHARGE -> {
 				for (LivingEntity e : targets) hit(p, fusion, e, damage * wet(e));

@@ -222,7 +222,9 @@ public final class UniqueEffects {
 			if (skill == null) return amount;
 			boolean melee = source.getSource() == attacker;
 			switch (skill) {
-				case PARASITE -> CombatEvents.heal(attacker, attacker, amount * 0.10f, HealRules.Kind.LIFESTEAL);
+				case PARASITE -> {
+					if (!Targeting.isDummy(target)) CombatEvents.heal(attacker, attacker, amount * 0.10f, HealRules.Kind.LIFESTEAL);
+				}
 				case FUNGAL -> {
 					if (melee) {
 						target.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 80, 0));
@@ -378,7 +380,7 @@ public final class UniqueEffects {
 				AbilityState.repeat(server, 5, 20, i -> {
 					if (!p.isAlive() || !target.isAlive()) return;
 					target.damage(p.getDamageSources().indirectMagic(p, p), 2.0f);
-					CombatEvents.heal(p, p, 2.0f, HealRules.Kind.LIFESTEAL);
+					if (!Targeting.isDummy(target)) CombatEvents.heal(p, p, 2.0f, HealRules.Kind.LIFESTEAL);
 					Targeting.particleLine(world, ParticleTypes.DAMAGE_INDICATOR, target.getEyePos(), p.getEyePos());
 				});
 				return true;

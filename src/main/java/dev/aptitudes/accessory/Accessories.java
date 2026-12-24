@@ -119,7 +119,7 @@ public final class Accessories {
 		if (source.getAttacker() instanceof ServerPlayerEntity attacker && attacker != target) {
 			EnumSet<Accessory> eq = equipped(attacker);
 			if (eq.contains(Accessory.HUNTERS_TROPHY) && Elites.isElite(target)) amount *= 1.25f;
-			if (eq.contains(Accessory.RING_OF_THE_VAMPIRE) && attacker.getHealth() < attacker.getMaxHealth()) {
+			if (eq.contains(Accessory.RING_OF_THE_VAMPIRE) && !dev.aptitudes.ability.Targeting.isDummy(target) && attacker.getHealth() < attacker.getMaxHealth()) {
 				CombatEvents.heal(attacker, attacker, amount * 0.05f, HealRules.Kind.LIFESTEAL);
 			}
 		}

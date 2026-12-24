@@ -83,6 +83,7 @@ final class ElementForm {
 			// No pasa por applyElement: allí el Agua cura en cada golpe y a cada enemigo.
 			target.extinguish();
 			Targeting.burst(p.getServerWorld(), element.particle(), target, 6, 0.3);
+			if (Targeting.isDummy(target)) return; // ENT-1
 			Form form = FORMS.get(p.getUuid());
 			long now = KitSupport.now(p);
 			if (now < form.nextHeal) return;
@@ -101,7 +102,7 @@ final class ElementForm {
 			} finally {
 				jumping = false;
 			}
-		} else if (element == Element.LIGHT) {
+		} else if (element == Element.LIGHT && !Targeting.isDummy(target)) {
 			Form form = FORMS.get(p.getUuid());
 			long now = KitSupport.now(p);
 			if (now < form.nextHeal) return;

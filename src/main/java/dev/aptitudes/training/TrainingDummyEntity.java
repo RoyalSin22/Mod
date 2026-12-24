@@ -9,12 +9,17 @@ import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
+import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.world.World;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -54,20 +59,6 @@ public class TrainingDummyEntity extends MobEntity {
 		return true;
 	}
 
-	/** Agachado y con la mano vacía, el golpe directo de un jugador lo recoge en vez de medirse. */
-	@Override
-	public boolean damage(DamageSource source, float amount) {
-		if (!getWorld().isClient() && !isRemoved()
-				&& source.getAttacker() instanceof ServerPlayerEntity player && source.getSource() == player
-				&& player.isSneaking() && player.getMainHandStack().isEmpty()
-				&& player.canModifyBlocks() && getWorld().canPlayerModifyAt(player, getBlockPos())) {
-			dropStack(new ItemStack(ModItems.TRAINING_DUMMY));
-			discard();
-			return true;
-		}
-		return super.damage(source, amount);
-	}
-
 	@Override
 	protected void applyDamage(DamageSource source, float amount) {
 		// /kill y el vacío deben poder eliminarlo: sin reponer la vida ni dar lectura.
@@ -86,6 +77,21 @@ public class TrainingDummyEntity extends MobEntity {
 				.hit(getWorld().getTime(), taken);
 		player.sendMessage(Text.translatable("aptitudes.dummy.reading",
 				number(reading.last()), number(reading.total()), number(reading.dps())), true);
+	}
+
+	/**
+	 * Agachado y con la mano vacía, el golpe directo de un jugador lo recoge en vez de medirse. Va en el evento de ataque y
+	 * no en {@code damage}: así el daño de habilidades nunca lo recoge.
+	 */
+	static ActionResult pickUp(PlayerEntity player, World world, Hand hand, Entity entity, @Nullable EntityHitResult hit) {
+		if (world.isClient() || !(entity instanceof TrainingDummyEntity dummy) || !dummy.isAlive() || player.isSpectator()
+				|| !player.isSneaking() || !player.getMainHandStack().isEmpty()
+				|| !player.canModifyBlocks() || !world.canPlayerModifyAt(player, dummy.getBlockPos())) {
+			return ActionResult.PASS;
+		}
+		dummy.dropStack(new ItemStack(ModItems.TRAINING_DUMMY));
+		dummy.discard();
+		return ActionResult.SUCCESS;
 	}
 
 	private static String number(double value) {

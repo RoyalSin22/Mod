@@ -1,6 +1,7 @@
 package dev.aptitudes.training;
 
 import dev.aptitudes.Aptitudes;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
@@ -20,5 +21,6 @@ public final class TrainingDummies {
 
 	public static void register() {
 		FabricDefaultAttributeRegistry.register(TYPE, TrainingDummyEntity.createAttributes());
+		AttackEntityCallback.EVENT.register(TrainingDummyEntity::pickUp);
 	}
 }

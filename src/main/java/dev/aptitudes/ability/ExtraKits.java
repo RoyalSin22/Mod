@@ -94,14 +94,15 @@ public final class ExtraKits {
 	/** Tras calcular el daño final de un golpe del jugador. */
 	public static void afterOutgoing(ServerPlayerEntity p, LivingEntity target, DamageSource source, boolean direct,
 									 float damage) {
-		BerserkerKit.afterOutgoing(p, damage);
+		boolean dummy = Targeting.isDummy(target); // ENT-1
+		if (!dummy) BerserkerKit.afterOutgoing(p, damage);
 		LancerKit.afterOutgoing(p, target, direct, damage);
 		DruidKit.afterOutgoing(p, target, direct, damage);
 		MerchantKit.afterOutgoing(p, direct, damage);
 		MonkKit.afterOutgoing(p, target, direct, damage);
 		ElementalistKit.afterOutgoing(p, target, direct, damage);
 		GunslingerKit.afterOutgoing(p, target, direct, damage);
-		TamerKit.afterOutgoing(p, target, direct, damage);
+		if (!dummy) TamerKit.afterOutgoing(p, target, direct, damage);
 	}
 
 	/** Multiplicador del coste de maná de la activa {@code nodeId}. */

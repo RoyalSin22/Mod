@@ -259,7 +259,7 @@ public final class ElementalistKit {
 			case WIND -> e.takeKnockback(1.4, -dir.x, -dir.z);
 			case WATER -> {
 				e.extinguish();
-				CombatEvents.heal(p, p, 1f, HealRules.Kind.SELF);
+				if (!Targeting.isDummy(e)) CombatEvents.heal(p, p, 1f, HealRules.Kind.SELF);
 			}
 			case SHADOW -> {
 				KitSupport.effect(e, StatusEffects.WITHER, 60, 0);

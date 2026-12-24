@@ -127,7 +127,7 @@ public final class WarlockKit {
 				e.damage(KitSupport.magic(p), damage);
 				KitSupport.effect(e, StatusEffects.WITHER, 40, 0);
 				KitSupport.effect(e, StatusEffects.SLOWNESS, 40, 0);
-				CombatEvents.heal(p, p, PIT_HEAL, HealRules.Kind.SELF);
+				if (!Targeting.isDummy(e)) CombatEvents.heal(p, p, PIT_HEAL, HealRules.Kind.SELF);
 			}
 			ParticleFx.ring(world, at.add(0, 0.2, 0), PIT_RADIUS, ParticleTypes.SOUL, 36);
 		});

@@ -86,8 +86,10 @@ public class RoleFocusItem extends Item {
 				Element element = data.activeElement();
 				if (element != null) sworld.spawnParticles(element.particle(), to.x, to.y, to.z, 15, 0.4, 0.4, 0.4, 0.05);
 			}
-			RoleManager.addRoleXp(player, role, 2);
-			RoleResources.gain(player, role, ForgeWeapons.impactGain(stack, player, accepted && hostile));
+			if (!Targeting.isDummy(target)) {
+				RoleManager.addRoleXp(player, role, 2);
+				RoleResources.gain(player, role, ForgeWeapons.impactGain(stack, player, accepted && hostile));
+			}
 		}
 		return TypedActionResult.success(stack);
 	}

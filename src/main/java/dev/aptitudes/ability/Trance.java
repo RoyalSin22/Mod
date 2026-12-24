@@ -40,7 +40,7 @@ public final class Trance {
 			if (blocked || damageTaken <= 0f) return;
 			if (!(source.getAttacker() instanceof ServerPlayerEntity player) || source.getSource() != player) return;
 			// Solo criaturas: ni jugadores, ni uno mismo.
-			if (entity == player || entity instanceof PlayerEntity) return;
+			if (entity == player || entity instanceof PlayerEntity || Targeting.isDummy(entity)) return;
 			// Golpe crítico de Minecraft: cayendo, sin tocar el suelo y sin correr.
 			if (player.fallDistance > 0f && !player.isOnGround() && !player.isSprinting()) onCritical(player);
 		});

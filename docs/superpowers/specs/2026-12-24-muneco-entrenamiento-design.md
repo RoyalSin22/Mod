@@ -26,3 +26,9 @@ Medir daño recibido, configurar armadura o vida del muñeco, comparar sesiones 
 - El combo sigue contando sobre el muñeco: cambia el daño, y medir sin él falsearía la lectura. Caduca en segundos.
 - Lanzar una habilidad sigue gastando y contando como siempre; lo que se corta es lo que se gana **por golpear** al muñeco.
 - Un Monje que pegue agachado y sin arma lo recoge en vez de medir.
+- Los contadores que **cambian el daño** siguen corriendo sobre el muñeco, como el combo: Frenesí, Ritmo letal, La caza, combo del Monje, Cilindro arcano, racha y Cambio de filos del Invocador, entre otros. Algunos pueden pasar al siguiente blanco (Cilindro y Cambio de filos no caducan). Las cargas que un golpe **gasta** también se gastan.
+- Los golpes añadidos que salen del muñeco hacia otras criaturas (hendiduras, ondas, arcos de rayo, Tempestad, Detonación, Contagio) se mantienen.
+- Se corta lo que depende de golpearlo. Las curas y efectos que una habilidad da **por lanzarse**, acierte a lo que acierte (p. ej., Sacrificio, Gran final o Consagración), se mantienen.
+- Del remate de combo solo saltan las piedras angulares de daño (Tempestad, Detonación y Contagio).
+- Pegarle cuenta como «en combate» para las posturas y aparece en `/aptitudes telemetry`.
+- Siempre tiene la vida al máximo: las bonificaciones según la vida del blanco (ejecución, herido) se miden como contra un blanco intacto.
