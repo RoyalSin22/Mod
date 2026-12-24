@@ -1545,6 +1545,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Borrados `SynergyRules.radiusModifierForPath` y `damageModifierForPath` y sus pruebas: devolvían siempre 1.0 y nada en el juego los
   llamaba. La sinergia de radio y daño por senda sigue igual (`PathSynergyRules`). Sin cambios en el juego.
 
+### Mantenimiento (MEM-1, reglas duplicadas de jefes)
+- Borrados `PieceBossRules.coreDamage` y `deflectedSpeed`, con la constante `ORB_DEFLECT_BONUS` y sus pruebas: nada en el juego los
+  llamaba. El daño al núcleo del Guardián (×1,5) y la devolución de la esfera del Autómata (×1,3) siguen igual. Sin cambios en el juego.
+
 
 ## [1.4.0] — 2026-11-06
 
