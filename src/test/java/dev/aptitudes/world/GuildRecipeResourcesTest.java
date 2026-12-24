@@ -1,5 +1,6 @@
 package dev.aptitudes.world;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
@@ -40,6 +41,23 @@ class GuildRecipeResourcesTest {
 		assertTrue(bonfire.has("pattern"));
 		assertEquals("aptitudes:guild_crafting_shapeless", guide.get("type").getAsString());
 		assertTrue(guide.has("ingredients"));
+	}
+
+	@Test
+	void theTrainingDummyIsBuiltAtTheDeskWithHayAndSticks() throws IOException {
+		JsonObject dummy = recipe(RECIPES.resolve("training_dummy.json"));
+		assertEquals("aptitudes:guild_crafting", dummy.get("type").getAsString());
+		JsonArray pattern = dummy.getAsJsonArray("pattern");
+		assertEquals(3, pattern.size());
+		assertEquals(" H ", pattern.get(0).getAsString());
+		assertEquals("SHS", pattern.get(1).getAsString());
+		assertEquals(" S ", pattern.get(2).getAsString());
+		JsonObject key = dummy.getAsJsonObject("key");
+		assertEquals("minecraft:hay_block", key.getAsJsonObject("H").get("item").getAsString());
+		assertEquals("minecraft:stick", key.getAsJsonObject("S").get("item").getAsString());
+		JsonObject result = dummy.getAsJsonObject("result");
+		assertEquals("aptitudes:training_dummy", result.get("id").getAsString());
+		assertEquals(1, result.get("count").getAsInt());
 	}
 
 	private static JsonObject recipe(Path path) throws IOException {
