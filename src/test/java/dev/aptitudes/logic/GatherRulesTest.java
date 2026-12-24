@@ -51,15 +51,4 @@ class GatherRulesTest {
 		assertEquals(1, trial);
 		assertTrue(xp < 200, "XP del bucle: " + xp); // sin freno serían 1000
 	}
-
-	@Test
-	void replantingCountsAgainOnlyAfterFellingTheTree() {
-		PlacedBlockLog planted = new PlacedBlockLog(100);
-		int trial = 0;
-		for (int i = 0; i < 300; i++) if (planted.markNew(WORLD, i % 2)) trial++; // alternar dos huecos tampoco vale
-		assertEquals(2, trial);
-		planted.consume(WORLD, 0L); // el árbol creció y se taló
-		assertTrue(planted.markNew(WORLD, 0L));
-		assertFalse(planted.markNew(WORLD, 1L));
-	}
 }

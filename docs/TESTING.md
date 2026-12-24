@@ -1670,8 +1670,11 @@ Protocolo detallado, con comandos y resultados esperados para la v15–v19: [PLA
    del árbol) → B puede aprenderla sin reabrir el juego.
 10. Colocar un tronco y romperlo → sin toast de XP de Tala; talar un árbol natural → XP normal.
     Plantar un brote, dejar que crezca y talarlo → XP normal (el tronco de la base no cuenta como colocado).
-    FIX-08, con Herbolista y Druida en Base: colocar y romper la misma flor o el mismo brote 30 veces → la prueba de Maestro
-    suma como mucho 1 y la XP baja; romper flores naturales, cosechar trigo maduro y replantar tras talar → suma siempre.
+    FIX-08, con Herbolista y Druida en Base: colocar y romper la misma flor 30 veces → la prueba de Maestro suma como mucho 1
+    y la XP baja; romper flores naturales y cosechar trigo maduro → suma siempre.
+    Druida: plantar un brote no suma a la prueba; al crecer el árbol suma 1 en ~1 s (un roble oscuro 2×2 suma 1). Arrancar el
+    brote y poner un tronco a mano no suma. Plantar, salir del mundo, volver y hacerlo crecer → suma. Un árbol talado antes de
+    1 s tras crecer puede no contar.
 11. Colocar redstone sobre un bloque donde no se puede (p. ej., en el aire con clic en agua) → sin XP de
     Ingeniero; colocarla bien → XP. Colocar y romper la misma pieza 40 veces en un minuto → la XP baja.
 12. Lanzar la definitiva, salir y volver a entrar → la espera sigue (HUD incluido). Repetir cerrando el

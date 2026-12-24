@@ -1545,6 +1545,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Borrados `SynergyRules.radiusModifierForPath` y `damageModifierForPath` y sus pruebas: devolvían siempre 1.0 y nada en el juego los
   llamaba. La sinergia de radio y daño por senda sigue igual (`PathSynergyRules`). Sin cambios en el juego.
 
+### Cambiado
+- La prueba de Maestro del Druida cuenta **árboles crecidos**, no brotes plantados: cada árbol que nace de un brote suyo suma 1
+  (los gigantes de 2×2 suman 1). Plantar sigue dando XP. Los brotes pendientes se guardan con el mundo; si el dueño no está
+  conectado, el árbol cuenta cuando vuelva. El progreso ya acumulado se conserva. Criar animales y usar el cayado cuentan igual
+  que antes. Los brotes plantados antes de este cambio no cuentan.
 
 ## [1.4.0] — 2026-11-06
 

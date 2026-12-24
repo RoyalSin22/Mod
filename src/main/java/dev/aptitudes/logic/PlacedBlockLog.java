@@ -35,13 +35,6 @@ public final class PlacedBlockLog {
 		}
 	}
 
-	/** Como {@link #mark}, pero dice si la posición es nueva ({@code false}: ya estaba anotada). */
-	public boolean markNew(String world, long pos) {
-		boolean isNew = !contains(world, pos);
-		mark(world, pos);
-		return isNew;
-	}
-
 	/** ¿Lo colocó un jugador? Si es así, lo olvida (el bloque ya se ha roto). */
 	public boolean consume(String world, long pos) {
 		LinkedHashSet<Long> set = placed.get(world);
