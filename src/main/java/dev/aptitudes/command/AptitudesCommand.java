@@ -20,6 +20,8 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
 import java.util.Arrays;
+import java.util.Locale;
+import java.util.OptionalLong;
 
 import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
 import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
@@ -33,6 +35,9 @@ import static net.minecraft.server.command.CommandManager.literal;
  * /aptitudes                                   (alias /skills) resumen propio
  * /aptitudes allocate &lt;atributo&gt; [cantidad]
  * /aptitudes respec                            si allowSelfRespec = true
+ * /aptitudes locate &lt;estructura&gt;            (nivel de permiso 2)
+ * /aptitudes place &lt;estructura&gt;             (nivel de permiso 2)
+ * /aptitudes worldgen report &lt;radio&gt;        (nivel de permiso 2; radio en bloques)
  * /aptitudes admin show|reset|respec &lt;jugador&gt;   (nivel de permiso 2)
  * /aptitudes admin setlevel &lt;jugador&gt; &lt;habilidad&gt; &lt;nivel&gt;
  * /aptitudes admin addxp &lt;jugador&gt; &lt;habilidad&gt; &lt;cantidad&gt;
@@ -104,6 +109,10 @@ public final class AptitudesCommand {
 				.then(literal("place").requires(src -> src.hasPermissionLevel(2))
 						.then(argument("structure", word()).suggests(STRUCTURES)
 								.executes(ctx -> placeStructure(ctx, getString(ctx, "structure")))))
+				// GEN-1: medición de la generación de las estructuras ya indexadas.
+				.then(literal("worldgen").requires(src -> src.hasPermissionLevel(2))
+						.then(literal("report").then(argument("radius", integer(16, 100_000))
+								.executes(ctx -> worldgenReport(ctx, getInteger(ctx, "radius"))))))
 				.then(TutorialCommand.branch())
 				.then(SynergyCommand.branch())
 				.then(TelemetryCommand.branch()) // V94
@@ -301,6 +310,36 @@ public final class AptitudesCommand {
 		}
 		src.sendFeedback(() -> Text.translatable("aptitudes.cmd.place_fail", maxRadius).formatted(Formatting.RED), false);
 		return 0;
+	}
+
+	/** GEN-1: recuento, separación y tiempo de colocación de lo ya generado alrededor de la fuente del comando. */
+	private static int worldgenReport(CommandContext<ServerCommandSource> ctx, int radius) {
+		ServerCommandSource src = ctx.getSource();
+		int px = (int) src.getPosition().x, pz = (int) src.getPosition().z;
+		dev.aptitudes.world.StructureIndex.drain(src.getServer());
+		var index = dev.aptitudes.world.StructureIndex.get(src.getWorld());
+		src.sendFeedback(() -> Text.translatable("aptitudes.cmd.worldgen_header", radius, px, pz).formatted(Formatting.GOLD), false);
+		int total = 0;
+		for (String kind : dev.aptitudes.world.StructureLocateRules.KINDS) {
+			var s = dev.aptitudes.world.WorldgenReportRules.summarize(kind, index.positions(kind),
+					pos -> index.nanos(kind, pos), px, pz, radius);
+			Text name = Text.translatable("aptitudes.structure." + kind);
+			total += s.count();
+			if (s.count() == 0) {
+				src.sendFeedback(() -> Text.translatable("aptitudes.cmd.worldgen_none", name).formatted(Formatting.GRAY), false);
+				continue;
+			}
+			String distance = s.meanNearest().isPresent()
+					? String.format(Locale.ROOT, "%.0f", s.meanNearest().getAsDouble()) : "-";
+			src.sendFeedback(() -> Text.translatable("aptitudes.cmd.worldgen_line", name, s.count(), distance,
+					millis(s.p50()), millis(s.p95()), s.samples()), false);
+		}
+		src.sendFeedback(() -> Text.translatable("aptitudes.cmd.worldgen_note").formatted(Formatting.GRAY), false);
+		return total;
+	}
+
+	private static String millis(OptionalLong nanos) {
+		return nanos.isPresent() ? String.format(Locale.ROOT, "%.2f", nanos.getAsLong() / 1_000_000.0) : "-";
 	}
 
 	private static int adminReload(CommandContext<ServerCommandSource> ctx) {

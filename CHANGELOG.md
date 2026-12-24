@@ -1534,6 +1534,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - **Modelos de los jefes.** Los tres jefes tienen más piezas y detalle (placas, remaches, capa, púas,
   pistones, lente y cañón). La textura pasa a 256 px.
 
+### Añadido (GEN-1, informe de generación)
+- `/aptitudes worldgen report <radio>` (operador; de 16 a 100 000 bloques): por cada tipo de estructura ya generada alrededor de quien
+  lo ejecuta, muestra el recuento, la distancia media a la vecina más cercana del mismo tipo y los percentiles 50 y 95 del tiempo de
+  colocación. En el Templo del Custodio y las Tres Torres el tiempo es la suma de sus trozos. `StructureIndex` guarda los tiempos en un
+  campo nuevo y opcional (`placement_times`); los índices anteriores se leen igual, sin tiempos. Cálculos en
+  `world/WorldgenReportRules` (puro), con `WorldgenReportRulesTest` y `StructureIndexNbtTest`. **Sin probar en partida.**
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,

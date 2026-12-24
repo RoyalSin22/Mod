@@ -20,6 +20,7 @@ public class BonfireShrineFeature extends Feature<DefaultFeatureConfig> {
 
 	@Override
 	public boolean generate(FeatureContext<DefaultFeatureConfig> context) {
+		long start = System.nanoTime();
 		BlockPos origin = context.getOrigin();
 		if (!StructureBuilder.suitable(context.getWorld(), origin, 4, 2)) return false;
 		StructureBuilder b = new StructureBuilder(context.getWorld(), origin, context.getRandom());
@@ -48,6 +49,7 @@ public class BonfireShrineFeature extends Feature<DefaultFeatureConfig> {
 		b.boss(net.minecraft.entity.EntityType.EVOKER, 0, 1, 2, dev.aptitudes.boss.BossKind.SHRINE_ORACLE);
 		b.set(-2, 0, 0, Blocks.CANDLE.getDefaultState().with(net.minecraft.block.CandleBlock.LIT, true));
 		StructureIndex.record(context.getWorld(), "bonfire_shrine", origin); // V77: /aptitudes locate
+		StructureIndex.recordTime(context.getWorld(), "bonfire_shrine", origin, System.nanoTime() - start); // GEN-1
 		return true;
 	}
 }
