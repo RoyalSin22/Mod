@@ -115,8 +115,23 @@ public final class PartyManager {
 		return result;
 	}
 
-	/** Da XP de combate más su extra al grupo y concede la parte compartida una sola vez. */
-	public static void awardCombatXp(ServerPlayerEntity killer, dev.aptitudes.data.Skill skill, int baseAmount) {
+	/**
+	 * COOP-1: {@code source} y los miembros de su grupo presentes junto a {@code target} (misma dimensión y a
+	 * {@code partyShareRange} bloques o menos). Quien actúa cuenta siempre.
+	 */
+	public static List<ServerPlayerEntity> presentMembers(ServerPlayerEntity source, net.minecraft.entity.Entity target) {
+		int range = Aptitudes.config().partyShareRange;
+		List<ServerPlayerEntity> result = new java.util.ArrayList<>();
+		for (ServerPlayerEntity member : onlineMembers(source)) {
+			if (member == source || dev.aptitudes.logic.ContributionRules.present(member.getWorld() == target.getWorld(),
+					member.squaredDistanceTo(target), range)) result.add(member);
+		}
+		return result;
+	}
+
+	/** Da XP de combate más su extra al grupo presente y concede la parte compartida una sola vez. */
+	public static void awardCombatXp(ServerPlayerEntity killer, dev.aptitudes.data.Skill skill, int baseAmount,
+			net.minecraft.entity.Entity victim) {
 		if (baseAmount <= 0) return;
 		AptitudesConfig config = Aptitudes.config();
 		if (killer.isSpectator() || (killer.isCreative() && !config.awardXpInCreative)) {
@@ -131,7 +146,7 @@ public final class PartyManager {
 			if (!sourceAtCap || masterySource) dev.aptitudes.logic.ProgressManager.addXp(killer, skill, baseAmount);
 			return;
 		}
-		List<ServerPlayerEntity> members = onlineMembers(killer);
+		List<ServerPlayerEntity> members = presentMembers(killer, victim);
 		double bonus = PartyRules.bonus(members.size(), Aptitudes.config().partyXpBonusPerMember,
 				Aptitudes.config().partyXpBonusMax);
 		// v65 (C5 Y2): Resonancia de grupo; multiplica la bonificación de grupo (×1,15 por defecto), no la XP total.
@@ -148,7 +163,7 @@ public final class PartyManager {
 	}
 
 	/** Reparte también la XP que el atacante ya ganó para su rol de combate, sin volver a repartirla. */
-	public static void awardCombatRoleXp(ServerPlayerEntity killer, Role role, int baseAmount) {
+	public static void awardCombatRoleXp(ServerPlayerEntity killer, Role role, int baseAmount, net.minecraft.entity.Entity victim) {
 		if (baseAmount <= 0) return;
 		PartyState.Party party = killer.getServer() == null ? null : findParty(killer.getServer(), killer.getUuid());
 		int earned = RoleManager.scaledRoleXp(killer, role, baseAmount, false);
@@ -157,7 +172,7 @@ public final class PartyManager {
 			return;
 		}
 		if (earned <= 0) return;
-		List<ServerPlayerEntity> members = onlineMembers(killer);
+		List<ServerPlayerEntity> members = presentMembers(killer, victim);
 		double bonus = PartyRules.bonus(members.size(), Aptitudes.config().partyXpBonusPerMember,
 				Aptitudes.config().partyXpBonusMax);
 		// v65 (C5 Y2): Resonancia de grupo; multiplica la bonificación de grupo (×1,15 por defecto), no la XP total.

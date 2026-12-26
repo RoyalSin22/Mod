@@ -44,7 +44,7 @@ public final class ConfigCategoryRules {
 				maxDamageMultiplier attributeSoftCapFirst attributeSoftCapSecond attributeSaturationPoints levelCostBase
 				levelCostDivisor levelCostMax soulLevelsPerPoint flaskUpgradeMaxRank lifeVesselMax soulsBloodstain
 				masteryEnabled masteryXpBase masteryXpStep masteryMaxBonus partyMaxSize partyMaxXpShare partyXpBonusPerMember
-				partyXpBonusMax alchemyHerbalistEnabled alchemyHerbalistRadius alchemyBrewingSpeedBonus alchemyDurationBonus
+				partyXpBonusMax partyShareRange alchemyHerbalistEnabled alchemyHerbalistRadius alchemyBrewingSpeedBonus alchemyDurationBonus
 				alchemyRoleXpPerBrew alchemyXpWindowSeconds alchemyXpFullRewardBrews
 				""");
 		put(Category.COMBAT, """
