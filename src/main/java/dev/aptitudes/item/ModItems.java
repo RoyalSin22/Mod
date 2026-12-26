@@ -111,6 +111,10 @@ public final class ModItems {
 	public static final Item ULTIMATE_CORE = register("ultimate_core",
 			new Item(new Item.Settings().maxCount(16).rarity(Rarity.EPIC).fireproof()));
 
+	/** ENT-1: coloca un blanco que muestra el daño recibido. */
+	public static final Item TRAINING_DUMMY = register("training_dummy",
+			new dev.aptitudes.training.TrainingDummyItem(new Item.Settings().maxCount(16)));
+
 	// ------------------------------------------------------- Objetos de alma
 
 	/** Fragmento de alma: 5 % de los monstruos, 4 de los jefes. Material de sets, frascos y herramientas. */
@@ -239,6 +243,7 @@ public final class ModItems {
 						entries.add(MASTERY_EMBLEM);
 						entries.add(ULTIMATE_CORE);
 						entries.add(GUIDE_BOOK);
+						entries.add(TRAINING_DUMMY);
 						entries.add(SOUL_SHARD);
 						entries.add(JIRON_VELO_ESPECTRAL);
 						entries.add(NUCLEO_OSARIO);

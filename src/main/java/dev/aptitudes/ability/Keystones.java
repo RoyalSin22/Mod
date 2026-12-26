@@ -85,7 +85,7 @@ public final class Keystones {
 			if (entity instanceof ServerPlayerEntity player) onHurt(player);
 			// Legión: los esbirros curan a su dueño con parte del daño que hacen.
 			Entity attacker = source.getAttacker();
-			if (attacker != null && AbilityState.isMinion(attacker)) {
+			if (attacker != null && AbilityState.isMinion(attacker) && !Targeting.isDummy(entity)) {
 				ServerPlayerEntity owner = AbilityState.ownerOf(attacker);
 				if (owner != null && owner.isAlive() && has(owner, Template.LEGION)) {
 					CombatEvents.heal(owner, owner, KeystoneRules.legionHeal(damageTaken, Aptitudes.config().keystoneLegionLifesteal), HealRules.Kind.LIFESTEAL);
@@ -456,6 +456,9 @@ public final class Keystones {
 	/** Efecto de la plantilla en el remate; devuelve si hizo algo. */
 	private static boolean comboEffect(ServerPlayerEntity player, LivingEntity finished, Template template) {
 		AptitudesConfig cfg = Aptitudes.config();
+		// ENT-1: sobre el muñeco solo saltan las plantillas de daño; las demás dan algo que perdura.
+		if (Targeting.isDummy(finished) && template != Template.TEMPEST && template != Template.DETONATION
+				&& template != Template.CONTAGION) return false;
 		return switch (template) {
 			case TEMPEST -> comboTempest(player, cfg);
 			case BULWARK -> comboBulwark(player, cfg);

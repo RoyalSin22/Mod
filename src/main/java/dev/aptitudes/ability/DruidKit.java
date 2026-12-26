@@ -153,6 +153,7 @@ public final class DruidKit {
 						2, 0.2, 0.2, 0.2, 0.05);
 			});
 		}
+		if (Targeting.isDummy(target)) return; // ENT-1: el sangrado sí; las curas no
 		State s = STATES.get(p.getUuid());
 		if (s != null && windowOpen(now, s.direUntil)) CombatEvents.heal(p, p, DIRE_HEAL, HealRules.Kind.SELF);
 		int season = RoleManager.activeRank(p, N + "9");

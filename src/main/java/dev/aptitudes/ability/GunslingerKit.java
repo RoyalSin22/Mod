@@ -150,7 +150,7 @@ public final class GunslingerKit {
 	public static void afterOutgoing(ServerPlayerEntity p, LivingEntity target, boolean direct, float damage) {
 		if (direct || inExtra || damage <= 0) return;
 		int cool = RoleManager.activeRank(p, N + "2");
-		if (cool > 0 && p.getRandom().nextDouble() < COOL_CHANCE) KitSupport.addEnergy(p, coolMana(cool));
+		if (cool > 0 && !Targeting.isDummy(target) && p.getRandom().nextDouble() < COOL_CHANCE) KitSupport.addEnergy(p, coolMana(cool));
 		int pressure = RoleManager.activeRank(p, N + "5");
 		if (pressure > 0 && p.getRandom().nextDouble() < pressureChance(pressure)) {
 			KitSupport.effect(target, StatusEffects.SLOWNESS, PRESSURE_TICKS, 0);

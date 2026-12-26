@@ -144,7 +144,7 @@ public final class MageKit {
 				e.damage(KitSupport.magic(p), damage);
 				e.addVelocity(0, 0.7, 0);
 				e.velocityModified = true;
-				hit++;
+				if (!Targeting.isDummy(e)) hit++; // ENT-1
 			}
 			KitSupport.addEnergy(p, novaRefund(hit));
 			ParticleFx.shockwave(p.getServer(), world, at, NOVA_RADIUS, ParticleTypes.END_ROD, 8);

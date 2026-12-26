@@ -212,7 +212,7 @@ public final class Ultimates {
 				e.damage(p.getDamageSources().indirectMagic(p, p), 6.0f);
 				effect(e, StatusEffects.WITHER, 100, 1);
 				Targeting.particleLine(world(p), BLOOD, e.getPos().add(0, 1, 0), p.getPos().add(0, 1, 0));
-				total += 6.0f;
+				if (!Targeting.isDummy(e)) total += 6.0f; // ENT-1
 			}
 			CombatEvents.heal(p, p, total * 0.5f, HealRules.Kind.LIFESTEAL);
 			int missing = Minions.MAX_MINIONS - AbilityState.minionsOf(p).size();

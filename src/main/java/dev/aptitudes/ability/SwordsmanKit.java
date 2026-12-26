@@ -198,7 +198,7 @@ public final class SwordsmanKit {
 			}
 			s.lastAttack = now;
 		}
-		if (direct && flow) {
+		if (direct && flow && !Targeting.isDummy(target)) {
 			for (RoleNode node : RoleTree.actives(Role.SWORDSMAN)) {
 				AbilityManager.reduceCooldown(p, node.id(), FLOW_COOLDOWN_CUT_TICKS);
 			}

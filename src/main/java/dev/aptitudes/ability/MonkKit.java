@@ -183,7 +183,7 @@ public final class MonkKit {
 			}
 		}
 		int echo = RoleManager.activeRank(p, N + "9");
-		if (echo > 0) {
+		if (echo > 0 && !Targeting.isDummy(target)) {
 			s = state(p);
 			s.hits++;
 			if (s.hits >= ECHO_EVERY) {

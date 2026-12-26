@@ -1,18 +1,20 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.SummonTargetRules;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.mob.CreeperEntity;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.passive.IronGolemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.network.ServerPlayerEntity;
-
-import java.util.Comparator;
 
 /**
  * "Cerebro" de los esbirros del Nigromante, ejecutado cada 10 ticks.
  *
  * <p>No sustituye la IA vanilla del zombi/esqueleto: solo le elige el objetivo
  * (lo que ataca a su dueño, o el hostil más cercano) y lo mantiene cerca del
- * dueño. Que nunca ataquen a jugadores lo garantiza el mixin de
+ * dueño. El muñeco de entrenamiento (ENT-1) es el último recurso, también para el resto de
+ * invocaciones ({@link #tickSummon}). Que nunca ataquen a jugadores lo garantiza el mixin de
  * {@code MobEntity#setTarget} mediante {@link AbilityState#shouldBlockTarget}.</p>
  */
 final class MinionBrain {
@@ -50,7 +52,7 @@ final class MinionBrain {
 		LivingEntity target = minion.getTarget();
 		boolean invalid = target == null || !target.isAlive() || target instanceof PlayerEntity
 				|| AbilityState.isSummon(target) || target.distanceTo(owner) > GUARD_RADIUS;
-		if (invalid) {
+		if (invalid || Targeting.isDummy(target)) { // ENT-1: con el muñeco se vuelve a elegir siempre
 			LivingEntity next = pickTarget(minion, owner);
 			minion.setTarget(next);
 			target = next;
@@ -61,6 +63,30 @@ final class MinionBrain {
 		}
 	}
 
+	/**
+	 * ENT-1: invocaciones sin cerebro propio (gólems y lobos). Los enemigos reales los sigue eligiendo su IA vanilla; aquí
+	 * solo se les da el muñeco cuando no hay otra cosa y se les quita cuando la hay.
+	 */
+	static void tickSummon(MobEntity summon, ServerPlayerEntity owner) {
+		if (summon.getWorld() != owner.getWorld()) return;
+		LivingEntity target = summon.getTarget();
+		if (target == null || !target.isAlive()) {
+			LivingEntity next = pickTarget(summon, owner);
+			if (Targeting.isDummy(next)) summon.setTarget(next);
+			return;
+		}
+		leaveDummy(summon, owner);
+	}
+
+	/** ENT-1: suelta el muñeco si hay un enemigo real o si el dueño se ha alejado de él. */
+	static void leaveDummy(MobEntity pet, ServerPlayerEntity owner) {
+		LivingEntity target = pet.getTarget();
+		if (!Targeting.isDummy(target)) return;
+		LivingEntity next = pickTarget(pet, owner);
+		if (next != null && !Targeting.isDummy(next)) pet.setTarget(next);
+		else if (target.distanceTo(owner) > GUARD_RADIUS) pet.setTarget(null);
+	}
+
 	private static LivingEntity pickTarget(MobEntity minion, ServerPlayerEntity owner) {
 		// Prioridad 1: quien está atacando al dueño.
 		LivingEntity attacker = owner.getAttacker();
@@ -68,9 +94,10 @@ final class MinionBrain {
 				&& !AbilityState.isSummon(attacker) && attacker.distanceTo(owner) <= GUARD_RADIUS) {
 			return attacker;
 		}
-		// Prioridad 2: el hostil más cercano al esbirro dentro del radio de guardia del dueño.
+		// Prioridad 2: el hostil más cercano al esbirro dentro del radio de guardia del dueño (el muñeco, el último).
 		return Targeting.hostilesAround(owner, GUARD_RADIUS).stream()
-				.min(Comparator.comparingDouble(minion::squaredDistanceTo))
+				.filter(e -> !(minion instanceof IronGolemEntity && e instanceof CreeperEntity)) // los gólems no van a por creepers
+				.min(SummonTargetRules.order(Targeting::isDummy, minion::squaredDistanceTo))
 				.orElse(null);
 	}
 }

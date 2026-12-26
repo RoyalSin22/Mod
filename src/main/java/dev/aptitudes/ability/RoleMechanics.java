@@ -222,7 +222,7 @@ public final class RoleMechanics {
 			}
 			// Espadachín – Kata y Reflejos
 			int kata = rank(p, "kata");
-			if (kata > 0 && p.getMainHandStack().getItem() instanceof SwordItem) {
+			if (kata > 0 && !Targeting.isDummy(target) && p.getMainHandStack().getItem() instanceof SwordItem) {
 				s.kata = now - s.lastKata <= 30 ? s.kata + 1 : 1;
 				s.lastKata = now;
 				if (s.kata >= 3) {
@@ -243,7 +243,7 @@ public final class RoleMechanics {
 			}
 			// Paladín – Luz sagrada
 			int holy = rank(p, "holy_light");
-			if (holy > 0) {
+			if (holy > 0 && !Targeting.isDummy(target)) {
 				s.holy += target.getType().isIn(EntityTypeTags.UNDEAD) ? 2 : 1;
 				if (s.holy >= 5) {
 					s.holy = 0;

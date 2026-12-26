@@ -2639,3 +2639,30 @@ La postura de Apoyo exige el arma del rol principal en la mano principal y estar
 El Estus debe ir en la mano secundaria: en la principal se pierde la postura y el caso C no probaría nada. El Sifón de almas solo
 podría recibir el bono con un rol de Apoyo principal y Nigromante secundario; debe sumar en «robo» y sin +10 %.
 
+
+
+1. A mata una criatura con B a menos de 64 bloques: B recibe XP compartida, avance de contrato y entrada del bestiario.
+2. Lo mismo con B a más de 64 bloques o en el Nether: B no recibe nada. Con `partyShareRange = 0` vuelve a recibir XP y contratos.
+3. Gran Osario: B solo cura a A (habilidad de apoyo) o solo bloquea golpes con el escudo hasta sumar el 10 % de su vida: B recibe cráneo.
+4. Gran Osario: B se queda mirando dentro del alcance sin curar ni recibir golpes: no recibe nada.
+5. Tres Torres: con A peleando y B mirando, aparece un solo cofre y solo A recibe el logro; los dos ven el aviso.
+6. Sal del mundo a mitad del combate y vuelve: el aporte se conserva.
+
+## ENT-1: muñeco de entrenamiento (sin probar)
+
+Prueba automática: `logic/DummyMeterRulesTest` (lectura) y `world/GuildRecipeResourcesTest` (receta).
+
+1. **Golpe mayor que su vida:** acumula supremas o sube el daño hasta superar su vida (1024). No muere ni suelta nada, y la lectura
+   marca como mucho 1024.
+2. **Eliminación:** `/kill @e[type=aptitudes:training_dummy]` lo quita, y también el vacío (en el End).
+3. **Dos jugadores a la vez:** cada uno ve en su barra de acción solo su propia cuenta; tras 5 s sin golpear empieza de cero.
+4. **Mobs:** con gólems de hierro naturales y monstruos comunes cerca, no lo atacan. No está garantizado para todos: el Wither o
+   el Warden pueden hacerlo.
+5. **Robo de vida y recursos:** con la vida incompleta y un rol que cure o cargue recurso al golpear, pégale: no cura ni carga nada,
+   y no da XP ni avance de contratos. El combo sí sigue contando.
+6. **Recogida:** agachado y con la mano vacía suelta el objeto; una habilidad de área lanzada agachado no lo recoge.
+7. **Sin gravedad:** rompe el bloque de debajo; se queda flotando.
+8. **Invocaciones y mascotas:** junto al muñeco, prueba esbirros, diablillos, torreta, lobos y una mascota domada (pégale para que
+   ataque). Sin enemigos cerca, le pegan y la lectura sale a su dueño. Invoca o acerca un monstruo y pégate con él: en menos de un
+   segundo dejan el muñeco y te defienden. Aléjate más de 16 bloques: lo sueltan y los que te siguen vuelven contigo.
+9. **Efectos:** con Espejo no puedes copiar su forma, y el efecto de Infestación no se le aplica.

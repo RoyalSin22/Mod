@@ -64,7 +64,7 @@ public final class ShapeshifterKit {
 		LivingEntity target = Targeting.raycastLiving(p, BITE_RANGE);
 		if (target == null || !Targeting.isHostileImpactTarget(p, target)) return false;
 		target.damage(p.getDamageSources().playerAttack(p), (float) biteDamage(rank, KitSupport.scale()));
-		CombatEvents.heal(p, p, biteHeal(rank), HealRules.Kind.SELF);
+		if (!Targeting.isDummy(target)) CombatEvents.heal(p, p, biteHeal(rank), HealRules.Kind.SELF);
 		p.getServerWorld().spawnParticles(ParticleTypes.DAMAGE_INDICATOR, target.getX(), target.getBodyY(0.6), target.getZ(), 6, 0.3, 0.3, 0.3, 0.1);
 		KitSupport.sound(p, SoundEvents.ENTITY_WOLF_GROWL, 1.0f);
 		return true;

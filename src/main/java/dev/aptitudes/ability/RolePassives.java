@@ -245,7 +245,7 @@ public final class RolePassives {
 		// Nigromante – Drenaje vital también funciona con el daño de sus esbirros.
 		if (source.getAttacker() != null && AbilityState.isMinion(source.getAttacker())) {
 			ServerPlayerEntity owner = AbilityState.ownerOf(source.getAttacker());
-			if (owner != null) {
+			if (owner != null && !Targeting.isDummy(target)) {
 				drain(owner, amount);
 				// Nigromante Maestro+: el daño de tus esbirros te cura un 25 % adicional.
 				if (RoleManager.get(owner).tier(Role.NECROMANCER) >= Evolution.MASTER) CombatEvents.heal(owner, owner, amount * 0.25f, HealRules.Kind.LIFESTEAL);
@@ -287,7 +287,8 @@ public final class RolePassives {
 		multiplier *= RoleMechanics.outgoing(player, target, source, direct, amount); // Mecánica del rol
 		// v65 C5 Y1: Sinergia senda ↔ activas (bonificador de daño)
 		float synergyDamage = AbilityManager.synergyContext(player).damageBonus();
-		if (synergyDamage > 1.0f) SynergyTracker.mark(player, 0);
+		boolean dummy = Targeting.isDummy(target); // ENT-1: mismo daño, sin ganancias
+		if (synergyDamage > 1.0f && !dummy) SynergyTracker.mark(player, 0);
 		multiplier *= synergyDamage;
 		multiplier *= ElementEvolution.outgoing(player, target); // V103: pasiva de Fuego
 		multiplier *= Signatures.markMultiplier(target, player); // Asesino: Marca de muerte
@@ -313,9 +314,12 @@ public final class RolePassives {
 		if (direct && player.getMainHandStack().isEmpty()) {
 			result += 1.5f * RoleManager.activeRank(player, "iron_fists");
 		}
-		drain(player, result);
-		RoleArmorSets.afterOutgoing(player, result);
-		NewRoles.afterOutgoing(player, result, direct);
+		if (!dummy) {
+			drain(player, result);
+			RoleArmorSets.afterOutgoing(player, result);
+			NewRoles.afterOutgoing(player, result, direct);
+		}
+		// Los kits también reparten daño (golpes repetidos, sangrados): se llaman siempre y cortan ellos sus ganancias.
 		ExtraKits.afterOutgoing(player, target, source, direct, result); // v67: Juramento, Ensartar, Doble estocada
 		return result;
 	}
