@@ -1,5 +1,13 @@
 package dev.aptitudes.boss;
 
+import dev.aptitudes.Aptitudes;
+import dev.aptitudes.ability.CombatEvents;
+import dev.aptitudes.logic.ContributionRules;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.nbt.NbtList;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.UUID;
 import dev.aptitudes.boss.BossMoveRules.Move;
 import dev.aptitudes.elite.Elites;
 import net.minecraft.entity.EntityType;
@@ -263,9 +271,77 @@ public abstract class AnimatedBossEntity extends HostileEntity implements GeoEnt
 		return false;
 	}
 
+	// ------------------------------------------------------------------ Contribución (COOP-1)
+
+	/** Alcance en el que las curaciones y los golpes de las invocaciones se asignan a este jefe. */
+	public static final double CREDIT_RANGE = 64;
+	private static final String NBT_CREDIT = "aptitudes_credit";
+	private final Map<UUID, ContributionRules.Contribution> credit = new LinkedHashMap<>();
+
+	/**
+	 * Anota la vida que quita cada jugador y sus invocaciones ({@link CombatEvents#ownerOf}). Se hace aquí y no en
+	 * {@link #damage}: vanilla llama a {@link #onDeath} dentro de {@code damage()}, justo después de este método, y el golpe
+	 * letal debe contar en el reparto.
+	 */
+	@Override
+	protected void applyDamage(DamageSource source, float amount) {
+		float before = getHealth();
+		super.applyDamage(source, amount);
+		if (!(getWorld() instanceof ServerWorld)) return;
+		ServerPlayerEntity owner = CombatEvents.ownerOf(source.getAttacker());
+		if (owner != null) {
+			addCredit(owner.getUuid(), source.getAttacker() == owner ? ContributionRules.Source.DAMAGE
+					: ContributionRules.Source.SUMMONS, before - getHealth());
+		}
+	}
+
+	void addCredit(UUID player, ContributionRules.Source source, float amount) {
+		ContributionRules.add(credit, player, source, amount);
+	}
+
+	boolean participates(UUID player) {
+		return credit.containsKey(player);
+	}
+
+	/** ¿Es {@code id} una invocación de este jefe? */
+	boolean ownsAdd(UUID id) {
+		return false;
+	}
+
+	/** Aportes por jugador (copia de solo lectura). */
+	public Map<UUID, ContributionRules.Contribution> contributions() {
+		return Map.copyOf(credit);
+	}
+
+	/**
+	 * Cierra el reparto y devuelve los jugadores conectados que participaron y siguen presentes ({@code partyShareRange}).
+	 * Vacía las cuentas: un segundo reparto no devuelve a nadie.
+	 */
+	public List<ServerPlayerEntity> settleParticipants(ServerWorld world) {
+		var config = Aptitudes.config();
+		List<ServerPlayerEntity> result = new ArrayList<>();
+		for (UUID id : ContributionRules.settle(credit, getMaxHealth(), config.osarioBossMinDamagePercent)) {
+			ServerPlayerEntity player = world.getServer().getPlayerManager().getPlayer(id);
+			if (player != null && ContributionRules.present(player.getWorld() == world, player.squaredDistanceTo(this),
+					config.partyShareRange)) result.add(player);
+		}
+		return result;
+	}
+
 	@Override
 	public void writeCustomDataToNbt(NbtCompound nbt) {
 		super.writeCustomDataToNbt(nbt);
+		NbtList creditList = new NbtList();
+		for (Map.Entry<UUID, ContributionRules.Contribution> e : credit.entrySet()) {
+			NbtCompound c = new NbtCompound();
+			c.putUuid("id", e.getKey());
+			c.putFloat("damage", e.getValue().damage());
+			c.putFloat("support", e.getValue().support());
+			c.putFloat("taken", e.getValue().taken());
+			c.putFloat("summons", e.getValue().summons());
+			creditList.add(c);
+		}
+		nbt.put(NBT_CREDIT, creditList);
 		nbt.putInt("aptitudes_phase", phase);
 		// B5: se guarda la postura actual. El aturdimiento y la inmunidad no se guardan: al recargar no hay aturdimiento.
 		nbt.putDouble("aptitudes_posture", posture.current());
@@ -274,6 +350,16 @@ public abstract class AnimatedBossEntity extends HostileEntity implements GeoEnt
 	@Override
 	public void readCustomDataFromNbt(NbtCompound nbt) {
 		super.readCustomDataFromNbt(nbt);
+		credit.clear();
+		for (NbtElement element : nbt.getList(NBT_CREDIT, NbtElement.COMPOUND_TYPE)) {
+			NbtCompound c = (NbtCompound) element;
+			if (!c.containsUuid("id")) continue;
+			// Los jefes guardados antes solo tienen "damage" (y "summons"): lo que falta se lee como 0.
+			UUID id = c.getUuid("id");
+			for (ContributionRules.Source source : ContributionRules.Source.values()) {
+				addCredit(id, source, c.getFloat(source.name().toLowerCase(java.util.Locale.ROOT)));
+			}
+		}
 		phase = Math.max(1, Math.min(3, nbt.getInt("aptitudes_phase")));
 		if (nbt.contains("aptitudes_posture")) {
 			posture = new PostureRules.Posture(nbt.getDouble("aptitudes_posture"), POSTURE_MAX, 0, 0);

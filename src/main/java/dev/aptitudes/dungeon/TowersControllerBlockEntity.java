@@ -286,7 +286,7 @@ public final class TowersControllerBlockEntity extends BlockEntity {
 	// ------------------------------------------------------------------------------------------ Derrotas
 
 	/** Cae un jefe de la estructura: se anota, se abre la puerta del Señor si ya han caído los dos Guardianes y se premia al vencer al Coloso. */
-	void bossDefeated(ServerWorld world, Role role) {
+	void bossDefeated(ServerWorld world, Role role, MobEntity boss) {
 		switch (role) {
 			case VASSAL_WEST -> {
 				west = TowersFlowRules.advance(west, Boss.DEFEATED);
@@ -303,7 +303,7 @@ public final class TowersControllerBlockEntity extends BlockEntity {
 		}
 		if (role != Role.LORD) for (ServerPlayerEntity p : nearby(world, RANGE)) dev.aptitudes.guide.LoreManager.unlocksOnVassalFallen(p); // LOR-2
 		if (role == Role.LORD) {
-			finish(world);
+			finish(world, boss);
 		} else if (TowersFlowRules.lordDoorOpen(west, east) && !doorOpen) {
 			openLordDoor(world);
 		} else {
@@ -326,12 +326,17 @@ public final class TowersControllerBlockEntity extends BlockEntity {
 		tell(nearby(world, RANGE), fortress ? "towers.aptitudes.marshal_ready" : "towers.aptitudes.lord_open", Formatting.GOLD);
 	}
 
-	/** Cae el Coloso: un cofre de recompensa por jugador cercano (hasta cinco) y el logro. */
-	private void finish(ServerWorld world) {
+	/**
+	 * Cae el Coloso: un cofre de recompensa por participante (entre uno y cinco) y el logro (COOP-1,
+	 * {@link dev.aptitudes.logic.ContributionRules}). El aviso y la crónica llegan a todos los que estén cerca.
+	 */
+	private void finish(ServerWorld world, MobEntity boss) {
 		List<ServerPlayerEntity> players = nearby(world, 64.0);
+		List<ServerPlayerEntity> winners = boss instanceof dev.aptitudes.boss.AnimatedBossEntity animated
+				? animated.settleParticipants(world) : players;
 		var layout = TowersLayout.build0();
 		if (fortress) breakLegacyFortressGate(world, FortressLayout.MARSHAL.cx(), FortressLayout.MARSHAL.cz() - FortressLayout.MARSHAL.half(), 25, 27);
-		int chests = Math.max(1, Math.min(TowersFlowRules.MAX_REWARD_CHESTS, players.size()));
+		int chests = Math.max(1, Math.min(TowersFlowRules.MAX_REWARD_CHESTS, winners.size()));
 		int[] offsets = {0, 1, -1, 2, -2};
 		for (int i = 0; i < chests; i++) {
 			int[] reward = fortress ? FortressLayout.REWARD : layout.rewardChest;
@@ -339,7 +344,7 @@ public final class TowersControllerBlockEntity extends BlockEntity {
 			world.setBlockState(at, Blocks.CHEST.getDefaultState().with(ChestBlock.FACING, Direction.SOUTH));
 			if (world.getBlockEntity(at) instanceof LootableContainerBlockEntity container) container.setLootTable(REWARD, world.random.nextLong());
 		}
-		for (ServerPlayerEntity p : players) Achievements.grant(p, Achievement.THREE_TOWERS);
+		for (ServerPlayerEntity p : winners) Achievements.grant(p, Achievement.THREE_TOWERS);
 		for (ServerPlayerEntity p : players) dev.aptitudes.guide.LoreManager.unlocksOnColossusFallen(p); // LOR-2
 		world.playSound(null, pos, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundCategory.PLAYERS, 1.0f, 1.0f);
 		tell(players, "towers.aptitudes.colossus_down", Formatting.GOLD);

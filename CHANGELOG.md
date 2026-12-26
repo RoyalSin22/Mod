@@ -1565,6 +1565,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   guardianes y las demás criaturas como comunes. Las sobrecargas por tipo se conservan y `GuideScreen` usa las nuevas por entrada.
   Pruebas en `BestiaryRevealRulesTest`. **Sin probar en partida.**
 
+### Cambiado (COOP-1, contribución en multijugador; decisión del autor)
+- **Presencia:** la XP de grupo (y su bonificación), los contratos de caza, campamento y jefe y el bestiario solo cuentan para quien
+  está en la misma dimensión y a 64 bloques o menos de la criatura (opción nueva `partyShareRange`; 0 = sin límite). Quien mata
+  cuenta siempre. Antes la XP y los contratos llegaban a todo el grupo conectado.
+- **Participación:** el trofeo del Gran Osario y los cofres y el logro de las Tres Torres exigen estar presente y aportar el 10 % de la
+  vida del jefe (`osarioBossMinDamagePercent`) sumando daño, curación efectiva a otros participantes y golpes del jefe recibidos o
+  bloqueados; las invocaciones solo suman si lo propio llega al 2 %. Siempre hay al menos un cofre en las Torres.
+- Reglas puras en `logic/ContributionRules`. **Sin probar en partida.**
+
 ### Añadido (ENT-1, muñeco de entrenamiento, 2026-12-24)
 - Objeto y entidad `aptitudes:training_dummy`: se fabrica en la Mesa del gremio (1 bloque de heno y 3 palos), se coloca con clic
   y se recoge golpeándolo agachado con la mano vacía. No se mueve, no ataca, no tiene armadura ni muere; `/kill` y el vacío sí lo

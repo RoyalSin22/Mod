@@ -75,7 +75,7 @@ public final class TowersBlocks {
 		}
 		if (controller == null || role == null || mob.squaredDistanceTo(controller.toCenterPos()) > 160 * 160) return;
 		if (!world.isChunkLoaded(controller)) world.getChunk(controller.getX() >> 4, controller.getZ() >> 4);
-		if (world.getBlockEntity(controller) instanceof TowersControllerBlockEntity be) be.bossDefeated(world, role);
+		if (world.getBlockEntity(controller) instanceof TowersControllerBlockEntity be) be.bossDefeated(world, role, mob);
 	}
 
 	/** Bloque irrompible; su entidad lleva todo el estado de la estructura. */

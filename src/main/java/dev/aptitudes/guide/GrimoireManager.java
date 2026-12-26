@@ -35,7 +35,6 @@ import java.util.UUID;
  */
 public final class GrimoireManager {
 	/** Distancia máxima (en bloques) para que un miembro del grupo comparta la entrada. */
-	private static final double PARTY_RANGE = 64;
 	/** Peticiones de refresco: una por segundo como mucho. */
 	private static final long REQUEST_COOLDOWN_TICKS = 20;
 	private static final Map<UUID, Long> LAST_REQUEST = new HashMap<>();
@@ -75,13 +74,11 @@ public final class GrimoireManager {
 		List<String> ids = BestiaryRules.unlockedBy(EntityType.getId(victim.getType()).toString(), bossKind,
 				Elites.isElite(victim), Elites.isChampion(victim));
 		if (ids.isEmpty()) return;
-		for (ServerPlayerEntity member : PartyManager.onlineMembers(killer)) {
-			if (member != killer && (member.getWorld() != killer.getWorld()
-					|| member.squaredDistanceTo(victim) > PARTY_RANGE * PARTY_RANGE)) continue;
+		for (ServerPlayerEntity member : PartyManager.presentMembers(killer, victim)) {
 			if (BossKind.CAMP_CHAMPION.id().equals(bossKind)) LoreManager.unlocksOnCampChampionDefeated(member); // LOR-2
 			record(member, ids);
 		}
-		// onlineMembers devuelve al jugador solo si no tiene grupo; si lo tiene, ya está incluido.
+		// presentMembers devuelve al jugador solo si no tiene grupo; si lo tiene, ya está incluido.
 	}
 
 	private static void record(ServerPlayerEntity player, List<String> ids) {
