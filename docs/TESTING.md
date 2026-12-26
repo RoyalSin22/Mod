@@ -2584,20 +2584,62 @@ seguidos.
 
 ## FIX-06: sinergia de movimiento (sin probar)
 
-1. Con senda de velocidad o esquiva, comparar con y sin sinergia la distancia de Parpadeo (8/10/12 → 9,6/12/14,4) y el alcance de Paso sombrío y Garfio.
-2. Propulsores, Estocada y Patada voladora: medir el avance; la altura de los Propulsores no cambia.
-3. Abalanzarse y Salto de espadachín a máximo alcance: el golpe debe seguir llegando.
-4. El tooltip del árbol dice «radio», «alcance» o «impulso» según la activa.
+**Preparación** (mundo superplano de pruebas, con trucos; `enableSynergies` activado, valor por defecto 1,20):
+
+```
+/difficulty easy
+/gamerule doDaylightCycle false
+/time set night
+/gamerule doMobSpawning false
+```
+
+Para cada rol: `/roles admin reset @s`, `/roles admin clearcooldown @s`, `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y
+`/roles learn <nodo>` (un rango). Equipa la activa en el árbol (J). Mide primero **sin** el nodo de la columna «Nodo que activa» y
+repite **después** de aprenderlo, en la misma posición.
+
+| Activa (rango 1) | Aprender antes | Nodo que activa la sinergia | Prueba | Sin → con |
+|---|---|---|---|---|
+| Parpadeo (`mage`) | `fireball`, `blink`, `mage_c1` | `mage_c2` | Mirar en horizontal, lanzar y restar las coordenadas de F3 | ≈7,4 → ≈9,0 bloques (alcance nominal 8 → 9,6; se resta un margen de 0,6) |
+| Paso sombrío (`assassin`) | `vanish`, `shadow_step` | `assassin_b1` | `/summon husk ~ ~ ~18 {NoAI:1b}` mirando al sur (`/tp @s ~ ~ ~ 0 0`) | no se lanza → llega (alcance 16 → 19,2) |
+| Garfio (`engineer`) | `grapple`, `engineer_c1` | `engineer_c2` | Muro a 22 bloques de los ojos | no engancha → engancha (20 → 24) |
+| Abalanzarse (`shapeshifter`) | `pounce` | `shapeshifter_b1` | Husk sin IA a 15,5 bloques | no se lanza → llega (14 → 16,8) |
+| Propulsores (`engineer`) | `thrusters`, `engineer_c1` | `engineer_c2` | Distancia horizontal en llano | recorre más; la altura no cambia |
+| Embestida (`lancer`) | `lunge`, `lancer_a1` | `lancer_a2` | Distancia horizontal en llano | recorre más y golpea en un trayecto mayor |
+| Patada voladora (`monk`) | `flying_kick` | `monk_b1` | Distancia horizontal en llano | recorre más |
+| Salto de espadachín (`swordsman`) | `swordsman_n6` (desde J) | `swordsman_a1` | Objetivo en el límite del alcance | el golpe sigue llegando |
+
+Además: el tooltip del árbol (J) debe decir «radio» (Salto demoledor, Salto del dragón y embestidas evolucionadas), «impulso»
+(Propulsores, Embestida, Patada voladora) o «alcance» (el resto).
 
 ## FIX-04: curaciones por tipo (sin probar)
 
-1. Con un rol de Apoyo en postura, curar a un aliado herido con una habilidad: +10 %, partículas y sonido.
-2. Drenaje de almas, Estus y regeneración pasiva: sin +10 % y sin señal de curación.
-3. `/aptitudes telemetry`: «curación de apoyo» solo sube con apoyo; el resto aparece en «otra» desglosado.
+**Preparación** (`stanceMechanics` activado, valor por defecto):
 
-# COOP-1 — Contribución en multijugador (verificación manual, pendiente)
+```
+/gamerule naturalRegeneration false
+/roles admin reset @s
+/roles primary herbalist
+/roles admin setlevel @s herbalist 50
+/roles learn balm        (tres veces: rango 3)
+/give @s aptitudes:herbalist_weapon_master
+/give @s aptitudes:estus_flask
+```
 
-Necesita dos jugadores en grupo (A y B).
+La postura de Apoyo exige el arma del rol principal en la mano principal y estar en combate (un enemigo a 10 bloques o menos basta:
+`/summon husk ~5 ~ ~ {NoAI:1b}`). Espera un par de segundos tras cambiar de arma o invocar. Antes de cada caso:
+`/damage @s 14` y `/aptitudes telemetry reset`. Lee el resultado con `/aptitudes telemetry me`.
+
+| Caso | Acción | Esperado |
+|---|---|---|
+| A. Apoyo sin postura | Bálsamo sin el arma en la mano | «curación de apoyo» ≈ 8 |
+| B. Apoyo con postura | Bálsamo con el arma y el husk cerca | «curación de apoyo» ≈ 9 (8,8), con partículas y sonido |
+| C. Objeto | Arma en la mano principal, Estus en la **secundaria** y beber | «objetos» ≈ 8, sin +10 % ni señal; «curación de apoyo» 0 |
+| D. Regeneración | Tras B o C, esperar 5 s | La regeneración suma en «regeneración», no en «apoyo» |
+
+El Estus debe ir en la mano secundaria: en la principal se pierde la postura y el caso C no probaría nada. El Sifón de almas solo
+podría recibir el bono con un rol de Apoyo principal y Nigromante secundario; debe sumar en «robo» y sin +10 %.
+
+
 
 1. A mata una criatura con B a menos de 64 bloques: B recibe XP compartida, avance de contrato y entrada del bestiario.
 2. Lo mismo con B a más de 64 bloques o en el Nether: B no recibe nada. Con `partyShareRange = 0` vuelve a recibir XP y contratos.
