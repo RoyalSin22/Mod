@@ -1787,6 +1787,10 @@ contract.aptitudes.kind.new_mob¦Criaturas novas¦Créatures nouvelles¦Neue Kre
 contract.aptitudes.kind.expedition¦Expedição¦Expédition¦Expedition
 entity.aptitudes.escorificador_hierro¦Escorificador de Ferro¦Scorificateur de fer¦Eisenschlacker
 item.aptitudes.escorificador_hierro_spawn_egg¦Ovo de aparição do Escorificador de Ferro¦Œuf d'apparition du Scorificateur de fer¦Erscheinungsei des Eisenschlackers
+entity.aptitudes.training_dummy¦Boneco de treino¦Mannequin d'entraînement¦Trainingspuppe
+item.aptitudes.training_dummy_spawn_egg¦Ovo de aparição do boneco de treino¦Œuf d'apparition du mannequin d'entraînement¦Erscheinungsei der Trainingspuppe
+mob.aptitudes.training_dummy.readout¦Total %s (%s golpes) | %s DPS¦Total %s (%s coups) | %s DPS¦Gesamt %s (%s Treffer) | %s DPS
+mob.aptitudes.training_dummy.reset¦Contador reiniciado.¦Compteur réinitialisé.¦Zähler zurückgesetzt.
 bestiary.aptitudes.escorificador_hierro.tip¦Ferro e rocha com uma grelha incandescente no peito. A grelha acende antes de um golpe esmagador: saia do caminho.¦Fer et roche avec une grille incandescente sur la poitrine. La grille s'allume juste avant un coup écrasant : écartez-vous.¦Eisen und Gestein mit einem glühenden Gitter auf der Brust. Das Gitter leuchtet kurz vor einem zermalmenden Schlag auf: Weich aus.
 boss.aptitudes.ruins_blocked¦As ruínas não podem ser fechadas: o terreno ao redor da invocação está ocupado.¦Les ruines ne peuvent pas être scellées : le terrain autour de l'invocation est encombré.¦Die Ruinen können nicht versiegelt werden: Der Boden um die Beschwörung ist blockiert.
 elite.aptitudes.thorny¦Espinhoso¦Épineux¦Dornig

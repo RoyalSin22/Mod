@@ -2193,6 +2193,17 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
    faltan de golpe), y el FPS no cae. Con 0 no hay límite. Con −1 el valor vuelve a 2400 al cargar.
 4. Las partículas de vanilla (antorchas, lluvia, explosiones) y las que manda el servidor siguen igual con cualquier valor.
 
+# ENT-1 — Muñeco de entrenamiento (verificación manual, pendiente)
+
+1. Fabrica un huevo de aparición del muñeco en la Mesa del gremio (1 bloque de heno + 2 palos) y colócalo.
+2. Golpéalo con varias armas y habilidades: cada golpe muestra un número amarillo flotante sobre él y la barra de acción
+   enseña el total, los golpes y el DPS de los últimos 5 s. `/aptitudes telemetry` también cuenta esos golpes (etiqueta actual).
+3. Golpéalo hasta superar con mucho su vida visible (varios minutos seguidos de daño alto): nunca muere, no suelta nada y no
+   da XP ni ningún logro.
+4. Agachado + clic derecho: «Contador reiniciado» y el siguiente golpe empieza de 0. Espera más de 5 s sin golpear y vuelve a
+   golpear: el contador también se reinicia solo.
+5. Rómpelo con cualquier herramienta: no suelta nada. El fuego no le hace nada (inmune).
+
 # EST-1 — Posturas de combate de los 20 roles (verificación manual, pendiente)
 
 Con dos jugadores (o F5 en tercera persona), cada rol con su arma base y luego con la de Maestro:

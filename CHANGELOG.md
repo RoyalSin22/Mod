@@ -5,6 +5,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido (ENT-1, muñeco de entrenamiento, 2026-12-26; decisiones del autor)
+- **Muñeco de entrenamiento**, nuevo mob sin IA de movimiento ni de ataque, vida altísima que nunca baja de verdad (se repone al
+  máximo en el mismo golpe), sin XP, sin logro y sin botín. Se fabrica en la Mesa del gremio (1 bloque de heno + 2 palos) y se
+  coloca con su huevo. Cualquier golpe cuenta ya en la telemetría de combate (V94, que escucha a cualquier criatura) sin tocar
+  nada de `ability/`; además muestra un número flotante por golpe (una entidad de texto de vanilla, como en los mensajes del
+  suelo) y, en la barra de acción, el total y el DPS de los últimos 5 s de quien le golpea. Agachado + clic derecho reinicia
+  el contador de ese jugador. Modelo provisional generado por script (figura de paja sobre una cruz de madera), como se hizo
+  con otros mobs antes de su rediseño. Reglas puras `mob/TrainingDummyRules` (`TrainingDummyRulesTest`). **Sin probar en partida.**
+
 ### Mantenimiento (MEM-1, mecánicas del Guardián Desmontado y el Autómata)
 - `PieceBossRules.coreDamage` se **conecta**: `GuardianEntity.damage` calculaba el mismo ×1,5 al núcleo expuesto repetido en línea;
   ahora llama a la regla pura. Mismo resultado de siempre, sin cambio de balance.

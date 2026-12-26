@@ -23,6 +23,8 @@ ARENISCA = '#C9B88A'
 COBRE = '#5FA59A'
 LUZ = '#FFF3C4'
 ESCORIA = '#5A5550'
+MADERA = '#6B4A2E'
+PAJA = '#C9A227'
 HIERRO = '#3A3D48'
 FUNDIDO = '#FF8A3D'
 
@@ -187,7 +189,27 @@ CUSTODIO = {
     },
 }
 
-SPECS = [OSARIO, ERRANTE, CUSTODIO, ESCORIFICADOR]
+DUMMY = {
+    'name': 'training_dummy', 'tex': 128,
+    'bounds': (2, 2),
+    'bones': [
+        ('root', None, [0, 0, 0], []),
+        ('pole', 'root', [0, 0, 0], [([-1, 0, -1], [2, 30, 2], [0, 0], MADERA)]),
+        ('crossbeam', 'pole', [0, 20, 0], [([-7, 19, -1], [14, 2, 2], [0, 32], MADERA)]),
+        ('body', 'pole', [0, 10, 0], [([-4, 10, -2.5], [8, 10, 5], [0, 40], PAJA)]),
+        ('head', 'body', [0, 20, 0], [([-3, 20, -3], [6, 6, 6], [0, 60], PAJA)]),
+        ('arm_left', 'crossbeam', [7, 20, 0], [([6, 16, -1], [2, 6, 2], [0, 76], PAJA)]),
+        ('arm_right', 'crossbeam', [-7, 20, 0], [([-8, 16, -1], [2, 6, 2], [10, 76], PAJA)]),
+    ],
+    'anims': {
+        # ENT-1: nunca se mueve de verdad; el ligero balanceo solo marca que está «vivo» para la telemetría visual.
+        'idle': (3.0, True, {
+            'crossbeam': {'rotation': {0: [0, 0, 0], 1.5: [0, 0, 1.5], 3.0: [0, 0, 0]}},
+        }),
+    },
+}
+
+SPECS = [OSARIO, ERRANTE, CUSTODIO, ESCORIFICADOR, DUMMY]
 # El editable de Blockbench es la fuente de estos recursos.
 HAND_MADE = {'escorificador_hierro', 'errante_velado', 'osario_quebrado'}
 

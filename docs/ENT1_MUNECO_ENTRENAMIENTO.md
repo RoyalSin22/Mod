@@ -1,7 +1,7 @@
 # ENT-1 — Muñeco de entrenamiento (propuesta)
 
-**Estado (2026-12-26): propuesta, sin programar.** De la auditoría externa (2026-12-23, aprobada por el autor); sin
-dependencias en la tabla. Pendiente de que el autor apruebe los puntos del §3 antes de escribir código.
+**Estado (2026-12-26): implementado, sin probar en partida** (decisiones del §3 aprobadas: «Se fabrica», «Nunca muere», «Número
+flotante + barra de acción», «Provisional por script»). De la auditoría externa (2026-12-23, aprobada por el autor).
 
 ## 1. Qué pide el punto
 

@@ -1,0 +1,191 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.training_dummy",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 2,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     1,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "pole",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        0,
+        -1
+       ],
+       "size": [
+        2,
+        30,
+        2
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "crossbeam",
+     "pivot": [
+      0,
+      20,
+      0
+     ],
+     "parent": "pole",
+     "cubes": [
+      {
+       "origin": [
+        -7,
+        19,
+        -1
+       ],
+       "size": [
+        14,
+        2,
+        2
+       ],
+       "uv": [
+        0,
+        32
+       ]
+      }
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      10,
+      0
+     ],
+     "parent": "pole",
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        10,
+        -2.5
+       ],
+       "size": [
+        8,
+        10,
+        5
+       ],
+       "uv": [
+        0,
+        40
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      20,
+      0
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        20,
+        -3
+       ],
+       "size": [
+        6,
+        6,
+        6
+       ],
+       "uv": [
+        0,
+        60
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arm_left",
+     "pivot": [
+      7,
+      20,
+      0
+     ],
+     "parent": "crossbeam",
+     "cubes": [
+      {
+       "origin": [
+        6,
+        16,
+        -1
+       ],
+       "size": [
+        2,
+        6,
+        2
+       ],
+       "uv": [
+        0,
+        76
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arm_right",
+     "pivot": [
+      -7,
+      20,
+      0
+     ],
+     "parent": "crossbeam",
+     "cubes": [
+      {
+       "origin": [
+        -8,
+        16,
+        -1
+       ],
+       "size": [
+        2,
+        6,
+        2
+       ],
+       "uv": [
+        10,
+        76
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

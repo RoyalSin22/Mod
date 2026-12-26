@@ -48,18 +48,30 @@ public final class NewMobs {
 	public static final Item ERRANTE_EGG = Registry.register(Registries.ITEM, Aptitudes.id("errante_velado_spawn_egg"),
 			new SpawnEggItem(ERRANTE, 0x34383D, 0x65D6D0, new Settings()));
 
+	/** ENT-1: muñeco de entrenamiento. Sin generación natural: solo se coloca con su huevo, fabricable en la Mesa del gremio. */
+	public static final EntityType<TrainingDummyEntity> TRAINING_DUMMY = Registry.register(Registries.ENTITY_TYPE,
+			Aptitudes.id("training_dummy"),
+			EntityType.Builder.create(TrainingDummyEntity::new, SpawnGroup.MISC)
+					.dimensions(0.6f, 1.9f).maxTrackingRange(10).makeFireImmune()
+					.build("training_dummy"));
+
+	public static final Item TRAINING_DUMMY_EGG = Registry.register(Registries.ITEM, Aptitudes.id("training_dummy_spawn_egg"),
+			new SpawnEggItem(TRAINING_DUMMY, 0xC9A227, 0x6B4A2E, new Settings()));
+
 	private NewMobs() {}
 
 	public static void register() {
 		FabricDefaultAttributeRegistry.register(ERRANTE, ErranteEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(CUSTODIO, CustodioEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ESCORIFICADOR, EscorificadorEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(TRAINING_DUMMY, TrainingDummyEntity.createAttributes());
 		// GEN-2: las apariciones naturales (Escorificador en el Nether, Osario y Errante en la Superficie) salen de la tabla única.
 		ModSpawns.register();
 		ItemGroupEvents.modifyEntriesEvent(RegistryKey.of(RegistryKeys.ITEM_GROUP, Aptitudes.id("items")))
 				.register(entries -> {
 					entries.add(ERRANTE_EGG); // huevos en la pestaña creativa
 					entries.add(ESCORIFICADOR_EGG);
+					entries.add(TRAINING_DUMMY_EGG);
 				});
 	}
 }

@@ -39,5 +39,11 @@ public final class MobRenderers {
 			return renderer;
 		});
 		EntityRendererRegistry.register(OsarioEntities.OSARIO, OsarioRenderer::new);
+		EntityRendererRegistry.register(NewMobs.TRAINING_DUMMY, ctx -> {
+			GeoEntityRenderer<dev.aptitudes.mob.TrainingDummyEntity> renderer = new GeoEntityRenderer<>(ctx,
+					new DefaultedEntityGeoModel<>(Aptitudes.id("training_dummy")));
+			renderer.withScale(1.0f);
+			return renderer;
+		});
 	}
 }

@@ -1,0 +1,19 @@
+{
+  "type": "aptitudes:guild_crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:hay_block"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "id": "aptitudes:training_dummy_spawn_egg",
+    "count": 1
+  }
+}

@@ -69,6 +69,7 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.boss.GuardTracker.register();
 		dev.aptitudes.ability.Parry.register(); // C7 · S3
 		dev.aptitudes.mob.MobPosture.register(); // MEC-1: postura y puntos débiles de los mobs del mod
+		dev.aptitudes.mob.TrainingDummyFx.register(); // ENT-1: lectura de daño del muñeco de entrenamiento
 		dev.aptitudes.ability.ChargedStrikes.register(); // INT-2 fase B
 		dev.aptitudes.ability.StanceMechanics.register(); // EST-1
 		dev.aptitudes.message.GroundMessages.register(); // C7 · S5
