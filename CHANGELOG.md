@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (V103: Dualidad, Vacío, Reacción, Colapso, Eco y Forma)
+- **Dualidad** cura como mucho 4 de vida por aliado y pulso (cambio de equilibrio; antes no tenía tope).
+- **Vacío** se centra a los pies de la criatura hostil a la que apuntas (hasta 16 bloques). Sin ella, donde termina la mirada, como antes.
+- La espera de la **Reacción elemental** ya no se reinicia al desconectar y volver a entrar.
+- El **Colapso de elementos** ya no gasta el recurso del rol ni sale como potenciado, porque no usa el rango extra.
+- El **Eco** de Agua durante la Forma de Agua solo apaga al objetivo: su cura se saltaba el límite de 1 por segundo.
+- La **Forma elemental** termina si dejas de tener el rol de Chamán activo, y retira los efectos que dio (antes seguían la esquiva, las curas,
+  la lentitud y la inmunidad). Las pociones no se tocan.
+- **Sin probar en partida.**
+
 ### Mantenimiento (MEM-1, mecánicas del Guardián Desmontado y el Autómata)
 - `PieceBossRules.coreDamage` se **conecta**: `GuardianEntity.damage` calculaba el mismo ×1,5 al núcleo expuesto repetido en línea;
   ahora llama a la regla pura. Mismo resultado de siempre, sin cambio de balance.

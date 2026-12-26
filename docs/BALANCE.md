@@ -837,10 +837,11 @@ campeón opcional con las reglas habituales de élites. El botín y la dificulta
 | Forma de Sombra | 15 % de esquivar criaturas | 8–10 s; se suma a otras esquivas |
 | Guarda | Hasta −60 %, o −30 % en los golpes corrientes | Solo contra lo del elemento activo |
 | Reacción | +30 / 45 / 60 % mágico, 5 s | Espera de 12 s (antes podía ser permanente) |
-| Desintegración / Diluvio / Dualidad | 24; 24 + 32 en rayos; 18 + 10 | Espera y coste de la definitiva; elementos a nivel 2 |
+| Desintegración / Diluvio / Dualidad | 24; 24 + 32 en rayos; 18 + 10 | Espera y coste de la definitiva; elementos a nivel 2; Dualidad cura como mucho 4 por aliado y pulso |
 
-- **Por vigilar:** Reacción, que ahora sí mejora los hechizos del Chamán (antes no, por un fallo); Tormenta contra un jefe solo; y la curación de Dualidad con
-  muchos enemigos, que no tiene tope.
+- **Por vigilar:** Reacción, que ahora sí mejora los hechizos del Chamán (antes no, por un fallo); Tormenta contra un jefe solo; y la curación de Dualidad, ya
+  con tope de 4 por aliado y pulso (antes, unos 15 por segundo en solitario contra 10 enemigos).
+- El Colapso de elementos no usa el recurso del rol, y el Eco de Agua no cura durante la Forma de Agua.
 
 ## V103 fase 3: Luz y Sombra (cifras del diseño o propuestas al programar, sin medir en partida)
 

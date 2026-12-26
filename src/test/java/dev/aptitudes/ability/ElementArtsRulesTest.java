@@ -55,10 +55,30 @@ class ElementArtsRulesTest {
 
 	@Test
 	void dualitySharesHalfOfItsDamage() {
-		assertEquals(6f, ElementArtsRules.dualityHeal(12, 1), 1e-6);
+		assertEquals(3f, ElementArtsRules.dualityHeal(6, 1), 1e-6);
 		assertEquals(2f, ElementArtsRules.dualityHeal(12, 3), 1e-6);
 		assertEquals(0f, ElementArtsRules.dualityHeal(12, 0), 1e-6);
 		assertEquals(0f, ElementArtsRules.dualityHeal(0, 2), 1e-6);
+	}
+
+	@Test
+	void dualityHealIsCappedPerAllyAndPulse() {
+		assertEquals(4f, ElementArtsRules.DUALITY_HEAL_CAP, 1e-6);
+		// Diez enemigos, en solitario: sin tope serían 15.
+		assertEquals(4f, ElementArtsRules.dualityHeal(30, 1), 1e-6);
+		assertEquals(4f, ElementArtsRules.dualityHeal(8, 1), 1e-6);
+		assertEquals(3f, ElementArtsRules.dualityHeal(30, 5), 1e-6);
+	}
+
+	@Test
+	void formOnlyRemovesTheEffectsItGranted() {
+		assertTrue(ElementArtsRules.grantedByForm(true, 0, 0, 100, 100));
+		assertTrue(ElementArtsRules.grantedByForm(true, 1, 1, 40, 100));
+		// Poción (no es ambiental), otra potencia, más larga que la Forma o infinita: no es de la Forma.
+		assertFalse(ElementArtsRules.grantedByForm(false, 0, 0, 100, 100));
+		assertFalse(ElementArtsRules.grantedByForm(true, 1, 0, 100, 100));
+		assertFalse(ElementArtsRules.grantedByForm(true, 0, 0, 3600, 100));
+		assertFalse(ElementArtsRules.grantedByForm(true, 0, 0, -1, 100));
 	}
 
 	@Test
