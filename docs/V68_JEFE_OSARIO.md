@@ -84,6 +84,8 @@ granja del material de la Niebla. Se retiran con el jefe (mismo código de retir
 | Además | 6–10 `aptitudes:soul_shard` por jugador elegible. No suelta Núcleo del Osario |
 | Bestiario | Entrada `gran_osario_quebrado` (jefe, Overworld), botín trofeo y fragmento; se desbloquea con la primera muerte (los jefes enseñan todo salvo el lore ya en la primera) |
 
+> **COOP-1 (2026-12-26):** el reparto se rige ahora por `logic/ContributionRules` (presencia y aporte de daño, curación a otros y golpes recibidos).
+
 Efecto en el logro «Cronista»: el bestiario pasa de 13 a **14** entradas. Quien ya tiene el logro lo conserva. Quien no
 lo tiene necesita también el jefe.
 

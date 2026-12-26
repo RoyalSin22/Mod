@@ -110,9 +110,9 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | QA-1 | Pruebas | Ronda en partida de todo lo «sin validar» | Guion listo (2026-12-22): `docs/QA1_RONDA_PRUEBAS.md` reúne en seis sesiones todo lo que está en `main` sin probar; falta que el autor juegue | Autor | Capturas | **P1** | INT-1, INT-2 |
 | QA-2 | Balance | Balance con datos reales | Sin hacer | Autor + Claude | No | P2 | QA-1, OPT-2 |
 | ENT-1 | Pruebas | Muñeco de entrenamiento con lectura de daño, sin XP ni botín | Sin hacer | Claude | Sí | P1 | — |
-| COOP-1 | Multijugador | Criterio único de contribución: daño, invocaciones, curación, mitigación y objetivos | Sin hacer | Claude | No | P1 | FIX-04, Autor |
+| COOP-1 | Multijugador | Criterio único de contribución: daño, invocaciones, curación, mitigación y objetivos | **Hecho** (2026-12-26, criterio aprobado por el autor): `logic/ContributionRules`, presencia (`partyShareRange`, 64) y participación en Gran Osario y Tres Torres; las expediciones no cambian. Falta prueba en partida (`docs/TESTING.md`, COOP-1) | Claude | No | P1 | FIX-04, Autor |
 | CMB-1 | Combate | Ruptura de postura visible, aviso sonoro de ataques, interrumpir canalizaciones y resistencia progresiva al control en criaturas | Sin hacer | Claude | No | P2 | QA-1, ANI-2 |
-| BES-1 | Bestiario | Revelado por rareza: el Custodio (raro, 1/2/3/5) pasa de 10 a 5 bajas para el lore | Hecho en rama `claude/bes-1-revelado-rareza` (2026-12-23); falta probar en partida | Claude | No | P2 | — |
+| BES-1 | Bestiario | Revelado por rareza: el Custodio (raro, 1/2/3/5) pasa de 10 a 5 bajas para el lore | Hecho y en `main` (PR #51) (2026-12-23); falta probar en partida | Claude | No | P2 | — |
 | SIN-1 | Sinergias | Estados compartidos entre roles, empezando por 3 o 4 | Sin hacer | Claude | No | P2 | ENT-1, QA-2 |
 | SIN-2 | Sinergias | Primeras 6 parejas de roles y ataques coordinados con aliados | Sin hacer | ChatGPT (diseño) → Claude | No | P2 | SIN-1 |
 | SIN-3 | Sinergias | Reacciones ambientales del Chamán | Sin hacer | Claude | No | P3 | SIN-1, V103 fase 4 |
@@ -628,4 +628,4 @@ Reparto inicial propuesto para trabajar **en paralelo sin chocar**:
 5. **CFG-2:** ¿SOFTCAP es el valor por defecto definitivo?
 6. **Mercader (ECO-1):** `docs/PLAN_IDENTIDAD_ROLES.md` dice que ninguna habilidad puede generar esmeraldas, pero `MerchantKit` las
    suelta al matar élites y campeones (N9) y entrega una periódica (N2). ¿Son excepciones o se corrigen?
-7. **COOP-1:** ¿los contratos de grupo deben exigir cercanía, como el bestiario?
+7. **COOP-1:** ¿los contratos de grupo deben exigir cercanía, como el bestiario? **Decidido** (2026-12-26): sí, la misma regla de presencia.

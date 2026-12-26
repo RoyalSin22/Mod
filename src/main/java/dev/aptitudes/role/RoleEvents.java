@@ -125,10 +125,10 @@ public final class RoleEvents {
 			}
 			if (source.getAttacker() instanceof ServerPlayerEntity attacker && entity != attacker) {
 				Role role = combatRole(attacker, source.getSource());
-				if (role != null) dev.aptitudes.party.PartyManager.awardCombatRoleXp(attacker, role, xp);
+				if (role != null) dev.aptitudes.party.PartyManager.awardCombatRoleXp(attacker, role, xp, entity);
 				// Paladín: cualquier daño a no-muertos.
 				if (role != Role.PALADIN && entity.getType().isIn(EntityTypeTags.UNDEAD)) {
-					dev.aptitudes.party.PartyManager.awardCombatRoleXp(attacker, Role.PALADIN, xp);
+					dev.aptitudes.party.PartyManager.awardCombatRoleXp(attacker, Role.PALADIN, xp, entity);
 				}
 			}
 			return true;

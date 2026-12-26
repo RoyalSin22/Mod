@@ -148,24 +148,25 @@ public final class ContractManager {
 		return changed;
 	}
 
-	/** Caza: cuenta para el que mata y para los miembros conectados de su grupo (v29). */
-	public static void onKill(ServerPlayerEntity killer, EntityType<?> victim) {
+	/** Caza: cuenta para el que mata y para los miembros de su grupo presentes (v29, COOP-1). */
+	public static void onKill(ServerPlayerEntity killer, net.minecraft.entity.LivingEntity entity) {
+		EntityType<?> victim = entity.getType();
 		// v65: Nether y criaturas nuevas cuentan para todo el grupo, como la caza.
 		if (ContractTargets.NETHER.contains(victim) || ContractTargets.NEW_MOBS.contains(victim)) {
 			Kind kind = ContractTargets.NETHER.contains(victim) ? Kind.NETHER : Kind.NEW_MOB;
 			// Objetivo −1: estas ofertas no tienen objetivo y se generan con −1 (con 0 nunca avanzarían).
-			for (ServerPlayerEntity member : PartyManager.onlineMembers(killer)) advance(member, kind, -1, 1);
+			for (ServerPlayerEntity member : PartyManager.presentMembers(killer, entity)) advance(member, kind, -1, 1);
 		}
 		int target = ContractTargets.huntIndex(victim);
 		if (target < 0) return;
-		for (ServerPlayerEntity member : PartyManager.onlineMembers(killer)) advance(member, Kind.HUNT, target, 1);
+		for (ServerPlayerEntity member : PartyManager.presentMembers(killer, entity)) advance(member, Kind.HUNT, target, 1);
 	}
 
 	/** V90: solo el capitán etiquetado completa el contrato del tipo correspondiente. */
 	public static void onCampCaptainKilled(ServerPlayerEntity killer, net.minecraft.entity.mob.MobEntity victim) {
 		int target = dev.aptitudes.world.CampEncounters.kindIndex(victim);
 		if (target < 0) return;
-		for (ServerPlayerEntity member : PartyManager.onlineMembers(killer)) advance(member, Kind.CAMP_CLEAR, target, 1);
+		for (ServerPlayerEntity member : PartyManager.presentMembers(killer, victim)) advance(member, Kind.CAMP_CLEAR, target, 1);
 	}
 
 	/** Oficio: XP real de una habilidad (no la de comandos de administrador). */
@@ -188,8 +189,8 @@ public final class ContractManager {
 		dev.aptitudes.event.Expeditions.onEventSurvived(p); // F5: el módulo de evento
 	}
 
-	public static void onBossKilled(ServerPlayerEntity p, dev.aptitudes.boss.BossKind kind) {
-		for (ServerPlayerEntity member : PartyManager.onlineMembers(p)) advance(member, Kind.BOSS, kind.ordinal(), 1);
+	public static void onBossKilled(ServerPlayerEntity p, dev.aptitudes.boss.BossKind kind, net.minecraft.entity.Entity boss) {
+		for (ServerPlayerEntity member : PartyManager.presentMembers(p, boss)) advance(member, Kind.BOSS, kind.ordinal(), 1);
 	}
 
 	/** Contratos cobrados en total (para logros). */

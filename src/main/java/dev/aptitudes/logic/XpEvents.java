@@ -58,7 +58,7 @@ public final class XpEvents {
 
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (!(source.getAttacker() instanceof ServerPlayerEntity player) || entity == player) return;
-			dev.aptitudes.contract.ContractManager.onKill(player, entity.getType());
+			dev.aptitudes.contract.ContractManager.onKill(player, entity);
 			if (entity instanceof net.minecraft.entity.mob.MobEntity mob)
 				dev.aptitudes.contract.ContractManager.onCampCaptainKilled(player, mob);
 			AptitudesConfig cfg = Aptitudes.config();
@@ -68,10 +68,10 @@ public final class XpEvents {
 			String victim = net.minecraft.entity.EntityType.getId(entity.getType()).toString();
 			if (direct instanceof ProjectileEntity) {
 				dev.aptitudes.party.PartyManager.awardCombatXp(player, Skill.ARCHERY,
-						diminished(player, "archery/" + victim, scaled(entity.getMaxHealth(), cfg.archeryXpPerMaxHealth)));
+						diminished(player, "archery/" + victim, scaled(entity.getMaxHealth(), cfg.archeryXpPerMaxHealth)), entity);
 			} else if (direct == player) {
 				dev.aptitudes.party.PartyManager.awardCombatXp(player, Skill.COMBAT,
-						diminished(player, "combat/" + victim, scaled(entity.getMaxHealth(), cfg.combatXpPerMaxHealth)));
+						diminished(player, "combat/" + victim, scaled(entity.getMaxHealth(), cfg.combatXpPerMaxHealth)), entity);
 			}
 		});
 

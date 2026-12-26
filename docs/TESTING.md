@@ -2594,3 +2594,14 @@ seguidos.
 1. Con un rol de Apoyo en postura, curar a un aliado herido con una habilidad: +10 %, partículas y sonido.
 2. Drenaje de almas, Estus y regeneración pasiva: sin +10 % y sin señal de curación.
 3. `/aptitudes telemetry`: «curación de apoyo» solo sube con apoyo; el resto aparece en «otra» desglosado.
+
+# COOP-1 — Contribución en multijugador (verificación manual, pendiente)
+
+Necesita dos jugadores en grupo (A y B).
+
+1. A mata una criatura con B a menos de 64 bloques: B recibe XP compartida, avance de contrato y entrada del bestiario.
+2. Lo mismo con B a más de 64 bloques o en el Nether: B no recibe nada. Con `partyShareRange = 0` vuelve a recibir XP y contratos.
+3. Gran Osario: B solo cura a A (habilidad de apoyo) o solo bloquea golpes con el escudo hasta sumar el 10 % de su vida: B recibe cráneo.
+4. Gran Osario: B se queda mirando dentro del alcance sin curar ni recibir golpes: no recibe nada.
+5. Tres Torres: con A peleando y B mirando, aparece un solo cofre y solo A recibe el logro; los dos ven el aviso.
+6. Sal del mundo a mitad del combate y vuelve: el aporte se conserva.

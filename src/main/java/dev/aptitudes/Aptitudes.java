@@ -108,6 +108,7 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.guide.LoreManager.register(); // v67 (T7a)
 		dev.aptitudes.temple.Temples.register(); // v64
 		dev.aptitudes.boss.BossEntities.register(); // v63: jefes animados (GeckoLib)
+		dev.aptitudes.boss.BossContribution.register(); // COOP-1
 		dev.aptitudes.logic.ThreatManager.register();
 		dev.aptitudes.util.SessionCleanupHooks.register(); // OPT-1: limpieza común del estado en memoria
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
