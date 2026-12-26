@@ -684,7 +684,7 @@ Its defeat does not necessarily mean the end of an evil threat.
 It may mean that an ancient defense has ceased to function.
 """)))
 
-# La entrada de bestiario del Custodio NO existe todavía en BestiaryRules (D-10).
+# Entrada de bestiario del Custodio: existe desde v67 (G1) en BestiaryRules; el texto se revisó con D-10.
 entry('lore.bestiary.custodio_cuatro_llaves',
       (None, text("""
 El Custodio fue concebido para proteger los mecanismos de un santuario excepcional.
