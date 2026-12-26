@@ -154,6 +154,8 @@ public class AptitudesConfig {
 	public double partyMaxXpShare = 0.5;
 	public double partyXpBonusPerMember = 0.05;
 	public double partyXpBonusMax = 0.20;
+	/** COOP-1: bloques a los que un miembro del grupo cuenta como presente (XP, contratos, bestiario y jefes); 0 = sin límite. */
+	public int partyShareRange = 64;
 
 	// ---------- Eclipse (v34) ----------
 	/** Evento del mundo: eclipse solar con oleadas, élites y el Heraldo del Eclipse. */
@@ -648,6 +650,7 @@ public class AptitudesConfig {
 		c.partyMaxXpShare = Math.max(0.0, Math.min(0.5, c.partyMaxXpShare));
 		c.partyXpBonusPerMember = Math.min(0.20, c.partyXpBonusPerMember);
 		c.partyXpBonusMax = Math.min(0.20, c.partyXpBonusMax);
+		c.partyShareRange = clamp(c.partyShareRange, 0, 1024);
 		c.ultimateBonusPoints = clamp(c.ultimateBonusPoints, 0, 100);
 		c.eclipseIntervalDays = clamp(c.eclipseIntervalDays, 1, 365);
 		c.eclipseFirstDay = clamp(c.eclipseFirstDay, 1, 3650);

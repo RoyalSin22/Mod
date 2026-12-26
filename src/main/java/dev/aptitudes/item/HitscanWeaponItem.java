@@ -99,8 +99,10 @@ public class HitscanWeaponItem extends Item {
 			int level = data.isActive(kind.role) ? data.level(kind.role) : 0;
 			float damage = kind.baseDamage + level * 0.15f;
 			boolean hurt = target.damage(player.getDamageSources().indirectMagic(player, player), damage);
-			if (hurt && kind.lifesteal > 0) CombatEvents.heal(player, player, damage * kind.lifesteal, HealRules.Kind.LIFESTEAL);
-			RoleManager.addRoleXp(player, kind.role, 2);
+			if (!Targeting.isDummy(target)) {
+				if (hurt && kind.lifesteal > 0) CombatEvents.heal(player, player, damage * kind.lifesteal, HealRules.Kind.LIFESTEAL);
+				RoleManager.addRoleXp(player, kind.role, 2);
+			}
 		}
 		return TypedActionResult.success(stack);
 	}

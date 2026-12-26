@@ -48,7 +48,7 @@ public class RoleBladeItem extends SwordItem {
 			world.spawnParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getBodyY(0.6), target.getZ(), 1, 0, 0, 0, 0);
 			world.spawnParticles(ParticleFx.dust(role.color(), 1.2f), target.getX(), target.getBodyY(0.6), target.getZ(),
 					10, 0.35, 0.35, 0.35, 0);
-			RoleResources.gain(player, role, ForgeWeapons.impactGain(stack, player, Targeting.isHostileImpactTarget(player, target)));
+			if (!Targeting.isDummy(target)) RoleResources.gain(player, role, ForgeWeapons.impactGain(stack, player, Targeting.isHostileImpactTarget(player, target)));
 		}
 		return super.postHit(stack, target, attacker);
 	}

@@ -5,6 +5,13 @@ Versión objetivo verificada: **Minecraft 1.21.1 · Fabric Loader 0.16.14 · Fab
 
 ## Estado real
 
+### ENT-1 — Muñeco de entrenamiento (Claude, sin validar en partida)
+
+- Hecho: objeto y entidad `aptitudes:training_dummy` con receta en la Mesa del gremio, lectura de último golpe, total y DPS por
+  jugador, y corte de las recompensas por golpearlo. Prueba `DummyMeterRulesTest`. Diseño y límites en
+  `docs/superpowers/specs/2026-12-24-muneco-entrenamiento-design.md`.
+- Pendiente: prueba en partida (`docs/TESTING.md`, ENT-1).
+
 ### GEN-2 — Tabla única de apariciones (Claude, sin validar en partida)
 
 - Hecho: `mob/SpawnTableRules` como fuente única (natural, Niebla, Lluvia y Cripta). Osario y Errante naturales y raros

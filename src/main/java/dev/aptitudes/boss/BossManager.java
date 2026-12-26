@@ -313,7 +313,7 @@ public final class BossManager {
 		});
 		mob.dropStack(reward);
 		if (attacker instanceof ServerPlayerEntity killer) {
-			dev.aptitudes.contract.ContractManager.onBossKilled(killer, kind.get());
+			dev.aptitudes.contract.ContractManager.onBossKilled(killer, kind.get(), mob);
 			// v31: el logro es para el que remata y para su grupo conectado (como los contratos de Jefe).
 			for (ServerPlayerEntity member : dev.aptitudes.party.PartyManager.onlineMembers(killer)) {
 				dev.aptitudes.achievement.Achievements.grant(member, dev.aptitudes.achievement.Achievement.SLAY_BOSS);

@@ -98,6 +98,7 @@ public final class RoleEvents {
 				return false;
 			}
 			if (amount <= 0 || entity instanceof ArmorStandEntity) return true;
+			boolean dummy = dev.aptitudes.ability.Targeting.isDummy(entity); // ENT-1: números e impacto sí; XP no
 			if (entity instanceof ServerPlayerEntity victim && source.getAttacker() instanceof net.minecraft.entity.LivingEntity) {
 				RoleResources.onHurt(victim, amount);
 				dev.aptitudes.ability.CastFx.onHeavyHit(victim, amount);
@@ -105,8 +106,9 @@ public final class RoleEvents {
 			if (source.getAttacker() instanceof ServerPlayerEntity hitter && entity != hitter) {
 				dev.aptitudes.ability.CastFx.damageNumber(hitter, entity, amount);
 				dev.aptitudes.ability.CastFx.impact(hitter, entity, source, amount);
-				dev.aptitudes.logic.SkillMilestones.onOutgoing(hitter, entity, source);
+				if (!dummy) dev.aptitudes.logic.SkillMilestones.onOutgoing(hitter, entity, source);
 			}
+			if (dummy) return true;
 			int xp = (int) Math.max(1, Math.round(amount * Aptitudes.config().roleXpPerDamage));
 
 			// Paladín: bloquear golpes con el escudo.
@@ -125,10 +127,10 @@ public final class RoleEvents {
 			}
 			if (source.getAttacker() instanceof ServerPlayerEntity attacker && entity != attacker) {
 				Role role = combatRole(attacker, source.getSource());
-				if (role != null) dev.aptitudes.party.PartyManager.awardCombatRoleXp(attacker, role, xp);
+				if (role != null) dev.aptitudes.party.PartyManager.awardCombatRoleXp(attacker, role, xp, entity);
 				// Paladín: cualquier daño a no-muertos.
 				if (role != Role.PALADIN && entity.getType().isIn(EntityTypeTags.UNDEAD)) {
-					dev.aptitudes.party.PartyManager.awardCombatRoleXp(attacker, Role.PALADIN, xp);
+					dev.aptitudes.party.PartyManager.awardCombatRoleXp(attacker, Role.PALADIN, xp, entity);
 				}
 			}
 			return true;

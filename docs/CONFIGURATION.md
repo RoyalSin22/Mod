@@ -447,7 +447,7 @@ desde que el evento **empieza** (provisional) y no las consumen los comandos `/a
 | `osarioBossEnabled` | true | — | V68: permite que el Gran Osario Quebrado se levante hacia el final de la Niebla. |
 | `osarioBossFogPercent` | 75 | [10, 100] | V68: porcentaje de la duración de la Niebla a partir del cual aparece el jefe (una vez por sesión). |
 | `osarioBossLingerTicks` | 6000 | [0, 72000] | V68: ticks que sigue vivo tras cerrarse la Niebla antes de disolverse sin botín ni XP. 6000 = 5 minutos. |
-| `osarioBossMinDamagePercent` | 10 | [1, 100] | V68: daño mínimo (porcentaje de su vida) que debe hacer un jugador para recibir el trofeo. El daño de sus invocaciones y mascotas suma entero si él hizo en persona al menos el 2 % (`OsarioBossRules.SUMMON_OWN_PERCENT`). |
+| `osarioBossMinDamagePercent` | 10 | [1, 100] | V68, COOP-1: aporte mínimo (porcentaje de la vida del jefe) para ganar la recompensa del Gran Osario y de las Tres Torres. Suman el daño propio, la curación efectiva a otros participantes y el daño del jefe recibido o bloqueado; el de las invocaciones solo si lo propio llega al 2 % (`ContributionRules.OWN_PERCENT`). |
 | `enableSynergies` | true | — | v65 C5: interruptor general de las sinergias Y1–Y5. |
 | `synergyBonusY1Radius` | 1.20 | [1.0, 2.0] | Y1: multiplicador de radio, alcance o impulso (según la activa) de las activas de movimiento, en sendas con velocidad o esquiva. |
 | `synergyBonusY1Damage` | 1.15 | [1.0, 2.0] | Y1: multiplicador de daño de activas ofensivas con senda coincidente. |
@@ -467,6 +467,7 @@ desde que el evento **empieza** (provisional) y no las consumen los comandos `/a
 | `partyMaxXpShare` | 0.5 | [0, 0.5] | Porcentaje máximo que el líder puede compartir. El menú y `/party share` lo ajustan en pasos de 5 puntos. |
 | `partyXpBonusPerMember` | 0.05 | [0, 0.20] | Fracción de XP adicional por cada miembro conectado además del líder. |
 | `partyXpBonusMax` | 0.20 | [0, 0.20] | Tope de bonificación de XP de grupo. |
+| `partyShareRange` | 64 | [0, 1024] | COOP-1: bloques (y misma dimensión) a los que un miembro del grupo cuenta como presente para la XP compartida y su bonificación, los contratos de caza, campamento y jefe, el bestiario y las recompensas de jefe. 0 = sin límite. |
 
 La interfaz de configuración del servidor permite editar estos campos; sus valores pasan por `validated(...)` igual
 que los demás.

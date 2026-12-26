@@ -66,6 +66,7 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.elite.EliteGlyphs.register();
 		dev.aptitudes.mob.OsarioEntities.register();
 		dev.aptitudes.mob.NewMobs.register();
+		dev.aptitudes.training.TrainingDummies.register(); // ENT-1
 		dev.aptitudes.boss.GuardTracker.register();
 		dev.aptitudes.ability.Parry.register(); // C7 · S3
 		dev.aptitudes.mob.MobPosture.register(); // MEC-1: postura y puntos débiles de los mobs del mod
@@ -108,6 +109,7 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.guide.LoreManager.register(); // v67 (T7a)
 		dev.aptitudes.temple.Temples.register(); // v64
 		dev.aptitudes.boss.BossEntities.register(); // v63: jefes animados (GeckoLib)
+		dev.aptitudes.boss.BossContribution.register(); // COOP-1
 		dev.aptitudes.logic.ThreatManager.register();
 		dev.aptitudes.util.SessionCleanupHooks.register(); // OPT-1: limpieza común del estado en memoria
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {

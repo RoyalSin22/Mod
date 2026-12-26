@@ -249,7 +249,9 @@ public final class Abilities {
 				drained += damage;
 			}
 			if (drained <= 0) return false;
-			CombatEvents.heal(p, p, drained * 0.5f, HealRules.Kind.LIFESTEAL);
+			// ENT-1: lo golpeado en el muñeco no cura.
+			for (LivingEntity e : Targeting.hostilesAround(p, 5)) if (Targeting.isDummy(e)) drained -= damage;
+			if (drained > 0) CombatEvents.heal(p, p, drained * 0.5f, HealRules.Kind.LIFESTEAL);
 			sound(p, SoundEvents.ENTITY_WITHER_SHOOT, 0.7f);
 			return true;
 		});
