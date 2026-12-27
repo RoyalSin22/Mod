@@ -66,6 +66,7 @@ public class Aptitudes implements ModInitializer {
 		dev.aptitudes.elite.EliteGlyphs.register();
 		dev.aptitudes.mob.OsarioEntities.register();
 		dev.aptitudes.mob.NewMobs.register();
+		dev.aptitudes.training.TrainingDummies.register(); // ENT-1
 		dev.aptitudes.boss.GuardTracker.register();
 		dev.aptitudes.ability.Parry.register(); // C7 · S3
 		dev.aptitudes.mob.MobPosture.register(); // MEC-1: postura y puntos débiles de los mobs del mod

@@ -82,6 +82,8 @@ public final class ElementArtsRules {
 	public static final float DUALITY_DAMAGE = 3;
 	public static final float DUALITY_BURST = 10;
 	public static final float DUALITY_HEAL_SHARE = 0.5f;
+	/** Tope de curación de Dualidad por aliado y pulso: sin él, en solitario contra muchos enemigos cura demasiado. */
+	public static final float DUALITY_HEAL_CAP = 4f;
 
 	/** Huracán: velocidad horizontal hacia el lanzador según la distancia horizontal; muy cerca, 0 (ni empuja ni se pasa). */
 	public static double hurricanePull(double distance) {
@@ -118,8 +120,16 @@ public final class ElementArtsRules {
 		return now >= readyAt;
 	}
 
-	/** Curación de Dualidad para cada aliado con el daño hecho en ese pulso. */
+	/** Curación de Dualidad para cada aliado con el daño hecho en ese pulso, hasta {@link #DUALITY_HEAL_CAP}. */
 	public static float dualityHeal(float dealt, int allies) {
-		return allies <= 0 || dealt <= 0 ? 0 : dealt * DUALITY_HEAL_SHARE / allies;
+		return allies <= 0 || dealt <= 0 ? 0 : Math.min(DUALITY_HEAL_CAP, dealt * DUALITY_HEAL_SHARE / allies);
+	}
+
+	/**
+	 * Si un efecto activo se puede atribuir a la Forma y quitarse al cortarla: es ambiental (una poción no lo es), de la misma potencia y no
+	 * dura más que lo que le quedaba a la Forma (con un margen de 2 ticks). Una duración negativa es infinita.
+	 */
+	public static boolean grantedByForm(boolean ambient, int amplifier, int expected, int duration, long remaining) {
+		return ambient && amplifier == expected && duration >= 0 && duration <= remaining + 2;
 	}
 }

@@ -301,7 +301,7 @@ final class AbilitiesExtra {
 			for (LivingEntity e : targets) {
 				float dmg = 2 + r;
 				e.damage(magic(p), dmg);
-				total += dmg;
+				if (!Targeting.isDummy(e)) total += dmg; // ENT-1
 				NecromancerFx.link(p, e); // V93
 			}
 			CombatEvents.heal(p, p, total * 0.5f, HealRules.Kind.LIFESTEAL); // V96

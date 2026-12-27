@@ -105,16 +105,19 @@ public final class Combos {
 		int consumed = c.tryFinisher(now, window(cfg), cfg.comboFinisherHits,
 				Math.round(cfg.comboFinisherCooldownSeconds * 20));
 		if (consumed > 0) {
-			dev.aptitudes.tutorial.TutorialManager.onCombo(player, consumed);
+			boolean dummy = Targeting.isDummy(target); // ENT-1: el combo cuenta; tutorial, logro y recurso, no
+			if (!dummy) dev.aptitudes.tutorial.TutorialManager.onCombo(player, consumed);
 			finisher(player, target, consumed);
 			send(player, 0, true);
-			dev.aptitudes.achievement.Achievements.grant(player, dev.aptitudes.achievement.Achievement.COMBO_FINISHER); // v31
+			if (!dummy) dev.aptitudes.achievement.Achievements.grant(player, dev.aptitudes.achievement.Achievement.COMBO_FINISHER); // v31
 			return;
 		}
 		int count = c.hit(now, window(cfg));
-		dev.aptitudes.tutorial.TutorialManager.onCombo(player, count);
-		Role primary = RoleManager.get(player).primary();
-		if (primary != null) RoleResources.gain(player, primary, primary == Role.ASSASSIN ? 4f : 2f);
+		if (!Targeting.isDummy(target)) {
+			dev.aptitudes.tutorial.TutorialManager.onCombo(player, count);
+			Role primary = RoleManager.get(player).primary();
+			if (primary != null) RoleResources.gain(player, primary, primary == Role.ASSASSIN ? 4f : 2f);
+		}
 		send(player, count, false);
 	}
 
@@ -154,8 +157,8 @@ public final class Combos {
 				case CRAFT -> chain(player, target, damage, 3, 0x7FDBFF, true);  // Sobrecarga eléctrica
 				case GUARDIAN -> { // Golpe sagrado: cura el 30 % del daño
 					target.damage(src, damage);
-					CombatEvents.heal(player, player, damage * 0.3f, HealRules.Kind.LIFESTEAL);
-					for (ServerPlayerEntity ally : dev.aptitudes.party.PartyManager.onlineMembers(player)) {
+					if (!Targeting.isDummy(target)) CombatEvents.heal(player, player, damage * 0.3f, HealRules.Kind.LIFESTEAL);
+					if (!Targeting.isDummy(target)) for (ServerPlayerEntity ally : dev.aptitudes.party.PartyManager.onlineMembers(player)) {
 						if (ally != player && ally.getWorld() == world && ally.squaredDistanceTo(player) <= 9.0) {
 							CombatEvents.heal(player, ally, damage * 0.3f, HealRules.Kind.SUPPORT);
 						}

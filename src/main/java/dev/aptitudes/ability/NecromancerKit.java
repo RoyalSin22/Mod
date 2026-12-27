@@ -98,7 +98,7 @@ public final class NecromancerKit {
 					e -> Targeting.isHostileImpactTarget(p, e))) {
 				e.damage(KitSupport.magic(p), damage);
 				KitSupport.effect(e, StatusEffects.SLOWNESS, 40, 1);
-				dealt += damage;
+				if (!Targeting.isDummy(e)) dealt += damage; // ENT-1
 			}
 			if (dealt > 0 && p.isAlive()) CombatEvents.heal(p, p, (float) (dealt * GROUND_LIFESTEAL), HealRules.Kind.LIFESTEAL);
 			ParticleFx.ring(world, center.add(0, 0.1, 0), GROUND_RADIUS, ParticleTypes.SOUL_FIRE_FLAME, 32);
@@ -134,7 +134,7 @@ public final class NecromancerKit {
 			for (LivingEntity e : Targeting.hostilesAround(p, STORM_RADIUS)) {
 				e.timeUntilRegen = 0;
 				e.damage(KitSupport.magic(p), damage);
-				float heal = stormHeal(healed[0]);
+				float heal = Targeting.isDummy(e) ? 0 : stormHeal(healed[0]); // ENT-1
 				if (heal > 0) {
 					CombatEvents.heal(p, p, heal, HealRules.Kind.LIFESTEAL);
 					healed[0] += heal;
@@ -157,6 +157,8 @@ public final class NecromancerKit {
 		double range = orderRange(rank);
 		for (MobEntity minion : AbilityState.minionsOf(p)) {
 			if (minion == target || minion.getTarget() == target || minion.squaredDistanceTo(p) > range * range) continue;
+			LivingEntity current = minion.getTarget();
+			if (Targeting.isDummy(target) && current != null && current.isAlive()) continue; // ENT-1: no abandona a un enemigo
 			minion.setTarget(target);
 		}
 		return 0f;

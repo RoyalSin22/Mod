@@ -5,6 +5,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (V103: Dualidad, Vacío, Reacción, Colapso, Eco y Forma)
+- **Dualidad** cura como mucho 4 de vida por aliado y pulso (cambio de equilibrio; antes no tenía tope).
+- **Vacío** se centra a los pies de la criatura hostil a la que apuntas (hasta 16 bloques). Sin ella, donde termina la mirada, como antes.
+- La espera de la **Reacción elemental** ya no se reinicia al desconectar y volver a entrar.
+- El **Colapso de elementos** ya no gasta el recurso del rol ni sale como potenciado, porque no usa el rango extra.
+- El **Eco** de Agua durante la Forma de Agua solo apaga al objetivo: su cura se saltaba el límite de 1 por segundo.
+- La **Forma elemental** termina si dejas de tener el rol de Chamán activo, y retira los efectos que dio (antes seguían la esquiva, las curas,
+  la lentitud y la inmunidad). Las pociones no se tocan.
+- **Sin probar en partida.**
+
 ### Mantenimiento (MEM-1, mecánicas del Guardián Desmontado y el Autómata)
 - `PieceBossRules.coreDamage` se **conecta**: `GuardianEntity.damage` calculaba el mismo ×1,5 al núcleo expuesto repetido en línea;
   ahora llama a la regla pura. Mismo resultado de siempre, sin cambio de balance.
@@ -1574,6 +1584,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   bloqueados; las invocaciones solo suman si lo propio llega al 2 %. Siempre hay al menos un cofre en las Torres.
 - Reglas puras en `logic/ContributionRules`. **Sin probar en partida.**
 
+### Añadido (ENT-1, muñeco de entrenamiento, 2026-12-24)
+- Objeto y entidad `aptitudes:training_dummy`: se fabrica en la Mesa del gremio (1 bloque de heno y 3 palos), se coloca con clic
+  y se recoge golpeándolo agachado con la mano vacía. No se mueve, no ataca, no tiene armadura ni muere; `/kill` y el vacío sí lo
+  eliminan.
+- La barra de acción muestra a cada jugador su último golpe, su daño total y su DPS; la cuenta se reinicia tras 5 s sin golpes. El
+  daño de invocaciones y mascotas cuenta para su dueño.
+- Invocaciones, mascotas, dron y torre Tesla lo atacan solo si no hay un enemigo real. No admite Infestación ni se puede copiar
+  con Espejo.
+- Las habilidades lo tratan como enemigo, pero golpearlo no da XP, botín, avance de contratos, curas ni recurso de rol. Las
+  excepciones están en «Límites conocidos» de `docs/superpowers/specs/2026-12-24-muneco-entrenamiento-design.md`.
+- La regla de lectura tiene prueba (`DummyMeterRulesTest`). **Sin probar en partida.**
 
 ## [1.4.0] — 2026-11-06
 

@@ -192,7 +192,7 @@ dentro de esa lista: se recalcula después de convertir.
 - **Guarda de Luz:** Minecraft aplica el veneno como daño mágico sin atacante; se reconoce porque el jugador está envenenado.
 - **Supremas:** no usan `extraSkillDamageScale`, igual que las demás definitivas. Desintegración hace daño del elemento activo; Diluvio, de Agua y Rayo;
   Dualidad alterna Luz y Sombra. El rayo de Diluvio cae medio segundo después de la lluvia, para que la invulnerabilidad breve de Minecraft no lo anule.
-- **Dualidad:** cura la mitad de la vida que quita de verdad, sin tope: con muchos enemigos alrededor cura mucho.
+- **Dualidad:** cura la mitad de la vida que quita de verdad, con un tope de 4 por aliado y pulso (aprobado por el autor; antes no lo tenía).
 - **Efectos:** la Técnica usa partículas propias y el guion común de «explosión» de V97; el icono es provisional (un objeto del juego).
 
 ## 10. Riesgos
@@ -226,9 +226,15 @@ Tótem y Forma pasa por `extraSkillDamageScale`, la ventaja elemental y las afin
   ranuras guardadas.
 - **Forma:** se queda con el elemento que tenías al lanzarla, aunque cambies después. Así se puede mezclar durante la Forma. Tus golpes
   siguen aplicando el efecto del elemento; la Resistencia I común pasa a ser solo de Tierra (Resistencia II). Con Agua, los golpes
-  apagan al objetivo pero curan 1 como mucho una vez por segundo, espera que comparte con la cura de cada 2 s.
-- **Recurso del rol:** la Técnica y las supremas no usan el rango extra, así que no lo gastan. La Convergencia sí.
-- **Reacción elemental:** misma bonificación (+30 / 45 / 60 % mágico durante 5 s), con **12 s de espera** desde que se activa. Hoy basta cambiar de elemento
+  apagan al objetivo pero curan 1 como mucho una vez por segundo, espera que comparte con la cura de cada 2 s. El Eco de Agua, en esa
+  Forma, apaga sin curar.
+- **Fin de la Forma:** también termina si dejas de tener el rol de Chamán activo, y se retiran los efectos que dio.
+- **Fuego con Afinidad elemental:** la Guarda de Fuego y la resistencia al fuego de la Forma no aportan nada si has aprendido Afinidad
+  elemental, porque ya te da Resistencia al fuego permanente. Se deja así (decisión del autor).
+- **Recurso del rol:** la Técnica, el Colapso y las supremas no usan el rango extra, así que no lo gastan. La Convergencia sí.
+- **Vacío:** si apuntas a una criatura hostil a 16 bloques o menos, la zona se centra a sus pies; si no, donde termina la mirada.
+- **Reacción elemental:** misma bonificación (+30 / 45 / 60 % mágico durante 5 s), con **12 s de espera** desde que se activa (se conserva al
+  desconectar). Hoy basta cambiar de elemento
   cada 5 s para tenerla siempre.
 
 ### Supremas (sustituyen a la definitiva)

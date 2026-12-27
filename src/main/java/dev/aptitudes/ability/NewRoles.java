@@ -542,7 +542,7 @@ public final class NewRoles {
 			s.cylinder++;
 			if (s.cylinder >= 6) {
 				s.cylinder = 0;
-				GunslingerKit.onExplosiveBullet(p); // v67 F6: Sin remordimientos
+				if (!Targeting.isDummy(target)) GunslingerKit.onExplosiveBullet(p); // v67 F6: Sin remordimientos
 				bonus += 0.25f + 0.25f * cylinder;
 				for (LivingEntity e : around(p, target.getPos(), 2.5)) {
 					if (e != target) e.damage(magic(p), 3 + cylinder);

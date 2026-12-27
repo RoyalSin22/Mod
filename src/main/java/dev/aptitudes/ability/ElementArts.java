@@ -176,7 +176,7 @@ final class ElementArts {
 	}
 
 	private static void voidZone(ServerPlayerEntity p) {
-		Vec3d at = Targeting.lookEnd(p, VOID_RANGE);
+		Vec3d at = voidCenter(p);
 		pulses(p, VOID_PULSES, SECOND, i -> {
 			ServerWorld world = p.getServerWorld();
 			ParticleFx.ring(world, at.add(0, 0.2, 0), VOID_RADIUS, ParticleTypes.SQUID_INK, 28);
@@ -188,6 +188,12 @@ final class ElementArts {
 			}
 		});
 		KitSupport.sound(p, SoundEvents.ENTITY_ILLUSIONER_CAST_SPELL, 0.5f);
+	}
+
+	/** A los pies de la criatura hostil a la que apuntas; si no hay (o es un aliado o invocación), donde termina la mirada. */
+	private static Vec3d voidCenter(ServerPlayerEntity p) {
+		LivingEntity target = Targeting.raycastLiving(p, VOID_RANGE);
+		return target != null && Targeting.isHostileTo(p, target) ? target.getPos() : Targeting.lookEnd(p, VOID_RANGE);
 	}
 
 	// ------------------------------------------------------------------ Tótem elemental

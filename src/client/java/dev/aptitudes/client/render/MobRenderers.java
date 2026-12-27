@@ -39,5 +39,6 @@ public final class MobRenderers {
 			return renderer;
 		});
 		EntityRendererRegistry.register(OsarioEntities.OSARIO, OsarioRenderer::new);
+		EntityRendererRegistry.register(dev.aptitudes.training.TrainingDummies.TYPE, TrainingDummyRenderer::new); // ENT-1
 	}
 }

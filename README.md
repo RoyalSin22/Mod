@@ -124,6 +124,19 @@ El cliente muestra solo datos recibidos del servidor. El combo requiere el siste
 y un umbral de remate de al menos cinco golpes. Las acciones nuevas en creativo/espectador no cuentan
 y no se entregan recompensas en esos modos.
 
+### Muñeco de entrenamiento (ENT-1)
+
+Blanco fijo para medir el daño. Se fabrica en la Mesa del gremio (1 bloque de heno y 3 palos), se coloca con clic sobre un bloque
+y se recoge golpeándolo agachado con la mano vacía (un Monje que pegue así lo recoge en vez de medir).
+
+- La barra de acción muestra a cada jugador el último golpe, el daño total y el DPS; la cuenta se reinicia tras 5 s sin golpes.
+- No se mueve, no ataca, no tiene armadura ni muere; `/kill` y el vacío sí lo eliminan. No tiene gravedad: si se rompe el bloque de
+  debajo, se queda flotando.
+- Las habilidades lo tratan como enemigo, pero golpearlo no da XP, botín, avance de contratos, curas ni recurso de rol.
+- Excepciones (combo, contadores que cambian el daño, efectos de área que no saltan sobre él): «Límites conocidos» de
+  [el diseño](docs/superpowers/specs/2026-12-24-muneco-entrenamiento-design.md).
+- Sin probar en partida.
+
 ### Grupos cooperativos (v29)
 
 Pulsa `P` (cambiable en Controles) para abrir el menú de grupo. Invita a jugadores conectados; las invitaciones

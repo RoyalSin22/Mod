@@ -3,6 +3,20 @@
 Documento de referencia de las fórmulas de progresión. Cada cambio indica fórmula anterior, nueva,
 justificación, valores de ejemplo e impacto, como pide la política del proyecto.
 
+## Muñeco de entrenamiento (ENT-1)
+
+Herramienta de medida, sin cambios de cifras de balance: vida 1024 repuesta tras cada golpe, armadura 0. DPS = daño de la racha /
+(segundos desde el primer golpe + 1); la racha se cierra tras 5 s sin golpes. Al leerlo, ten en cuenta que:
+
+- Un golpe mayor que 1024 se lee como 1024.
+- Siempre tiene la vida al máximo: las bonificaciones de ejecución o de blanco herido se miden como contra un blanco intacto.
+- El combo y los contadores que cambian el daño siguen corriendo; el Eco de puño, el barrido de Kata y la Luz sagrada no saltan
+  al golpearlo, así que su daño de área no entra en la medida.
+- Lo que daña según un porcentaje de la vida del blanco sale inflado por sus 1024 puntos: la firma del Bersérker le quita la mitad
+  de su vida (512 antes de defensas) y Heraldo de la Muerte, el 50 % de la máxima (512).
+- Las invocaciones, el dron y la torre Tesla lo atacan solo si no tienen un enemigo real.
+- No tiene armadura: el daño real contra criaturas con armadura será menor. Sin probar en partida.
+
 ## Torre menor y campamentos (V90)
 
 Las tiradas siguen siendo 1/240 chunks para `tower` y 1/200 para `camp`; no cambian vida, daño ni
@@ -823,10 +837,11 @@ campeón opcional con las reglas habituales de élites. El botín y la dificulta
 | Forma de Sombra | 15 % de esquivar criaturas | 8–10 s; se suma a otras esquivas |
 | Guarda | Hasta −60 %, o −30 % en los golpes corrientes | Solo contra lo del elemento activo |
 | Reacción | +30 / 45 / 60 % mágico, 5 s | Espera de 12 s (antes podía ser permanente) |
-| Desintegración / Diluvio / Dualidad | 24; 24 + 32 en rayos; 18 + 10 | Espera y coste de la definitiva; elementos a nivel 2 |
+| Desintegración / Diluvio / Dualidad | 24; 24 + 32 en rayos; 18 + 10 | Espera y coste de la definitiva; elementos a nivel 2; Dualidad cura como mucho 4 por aliado y pulso |
 
-- **Por vigilar:** Reacción, que ahora sí mejora los hechizos del Chamán (antes no, por un fallo); Tormenta contra un jefe solo; y la curación de Dualidad con
-  muchos enemigos, que no tiene tope.
+- **Por vigilar:** Reacción, que ahora sí mejora los hechizos del Chamán (antes no, por un fallo); Tormenta contra un jefe solo; y la curación de Dualidad, ya
+  con tope de 4 por aliado y pulso (antes, unos 15 por segundo en solitario contra 10 enemigos).
+- El Colapso de elementos no usa el recurso del rol, y el Eco de Agua no cura durante la Forma de Agua.
 
 ## V103 fase 3: Luz y Sombra (cifras del diseño o propuestas al programar, sin medir en partida)
 

@@ -982,6 +982,25 @@ T['anchor'] = [
     "................"
 ]
 
+T['dummy'] = [
+    "................",
+    "......BBBB......",
+    "......BKKB......",
+    "......BBBB......",
+    ".......WW.......",
+    "..WBBBBBBBBBBW..",
+    "..W..BBRRBB..W..",
+    ".....BRCCRB.....",
+    ".....BRCCRB.....",
+    ".....BBRRBB.....",
+    ".....BBBBBB.....",
+    ".......WW.......",
+    ".......WW.......",
+    ".....WWWWWW.....",
+    "....WWWWWWWW....",
+    "................"
+]
+
 T['astrolabe'] = [
     "......ZZZZ......",
     ".....Z....Z.....",
@@ -1024,6 +1043,8 @@ T['embryo'] = [
 
 ITEMS = {
     'herb_petals': ('petals', {'A': '#d78bb9', 'V': '#4caf50'}),
+    # ENT-1: muñeco de entrenamiento (la textura de la entidad sale de gen_training_dummy.py)
+    'training_dummy': ('dummy', {'B': '#c69e58'}),
     # Armas de rol
     'berserker_axe': ('axe', {'A': '#a8b0b8', 'W': '#5a3a22', 'G': '#c0392b'}),
     'dagger': ('dagger', {'A': '#c7ced6', 'G': '#6a5acd', 'L': '#2c3e50'}),

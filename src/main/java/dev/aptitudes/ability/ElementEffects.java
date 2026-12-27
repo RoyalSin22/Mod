@@ -95,7 +95,7 @@ public final class ElementEffects {
 			case WATER -> {
 				target.damage(source, damage);
 				target.extinguish();
-				CombatEvents.heal(p, p, 1 + r, HealRules.Kind.SELF);
+				if (!Targeting.isDummy(target)) CombatEvents.heal(p, p, 1 + r, HealRules.Kind.SELF);
 			}
 			case SHADOW -> {
 				target.damage(source, damage);

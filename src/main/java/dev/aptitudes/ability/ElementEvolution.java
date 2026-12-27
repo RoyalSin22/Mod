@@ -223,8 +223,9 @@ public final class ElementEvolution {
 	private static void damaged(CombatEvents.DamageEvent event) {
 		ServerPlayerEntity p = event.attacker();
 		if (event.derived() || event.autonomous() || !Targeting.isHostileImpactTarget(p, event.victim())) return;
-		reached(p, event.cast(), event.victim());
-		if (combat(p, Element.WATER) && p.getHealth() < p.getMaxHealth()
+		boolean dummy = Targeting.isDummy(event.victim()); // ENT-1: sin afinidad ni cura
+		if (!dummy) reached(p, event.cast(), event.victim());
+		if (!dummy && combat(p, Element.WATER) && p.getHealth() < p.getMaxHealth()
 				&& (p.isTouchingWaterOrRain() || event.victim().isTouchingWaterOrRain())) {
 			State s = state(p);
 			long now = KitSupport.now(p);

@@ -34,11 +34,17 @@ public final class Targeting {
 		return entity instanceof LivingEntity living && living.isAlive() && isHostileImpactTarget(player, living);
 	}
 
+	/** ENT-1: el muñeco de entrenamiento es enemigo para las habilidades, pero golpearlo no da nada. */
+	public static boolean isDummy(Entity entity) {
+		return entity instanceof dev.aptitudes.training.TrainingDummyEntity;
+	}
+
 	/** Clasifica también a la víctima de un golpe letal ya aceptado. */
 	public static boolean isHostileImpactTarget(ServerPlayerEntity player, LivingEntity entity) {
 		if (entity == player || dev.aptitudes.party.PartyManager.isAlly(player, entity)) return false;
 		if (entity instanceof PlayerEntity || entity instanceof ArmorStandEntity) return false;
 		if (AbilityState.isSummon(entity)) return false; // esbirros y torretas son aliados
+		if (isDummy(entity)) return true; // ENT-1
 		return entity instanceof Monster || (entity instanceof MobEntity mob && mob.getTarget() == player);
 	}
 

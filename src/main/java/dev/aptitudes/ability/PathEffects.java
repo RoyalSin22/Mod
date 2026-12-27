@@ -92,7 +92,7 @@ public final class PathEffects {
 			result *= 1.0f + v.getOrDefault(PathEffect.EXECUTE, 0.0).floatValue();
 		}
 		double lifesteal = v.getOrDefault(PathEffect.LIFESTEAL, 0.0);
-		if (lifesteal > 0) CombatEvents.heal(player, player, result * (float) lifesteal, HealRules.Kind.LIFESTEAL);
+		if (lifesteal > 0 && !Targeting.isDummy(target)) CombatEvents.heal(player, player, result * (float) lifesteal, HealRules.Kind.LIFESTEAL);
 		if (direct) {
 			onHit(player, target, v, PathEffect.ON_HIT_POISON, StatusEffects.POISON);
 			onHit(player, target, v, PathEffect.ON_HIT_SLOW, StatusEffects.SLOWNESS);

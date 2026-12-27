@@ -158,6 +158,11 @@ public final class AbilityState {
 		PENDING_DISCARD.add(entity);
 	}
 
+	/** ENT-1: también las mascotas domadas (no invocadas) sueltan el muñeco cuando hay algo mejor que hacer. */
+	public static void leaveDummy(MobEntity pet, ServerPlayerEntity owner) {
+		MinionBrain.leaveDummy(pet, owner);
+	}
+
 	// ---------------------------------------------------------------- Soborno
 
 	public static void pacify(MobEntity mob, int untilTick) {
@@ -178,7 +183,8 @@ public final class AbilityState {
 		if (isSummon(mob)) {
 			if (target instanceof PlayerEntity || isSummon(target)) return true;
 			// Solo monstruos o mobs que estén atacando a alguien (nunca aldeanos ni animales pacíficos).
-			boolean aggressive = target instanceof Monster || (target instanceof MobEntity m && m.getTarget() != null);
+			boolean aggressive = target instanceof Monster || (target instanceof MobEntity m && m.getTarget() != null)
+					|| Targeting.isDummy(target); // ENT-1
 			if (!aggressive) return true;
 		}
 		if (mob instanceof IronGolemEntity && isMinion(target)) return true;
@@ -309,8 +315,9 @@ public final class AbilityState {
 				it.remove();
 				continue;
 			}
-			if (aiTick && entity instanceof MobEntity mob && isMinion(mob)) {
-				MinionBrain.tick(mob, owner);
+			if (aiTick && entity instanceof MobEntity mob) {
+				if (isMinion(mob)) MinionBrain.tick(mob, owner);
+				else MinionBrain.tickSummon(mob, owner); // ENT-1
 			}
 		}
 		if (now % 200 == 0) PACIFIED.values().removeIf(until -> until < now);
