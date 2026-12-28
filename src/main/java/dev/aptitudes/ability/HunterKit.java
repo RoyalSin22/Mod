@@ -203,4 +203,10 @@ public final class HunterKit {
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
 	}
+
+	/** ROL-1: Cazador paciente listo. */
+	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		State s = STATES.get(p.getUuid());
+		KitSupport.pip(p, out, N + "7", s != null && s.patient ? 1 : 0, 1);
+	}
 }

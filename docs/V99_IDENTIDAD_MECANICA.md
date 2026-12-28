@@ -50,4 +50,30 @@ mientras vale algo, para no llenar la barra.
 
 1. Que el autor juegue los cinco pilotos y confirme si los pips son legibles y si falta algún recurso (los contadores de tiempo no están).
 2. Con la telemetría (V94) comparar a los cinco con la línea base `VANILLA` antes de añadir mecánicas (V101).
-3. Repetir este inventario con los otros 15 roles (los seis de `NewRoles` ya tienen sus recursos en el HUD).
+3. ~~Repetir este inventario con los otros 15 roles.~~ Hecho en ROL-1 (§6). Los seis de `NewRoles` solo tenían en el HUD su mecánica
+   base, no los recursos de sus nodos.
+
+## 6. ROL-1: los otros 15 roles
+
+Criterio aprobado por el autor: **contadores** y **bonos armados o activos**, con los mismos pips; un indicador solo aparece mientras vale
+algo.
+
+| Rol | Contadores | Listo o activo |
+|---|---|---|
+| Mago | Concatenación N5 (0–3), Maná cristalizado N9 (0–3) | — |
+| Asesino | — | Sombra persistente N5 |
+| Herbolista | — | Raíz profunda N9 |
+| Espadachín | Racha de victorias N5 (0–5) | Desenvainado N9 |
+| Druida | — | Flujo estacional N9 |
+| Mercader | Libro mayor N7 (0–5) | — |
+| Monje | Combinación N2 (0–3), Eco de puño N9 (0–4) | Cuerpo sereno N5 |
+| Pistolero | — | Pulso de tirador N9 |
+| Invocador de armas | Filo perfecto N7 (0–10) | — |
+| Cazador | — | Cazador paciente N7 |
+| Bardo | Contrapunto N9 (0–3; lleno mientras dura el bono) | Estribillo N2 |
+
+Fuera: Lancero y Domador (sin recurso propio), Nigromante y Brujo (solo redes de seguridad con espera larga), las demás redes de
+seguridad y las duraciones (pedirían un contador de tiempo).
+
+**Límites:** el HUD se actualiza cada segundo y al cambiar, así que las ventanas de pocos segundos se ven con retraso. Los bonos por
+inactividad (Desenvainado, Flujo, Cuerpo sereno, Pulso) están encendidos casi siempre fuera de combate.

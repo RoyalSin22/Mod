@@ -209,4 +209,10 @@ public final class GunslingerKit {
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
 	}
+
+	/** ROL-1: Pulso de tirador listo. */
+	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		State s = STATES.get(p.getUuid());
+		KitSupport.pip(p, out, N + "9", GunslingerRules.pulseReady(KitSupport.now(p), s == null ? -100_000 : s.lastShot) ? 1 : 0, 1);
+	}
 }

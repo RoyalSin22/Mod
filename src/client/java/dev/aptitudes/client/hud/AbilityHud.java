@@ -295,9 +295,13 @@ public final class AbilityHud {
 		int x = 0;
 		int y = MECHANIC_Y;
 		for (MechanicPayload.Entry e : mechanics) {
-			if (x + 22 >= barWidth()) break;
 			RoleNode node = RoleTree.get(e.node());
 			if (node == null) continue;
+			// ROL-1: con dos roles puede haber más indicadores de los que caben; siguen en una fila superior.
+			if (x > 0 && x + 16 + 7 * Math.max(3, e.max()) > barWidth()) {
+				x = 0;
+				y -= 16;
+			}
 			int color = 0xFF000000 | node.role().color();
 			ctx.fill(x - 1, y - 1, x + 13, y + 13, 0xC0000000);
 			ctx.drawBorder(x - 1, y - 1, 14, 14, color);

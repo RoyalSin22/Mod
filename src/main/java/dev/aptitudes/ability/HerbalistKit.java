@@ -256,4 +256,10 @@ public final class HerbalistKit {
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
 	}
+
+	/** ROL-1: Raíz profunda activa. */
+	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		State s = STATES.get(p.getUuid());
+		KitSupport.pip(p, out, N + "9", s != null && s.stillTicks >= HerbalistRules.STILL_TICKS ? 1 : 0, 1);
+	}
 }

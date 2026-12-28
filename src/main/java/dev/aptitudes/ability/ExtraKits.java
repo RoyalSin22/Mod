@@ -40,7 +40,7 @@ public final class ExtraKits {
 		TamerKit.registerAll();
 	}
 
-	/** V99: recursos de los nodos de los pilotos que se muestran junto a la mecánica del rol en el HUD (solo si están activos). */
+	/** V99 y ROL-1: recursos de los nodos que se muestran junto a la mecánica del rol en el HUD (solo si están activos). */
 	public static void hud(ServerPlayerEntity p, dev.aptitudes.role.Role role, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
 		switch (role) {
 			case BERSERKER -> BerserkerKit.hud(p, out);
@@ -48,6 +48,17 @@ public final class ExtraKits {
 			case ELEMENTALIST -> ElementalistKit.hud(p, out);
 			case SHAPESHIFTER -> ShapeshifterKit.hud(p, out);
 			case ENGINEER -> EngineerKit.hud(p, out);
+			case MAGE -> MageKit.hud(p, out);
+			case ASSASSIN -> AssassinKit.hud(p, out);
+			case HERBALIST -> HerbalistKit.hud(p, out);
+			case SWORDSMAN -> SwordsmanKit.hud(p, out);
+			case DRUID -> DruidKit.hud(p, out);
+			case MERCHANT -> MerchantKit.hud(p, out);
+			case MONK -> MonkKit.hud(p, out);
+			case GUNSLINGER -> GunslingerKit.hud(p, out);
+			case WEAPON_SUMMONER -> WeaponSummonerKit.hud(p, out);
+			case HUNTER -> HunterKit.hud(p, out);
+			case BARD -> BardKit.hud(p, out);
 			default -> { }
 		}
 	}

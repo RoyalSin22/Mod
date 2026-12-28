@@ -2680,3 +2680,15 @@ Prueba automática: `logic/DummyMeterRulesTest` (lectura) y `world/GuildRecipeRe
    ataque). Sin enemigos cerca, le pegan y la lectura sale a su dueño. Invoca o acerca un monstruo y pégate con él: en menos de un
    segundo dejan el muñeco y te defienden. Aléjate más de 16 bloques: lo sueltan y los que te siguen vuelven contigo.
 9. **Efectos:** con Espejo no puedes copiar su forma, y el efecto de Infestación no se le aplica.
+
+## ROL-1: recursos de nodos en el HUD (sin probar)
+
+Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprendido desde J:
+
+1. **Contadores:** Libro mayor (gasta esmeraldas), Filo perfecto (golpea 9 veces), Combinación y Eco del Monje, Racha (dos muertes
+   seguidas), Concatenación (3 activas distintas en 8 s), Contrapunto (3 canciones distintas en 10 s). Suben, se llenan y se vacían
+   cuando se gasta o caduca el efecto.
+2. **Bonos armados:** Desenvainado, Flujo estacional, Cuerpo sereno y Pulso aparecen tras la espera indicada en su nodo; Cazador
+   paciente y Raíz profunda al quedarse quieto; Sombra persistente al acabar la invisibilidad.
+3. **Dos roles (p. ej., Monje y Bardo), escala de interfaz grande:** todos los indicadores se ven; la segunda fila no tapa otros
+   elementos del HUD.

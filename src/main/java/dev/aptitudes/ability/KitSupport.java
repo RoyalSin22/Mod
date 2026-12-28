@@ -76,4 +76,11 @@ final class KitSupport {
 		double t = len == 0 ? 0 : Math.max(0, Math.min(1, point.subtract(a).dotProduct(ab) / len));
 		return point.distanceTo(a.add(ab.multiply(t)));
 	}
+
+	/** ROL-1: recurso de un nodo en el HUD; solo aparece si el nodo está activo y vale algo. */
+	static void pip(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out, String node, int value, int max) {
+		if (value > 0 && dev.aptitudes.role.RoleManager.activeRank(p, node) > 0) {
+			out.add(new dev.aptitudes.network.MechanicPayload.Entry(node, Math.min(value, max), max, ""));
+		}
+	}
 }

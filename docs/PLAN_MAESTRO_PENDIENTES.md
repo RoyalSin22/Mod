@@ -117,7 +117,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | SIN-2 | Sinergias | Primeras 6 parejas de roles y ataques coordinados con aliados | Sin hacer | ChatGPT (diseño) → Claude | No | P2 | SIN-1 |
 | SIN-3 | Sinergias | Reacciones ambientales del Chamán | Sin hacer | Claude | No | P3 | SIN-1, V103 fase 4 |
 | CAD-1 | Combate | Encadenamiento propio para los 16 roles que faltan | Sin hacer | Claude | No | P2 | QA-1 |
-| ROL-1 | Roles | Ficha y recursos visibles de los otros 15 roles | Sin hacer | Claude | No | P2 | — |
+| ROL-1 | Roles | Ficha y recursos visibles de los otros 15 roles | **Hecho** (inventario en `V99` §6 e indicadores en el HUD); falta probar en partida | Claude | No | P2 | — |
 | ROL-2 | Roles | Huecos mecánicos por rol, en tandas | Sin hacer | Claude | No | P3 | ROL-1, QA-2 |
 | INV-1 | Roles | Órdenes para esbirros y mascotas (defender, seguir, atacar, retirarse) y especialización | Sin hacer | Claude | No | P2 | QA-1 |
 | EVO-1 | Roles | Pruebas de Maestro propias de cada rol | Sin hacer | ChatGPT (diseño) → Claude | No | P3 | ROL-1 |

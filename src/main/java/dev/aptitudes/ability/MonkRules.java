@@ -102,4 +102,9 @@ public final class MonkRules {
 	public static double voidDamage(double targetMaxHealth, double scale) {
 		return (VOID_BASE + Math.min(VOID_EXTRA_CAP, VOID_HEALTH_FRACTION * Math.max(0, targetMaxHealth))) * scale;
 	}
+
+	/** ROL-1: golpes seguidos que siguen contando para Combinación. Para el HUD. */
+	public static int shownCombo(int combo, long lastHit, long now) {
+		return now - lastHit <= COMBO_WINDOW_TICKS ? combo : 0;
+	}
 }

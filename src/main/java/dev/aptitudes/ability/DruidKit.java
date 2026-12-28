@@ -231,4 +231,10 @@ public final class DruidKit {
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
 	}
+
+	/** ROL-1: Flujo estacional listo. */
+	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		State s = STATES.get(p.getUuid());
+		KitSupport.pip(p, out, N + "9", DruidRules.seasonReady(KitSupport.now(p), s == null ? -100_000 : s.lastHurt, s == null ? -100_000 : s.lastProc) ? 1 : 0, 1);
+	}
 }

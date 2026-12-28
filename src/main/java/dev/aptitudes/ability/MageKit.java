@@ -271,4 +271,12 @@ public final class MageKit {
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
 	}
+
+	/** ROL-1: Concatenación y Maná cristalizado. */
+	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		State s = STATES.get(p.getUuid());
+		if (s == null) return;
+		KitSupport.pip(p, out, N + "5", s.concat.progress(KitSupport.now(p)), MageRules.CONCAT_NEEDED);
+		KitSupport.pip(p, out, N + "9", s.crystal.charges(), MageRules.CRYSTAL_MAX_CHARGES);
+	}
 }

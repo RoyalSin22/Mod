@@ -231,4 +231,13 @@ public final class BardKit {
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
 	}
+
+	/** ROL-1: Estribillo armado y Contrapunto. */
+	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		State s = STATES.get(p.getUuid());
+		if (s == null) return;
+		long now = KitSupport.now(p);
+		KitSupport.pip(p, out, N + "2", s.refrain ? 1 : 0, 1);
+		KitSupport.pip(p, out, N + "9", BardRules.counterProgress(s.recent.values(), now, windowOpen(now, s.counterUntil)), BardRules.COUNTER_SONGS);
+	}
 }
