@@ -20,7 +20,7 @@ Más píxeles o más colores no es más detalle: suele romper el estilo.
 
 | Elemento | Criterio | Referencia medida en el JAR 1.21.1 |
 |---|---|---|
-| Textura de objeto | 16×16, alfa 0 o 255, contorno del tono oscuro del material | 605 PNG: mediana 10 colores, p95 17, máx. 26; solo 1 con alfa parcial |
+| Textura de objeto | 16×16 (armas Maestro: 32×32), alfa 0 o 255, contorno del tono oscuro del material | 605 PNG: mediana 10 colores, p95 17, máx. 26; solo 1 con alfa parcial |
 | Textura de bloque | 16×16 por cara (animada: tira de 16 de ancho), sin contorno | mediana 8 colores, p95 42 |
 | Entidad | 1 téxel por píxel de modelo (1/16 de bloque) | densidad del modelo vanilla |
 | Paleta | rampas cortas por material, sin degradados suaves ni ruido fotográfico | rampa de 5 tonos en `tools/textures/gen_items.py` |
@@ -42,10 +42,13 @@ Antes de dar por bueno un arte, ponlo al lado del recurso vanilla más parecido 
 | Bloque | textura animada con `.mcmeta`, modelo con varios cubos, partículas al usarlo |
 | Mecánica | reacción visible a cada estado (preparado, en espera, roto) y sonido propio |
 
+## Excepción decidida: armas Maestro a 32×32
+
+El autor comparó 16×16, 32×32 y 64×64 (2026-12-29) y eligió **32×32 nítido** para los iconos de las 20 armas Maestro
+(`GUI_SIZE` en `tools/textures/weapon_art.py`; arte fuente 64×64). El resto de objetos y los bloques siguen a 16×16.
+
 ## Abierto: no lo des por decidido
 
-- **Resolución de las armas Maestro: pendiente de decisión del autor.** En la rama el icono es 16×16; comparó 32×32 y 64×64
-  y no le gustó 16×16. No cambies `GUI_SIZE` en `tools/textures/weapon_art.py` ni regeneres a otra resolución sin su respuesta.
 - **Pantallas y HUD** usan hoy una línea «fantasía oscura» (kits de `textures/gui/`). El autor no ha dicho si la regla vanilla
   las incluye: no las rediseñes por tu cuenta; pregunta.
 
@@ -53,7 +56,7 @@ Antes de dar por bueno un arte, ponlo al lado del recurso vanilla más parecido 
 
 No lo cambies sin permiso del autor; no lo uses como modelo para arte nuevo.
 
-- `sunset_astrolabe.png` es 32×32 (de `tools/textures/hd_items.py`); es el único objeto que no es 16×16.
+- `sunset_astrolabe.png` es 32×32 (de `tools/textures/hd_items.py`); es el único objeto que no es 16×16, aparte de las armas Maestro.
 - 21 de 93 texturas de objeto tienen alfa parcial (p. ej. anillos, llaves del Custodio y núcleos); el halo `+` de la plantilla lo produce.
 - Entidades: `dismantled_guardian.png` (815 colores) y `ancient_automaton.png` (745) superan de largo el p95 vanilla (67).
 - Densidad por encima de 1 téxel/píxel (mediana de caras norte): `errante_velado` ≈4,6, `faceless_colossus` ≈2,8, `escorificador_hierro` ≈1,2.

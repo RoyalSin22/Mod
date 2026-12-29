@@ -1596,9 +1596,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   excepciones están en «Límites conocidos» de `docs/superpowers/specs/2026-12-24-muneco-entrenamiento-design.md`.
 - La regla de lectura tiene prueba (`DummyMeterRulesTest`). **Sin probar en partida.**
 
-### Cambiado (arte: iconos de las armas de evolución a densidad de vanilla)
-- Los 20 iconos de las armas Maestro pasan de 32×32 a **16×16**. El arte fuente de 64×64 no cambia.
-- La reducción toma un color existente por bloque (sin promediar), conserva las partes finas y limita la paleta a 24 tonos.
+### Cambiado (arte: iconos de las armas de evolución más nítidos, 32×32)
+- Los 20 iconos de las armas Maestro siguen en **32×32** (se probó 16×16 y el autor lo descartó). El arte fuente de 64×64 no cambia.
+- La reducción toma un color existente por bloque (sin promediar), conserva las partes finas y limita la paleta a 40 tonos.
 - **Sin probar en partida.** El Astrolabio del Ocaso sigue en 32×32 (no es un arma).
 
 ### Mantenimiento (guías para agentes: Claude Code y Codex)

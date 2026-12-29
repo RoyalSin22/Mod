@@ -13,8 +13,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'tools/textures/source/weapons'
 SIZES = (16, 32, 64)
-DEFAULT_SIZE = 64  # alta densidad: el modelo 3D de la mano usa bloques de ¼ de píxel; el icono de inventario se reduce a 16×16
-GUI_SIZE = 16  # densidad de vanilla
+DEFAULT_SIZE = 64  # alta densidad: el modelo 3D de la mano usa bloques de ¼ de píxel; el icono de inventario se reduce a 32×32
+GUI_SIZE = 32  # decisión del autor (2026-12-29): con 16 se perdían las formas
 SIZE = DEFAULT_SIZE
 SUFFIX = '_weapon_master'
 MIN_ASPECT = 0.3  # lado corto / lado largo mínimo de la pieza de un arma (ver shape_problem y split_auto)
@@ -224,7 +224,7 @@ def bevel_depth_map(img, min_units=0.5, max_units=1.5, per_cell=0.25, step=0.25)
 
 
 def downscale(img, size=GUI_SIZE, coverage=0.34):
-    """Icono de inventario a la densidad de vanilla a partir de un arte mayor (64×64 o 32×32).
+    """Icono de inventario nítido (32×32) a partir del arte de 64×64.
 
     Cada bloque del original da un píxel: opaco si al menos ``coverage`` del bloque lo es (así no se cortan las partes finas),
     con el color de luminosidad mediana del bloque. Se toma un color existente, sin promediar, para no crear tonos borrosos."""

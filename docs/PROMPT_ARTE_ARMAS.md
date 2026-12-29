@@ -6,7 +6,7 @@ dibujado por código (`docs/V73_armas_evolucion_preview.png`): es deliberadament
 arma** y el resto sigue con el provisional.
 
 **Resolución final: 64×64 píxeles** (cuatro veces más detalle por lado que un objeto de vanilla). En el modelo 3D de la mano, en el
-suelo y en los marcos se ve a plena resolución; en el inventario y el HUD el script genera una versión reducida a 16×16
+suelo y en los marcos se ve a plena resolución; en el inventario y el HUD el script genera una versión reducida a 32×32
 (`<arma>.png`) para que no «vibre», y la de 64×64 queda como `<arma>_hd.png` para el modelo 3D. El generador de imágenes no dibuja
 bien a 64×64 directamente: se le pide **como una rejilla de 64×64 ampliada ×4** (celdas de 256×256 px con bloques nítidos de 4×4
 px) y el script la reduce. Si hiciera falta menos detalle, se importa con `--size 32` o `--size 16` (aspecto vanilla).
@@ -183,7 +183,7 @@ python3 tools/textures/import_weapon_art.py entregas/tanda1.png --sheet auto --r
 3. Revisa: `python3 tools/textures/import_weapon_art.py --preview vista.png` y `python3 tools/textures/import_weapon_art.py --check`
    (tamaño, solo 0 % o 100 % de opacidad, ≤ 56 colores, largo mínimo y orientación).
 4. Regenera texturas y modelos 3D de la mano (los modelos se extruyen del propio PNG, con bloques de ¼ de píxel; lo oscuro tiene
-   más grosor). Se crean `<arma>.png` (16×16, para el inventario) y `<arma>_hd.png` (64×64, para el modelo 3D):
+   más grosor). Se crean `<arma>.png` (32×32, para el inventario) y `<arma>_hd.png` (64×64, para el modelo 3D):
 
 ```bash
 python3 tools/textures/gen_items.py src/main/resources/assets/aptitudes/textures/item
