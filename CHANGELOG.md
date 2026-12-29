@@ -1601,6 +1601,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - La reducción toma un color existente por bloque (sin promediar), conserva las partes finas y limita la paleta a 24 tonos.
 - **Sin probar en partida.** El Astrolabio del Ocaso sigue en 32×32 (no es un arma).
 
+### Mantenimiento (guías para agentes: Claude Code y Codex)
+- `AGENTS.md` pasa de 66 KiB a unos 11 KiB: Codex solo leía los primeros 32 KiB y no veía las reglas ni la política de Git.
+- Nueve skills por área en `.agents/skills/` (copiadas en `.claude/skills/`); la tabla de sistemas, las pruebas y los pendientes
+  se movieron sin reescribirlos a sus `references/`.
+- `tools/agents/agent_docs.py` copia y comprueba las guías; el CI ejecuta `--check`.
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,
