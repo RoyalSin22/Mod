@@ -29,7 +29,7 @@ Unity, Zapier, Supabase, Cloudflare, datos, diseño) **no aplican a este mod**: 
 
 - Antes de usar una API de Fabric, Yarn o GeckoLib, consulta Context7 o el jar en la caché de Gradle; no la
   deduzcas de memoria (ya hubo nombres de método equivocados).
-- Las herramientas que escriben fuera del repositorio (publicar, PRs, comentarios, Slack, tableros) solo tras
-  autorización explícita del autor.
+- Las herramientas que escriben fuera del repositorio (publicar, comentarios, Slack, tableros) solo tras
+  autorización explícita del autor. La PR en borrador de una tarea ya está autorizada (`AGENTS.md` §4).
 - Si una herramienta necesita una cuenta o un host que no está permitido, pide el cambio con el procedimiento
   del entorno y no improvises credenciales.

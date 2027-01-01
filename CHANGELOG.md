@@ -1612,6 +1612,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   se movieron sin reescribirlos a sus `references/`.
 - `tools/agents/agent_docs.py` copia y comprueba las guías; el CI ejecuta `--check`.
 
+### Mantenimiento (colaboración entre agentes)
+- Las tareas se reservan con una PR en borrador; subir ramas de tarea y abrir esa PR tiene autorización permanente. El merge sigue siendo del autor.
+- Nueva plantilla de PR con la ficha de la tarea.
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,

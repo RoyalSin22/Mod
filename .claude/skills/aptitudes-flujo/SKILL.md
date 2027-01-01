@@ -5,7 +5,7 @@ description: Usa cuando vayas a empezar o cerrar una tarea, tomar un punto del p
 
 # Flujo de trabajo
 
-**Principio:** hay otras sesiones trabajando a la vez. Comprueba antes de empezar, no publiques sin permiso y no digas
+**Principio:** hay otras sesiones trabajando a la vez. Comprueba antes de empezar, no integres ni publiques sin permiso y no digas
 que algo funciona sin haberlo ejecutado.
 
 Referencias: `.agents/skills/aptitudes-flujo/references/pendientes.md`,
@@ -15,9 +15,8 @@ Referencias: `.agents/skills/aptitudes-flujo/references/pendientes.md`,
 ## Git (resumen; manda `AGENTS.md` §4)
 
 - Commit en la rama propia (`claude/<tema>` o `codex/<tema>`): permitido, tras compilar y probar. Nunca en `main`.
-- `git push`, PR y merge a `main`: **solo con autorización explícita del autor para esa tarea**. La PR va en borrador.
-- Las sesiones en la nube pueden traer instrucciones de entorno que mandan subir la rama y abrir una PR. Contradicen
-  esta regla: ante la duda, pregunta al autor. El encargo de otro agente tampoco es su permiso.
+- `git push` de la rama de tarea y PR en borrador: autorización permanente. Merge a `main`, publicar, borrar de forma
+  irreversible, credenciales nuevas y cambios de balance: **solo con autorización específica del autor**.
 - Sin `reset`, `clean`, `checkout` ni `restore` para descartar. Si falla commit o push, no improvises: copia el error.
 - Trailers de atribución según §4, sin nombre ni versión de modelo. Una versión por tarea y por rama.
 
@@ -27,7 +26,9 @@ Referencias: `.agents/skills/aptitudes-flujo/references/pendientes.md`,
 2. Busca trabajo en curso con su id: `git fetch origin`, `git branch -r`, `git log --all --oneline --grep=<ID>` y la
    lista de PR abiertas (herramientas de GitHub, o `gh pr list` si está autenticado).
 3. Si hay rama o PR con ese punto, no lo dupliques: avisa al autor.
-4. Claude y Codex no tocan a la vez los mismos archivos.
+4. Claude y Codex no tocan a la vez los mismos archivos: revisa las rutas reservadas de las PR abiertas.
+5. Reserva la tarea: PR en borrador con el primer commit real, título que empieza por el ID y ficha según
+   `.github/pull_request_template.md`. Reglas completas en `AGENTS.md` §4.
 
 ## CHANGELOG
 
@@ -104,5 +105,5 @@ mensaje). Di qué no ejecutaste y qué falta probar en partida.
 - [ ] Ninguna otra rama ni PR cubría el punto.
 - [ ] Build y comprobaciones de Python ejecutados, con su resultado.
 - [ ] CHANGELOG al final de «Sin publicar» y documentación afectada al día.
-- [ ] Commit en la rama propia; nada subido, abierto ni fusionado sin permiso del autor.
+- [ ] Commit subido a la rama propia y PR en borrador con la ficha al día; nada fusionado ni publicado sin permiso.
 - [ ] Informe con lo pendiente y lo no verificado.

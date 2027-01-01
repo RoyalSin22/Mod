@@ -58,15 +58,16 @@ explicando las decisiones, ventajas, limitaciones y riesgos. Si te falta informa
 - **Commit en tu rama de la tarea sin pedir autorización** (decisión del autor, 2026-12-22; la misma regla que
   `AGENTS.md` §4). Antes de commitear, compila y ejecuta las pruebas. Mensaje convencional (`feat:`, `fix:`,
   `docs:`, `build:`…); en el informe indica archivos, resumen, resultado REAL de compilación y pruebas y el hash.
-- **`git push`, abrir una PR y el merge a `main` solo con autorización explícita del autor para esa tarea.**
+- **Push de tu rama de tarea y PR en borrador: autorizados de forma permanente. El merge a `main` necesita
+  autorización específica.** Reserva de tareas y demás límites: `AGENTS.md` §4.
 - **Nunca** uses `reset`, `clean`, `checkout` ni `restore` para descartar cambios, ni sobrescribas
   trabajo existente. No reinicies el proyecto ni borres trabajo válido.
 - **Si `git commit` o `git push` fallan, no improvises**: no reintentes con otros comandos, no cambies la
   configuración de Git ni amplíes permisos. Copia el error exacto, deja los cambios preparados (`git add`)
   y avisa al autor, que hará el commit desde su terminal.
 - **Trabajas en un worktree propio** (la app de Codex lo crea en `%USERPROFILE%\.codex\worktrees\…`). Al
-  terminar, haz el commit en tu rama e indica en el informe la **ruta del worktree** y la **rama**, para que el
-  autor autorice el push (si la tarea se cierra sin commit, el trabajo se pierde).
+  terminar, haz el commit y el push de tu rama e indica en el informe la **ruta del worktree**, la **rama** y la PR
+  (si la tarea se cierra sin commit, el trabajo se pierde).
 - **Una versión por tarea y por rama.** No mezcles en el mismo directorio cambios de dos versiones.
 - **Formato**: respeta `.editorconfig` y `.gitattributes` (LF; Java con tabulación; idiomas JSON con
   2 espacios). **No reformatees archivos existentes**: un cambio de sangría convierte 17 claves nuevas en
@@ -200,7 +201,7 @@ de armaduras, colisión de las transformaciones, Mesa del gremio, atributos −3
 ## 11. Qué NO hacer (resumen)
 
 - No cambiar versiones ni añadir dependencias.
-- No hacer push, merge ni PR sin autorización explícita del autor para esa tarea (el commit en tu rama sí).
+- No hacer merge ni push a `main` sin autorización del autor (el push de tu rama y su PR en borrador sí).
 - No trabajar directamente en `main`.
 - No descartar ni sobrescribir cambios (`reset`, `clean`, `checkout`, `restore`).
 - No implementar ni proponer linajes, razas, pactos, herencias ni progresión por ascendencia.
@@ -222,4 +223,4 @@ de armaduras, colisión de las transformaciones, Mesa del gremio, atributos −3
 2. Archivos tocados.
 3. Resultado REAL de `gradlew build` / `gradlew test`.
 4. Riesgos, limitaciones y efectos de balance.
-5. Commit realizado en tu rama (hash y mensaje) y espera la autorización para subirlo e integrarlo.
+5. Commit subido a tu rama (hash y mensaje) y enlace a la PR en borrador; espera la autorización para integrarlo.
