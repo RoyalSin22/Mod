@@ -130,7 +130,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | LOR-4 | Lore | Pistas parciales de las 4 entradas que hoy exigen la cripta | Sin hacer | Claude | No | P2 | — |
 | LOR-5 | Lore | Documento único de coherencia: Hoguera, élites, manchas, Vasos, dos roles, Amenaza | Sin hacer | Claude | No | P2 | — |
 | LOR-6 | Lore | Documentos y reliquias por rol | Sin hacer | Claude | No | P3 | LOR-5 |
-| ECO-1 | Economía | Inventario de fuentes y usos de cada material | Sin hacer | Claude | No | P2 | — |
+| ECO-1 | Economía | Inventario de fuentes y usos de cada material | **Hecho** (2026-12-27): `docs/ECO1_INVENTARIO_MATERIALES.md`; sin probar en partida | Claude | No | P2 | — |
 | ECO-2 | Economía | Usos para sobrantes, trofeos y contratos encadenados; sin monedas nuevas | Sin hacer | Claude | Sí | P3 | ECO-1 |
 | STR-4 | Estructuras | Restauración de estructuras | Sin hacer | Claude | Sí (concepto) | P3 | STR-1 |
 | HAB-1 | Habilidades | Variantes nuevas en los hitos 40 y 50 | Sin hacer | Claude | No | P3 | QA-2 |
@@ -578,7 +578,7 @@ punto hay que completar su ficha con el formato de §1.4 (implementación, imág
 | LOR-4 | `chronology.council_three_ways`, `faction.concordance`, `cosmology.veil_frontier` y `faction.permanence` dependen de una cripta opcional | `guide/LoreCatalog`, `guide/LoreRules` | Nulo |
 | LOR-5 | Las respuestas están repartidas o sin escribir | `docs/lore/` | Nulo |
 | LOR-6 | La función histórica y las 60 sendas ya están en `docs/lore/03_GREMIOS.md` y `04_DOCTRINAS_Y_SENDAS.md`. Solo oficio o gremio (`AGENTS.md` §3) | `guide/LoreCatalog`, idiomas | Nulo |
-| ECO-1 | `tower_core`, `shrine_sigil` y `warlord_medallion` no tienen receta | `docs/BALANCE.md`, recetas y botín | Nulo |
+| ECO-1 | `tower_core`, `shrine_sigil` y `warlord_medallion` no tienen receta (pero sí usos en Java: núcleo de arma y mejora de frascos) | `docs/BALANCE.md`, recetas y botín | Nulo |
 | ECO-2 | Los contratos no se encadenan | `contract/ContractRules`, recetas | Medio |
 | STR-4 | No existe | `world/`, estado persistente (n) | Bajo |
 | HAB-1 | Las 10 habilidades ya tienen hitos 10–50; sería contenido encima, no sustitución | `logic/SkillMilestones` | Medio |

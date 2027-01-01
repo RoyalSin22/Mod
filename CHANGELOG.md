@@ -5,6 +5,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Documentación (ECO-1, inventario de materiales)
+- Nuevo `docs/ECO1_INVENTARIO_MATERIALES.md`: fuentes y usos de 30 materiales, extraídos del código y los datos. Sin cambios de juego.
+- Deja anotados, sin corregir: la ficha de expedición no tiene fuente, el primer Eclipse depende de Damnorath y las tiradas extra de
+  botín pueden saltarse el filtro de la Niebla. Sin probar en partida.
+
 ### Corregido (V103: Dualidad, Vacío, Reacción, Colapso, Eco y Forma)
 - **Dualidad** cura como mucho 4 de vida por aliado y pulso (cambio de equilibrio; antes no tenía tope).
 - **Vacío** se centra a los pies de la criatura hostil a la que apuntas (hasta 16 bloques). Sin ella, donde termina la mirada, como antes.
