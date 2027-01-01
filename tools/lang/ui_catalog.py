@@ -2052,6 +2052,7 @@ list_header¦Frases disponíveis:¦Phrases disponibles :¦Verfügbare Phrasen:
 add('contract.aptitudes.', """
 kind.soul_fog¦Convocar a Névoa das Almas¦Convoquer la Brume des âmes¦Seelennebel herbeirufen
 kind.camp_clear¦Limpe um acampamento de¦Nettoyez un camp de¦Säubere ein Lager von
+kind.trophy¦Entrega de sobra¦Livraison d'un surplus¦Abgabe von Überschuss
 line_camp_clear¦[%s] Limpe um acampamento de %s ×%s¦[%s] Nettoyez un camp de %s ×%s¦[%s] Säubere ein Lager von %s ×%s
 camp_type.hunter¦caçadores¦chasseurs¦Jägern
 camp_type.warlock¦bruxos¦sorciers¦Hexern

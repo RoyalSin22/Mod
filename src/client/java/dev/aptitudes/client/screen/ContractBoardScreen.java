@@ -65,7 +65,8 @@ public final class ContractBoardScreen extends HandledScreen<ContractBoardScreen
 			Row row = shown.active().get(i);
 			boolean done = row.progress() >= row.goal();
 			addAction("abandon", ACTIVE_X + PAD, i, ACTION_W, ContractActionPayload.ABANDON, row.index(), true);
-			if (row.kind() == ContractRules.Kind.DELIVERY.ordinal()) {
+			ContractRules.Kind[] kinds = ContractRules.Kind.values();
+			if (ContractRules.isHandIn(kinds[Math.clamp(row.kind(), 0, kinds.length - 1)])) {
 				addAction("deliver", ACTIVE_X + PAD + 60, i, ACTION_W, ContractActionPayload.DELIVER, row.index(), !done);
 			}
 			addAction("claim", ACTIVE_X + CARD_W - PAD - ACTION_W, i, ACTION_W,

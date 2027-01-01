@@ -131,7 +131,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | LOR-5 | Lore | Documento único de coherencia: Hoguera, élites, manchas, Vasos, dos roles, Amenaza | Sin hacer | Claude | No | P2 | — |
 | LOR-6 | Lore | Documentos y reliquias por rol | Sin hacer | Claude | No | P3 | LOR-5 |
 | ECO-1 | Economía | Inventario de fuentes y usos de cada material | **Hecho** (2026-12-27): `docs/ECO1_INVENTARIO_MATERIALES.md`; sin probar en partida | Claude | No | P2 | — |
-| ECO-2 | Economía | Usos para sobrantes, trofeos y contratos encadenados; sin monedas nuevas | Sin hacer | Claude | Sí | P3 | ECO-1 |
+| ECO-2 | Economía | Usos para sobrantes, trofeos y contratos encadenados; sin monedas nuevas | **Hecho salvo los contratos encadenados** (aplazados); sin probar en partida | Claude | Sí | P3 | ECO-1 |
 | STR-4 | Estructuras | Restauración de estructuras | Sin hacer | Claude | Sí (concepto) | P3 | STR-1 |
 | HAB-1 | Habilidades | Variantes nuevas en los hitos 40 y 50 | Sin hacer | Claude | No | P3 | QA-2 |
 | PRO-1 | Progresión | Presentar mejor los niveles 25–50 | Sin hacer | Codex | No | P3 | UI-1 |
