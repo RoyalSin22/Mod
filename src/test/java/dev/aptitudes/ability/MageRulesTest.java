@@ -111,4 +111,19 @@ class MageRulesTest {
 		m.add(-50);
 		assertEquals(0, m.charges());
 	}
+
+	@Test
+	void concatenationProgressCountsDistinctRecentCasts() {
+		ConcatTracker t = new ConcatTracker();
+		assertEquals(0, t.progress(0));
+		t.record("a", 0);
+		t.record("a", 10);
+		t.record("b", 20);
+		assertEquals(2, t.progress(20));
+		assertEquals(1, t.progress(175)); // «a» (último en el tick 10) ya salió de la ventana
+		t.record("c", 30);
+		assertEquals(3, t.progress(10_000)); // la gratis pendiente no caduca
+		t.take();
+		assertEquals(0, t.progress(10_000));
+	}
 }

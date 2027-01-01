@@ -244,4 +244,13 @@ public final class MonkKit {
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
 	}
+
+	/** ROL-1: Combinación, Eco de puño y Cuerpo sereno. */
+	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		KitSupport.pip(p, out, N + "2", s == null ? 0 : MonkRules.shownCombo(s.combo, s.lastHit, now), MonkRules.COMBO_HIT);
+		KitSupport.pip(p, out, N + "9", s == null ? 0 : s.hits, MonkRules.ECHO_EVERY);
+		KitSupport.pip(p, out, N + "5", MonkRules.sereneActive(now, s == null ? -100_000 : s.lastHurt) ? 1 : 0, 1);
+	}
 }

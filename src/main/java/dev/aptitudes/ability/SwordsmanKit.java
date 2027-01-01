@@ -263,4 +263,12 @@ public final class SwordsmanKit {
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
 	}
+
+	/** ROL-1: Racha de victorias y Desenvainado listo. */
+	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		KitSupport.pip(p, out, N + "5", s != null && windowOpen(now, s.lastKill + SwordsmanRules.STREAK_WINDOW_TICKS) ? s.streak : 0, SwordsmanRules.STREAK_MAX);
+		KitSupport.pip(p, out, N + "9", SwordsmanRules.sheathed(s == null ? -100_000 : s.lastAttack, now) ? 1 : 0, 1);
+	}
 }

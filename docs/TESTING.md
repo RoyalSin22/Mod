@@ -2711,3 +2711,15 @@ Los casos 15 y 17 necesitan dificultad distinta de pacífica: el Gran Osario es 
 - FIX-05: completo (necesita dos jugadores).
 - FIX-06: Paso sombrío, Garfio, Propulsores, Estocada, Patada voladora, Abalanzarse y Salto de espadachín.
 - FIX-08: brotes replantados y XP de rol por brotes.
+
+## ROL-1: recursos de nodos en el HUD (sin probar)
+
+Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprendido desde J:
+
+1. **Contadores:** Libro mayor (gasta esmeraldas), Filo perfecto (golpea 9 veces), Combinación y Eco del Monje, Racha (dos muertes
+   seguidas), Concatenación (3 activas distintas en 8 s), Contrapunto (3 canciones distintas en 10 s). Suben, se llenan y se vacían
+   cuando se gasta o caduca el efecto.
+2. **Bonos armados:** Desenvainado, Flujo estacional, Cuerpo sereno y Pulso aparecen tras la espera indicada en su nodo; Cazador
+   paciente y Raíz profunda al quedarse quieto; Sombra persistente al acabar la invisibilidad.
+3. **Dos roles (p. ej., Monje y Bardo), escala de interfaz grande:** todos los indicadores se ven; la segunda fila no tapa otros
+   elementos del HUD.

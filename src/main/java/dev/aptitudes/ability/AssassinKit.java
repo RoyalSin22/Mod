@@ -255,4 +255,10 @@ public final class AssassinKit {
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
 	}
+
+	/** ROL-1: golpe de Sombra persistente listo. */
+	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		State s = STATES.get(p.getUuid());
+		KitSupport.pip(p, out, N + "5", s != null && windowOpen(KitSupport.now(p), s.persistentUntil) ? 1 : 0, 1);
+	}
 }

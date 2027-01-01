@@ -218,4 +218,10 @@ public final class WeaponSummonerKit {
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
 	}
+
+	/** ROL-1: golpes hacia el Filo perfecto. */
+	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		State s = STATES.get(p.getUuid());
+		KitSupport.pip(p, out, N + "7", s == null ? 0 : s.hits, WeaponSummonerRules.PERFECT_EVERY);
+	}
 }
