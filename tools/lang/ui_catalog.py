@@ -1179,6 +1179,7 @@ mech.crescendo¦Crescendo! Um final para seus aliados¦Crescendo ! Un final pour
 
 add('mech.aptitudes.', """
 overdrive_on¦Sobrecarga %ss¦Surrégime %ss¦Überlastung %ss
+seconds¦%ss¦%ss¦%ss
 day¦Dia: cura¦Jour : soin¦Tag: Heilung
 night¦Noite: +dano¦Nuit : +dégâts¦Nacht: +Schaden
 tiger¦Tigre¦Tigre¦Tiger

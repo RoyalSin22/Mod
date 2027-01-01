@@ -46,7 +46,7 @@ public final class SynergyHud {
 	static void draw(DrawContext ctx) {
 		long now = Util.getMeasuringTimeMs();
 		int x = 0;
-		int y = ROW_Y;
+		int y = ROW_Y - AbilityHud.mechanicExtraHeight();
 
 		for (int i = 0; i < 5; i++) {
 			Long activeUntil = ACTIVE_UNTIL.get(i);

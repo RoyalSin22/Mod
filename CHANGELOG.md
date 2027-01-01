@@ -1612,6 +1612,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   se movieron sin reescribirlos a sus `references/`.
 - `tools/agents/agent_docs.py` copia y comprueba las guías; el CI ejecuta `--check`.
 
+### Añadido (ROL-1: recursos de nodos en el HUD; sin probar en partida)
+- El HUD muestra contadores, bonos preparados, pasivas con recarga y los segundos de las formas y ventanas de los nodos
+  de 14 roles. El Domador no guarda ningún estado que mostrar. Como mucho 3 por rol, además del recurso base.
+- Los recursos base van primero; si la fila no cabe, continúa hacia arriba (antes se descartaba lo que sobraba) y suben
+  los indicadores de piedra angular y sinergia. Solo visibilidad: no cambia ninguna cifra.
+
 ### Añadido (ECO-2, usos para sobrantes)
 - La **Ficha de expedición** se fabrica en la Mesa del gremio (1 brújula, 2 fragmentos de alma y 2 papeles). Antes no tenía fuente.
 - El **Damnorath** sale siempre, 1 por cofre, en el cofre de la cámara de diamante del Custodio (antes ≈10 %).

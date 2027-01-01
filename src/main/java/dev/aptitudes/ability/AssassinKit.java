@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.Entity;
@@ -216,6 +218,15 @@ public final class AssassinKit {
 			}
 			s.wasInvisible = invisible;
 		}
+	}
+
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "5") > 0) out.add(Resource.timer(N + "5", seconds(now, s.persistentUntil)));
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.veilUntil)));
+		if (s != null && RoleManager.activeRank(p, N + "10") > 0) out.add(Resource.timer(N + "10", seconds(now, s.nightUntil)));
 	}
 
 	public static void forget(ServerPlayerEntity p) {
