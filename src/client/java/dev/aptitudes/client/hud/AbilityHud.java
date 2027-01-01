@@ -15,6 +15,7 @@ import dev.aptitudes.client.screen.HudConfigScreen;
 import dev.aptitudes.client.screen.NodeIconRenderer;
 import dev.aptitudes.client.screen.UiStyle;
 import dev.aptitudes.logic.AbilityHudLayout;
+import dev.aptitudes.logic.HudResourceRules;
 import dev.aptitudes.logic.HudMotion;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleNode;
@@ -50,6 +51,8 @@ public final class AbilityHud {
 	private static final int BAR_W = 92;
 	private static final int KEY_Y = -9;
 	private static final int MECHANIC_Y = -24;
+	private static final int MECHANIC_ROW = 15;
+	private static final int MECHANIC_GAP = 6;
 
 	/** Orden visual de las ranuras y separación de grupos. */
 	private static final int[] ORDER = {0, 1, 2, 3, AbilityManager.SIGNATURE_SLOT, AbilityManager.ULTIMATE_SLOT,
@@ -144,7 +147,7 @@ public final class AbilityHud {
 		}
 		var layout = barLayout(w, h);
 		boolean showMechanic = cfg.showMechanic && !cfg.hudMinimal && !mechanics.isEmpty();
-		int above = Math.max(showMechanic ? 1 - MECHANIC_Y : -KEY_Y, Math.max(KeystoneHud.occupiedAbove(), SynergyHud.occupiedAbove()));
+		int above = Math.max(showMechanic ? 1 - MECHANIC_Y + mechanicExtraHeight() : -KEY_Y, Math.max(KeystoneHud.occupiedAbove(), SynergyHud.occupiedAbove()));
 		int top = layout.y() - (int) Math.ceil(above * layout.scale());
 		return new AbilityHudLayout(layout.x(), layout.y(), layout.scale(), layout.left(), top, layout.right(), layout.bottom());
 	}
@@ -290,14 +293,20 @@ public final class AbilityHud {
 
 	// --------------------------------------------------------- Mecánica
 
-	/** Iconos de la mecánica sobre la barra: pips de acumulación o el estado con nombre. */
+	/** Iconos de la mecánica sobre la barra: pips de acumulación o el estado con nombre; lo que no cabe salta hacia arriba. */
 	private static void renderMechanics(DrawContext ctx, TextRenderer text) {
+		List<MechanicPayload.Entry> shown = shownMechanics();
+		int[] rows = mechanicRows(text, shown);
 		int x = 0;
-		int y = MECHANIC_Y;
-		for (MechanicPayload.Entry e : mechanics) {
-			if (x + 22 >= barWidth()) break;
+		int row = 0;
+		for (int index = 0; index < shown.size(); index++) {
+			MechanicPayload.Entry e = shown.get(index);
 			RoleNode node = RoleTree.get(e.node());
-			if (node == null) continue;
+			if (rows[index] != row) {
+				row = rows[index];
+				x = 0;
+			}
+			int y = MECHANIC_Y - row * MECHANIC_ROW;
 			int color = 0xFF000000 | node.role().color();
 			ctx.fill(x - 1, y - 1, x + 13, y + 13, 0xC0000000);
 			ctx.drawBorder(x - 1, y - 1, 14, 14, color);
@@ -307,8 +316,7 @@ public final class AbilityHud {
 			NodeIconRenderer.draw(ctx, node, 0, 0);
 			ctx.getMatrices().pop();
 			int px = x + 16;
-			int available = barWidth() - px;
-			if (e.max() > 0 && e.max() <= available / 7) {
+			if (usesPips(e)) {
 				for (int i = 0; i < e.max(); i++) {
 					boolean on = i < e.value();
 					int c = on ? (e.value() >= e.max() ? 0xFFFFE082 : color) : 0xFF2A2A34;
@@ -317,15 +325,43 @@ public final class AbilityHud {
 					px += 7;
 				}
 			} else {
-				Text label = e.max() > 0 ? Text.literal(e.value() + "/" + e.max())
-						: e.label().isEmpty() ? Text.empty()
-						: e.value() > 0 ? Text.translatable(e.label(), e.value()) : Text.translatable(e.label());
-				Text fitted = UiStyle.fit(text, label, (int) (available / 0.7f));
-				small(ctx, text, fitted, px, y + 4, color);
-				px += (int) (text.getWidth(fitted) * 0.7f) + 2;
+				small(ctx, text, mechanicLabel(text, e), px, y + 4, color);
 			}
-			x = px + 6;
+			x += mechanicWidth(text, e) + MECHANIC_GAP;
 		}
+	}
+
+	/** Entradas con un nodo conocido; las demás no ocupan sitio. */
+	private static List<MechanicPayload.Entry> shownMechanics() {
+		return mechanics.stream().filter(e -> RoleTree.get(e.node()) != null).toList();
+	}
+
+	private static boolean usesPips(MechanicPayload.Entry e) {
+		return e.max() > 0 && e.max() <= (barWidth() - 16) / 7;
+	}
+
+	private static Text mechanicLabel(TextRenderer text, MechanicPayload.Entry e) {
+		Text label = e.max() > 0 ? Text.literal(e.value() + "/" + e.max())
+				: e.label().isEmpty() ? Text.empty()
+				: e.value() > 0 ? Text.translatable(e.label(), e.value()) : Text.translatable(e.label());
+		return UiStyle.fit(text, label, (int) ((barWidth() - 16) / 0.7f));
+	}
+
+	private static int mechanicWidth(TextRenderer text, MechanicPayload.Entry e) {
+		return 16 + (usesPips(e) ? 7 * e.max() : (int) (text.getWidth(mechanicLabel(text, e)) * 0.7f) + 2);
+	}
+
+	private static int[] mechanicRows(TextRenderer text, List<MechanicPayload.Entry> shown) {
+		int[] widths = shown.stream().mapToInt(e -> mechanicWidth(text, e)).toArray();
+		return HudResourceRules.rows(widths, MECHANIC_GAP, barWidth());
+	}
+
+	/** Altura que añaden las filas de recursos por encima de la primera (0 si la mecánica no se dibuja). */
+	static int mechanicExtraHeight() {
+		ClientConfig cfg = ClientConfig.get();
+		if (!cfg.showMechanic || cfg.hudMinimal) return 0;
+		int[] rows = mechanicRows(MinecraftClient.getInstance().textRenderer, shownMechanics());
+		return rows.length == 0 ? 0 : rows[rows.length - 1] * MECHANIC_ROW;
 	}
 
 	// ------------------------------------------------------------ Barras

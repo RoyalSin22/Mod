@@ -40,13 +40,13 @@ public final class SynergyHud {
 	}
 
 	static int occupiedAbove() {
-		return ACTIVE_UNTIL.isEmpty() ? 0 : -ROW_Y;
+		return ACTIVE_UNTIL.isEmpty() ? 0 : -ROW_Y + AbilityHud.mechanicExtraHeight();
 	}
 
 	static void draw(DrawContext ctx) {
 		long now = Util.getMeasuringTimeMs();
 		int x = 0;
-		int y = ROW_Y;
+		int y = ROW_Y - AbilityHud.mechanicExtraHeight();
 
 		for (int i = 0; i < 5; i++) {
 			Long activeUntil = ACTIVE_UNTIL.get(i);
