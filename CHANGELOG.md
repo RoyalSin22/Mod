@@ -5,12 +5,6 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
-### Añadido (ROL-1: recursos de nodos en el HUD; sin probar en partida)
-- Indicadores para 11 roles: Mago (Concatenación, Maná cristalizado), Asesino (Sombra persistente), Herbolista (Raíz profunda),
-  Espadachín (Racha, Desenvainado), Druida (Flujo estacional), Mercader (Libro mayor), Monje (Combinación, Eco de puño, Cuerpo sereno),
-  Pistolero (Pulso de tirador), Invocador de armas (Filo perfecto), Cazador (Cazador paciente) y Bardo (Estribillo, Contrapunto).
-- Si no caben en una fila, siguen en otra por encima (antes se descartaban). Solo visibilidad: no cambia ninguna cifra.
-
 ### Corregido (V103: Dualidad, Vacío, Reacción, Colapso, Eco y Forma)
 - **Dualidad** cura como mucho 4 de vida por aliado y pulso (cambio de equilibrio; antes no tenía tope).
 - **Vacío** se centra a los pies de la criatura hostil a la que apuntas (hasta 16 bloques). Sin ella, donde termina la mirada, como antes.
@@ -1612,6 +1606,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Nueve skills por área en `.agents/skills/` (copiadas en `.claude/skills/`); la tabla de sistemas, las pruebas y los pendientes
   se movieron sin reescribirlos a sus `references/`.
 - `tools/agents/agent_docs.py` copia y comprueba las guías; el CI ejecuta `--check`.
+
+### Añadido (ROL-1: recursos de nodos en el HUD; sin probar en partida)
+- Indicadores para 11 roles: Mago (Concatenación, Maná cristalizado), Asesino (Sombra persistente), Herbolista (Raíz profunda),
+  Espadachín (Racha, Desenvainado), Druida (Flujo estacional), Mercader (Libro mayor), Monje (Combinación, Eco de puño, Cuerpo sereno),
+  Pistolero (Pulso de tirador), Invocador de armas (Filo perfecto), Cazador (Cazador paciente) y Bardo (Estribillo, Contrapunto).
+- Si no caben en una fila, siguen en otra por encima (antes se descartaban). Solo visibilidad: no cambia ninguna cifra.
 
 ## [1.4.0] — 2026-11-06
 
