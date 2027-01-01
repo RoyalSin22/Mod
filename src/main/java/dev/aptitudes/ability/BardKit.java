@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.party.PartyManager;
 import dev.aptitudes.role.Role;
@@ -212,6 +214,19 @@ public final class BardKit {
 			int allies = (int) Targeting.playersAround(p, CHOIR_RADIUS).stream().filter(a -> a != p).count();
 			double mana = choirMana(rank, allies);
 			if (mana > 0) KitSupport.addEnergy(p, mana);
+		}
+	}
+
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s == null) return;
+		if (RoleManager.activeRank(p, N + "2") > 0 && s.refrain) out.add(Resource.ready(N + "2"));
+		if (RoleManager.activeRank(p, N + "9") > 0) {
+			int left = seconds(now, s.counterUntil);
+			int songs = (int) s.recent.values().stream().filter(at -> now - at <= COUNTER_WINDOW_TICKS).count();
+			out.add(left > 0 ? Resource.timer(N + "9", left) : Resource.counter(N + "9", songs, COUNTER_SONGS));
 		}
 	}
 

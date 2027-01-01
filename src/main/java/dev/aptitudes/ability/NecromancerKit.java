@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
 import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.LivingEntity;
@@ -214,6 +215,12 @@ public final class NecromancerKit {
 			}
 			ParticleFx.ring(p.getServerWorld(), p.getPos().add(0, 0.2, 0), AURA_RADIUS, ParticleTypes.SOUL_FIRE_FLAME, 20);
 		}
+	}
+
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		long now = KitSupport.now(p);
+		if (RoleManager.activeRank(p, N + "7") > 0) out.add(Resource.save(N + "7", now >= RESURGE_READY.getOrDefault(p.getUuid(), 0L)));
 	}
 
 	public static void forget(ServerPlayerEntity p) {

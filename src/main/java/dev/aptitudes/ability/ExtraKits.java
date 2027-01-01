@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules;
+import dev.aptitudes.logic.HudResourceRules.Resource;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.server.MinecraftServer;
@@ -40,15 +42,34 @@ public final class ExtraKits {
 		TamerKit.registerAll();
 	}
 
-	/** V99: recursos de los nodos de los pilotos que se muestran junto a la mecánica del rol en el HUD (solo si están activos). */
+	/** V99 y ROL-1: recursos de los nodos que se muestran junto a la mecánica del rol en el HUD (solo si valen algo). */
 	public static void hud(ServerPlayerEntity p, dev.aptitudes.role.Role role, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
+		java.util.List<Resource> found = new java.util.ArrayList<>();
 		switch (role) {
 			case BERSERKER -> BerserkerKit.hud(p, out);
 			case PALADIN -> PaladinKit.hud(p, out);
 			case ELEMENTALIST -> ElementalistKit.hud(p, out);
 			case SHAPESHIFTER -> ShapeshifterKit.hud(p, out);
 			case ENGINEER -> EngineerKit.hud(p, out);
+			case MAGE -> MageKit.hud(p, found);
+			case ASSASSIN -> AssassinKit.hud(p, found);
+			case HERBALIST -> HerbalistKit.hud(p, found);
+			case LANCER -> LancerKit.hud(p, found);
+			case SWORDSMAN -> SwordsmanKit.hud(p, found);
+			case NECROMANCER -> NecromancerKit.hud(p, found);
+			case DRUID -> DruidKit.hud(p, found);
+			case MERCHANT -> MerchantKit.hud(p, found);
+			case MONK -> MonkKit.hud(p, found);
+			case GUNSLINGER -> GunslingerKit.hud(p, found);
+			case WEAPON_SUMMONER -> WeaponSummonerKit.hud(p, found);
+			case HUNTER -> HunterKit.hud(p, found);
+			case BARD -> BardKit.hud(p, found);
+			case WARLOCK -> WarlockKit.hud(p, found);
 			default -> { }
+		}
+		for (Resource r : HudResourceRules.top(found)) {
+			String label = r.kind() == HudResourceRules.Kind.TIMER ? "mech.aptitudes.seconds" : "";
+			out.add(new dev.aptitudes.network.MechanicPayload.Entry(r.node(), r.value(), r.max(), label));
 		}
 	}
 

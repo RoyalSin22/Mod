@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleData;
 import dev.aptitudes.role.RoleManager;
@@ -262,6 +264,17 @@ public final class MageKit {
 		AbilityManager.sendEnergy(p, false);
 		Targeting.burst(p.getServerWorld(), ParticleTypes.SMOKE, p, 20, 0.6);
 		KitSupport.sound(p, SoundEvents.BLOCK_BEACON_DEACTIVATE, 1.2f);
+	}
+
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "5") > 0 && s.concat.ready()) out.add(Resource.ready(N + "5"));
+		if (s != null && RoleManager.activeRank(p, N + "9") > 0) out.add(Resource.counter(N + "9", s.crystal.charges(), CRYSTAL_MAX_CHARGES));
+		if (s != null && RoleManager.activeRank(p, N + "4") > 0) out.add(Resource.timer(N + "4", seconds(now, s.mirrorUntil)));
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.pureUntil)));
+		if (RoleManager.activeRank(p, N + "7") > 0) out.add(Resource.save(N + "7", s == null || now >= s.emergencyReadyAt));
 	}
 
 	public static void forget(ServerPlayerEntity p) {
