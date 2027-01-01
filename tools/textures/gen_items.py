@@ -1233,10 +1233,11 @@ def main():
     # Si se reactiva el vóxel o se añade un modelo de Blockbench: genera el modelo y vuelve a ejecutar este script.
     models = Path(folder).parent.parent / 'models' / 'item'
     for name, (tpl, colors) in ITEMS.items():
-        art = weapon_art.override(name) or hd_items.override(name)
+        weapon = weapon_art.override(name)
+        art = weapon or hd_items.override(name)
         img = art or render(T[tpl], colors)
         stale = Path(folder) / f'{name}_hd.png'
-        if art is not None and art.size[0] > weapon_art.GUI_SIZE:
+        if weapon is not None and weapon.size[0] > weapon_art.GUI_SIZE:
             if (models / f'{name}_3d.json').exists():
                 art.save(stale)  # textura del modelo 3D de la mano (V75: 64×64)
             elif stale.exists():

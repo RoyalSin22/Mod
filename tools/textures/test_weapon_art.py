@@ -150,10 +150,33 @@ class WeaponArtTest(unittest.TestCase):
     def test_downscale_keeps_hard_edges_and_shrinks_to_the_gui_size(self):
         big = weapon_art.normalize(fake_ai_sword(), size=64)
         small = weapon_art.downscale(big)
-        self.assertEqual(small.size, (32, 32))
+        self.assertEqual(small.size, (32, 32), 'icono nítido al doble de vanilla (decisión del autor)')
         self.assertEqual({small.getpixel((x, y))[3] for x in range(32) for y in range(32)}, {0, 255})
         self.assertEqual(weapon_art.downscale(small).size, (32, 32), 'ya reducida: no cambia')
         self.assertEqual(weapon_art.validate(small)[0], [])
+
+    def test_downscale_picks_existing_colors_and_keeps_thin_parts(self):
+        big = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+        big.putpixel((0, 0), (200, 0, 0, 255))
+        big.putpixel((1, 0), (200, 0, 0, 255))
+        big.putpixel((0, 1), (0, 0, 200, 255))
+        big.putpixel((1, 1), (0, 0, 200, 255))          # bloque de 2×2 mitad y mitad
+        big.putpixel((4, 0), (10, 20, 30, 255))
+        big.putpixel((4, 1), (10, 20, 30, 255))          # trazo de medio bloque: se conserva
+        big.putpixel((16, 0), (255, 255, 255, 255))      # mota suelta: desaparece
+        small = weapon_art.downscale(big)
+        self.assertIn(small.getpixel((0, 0))[:3], {(200, 0, 0), (0, 0, 200)}, 'sin colores mezclados')
+        self.assertEqual(small.getpixel((2, 0)), (10, 20, 30, 255))
+        self.assertEqual(small.getpixel((8, 0))[3], 0)
+
+    def test_every_weapon_icon_is_32x32(self):
+        items = Path(__file__).resolve().parents[2] / 'src/main/resources/assets/aptitudes/textures/item'
+        names = sorted(p.stem for p in weapon_art.SOURCE.glob('*.png'))
+        self.assertTrue(names)
+        for name in names:
+            icon = Image.open(items / f'{name}.png').convert('RGBA')
+            self.assertEqual(icon.size, (32, 32), name)
+            self.assertEqual(weapon_art.validate(icon)[0], [], name)
 
     def _sheet(self, size, items):
         img = Image.new('RGB', size, (255, 0, 255))

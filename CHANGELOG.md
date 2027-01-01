@@ -1602,6 +1602,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   excepciones están en «Límites conocidos» de `docs/superpowers/specs/2026-12-24-muneco-entrenamiento-design.md`.
 - La regla de lectura tiene prueba (`DummyMeterRulesTest`). **Sin probar en partida.**
 
+### Cambiado (arte: iconos de las armas de evolución más nítidos, 32×32)
+- Los 20 iconos de las armas Maestro siguen en **32×32** (se probó 16×16 y el autor lo descartó). El arte fuente de 64×64 no cambia.
+- La reducción toma un color existente por bloque (sin promediar), conserva las partes finas y limita la paleta a 40 tonos.
+- **Sin probar en partida.** El Astrolabio del Ocaso sigue en 32×32 (no es un arma).
+
+### Mantenimiento (guías para agentes: Claude Code y Codex)
+- `AGENTS.md` pasa de 66 KiB a unos 11 KiB: Codex solo leía los primeros 32 KiB y no veía las reglas ni la política de Git.
+- Nueve skills por área en `.agents/skills/` (copiadas en `.claude/skills/`); la tabla de sistemas, las pruebas y los pendientes
+  se movieron sin reescribirlos a sus `references/`.
+- `tools/agents/agent_docs.py` copia y comprueba las guías; el CI ejecuta `--check`.
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,
