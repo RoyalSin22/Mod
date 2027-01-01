@@ -147,7 +147,7 @@ public final class AbilityHud {
 		}
 		var layout = barLayout(w, h);
 		boolean showMechanic = cfg.showMechanic && !cfg.hudMinimal && !mechanics.isEmpty();
-		int above = Math.max(showMechanic ? 1 - MECHANIC_Y + mechanicExtraHeight() : -KEY_Y, Math.max(KeystoneHud.occupiedAbove(), SynergyHud.occupiedAbove()));
+		int above = Math.max(showMechanic ? 1 - MECHANIC_Y : -KEY_Y, Math.max(KeystoneHud.occupiedAbove(), SynergyHud.occupiedAbove()));
 		int top = layout.y() - (int) Math.ceil(above * layout.scale());
 		return new AbilityHudLayout(layout.x(), layout.y(), layout.scale(), layout.left(), top, layout.right(), layout.bottom());
 	}
@@ -164,7 +164,7 @@ public final class AbilityHud {
 	public static AbilityHudLayout barLayout(int w, int h, int offsetX, int offsetY) {
 		ClientConfig cfg = ClientConfig.get();
 		return AbilityHudLayout.place(w, h, barWidth(), cfg.hudScale, offsetX, offsetY, cfg.preset(),
-				ClientEclipse.active() && ClientEclipse.phase() > 0);
+				ClientEclipse.active() && ClientEclipse.phase() > 0, mechanicExtraHeight());
 	}
 
 	// ----------------------------------------------------- Bloque de estado (antes «barras Souls»)

@@ -40,7 +40,7 @@ public final class SynergyHud {
 	}
 
 	static int occupiedAbove() {
-		return ACTIVE_UNTIL.isEmpty() ? 0 : -ROW_Y + AbilityHud.mechanicExtraHeight();
+		return ACTIVE_UNTIL.isEmpty() ? 0 : -ROW_Y;
 	}
 
 	static void draw(DrawContext ctx) {

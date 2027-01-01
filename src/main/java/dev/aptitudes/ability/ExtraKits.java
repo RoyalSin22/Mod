@@ -42,6 +42,19 @@ public final class ExtraKits {
 		TamerKit.registerAll();
 	}
 
+	private static final java.util.Map<java.util.UUID, Integer> REFRESH = new java.util.HashMap<>();
+
+	/**
+	 * ROL-1: reenvía el HUD en el tick siguiente, cuando los kits ya cambiaron su estado (el envío normal de
+	 * {@link RoleMechanics} ocurre antes). Una sola tarea por jugador y tick, aunque el golpe sea de área.
+	 */
+	private static void refreshHud(ServerPlayerEntity p) {
+		int tick = p.getServer().getTicks();
+		Integer last = REFRESH.put(p.getUuid(), tick);
+		if (last != null && last == tick) return;
+		AbilityState.schedule(p.getServer(), 1, () -> RoleMechanics.sync(p));
+	}
+
 	/** V99 y ROL-1: recursos de los nodos que se muestran junto a la mecánica del rol en el HUD (solo si valen algo). */
 	public static void hud(ServerPlayerEntity p, dev.aptitudes.role.Role role, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
 		java.util.List<Resource> found = new java.util.ArrayList<>();
@@ -104,6 +117,7 @@ public final class ExtraKits {
 		MonkKit.onHurt(p, amount);
 		ElementForm.onHurt(p, source, amount); // V103: Forma de Fuego
 		amount = SwordsmanKit.incoming(p, source, amount);
+		refreshHud(p); // salvavidas y escudos que se gastan al recibir daño
 		return SwordsmanKit.lethal(p, amount);
 	}
 
@@ -124,6 +138,7 @@ public final class ExtraKits {
 		ElementalistKit.afterOutgoing(p, target, direct, damage);
 		GunslingerKit.afterOutgoing(p, target, direct, damage);
 		if (!dummy) TamerKit.afterOutgoing(p, target, direct, damage);
+		refreshHud(p);
 	}
 
 	/** Multiplicador del coste de maná de la activa {@code nodeId}. */
@@ -161,6 +176,7 @@ public final class ExtraKits {
 		ShapeshifterKit.onCast(p, key);
 		BardKit.onCast(p, key);
 		WarlockKit.onCast(p, key);
+		refreshHud(p);
 	}
 
 	public static void onKill(ServerPlayerEntity p, LivingEntity victim) {
@@ -172,6 +188,7 @@ public final class ExtraKits {
 		HunterKit.onKill(p, victim);
 		BardKit.onKill(p, victim);
 		WarlockKit.onKill(p, victim);
+		refreshHud(p);
 	}
 
 	/** Un esbirro de {@code owner} ha matado a {@code victim} (Banquete). */
@@ -230,5 +247,6 @@ public final class ExtraKits {
 		BardKit.forget(p);
 		WarlockKit.forget(p);
 		TamerKit.forget(p);
+		REFRESH.remove(p.getUuid());
 	}
 }

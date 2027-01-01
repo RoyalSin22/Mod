@@ -2692,4 +2692,7 @@ La lista por rol está en `docs/superpowers/specs/2026-12-28-rol1-recursos-visib
 3. **Salvavidas:** Voluntad de acero o Letargo: rombo lleno; tras saltar, vacío hasta que recarga.
 4. **Dos roles:** la segunda fila sale encima, sin tapar piedra angular ni sinergia, también a 426×240 y en el editor del HUD.
 5. **Minimalista o mecánica oculta:** no se ve la fila y los demás indicadores no suben.
+6. **Preset «Centrado» con poca altura** (p. ej. 1080p con escala de interfaz 4): limitación conocida, la segunda fila
+   puede rozar la mira; anota si molesta.
+7. **Refresco:** gasta Concatenación o Libro mayor: el rombo se apaga al instante, no un segundo después.
 

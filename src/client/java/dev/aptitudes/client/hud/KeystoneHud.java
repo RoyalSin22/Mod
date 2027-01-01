@@ -31,7 +31,7 @@ public final class KeystoneHud {
 	}
 
 	static int occupiedAbove() {
-		return entries.isEmpty() ? 0 : -ROW_Y + AbilityHud.mechanicExtraHeight();
+		return entries.isEmpty() ? 0 : -ROW_Y;
 	}
 
 	static void draw(DrawContext ctx) {

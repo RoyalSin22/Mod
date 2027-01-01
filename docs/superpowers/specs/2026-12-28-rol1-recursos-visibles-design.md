@@ -97,7 +97,7 @@ desconectaría al cliente). Prioridad: listo > contador > tiempo > salvavidas. S
 - Cada `<Rol>Kit` afectado gana un `hud(...)` que solo **lee** su estado (no lo crea), registrado en `ExtraKits.hud`.
 - `RoleMechanics.sync`: recursos base primero, nodos después.
 - `AbilityHud`: salto de fila; `KeystoneHud` y `SynergyHud` desplazados; el editor del HUD cuenta la altura extra.
-- El HUD se refresca como hoy: cada segundo y al golpear, matar o lanzar (retraso máximo de 1 s).
+- El HUD se refresca cada segundo y, además, en el tick siguiente a golpear, recibir daño, matar o lanzar.
 
 ## 6. Pruebas y límites
 
