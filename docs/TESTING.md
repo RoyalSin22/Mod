@@ -2680,3 +2680,34 @@ Prueba automática: `logic/DummyMeterRulesTest` (lectura) y `world/GuildRecipeRe
    ataque). Sin enemigos cerca, le pegan y la lectura sale a su dueño. Invoca o acerca un monstruo y pégate con él: en menos de un
    segundo dejan el muñeco y te defienden. Aléjate más de 16 bloques: lo sueltan y los que te siguen vuelven contigo.
 9. **Efectos:** con Espejo no puedes copiar su forma, y el efecto de Infestación no se le aplica.
+
+## Resultados en partida (autor, 2026-12-26)
+
+Un solo jugador, mundo nuevo superplano. El autor informó los resultados por tanda; no se adjuntaron registros ni capturas, y no se
+anotó el commit exacto del JAR usado. «Pasa» vale solo para lo descrito en cada caso. Esta sección actualiza las marcas «sin probar»
+de los apartados anteriores únicamente en esos casos.
+
+| Caso | Bloque | Qué se comprobó | Resultado |
+|---|---|---|---|
+| 1–5 | Maestro del Druida (PR 53) | Sin crecer +0; árbol +1; roble oscuro 2×2 +1; tronco puesto a mano +0; salir y volver conserva y suma | Pasa |
+| 1–3 | FIX-07 | La sinergia Y4 aparece, desaparece y vuelve con la Armadura Ascendida | Pasa |
+| 4–6 | FIX-08 (Herbolista) | La misma amapola en bucle no suma; flores naturales y trigo maduro suman | Pasa |
+| 7–9 | FIX-06 | Parpadeo con y sin esquiva de senda, y su tooltip | Pasa |
+| 10–13 | FIX-02 | Carnicería en el remate, espera de 20 s y prioridad del rol principal | Pasa |
+| 14 | FIX-04 | El Estus cuenta como objeto, no como curación de apoyo | Pasa |
+| 15 | FIX-01 | El golpe letal cuenta para el trofeo del Gran Osario | Pasa |
+| 16 | FIX-03 | Aviso de `modSpawnScale` en el texto de la opción | Pasa |
+| 17–21 | BES-1 | Carta bloqueada sin muertes y revelado por rareza (excepcional, común, raro, guardián) | Pasa |
+
+Los casos 15 y 17 necesitan dificultad distinta de pacífica: el Gran Osario es hostil y en pacífico desaparece.
+
+**Sin probar:**
+
+- Maestro del Druida: árbol de un dueño desconectado.
+- FIX-01: umbral exacto y daño de las invocaciones.
+- FIX-02: paso a la piedra del rol secundario y plantillas Sobrecarga, Detonación, Contagio, Legión y Fortuna.
+- FIX-03: aviso en el registro al cargar la configuración.
+- FIX-04: bono de la postura de Apoyo al curar a un aliado y Drenaje de almas.
+- FIX-05: completo (necesita dos jugadores).
+- FIX-06: Paso sombrío, Garfio, Propulsores, Estocada, Patada voladora, Abalanzarse y Salto de espadachín.
+- FIX-08: brotes replantados y XP de rol por brotes.
