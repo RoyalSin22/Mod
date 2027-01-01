@@ -1,6 +1,6 @@
 # Colaboración entre Claude, Codex y ChatGPT con GitHub como punto común
 
-Fecha: 2027-01-01 · Estado: **pendiente de aprobación del autor** · Revisión base: `23adc7b`
+Fecha: 2027-01-01 · Estado: **aprobado por el autor el 2027-01-01** · Revisión base: `23adc7b`
 
 ## Intención
 
