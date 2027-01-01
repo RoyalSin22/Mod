@@ -1607,6 +1607,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   se movieron sin reescribirlos a sus `references/`.
 - `tools/agents/agent_docs.py` copia y comprueba las guías; el CI ejecuta `--check`.
 
+### Añadido (ROL-1, recursos visibles de los otros 15 roles)
+- El HUD muestra las rachas, cargas, golpes preparados y pasivas con recarga de los nodos de 14 roles, y los segundos que
+  quedan de sus formas y ventanas. El Domador no guarda ningún estado que mostrar. Sin cambios de balance.
+- Los recursos base van primero; si la fila no cabe, continúa hacia arriba (y suben los indicadores de piedra angular y
+  sinergia).
+- **Sin probar en partida.**
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,

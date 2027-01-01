@@ -2680,3 +2680,16 @@ Prueba automática: `logic/DummyMeterRulesTest` (lectura) y `world/GuildRecipeRe
    ataque). Sin enemigos cerca, le pegan y la lectura sale a su dueño. Invoca o acerca un monstruo y pégate con él: en menos de un
    segundo dejan el muñeco y te defienden. Aléjate más de 16 bloques: lo sueltan y los que te siguen vuelven contigo.
 9. **Efectos:** con Espejo no puedes copiar su forma, y el efecto de Infestación no se le aplica.
+
+## ROL-1: recursos de nodo en el HUD
+
+La lista por rol está en `docs/superpowers/specs/2026-12-28-rol1-recursos-visibles-design.md` §4.
+
+1. **Mago:** con Concatenación, Maná cristalizado y Reserva de emergencia, comprueba rombos y que como mucho salen tres
+   recursos además del base.
+2. **Tiempos:** activa Lanza ancestral, Forma de huargo o Armería viva: los segundos bajan de uno en uno y desaparecen al
+   acabar (nunca `0s`).
+3. **Salvavidas:** Voluntad de acero o Letargo: rombo lleno; tras saltar, vacío hasta que recarga.
+4. **Dos roles:** la segunda fila sale encima, sin tapar piedra angular ni sinergia, también a 426×240 y en el editor del HUD.
+5. **Minimalista o mecánica oculta:** no se ve la fila y los demás indicadores no suben.
+

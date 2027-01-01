@@ -50,4 +50,5 @@ mientras vale algo, para no llenar la barra.
 
 1. Que el autor juegue los cinco pilotos y confirme si los pips son legibles y si falta algún recurso (los contadores de tiempo no están).
 2. Con la telemetría (V94) comparar a los cinco con la línea base `VANILLA` antes de añadir mecánicas (V101).
-3. Repetir este inventario con los otros 15 roles (los seis de `NewRoles` ya tienen sus recursos en el HUD).
+3. ~~Repetir este inventario con los otros 15 roles.~~ Hecho en ROL-1: lista exacta por rol en
+   `docs/superpowers/specs/2026-12-28-rol1-recursos-visibles-design.md` §4 (sin probar en partida).
