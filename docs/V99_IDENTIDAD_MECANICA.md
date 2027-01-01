@@ -50,5 +50,32 @@ mientras vale algo, para no llenar la barra.
 
 1. Que el autor juegue los cinco pilotos y confirme si los pips son legibles y si falta algún recurso (los contadores de tiempo no están).
 2. Con la telemetría (V94) comparar a los cinco con la línea base `VANILLA` antes de añadir mecánicas (V101).
-3. ~~Repetir este inventario con los otros 15 roles.~~ Hecho en ROL-1: lista exacta por rol en
-   `docs/superpowers/specs/2026-12-28-rol1-recursos-visibles-design.md` §4 (sin probar en partida).
+3. ~~Repetir este inventario con los otros 15 roles.~~ Hecho en ROL-1 (§6). Los seis de `NewRoles` solo tenían en el HUD su mecánica
+   base, no los recursos de sus nodos.
+
+## 6. ROL-1: los otros 15 roles
+
+Criterio aprobado por el autor: **contadores, bonos armados y tiempos**; un indicador solo aparece mientras vale algo.
+Como mucho 3 por rol (listo > contador > tiempo > pasiva), además del recurso base.
+
+| Rol | Contadores | Listo | Segundos | Pasiva (rombo) |
+|---|---|---|---|---|
+| Mago | Concatenación N5 (0–3), Maná cristalizado N9 (0–3) | Concatenación completa | Escudo especular N4, Forma pura N8 | Reserva de emergencia N7 |
+| Asesino | — | — | Sombra persistente N5, Velo N8, Noche eterna N10 | — |
+| Herbolista | — | Raíz profunda N9 | — | Corteza viva N5 |
+| Lancero | — | — | Lanza ancestral N8 | — |
+| Espadachín | Racha N5 (0–5) | — | Estado de flujo N8 | Voluntad de acero N7, Desenvainado N9 |
+| Nigromante | — | — | — | Resurgir N7 |
+| Druida | — | — | Forma de huargo N8 | Letargo N5, Flujo estacional N9 |
+| Mercader | Libro mayor N7 (0–5) | — | Inversión N8 | — |
+| Monje | Combinación N2 (0–3), Eco de puño N9 (0–4) | — | Postura del tigre N8 | Cuerpo sereno N5 |
+| Pistolero | — | — | Doble pistola N8 | Pulso de tirador N9 |
+| Invocador de armas | Filo perfecto N7 (0–10) | — | Armería viva N8 | Hoja de repuesto N5 |
+| Cazador | — | Cazador paciente N7 | Vista de halcón N8 | — |
+| Bardo | Contrapunto N9 (0–3) | Estribillo N2 | Contrapunto N9 activo | — |
+| Brujo | — | — | Ansia N5, Desesperación N7, Forma demoníaca N8 | Desesperación en recarga o lista |
+| Domador | — | — | — | — |
+
+En las pasivas, rombo lleno = disponible o activa; vacío = recargando. Los bonos por inactividad (Desenvainado, Flujo,
+Cuerpo sereno, Pulso) están encendidos casi siempre fuera de combate, por eso tienen la prioridad más baja. El HUD se
+refresca cada segundo y en el tick siguiente a golpear, recibir daño, matar o lanzar.

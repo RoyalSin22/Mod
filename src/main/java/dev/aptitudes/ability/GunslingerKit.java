@@ -188,6 +188,7 @@ public final class GunslingerKit {
 		State s = STATES.get(p.getUuid());
 		long now = KitSupport.now(p);
 		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.doubleUntil)));
+		if (RoleManager.activeRank(p, N + "9") > 0 && pulseReady(now, s == null ? -100_000 : s.lastShot)) out.add(Resource.save(N + "9", true));
 	}
 
 	public static void forget(ServerPlayerEntity p) {

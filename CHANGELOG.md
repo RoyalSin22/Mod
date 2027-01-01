@@ -1612,12 +1612,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   se movieron sin reescribirlos a sus `references/`.
 - `tools/agents/agent_docs.py` copia y comprueba las guías; el CI ejecuta `--check`.
 
-### Añadido (ROL-1, recursos visibles de los otros 15 roles)
-- El HUD muestra las rachas, cargas, golpes preparados y pasivas con recarga de los nodos de 14 roles, y los segundos que
-  quedan de sus formas y ventanas. El Domador no guarda ningún estado que mostrar. Sin cambios de balance.
-- Los recursos base van primero; si la fila no cabe, continúa hacia arriba (y suben los indicadores de piedra angular y
-  sinergia).
-- **Sin probar en partida.**
+### Añadido (ROL-1: recursos de nodos en el HUD; sin probar en partida)
+- El HUD muestra contadores, bonos preparados, pasivas con recarga y los segundos de las formas y ventanas de los nodos
+  de 14 roles. El Domador no guarda ningún estado que mostrar. Como mucho 3 por rol, además del recurso base.
+- Los recursos base van primero; si la fila no cabe, continúa hacia arriba (antes se descartaba lo que sobraba) y suben
+  los indicadores de piedra angular y sinergia. Solo visibilidad: no cambia ninguna cifra.
 
 ## [1.4.0] — 2026-11-06
 

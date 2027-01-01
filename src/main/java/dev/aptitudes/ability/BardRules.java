@@ -89,4 +89,10 @@ public final class BardRules {
 	public static double finaleDamage(double scale) {
 		return FINALE_DAMAGE * scale;
 	}
+
+	/** ROL-1: canciones distintas que cuentan para Contrapunto (llenas mientras dura el bono). Para el HUD. */
+	public static int counterProgress(java.util.Collection<Long> songTicks, long now, boolean active) {
+		if (active) return COUNTER_SONGS;
+		return (int) songTicks.stream().filter(at -> now - at <= COUNTER_WINDOW_TICKS).count();
+	}
 }

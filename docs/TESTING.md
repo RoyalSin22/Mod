@@ -2712,19 +2712,23 @@ Los casos 15 y 17 necesitan dificultad distinta de pacífica: el Gran Osario es 
 - FIX-06: Paso sombrío, Garfio, Propulsores, Estocada, Patada voladora, Abalanzarse y Salto de espadachín.
 - FIX-08: brotes replantados y XP de rol por brotes.
 
-## ROL-1: recursos de nodo en el HUD
+## ROL-1: recursos de nodos en el HUD (sin probar)
 
-La lista por rol está en `docs/superpowers/specs/2026-12-28-rol1-recursos-visibles-design.md` §4.
+Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprendido desde J. Lista por rol en
+`docs/V99_IDENTIDAD_MECANICA.md` §6.
 
-1. **Mago:** con Concatenación, Maná cristalizado y Reserva de emergencia, comprueba rombos y que como mucho salen tres
-   recursos además del base.
-2. **Tiempos:** activa Lanza ancestral, Forma de huargo o Armería viva: los segundos bajan de uno en uno y desaparecen al
-   acabar (nunca `0s`).
-3. **Salvavidas:** Voluntad de acero o Letargo: rombo lleno; tras saltar, vacío hasta que recarga.
-4. **Dos roles:** la segunda fila sale encima, sin tapar piedra angular ni sinergia, también a 426×240 y en el editor del HUD.
-5. **Minimalista o mecánica oculta:** no se ve la fila y los demás indicadores no suben.
-6. **Preset «Centrado» con poca altura** (p. ej. 1080p con escala de interfaz 4): limitación conocida, la segunda fila
-   puede rozar la mira; anota si molesta.
-7. **Refresco:** gasta Concatenación o Libro mayor: el rombo se apaga al instante, no un segundo después.
-
+1. **Contadores:** Libro mayor (gasta esmeraldas), Filo perfecto, Combinación y Eco del Monje, Racha (dos muertes
+   seguidas), Concatenación (3 activas distintas en 8 s) y Contrapunto (3 canciones distintas en 10 s). Suben y se vacían
+   cuando se gasta o caduca el efecto, sin esperar un segundo.
+2. **Bonos armados:** Desenvainado, Flujo estacional, Cuerpo sereno y Pulso aparecen tras la espera de su nodo; Cazador
+   paciente y Raíz profunda al quedarse quieto.
+3. **Tiempos:** Sombra persistente, Lanza ancestral, Forma de huargo o Armería viva: los segundos bajan de uno en uno y
+   desaparecen al acabar (nunca `0s`).
+4. **Salvavidas:** Voluntad de acero o Letargo: rombo lleno; tras saltar, vacío hasta que recarga.
+5. **Tope:** un Mago con Concatenación, Maná cristalizado, Escudo especular, Forma pura y Reserva muestra tres además
+   del recurso base.
+6. **Dos roles (p. ej., Monje y Bardo):** la segunda fila sale encima, sin tapar piedra angular ni sinergia, también a
+   426×240 y en el editor del HUD. En minimalista o con la mecánica oculta no se ve.
+7. **Preset «Centrado» con poca altura** (p. ej. 1080p a escala 4): limitación conocida, la segunda fila puede rozar la
+   mira; anota si molesta.
 

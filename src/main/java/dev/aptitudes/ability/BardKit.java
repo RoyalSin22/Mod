@@ -225,7 +225,7 @@ public final class BardKit {
 		if (RoleManager.activeRank(p, N + "2") > 0 && s.refrain) out.add(Resource.ready(N + "2"));
 		if (RoleManager.activeRank(p, N + "9") > 0) {
 			int left = seconds(now, s.counterUntil);
-			int songs = (int) s.recent.values().stream().filter(at -> now - at <= COUNTER_WINDOW_TICKS).count();
+			int songs = counterProgress(s.recent.values(), now, false);
 			out.add(left > 0 ? Resource.timer(N + "9", left) : Resource.counter(N + "9", songs, COUNTER_SONGS));
 		}
 	}

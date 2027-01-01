@@ -260,6 +260,7 @@ public final class SwordsmanKit {
 		}
 		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.flowUntil)));
 		if (RoleManager.activeRank(p, N + "7") > 0) out.add(Resource.save(N + "7", s == null || now >= s.steelReadyAt));
+		if (RoleManager.activeRank(p, N + "9") > 0 && sheathed(s == null ? -100_000 : s.lastAttack, now)) out.add(Resource.save(N + "9", true));
 	}
 
 	public static void forget(ServerPlayerEntity p) {
