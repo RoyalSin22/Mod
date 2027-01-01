@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleManager;
@@ -207,6 +209,18 @@ public final class WarlockKit {
 				KitSupport.sound(p, SoundEvents.ENTITY_WITHER_HURT, 1.0f);
 			}
 		}
+	}
+
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "5") > 0) out.add(Resource.timer(N + "5", seconds(now, s.cravingUntil)));
+		if (RoleManager.activeRank(p, N + "7") > 0) {
+			int free = s == null ? 0 : seconds(now, s.freeUntil);
+			out.add(free > 0 ? Resource.timer(N + "7", free) : Resource.save(N + "7", s == null || now >= s.desperationReadyAt));
+		}
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.demonUntil)));
 	}
 
 	public static void forget(ServerPlayerEntity p) {

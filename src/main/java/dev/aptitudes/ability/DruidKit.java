@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.logic.AttributeApplier;
@@ -207,6 +209,15 @@ public final class DruidKit {
 		}
 	}
 
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.direUntil)));
+		if (RoleManager.activeRank(p, N + "5") > 0) out.add(Resource.save(N + "5", s == null || now >= s.lethargyReadyAt));
+		if (RoleManager.activeRank(p, N + "9") > 0 && seasonReady(now, s == null ? -100_000 : s.lastHurt, s == null ? -100_000 : s.lastProc)) out.add(Resource.save(N + "9", true));
+	}
+
 	public static void forget(ServerPlayerEntity p) {
 		STATES.remove(p.getUuid());
 	}
@@ -230,11 +241,5 @@ public final class DruidKit {
 
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
-	}
-
-	/** ROL-1: Flujo estacional listo. */
-	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
-		State s = STATES.get(p.getUuid());
-		KitSupport.pip(p, out, N + "9", DruidRules.seasonReady(KitSupport.now(p), s == null ? -100_000 : s.lastHurt, s == null ? -100_000 : s.lastProc) ? 1 : 0, 1);
 	}
 }

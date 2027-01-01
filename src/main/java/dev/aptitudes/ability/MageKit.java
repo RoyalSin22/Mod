@@ -1,5 +1,8 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import dev.aptitudes.logic.HudResourceRules.Kind;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.role.Role;
 import dev.aptitudes.role.RoleData;
 import dev.aptitudes.role.RoleManager;
@@ -264,19 +267,26 @@ public final class MageKit {
 		KitSupport.sound(p, SoundEvents.BLOCK_BEACON_DEACTIVATE, 1.2f);
 	}
 
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "5") > 0) {
+			// Progreso 0–3; completo cuenta como «listo».
+			int casts = s.concat.progress(now);
+			out.add(new Resource(s.concat.ready() ? Kind.READY : Kind.COUNTER, N + "5", casts, CONCAT_NEEDED));
+		}
+		if (s != null && RoleManager.activeRank(p, N + "9") > 0) out.add(Resource.counter(N + "9", s.crystal.charges(), CRYSTAL_MAX_CHARGES));
+		if (s != null && RoleManager.activeRank(p, N + "4") > 0) out.add(Resource.timer(N + "4", seconds(now, s.mirrorUntil)));
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.pureUntil)));
+		if (RoleManager.activeRank(p, N + "7") > 0) out.add(Resource.save(N + "7", s == null || now >= s.emergencyReadyAt));
+	}
+
 	public static void forget(ServerPlayerEntity p) {
 		STATES.remove(p.getUuid());
 	}
 
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
-	}
-
-	/** ROL-1: Concatenación y Maná cristalizado. */
-	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
-		State s = STATES.get(p.getUuid());
-		if (s == null) return;
-		KitSupport.pip(p, out, N + "5", s.concat.progress(KitSupport.now(p)), MageRules.CONCAT_NEEDED);
-		KitSupport.pip(p, out, N + "9", s.crystal.charges(), MageRules.CRYSTAL_MAX_CHARGES);
 	}
 }

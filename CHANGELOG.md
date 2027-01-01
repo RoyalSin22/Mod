@@ -1613,10 +1613,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - `tools/agents/agent_docs.py` copia y comprueba las guías; el CI ejecuta `--check`.
 
 ### Añadido (ROL-1: recursos de nodos en el HUD; sin probar en partida)
-- Indicadores para 11 roles: Mago (Concatenación, Maná cristalizado), Asesino (Sombra persistente), Herbolista (Raíz profunda),
-  Espadachín (Racha, Desenvainado), Druida (Flujo estacional), Mercader (Libro mayor), Monje (Combinación, Eco de puño, Cuerpo sereno),
-  Pistolero (Pulso de tirador), Invocador de armas (Filo perfecto), Cazador (Cazador paciente) y Bardo (Estribillo, Contrapunto).
-- Si no caben en una fila, siguen en otra por encima (antes se descartaban). Solo visibilidad: no cambia ninguna cifra.
+- El HUD muestra contadores, bonos preparados, pasivas con recarga y los segundos de las formas y ventanas de los nodos
+  de 14 roles. El Domador no guarda ningún estado que mostrar. Como mucho 3 por rol, además del recurso base.
+- Los recursos base van primero; si la fila no cabe, continúa hacia arriba (antes se descartaba lo que sobraba) y suben
+  los indicadores de piedra angular y sinergia. Solo visibilidad: no cambia ninguna cifra.
 
 ## [1.4.0] — 2026-11-06
 
