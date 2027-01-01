@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'tools/textures/source/weapons'
 SIZES = (16, 32, 64)
 DEFAULT_SIZE = 64  # alta densidad: el modelo 3D de la mano usa bloques de ¼ de píxel; el icono de inventario se reduce a 32×32
-GUI_SIZE = 32
+GUI_SIZE = 32  # decisión del autor (2026-12-29): con 16 se perdían las formas
 SIZE = DEFAULT_SIZE
 SUFFIX = '_weapon_master'
 MIN_ASPECT = 0.3  # lado corto / lado largo mínimo de la pieza de un arma (ver shape_problem y split_auto)
@@ -223,18 +223,46 @@ def bevel_depth_map(img, min_units=0.5, max_units=1.5, per_cell=0.25, step=0.25)
     return out
 
 
-def downscale(img, size=GUI_SIZE):
-    """Versión reducida (caja) con bordes duros, p. ej. el icono de inventario de un arte de 64×64."""
+def downscale(img, size=GUI_SIZE, coverage=0.34):
+    """Icono de inventario nítido (32×32) a partir del arte de 64×64.
+
+    Cada bloque del original da un píxel: opaco si al menos ``coverage`` del bloque lo es (así no se cortan las partes finas),
+    con el color de luminosidad mediana del bloque. Se toma un color existente, sin promediar, para no crear tonos borrosos."""
     img = img.convert('RGBA')
     if img.size[0] <= size:
         return img
-    small = img.convert('RGBa').resize((size, size), Image.BOX).convert('RGBA')
-    px = small.load()
+    k = img.size[0] // size
+    px = img.load()
+    small = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    out = small.load()
     for y in range(size):
         for x in range(size):
-            r, g, b, a = px[x, y]
-            px[x, y] = (r, g, b, 255 if a >= 128 else 0)
+            block = [px[x * k + i, y * k + j] for j in range(k) for i in range(k)]
+            opaque = sorted((c for c in block if c[3] >= 128), key=luminance)
+            if len(opaque) >= coverage * len(block):
+                out[x, y] = opaque[len(opaque) // 2][:3] + (255,)
+    merge_colors(small, limits(size)[0])
     return small
+
+
+def merge_colors(img, max_colors):
+    """Reduce la paleta en el sitio: funde el par de tonos más parecido (queda el más usado) hasta no pasar de ``max_colors``."""
+    px = img.load()
+    w, h = img.size
+    count = Counter(px[x, y] for x in range(w) for y in range(h) if px[x, y][3])
+    swap = {}
+    while len(count) > max_colors:
+        colors = sorted(count)
+        a, b = min(((p, q) for i, p in enumerate(colors) for q in colors[i + 1:]),
+                   key=lambda pair: sum((pair[0][c] - pair[1][c]) ** 2 for c in range(3)))
+        keep, drop = (a, b) if count[a] >= count[b] else (b, a)
+        count[keep] += count.pop(drop)
+        swap = {k: (keep if v == drop else v) for k, v in swap.items()}
+        swap[drop] = keep
+    for x in range(w):
+        for y in range(h):
+            if px[x, y] in swap:
+                px[x, y] = swap[px[x, y]]
 
 
 def split_auto(img, tolerance=40, min_area=0.0005, join=0.03, report=None):
