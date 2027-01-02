@@ -124,7 +124,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | MOB-7 | Mobs | Modelos propios de Centinela, Oráculo, Campeón y Heraldo | Sin hacer | Autor/Codex + Claude | Sí | P2 | MOB-4 |
 | MOB-8 | Mobs | Criaturas intermedias de Niebla, Vigilia y templo; primero 2 o 3 | Sin hacer | Claude + autor | Sí | P3 | MOB-7, IA-3 |
 | MOB-9 | Mobs | Criaturas ambientales y neutrales | Sin hacer | Claude + autor | Sí | P3 | OPT-2 |
-| EVT-1 | Eventos | Niebla de almas en cinco etapas perceptibles | Sin hacer | Claude | No | P2 | FIX-03 |
+| EVT-1 | Eventos | Niebla de almas en cinco etapas perceptibles | **Hecho** (2027-01-02): Bruma, Velo, Marea, Llamada (con el Gran Osario) y Reflujo; aviso, sonido, HUD y densidad; oleadas sin cambios; falta probar en partida | Claude | No | P2 | FIX-03 |
 | EVT-2 | Eventos | Lluvia de brasas: restos, grietas, zonas y expedición | Sin hacer | Claude | Sí | P3 | MOB-6 |
 | EVT-3 | Eventos | Eclipse: sonido ambiente y consecuencias temporales | Sin hacer | Claude | No | P3 | DET-2, MOB-6 |
 | LOR-4 | Lore | Pistas parciales de las 4 entradas que hoy exigen la cripta | **Hecho** (2027-01-02: dos párrafos, un hito por entrada: Mariscal, campeón de campamento, Niebla y Custodio); falta probar en partida | Claude | No | P2 | — |

@@ -288,6 +288,7 @@ public final class WorldEventManager {
 			return;
 		}
 		if (server.getTicks() % 100 == 15) syncAll(server, active, eventTime);
+		if (active == WorldEventKind.SOUL_FOG) announceFogStage(server, world, state, cfg, eventTime, duration); // EVT-1
 		if (world.getDifficulty() == Difficulty.PEACEFUL) return;
 		if (active == WorldEventKind.SOUL_FOG && server.getTicks() % 100 == 40) spawnOsarioBoss(world, state, cfg, eventTime, duration);
 		if (active == WorldEventKind.SOUL_FOG && server.getTicks() >= nextWaveTick) {
@@ -329,6 +330,23 @@ public final class WorldEventManager {
 	}
 
 	/**
+	 * EVT-1: al entrar en una etapa nueva de la Niebla, la anuncia una vez (chat y sonido) y la guarda, para que un
+	 * reinicio del servidor no la repita. Solo es percepción: las oleadas no cambian ({@link SoulFogStageRules}).
+	 */
+	private static void announceFogStage(MinecraftServer server, ServerWorld world, WorldEventState state, AptitudesConfig cfg,
+			long eventTime, long duration) {
+		SoulFogStageRules.Stage stage = SoulFogStageRules.stage(eventTime, duration, cfg.osarioBossFogPercent);
+		if (!SoulFogStageRules.announces(state.fogStage, stage)) return;
+		state.fogStage = stage.ordinal();
+		state.markDirty();
+		EclipseManager.broadcast(server, Text.translatable("event.aptitudes.soul_fog.stage." + stage.id() + ".notice")
+				.formatted(stage == SoulFogStageRules.Stage.EBB ? Formatting.GRAY : Formatting.DARK_AQUA, Formatting.ITALIC));
+		EclipseManager.playToAll(world, stage == SoulFogStageRules.Stage.EBB ? SoundEvents.PARTICLE_SOUL_ESCAPE.value()
+				: SoundEvents.AMBIENT_SOUL_SAND_VALLEY_MOOD.value(), stage == SoulFogStageRules.Stage.CALL ? 0.7f : 1.0f);
+		syncAll(server, WorldEventKind.SOUL_FOG, eventTime);
+	}
+
+	/**
 	 * V68: tick en que cerró la sesión de Niebla {@code session}. Devuelve -1 si sigue abierta o si no hay sesión (un
 	 * jefe invocado a mano nunca se disuelve) y 0 si la sesión es desconocida (ya cerró hace tiempo).
 	 */
@@ -345,6 +363,7 @@ public final class WorldEventManager {
 		WorldEventState state = WorldEventState.get(world);
 		state.active = kind.id();
 		if (kind == WorldEventKind.SOUL_FOG) state.fogSession = UUID.randomUUID();
+		state.fogStage = kind == WorldEventKind.SOUL_FOG ? SoulFogStageRules.Stage.MIST.ordinal() : -1; // EVT-1
 		state.forced = forced;
 		state.startTick = world.getTime();
 		state.activeDay = day;
@@ -364,6 +383,7 @@ public final class WorldEventManager {
 			state.lastClosedFogSession = state.fogSession;
 			state.lastFogCloseTick = world.getTime();
 			state.fogSession = null;
+			state.fogStage = -1; // EVT-1
 			for (ErranteEntity errante : FOG_ERRANTES.values()) {
 				if (errante.isAlive() && !errante.isRetiring()) queueFogRetirement(errante, state.lastFogCloseTick);
 			}
@@ -762,12 +782,18 @@ public final class WorldEventManager {
 	private static void send(ServerPlayerEntity player, WorldEventKind kind, long eventTime) {
 		if (!ServerPlayNetworking.canSend(player, EclipsePayload.ID)) return;
 		if (kind == null || eventTime < 0 || eventTime >= duration(kind)) {
-			ServerPlayNetworking.send(player, new EclipsePayload(0, 0f, 0f, 0));
+			ServerPlayNetworking.send(player, new EclipsePayload(0, 0f, 0f, 0, 0));
 			return;
 		}
 		long duration = duration(kind);
 		float intensity = WorldEventRules.ramp(eventTime, duration, RAMP);
-		ServerPlayNetworking.send(player, new EclipsePayload(1, intensity, eventTime / (float) duration, kind.ordinal()));
+		int stage = 0;
+		if (kind == WorldEventKind.SOUL_FOG) { // EVT-1: la densidad de la niebla sigue a la etapa
+			SoulFogStageRules.Stage s = SoulFogStageRules.stage(eventTime, duration, Aptitudes.config().osarioBossFogPercent);
+			intensity *= s.intensity();
+			stage = s.ordinal();
+		}
+		ServerPlayNetworking.send(player, new EclipsePayload(1, intensity, eventTime / (float) duration, kind.ordinal(), stage));
 	}
 
 	/** ¿Hay un evento nuevo en curso? */

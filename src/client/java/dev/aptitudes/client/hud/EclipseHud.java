@@ -49,6 +49,9 @@ public final class EclipseHud {
 		// v41: el Eclipse muestra su fase; los demás eventos, su nombre.
 		Text label = ClientEclipse.kind() == 0
 				? Text.translatable("eclipse.aptitudes.hud", Text.translatable("eclipse.aptitudes.phase_name." + PHASES[phase])).formatted(Formatting.RED)
+				: ClientEclipse.kind() == 1 // EVT-1: la Niebla muestra también su etapa
+						? Text.translatable("event.aptitudes.soul_fog.hud", Text.translatable(EVENT_KEYS[1]),
+								Text.translatable("event.aptitudes.soul_fog.stage." + ClientEclipse.fogStage().id() + ".name")).formatted(Formatting.GOLD)
 				: Text.translatable(EVENT_KEYS[Math.min(EVENT_KEYS.length - 1, ClientEclipse.kind())]).formatted(Formatting.GOLD);
 		int barWidth = 120;
 		int x = w / 2 - barWidth / 2;

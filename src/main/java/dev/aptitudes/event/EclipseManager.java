@@ -569,7 +569,7 @@ public final class EclipseManager {
 		if (!ServerPlayNetworking.canSend(player, EclipsePayload.ID)) return;
 		Phase phase = EclipseRules.phase(eventTime);
 		float progress = phase == Phase.NONE ? 0f : Math.min(1f, Math.max(0f, eventTime / (float) EclipseRules.END));
-		ServerPlayNetworking.send(player, new EclipsePayload(phase.ordinal(), EclipseRules.intensity(eventTime), progress, WorldEventKind.ECLIPSE.ordinal()));
+		ServerPlayNetworking.send(player, new EclipsePayload(phase.ordinal(), EclipseRules.intensity(eventTime), progress, WorldEventKind.ECLIPSE.ordinal(), 0));
 	}
 
 	// ------------------------------------------------------------------ Comando
