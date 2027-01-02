@@ -43,6 +43,14 @@ public final class ExpeditionProgressRules {
 		return Math.max(0, groupTotal - seen);
 	}
 
+	/**
+	 * Marca a superar para que un fragmento cuente: el máximo que ha llevado el grupo durante la expedición. Así, soltar o
+	 * guardar fragmentos y recuperarlos no suma progreso.
+	 */
+	public static int shardMark(int groupTotal, int seen) {
+		return Math.max(groupTotal, seen);
+	}
+
 	/** ¿Ha caducado la expedición? */
 	public static boolean expired(long startTick, long now) {
 		return expired(startTick, now, TIME_LIMIT_TICKS);

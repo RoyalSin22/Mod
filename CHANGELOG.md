@@ -1641,6 +1641,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   arte en uso no tiene. Se desactiva para esos iconos.
 - Las tres comprobaciones entran en el CI.
 
+### Corregido (expediciones: puzle de recolección)
+- El módulo de recolección ya no se completa soltando o guardando fragmentos de alma y recuperándolos: solo cuenta lo que
+  supere el máximo que el grupo ha llevado durante la expedición. Si gastas fragmentos, debes superar ese máximo antes de
+  volver a sumar. Los guardados antes de empezar la expedición y sacados después siguen contando. **Sin probar en partida.**
+
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,

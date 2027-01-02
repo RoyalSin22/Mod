@@ -2754,3 +2754,8 @@ Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprend
    El contador de leídas no las suma.
 3. Superar la cripta: texto completo y cuentan como leídas.
 4. Repetir a 426×240: el aviso final se ve (desplazando si hace falta).
+
+# Expediciones: puzle de recolección (verificación manual, pendiente)
+
+1. En el módulo de recolección, suelta fragmentos de alma y vuelve a recogerlos: el progreso no cambia.
+2. Consigue fragmentos nuevos: el progreso sube uno por cada fragmento por encima del máximo que llevabas.
