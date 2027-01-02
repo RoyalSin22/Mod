@@ -1165,6 +1165,10 @@ public class GuideScreen extends Screen {
 				drawRow(ctx, ry, new ItemStack(Items.WRITTEN_BOOK), Text.translatable(entry.titleKey()), kind, hover);
 				return () -> openLore(entry);
 			}
+			if (dev.aptitudes.guide.LoreCatalog.partial(entry, GuideScreen::loreHas)) {
+				drawRow(ctx, ry, new ItemStack(Items.WRITABLE_BOOK), Text.translatable(entry.titleKey()).formatted(Formatting.GRAY), kind, hover);
+				return () -> openLore(entry);
+			}
 			drawRow(ctx, ry, new ItemStack(Items.BOOK), Text.translatable("screen.aptitudes.guide.lore.locked").formatted(Formatting.DARK_GRAY), kind, false);
 			return null;
 		});
@@ -1173,14 +1177,20 @@ public class GuideScreen extends Screen {
 	private void renderLoreEntry(DrawContext ctx, int mouseX, int mouseY, Tooltip tip) {
 		var entry = loreEntry;
 		int px = pageX(), pw = pageW();
-		if (entry == null || !dev.aptitudes.guide.LoreCatalog.unlocked(entry, GuideScreen::loreHas)) {
+		boolean partial = entry != null && dev.aptitudes.guide.LoreCatalog.partial(entry, GuideScreen::loreHas);
+		if (entry == null || !partial && !dev.aptitudes.guide.LoreCatalog.unlocked(entry, GuideScreen::loreHas)) {
 			ctx.drawText(textRenderer, Text.translatable("screen.aptitudes.guide.lore.locked"), px, top + 70, UiStyle.MUTED, false);
 			return;
 		}
 		int y = header(ctx, "chronicles", Text.translatable(entry.titleKey()),
 				Text.translatable("screen.aptitudes.guide.lore.kind." + entry.kind().name().toLowerCase(Locale.ROOT)),
 				new ItemStack(Items.WRITTEN_BOOK), null, mouseX, mouseY, tip);
-		List<OrderedText> lines = textRenderer.wrapLines(Text.translatable(entry.bodyKey()), pw - 10);
+		Text body = Text.translatable(entry.bodyKey());
+		if (partial) {
+			body = Text.literal(dev.aptitudes.guide.LoreCatalog.firstParagraph(body.getString()) + "\n\n")
+					.append(Text.translatable("screen.aptitudes.guide.lore.partial").formatted(Formatting.DARK_GRAY));
+		}
+		List<OrderedText> lines = textRenderer.wrapLines(body, pw - 10);
 		int bottom = top + H - 12;
 		int visible = Math.max(1, (bottom - y) / 10);
 		int maxScroll = Math.max(0, lines.size() - visible);

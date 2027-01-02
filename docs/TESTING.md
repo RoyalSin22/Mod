@@ -2732,3 +2732,11 @@ Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprend
 7. **Preset «Centrado» con poca altura** (p. ej. 1080p a escala 4): limitación conocida, la segunda fila puede rozar la
    mira; anota si molesta.
 
+
+## LOR-4: pistas parciales en las Crónicas (sin probar)
+
+1. Con un jugador sin lore del Custodio: las 4 entradas de la cripta aparecen como «Bloqueada».
+2. Vencer al Custodio y abrir Crónicas: las 4 muestran título en gris; al abrirlas, un párrafo y «Registro incompleto».
+   El contador de leídas no las suma.
+3. Superar la cripta: texto completo y cuentan como leídas.
+4. Repetir a 426×240: el aviso final se ve (desplazando si hace falta).

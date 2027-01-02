@@ -3559,6 +3559,7 @@
   "screen.aptitudes.guide.lore.kind.lore": "Savoir",
   "screen.aptitudes.guide.lore.kind.chronicle": "Chronique",
   "screen.aptitudes.guide.lore.locked": "Verrouillée · continuez d’explorer",
+  "screen.aptitudes.guide.lore.partial": "Récit incomplet. La suite repose sous le temple.",
   "screen.aptitudes.guide.tab.tutorial": "Chapitre recommandé · %s",
   "screen.aptitudes.guide.tutorial": "Tutoriel %s/%s : %s",
   "screen.aptitudes.guide.bookmark.add": "Ajouter un signet",

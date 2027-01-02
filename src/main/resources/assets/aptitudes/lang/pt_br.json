@@ -3559,6 +3559,7 @@
   "screen.aptitudes.guide.lore.kind.lore": "Lore",
   "screen.aptitudes.guide.lore.kind.chronicle": "Crônica",
   "screen.aptitudes.guide.lore.locked": "Bloqueada · continue explorando",
+  "screen.aptitudes.guide.lore.partial": "Registro incompleto. O resto está sob o templo.",
   "screen.aptitudes.guide.tab.tutorial": "Capítulo recomendado · %s",
   "screen.aptitudes.guide.tutorial": "Tutorial %s/%s: %s",
   "screen.aptitudes.guide.bookmark.add": "Adicionar marcador",

@@ -1618,6 +1618,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Los recursos base van primero; si la fila no cabe, continúa hacia arriba (antes se descartaba lo que sobraba) y suben
   los indicadores de piedra angular y sinergia. Solo visibilidad: no cambia ninguna cifra.
 
+### Añadido (LOR-4: pistas parciales de las Crónicas de la cripta; sin probar en partida)
+- Tras vencer al Custodio, las 4 entradas que exigen la cripta (Concilio, Concordia, Frontera Invisible y Permanencia)
+  muestran su título y primer párrafo. El resto se revela al superar la cripta. No cuentan como leídas.
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,
