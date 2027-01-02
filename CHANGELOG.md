@@ -1651,6 +1651,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   Osario que no soltaría Jirón o Núcleo ya no lo da por la tirada extra. No cambian las probabilidades.
 - El grimorio describe las fuentes actuales de botín, recetas, aldeano del gremio y Plantilla de ascensión en todos los idiomas.
 
+### Cambiado (LOR-4: una fuente de pista por entrada; sin probar en partida)
+- Cada entrada de la cripta da su pista con un hito distinto: el Concilio al caer el Mariscal de las Tres Torres, la
+  Concordia al vencer a un campeón de campamento, la Frontera Invisible al convocar la Niebla de almas y la Permanencia al
+  vencer al Custodio. La pista muestra los dos primeros párrafos (antes, uno) y sigue sin contar como leída.
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,
