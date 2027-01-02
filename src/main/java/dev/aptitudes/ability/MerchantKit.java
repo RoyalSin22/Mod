@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.elite.Elites;
 import dev.aptitudes.role.RoleData;
 import dev.aptitudes.role.RoleManager;
@@ -218,6 +220,14 @@ public final class MerchantKit {
 		}
 	}
 
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "7") > 0) out.add(Resource.counter(N + "7", s.ledger, LEDGER_MAX_CHARGES));
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.investUntil)));
+	}
+
 	public static void forget(ServerPlayerEntity p) {
 		STATES.remove(p.getUuid());
 	}
@@ -240,11 +250,5 @@ public final class MerchantKit {
 
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
-	}
-
-	/** ROL-1: cargas del Libro mayor. */
-	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
-		State s = STATES.get(p.getUuid());
-		KitSupport.pip(p, out, N + "7", s == null ? 0 : s.ledger, MerchantRules.LEDGER_MAX_CHARGES);
 	}
 }

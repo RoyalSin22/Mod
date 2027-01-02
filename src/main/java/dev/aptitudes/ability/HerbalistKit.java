@@ -1,5 +1,6 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
 import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.Entity;
@@ -222,6 +223,14 @@ public final class HerbalistKit {
 		}
 	}
 
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "9") > 0 && s.stillTicks >= STILL_TICKS) out.add(Resource.ready(N + "9"));
+		if (RoleManager.activeRank(p, N + "5") > 0) out.add(Resource.save(N + "5", s == null || now >= s.barkReadyAt));
+	}
+
 	public static void forget(ServerPlayerEntity p) {
 		STATES.remove(p.getUuid());
 		IMMUNITY.remove(p.getUuid());
@@ -255,11 +264,5 @@ public final class HerbalistKit {
 
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
-	}
-
-	/** ROL-1: Raíz profunda activa. */
-	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
-		State s = STATES.get(p.getUuid());
-		KitSupport.pip(p, out, N + "9", s != null && s.stillTicks >= HerbalistRules.STILL_TICKS ? 1 : 0, 1);
 	}
 }

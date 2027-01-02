@@ -1429,6 +1429,7 @@
   "screen.aptitudes.hud.reset": "Zurücksetzen",
   "screen.aptitudes.hud.drag": "Ziehe die Fähigkeitsleiste, um sie zu verschieben",
   "mech.aptitudes.overdrive_on": "Überlastung %ss",
+  "mech.aptitudes.seconds": "%ss",
   "mech.aptitudes.day": "Tag: Heilung",
   "mech.aptitudes.night": "Nacht: +Schaden",
   "mech.aptitudes.tiger": "Tiger",

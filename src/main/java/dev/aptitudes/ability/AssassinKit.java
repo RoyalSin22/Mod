@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.Entity;
@@ -218,6 +220,15 @@ public final class AssassinKit {
 		}
 	}
 
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "5") > 0) out.add(Resource.timer(N + "5", seconds(now, s.persistentUntil)));
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.veilUntil)));
+		if (s != null && RoleManager.activeRank(p, N + "10") > 0) out.add(Resource.timer(N + "10", seconds(now, s.nightUntil)));
+	}
+
 	public static void forget(ServerPlayerEntity p) {
 		STATES.remove(p.getUuid());
 	}
@@ -254,11 +265,5 @@ public final class AssassinKit {
 
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
-	}
-
-	/** ROL-1: golpe de Sombra persistente listo. */
-	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
-		State s = STATES.get(p.getUuid());
-		KitSupport.pip(p, out, N + "5", s != null && windowOpen(KitSupport.now(p), s.persistentUntil) ? 1 : 0, 1);
 	}
 }

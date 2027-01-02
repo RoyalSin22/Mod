@@ -1429,6 +1429,7 @@
   "screen.aptitudes.hud.reset": "Réinitialiser",
   "screen.aptitudes.hud.drag": "Glissez la barre de capacités pour la déplacer",
   "mech.aptitudes.overdrive_on": "Surrégime %ss",
+  "mech.aptitudes.seconds": "%ss",
   "mech.aptitudes.day": "Jour : soin",
   "mech.aptitudes.night": "Nuit : +dégâts",
   "mech.aptitudes.tiger": "Tigre",

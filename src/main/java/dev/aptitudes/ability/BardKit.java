@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.logic.HealRules;
 import dev.aptitudes.party.PartyManager;
 import dev.aptitudes.role.Role;
@@ -215,6 +217,19 @@ public final class BardKit {
 		}
 	}
 
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s == null) return;
+		if (RoleManager.activeRank(p, N + "2") > 0 && s.refrain) out.add(Resource.ready(N + "2"));
+		if (RoleManager.activeRank(p, N + "9") > 0) {
+			int left = seconds(now, s.counterUntil);
+			int songs = counterProgress(s.recent.values(), now, false);
+			out.add(left > 0 ? Resource.timer(N + "9", left) : Resource.counter(N + "9", songs, COUNTER_SONGS));
+		}
+	}
+
 	public static void forget(ServerPlayerEntity p) {
 		STATES.remove(p.getUuid());
 		HARMONISTS.remove(p.getUuid());
@@ -230,14 +245,5 @@ public final class BardKit {
 
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
-	}
-
-	/** ROL-1: Estribillo armado y Contrapunto. */
-	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
-		State s = STATES.get(p.getUuid());
-		if (s == null) return;
-		long now = KitSupport.now(p);
-		KitSupport.pip(p, out, N + "2", s.refrain ? 1 : 0, 1);
-		KitSupport.pip(p, out, N + "9", BardRules.counterProgress(s.recent.values(), now, windowOpen(now, s.counterUntil)), BardRules.COUNTER_SONGS);
 	}
 }

@@ -1429,6 +1429,7 @@
   "screen.aptitudes.hud.reset": "Restablecer",
   "screen.aptitudes.hud.drag": "Arrastra la barra de habilidades para moverla",
   "mech.aptitudes.overdrive_on": "Sobrecarga %ss",
+  "mech.aptitudes.seconds": "%ss",
   "mech.aptitudes.day": "Día: curación",
   "mech.aptitudes.night": "Noche: +daño",
   "mech.aptitudes.tiger": "Tigre",

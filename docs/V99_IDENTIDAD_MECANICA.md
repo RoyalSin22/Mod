@@ -55,25 +55,27 @@ mientras vale algo, para no llenar la barra.
 
 ## 6. ROL-1: los otros 15 roles
 
-Criterio aprobado por el autor: **contadores** y **bonos armados o activos**, con los mismos pips; un indicador solo aparece mientras vale
-algo.
+Criterio aprobado por el autor: **contadores, bonos armados y tiempos**; un indicador solo aparece mientras vale algo.
+Como mucho 3 por rol (listo > contador > tiempo > pasiva), además del recurso base.
 
-| Rol | Contadores | Listo o activo |
-|---|---|---|
-| Mago | Concatenación N5 (0–3), Maná cristalizado N9 (0–3) | — |
-| Asesino | — | Sombra persistente N5 |
-| Herbolista | — | Raíz profunda N9 |
-| Espadachín | Racha de victorias N5 (0–5) | Desenvainado N9 |
-| Druida | — | Flujo estacional N9 |
-| Mercader | Libro mayor N7 (0–5) | — |
-| Monje | Combinación N2 (0–3), Eco de puño N9 (0–4) | Cuerpo sereno N5 |
-| Pistolero | — | Pulso de tirador N9 |
-| Invocador de armas | Filo perfecto N7 (0–10) | — |
-| Cazador | — | Cazador paciente N7 |
-| Bardo | Contrapunto N9 (0–3; lleno mientras dura el bono) | Estribillo N2 |
+| Rol | Contadores | Listo | Segundos | Pasiva (rombo) |
+|---|---|---|---|---|
+| Mago | Concatenación N5 (0–3), Maná cristalizado N9 (0–3) | Concatenación completa | Escudo especular N4, Forma pura N8 | Reserva de emergencia N7 |
+| Asesino | — | — | Sombra persistente N5, Velo N8, Noche eterna N10 | — |
+| Herbolista | — | Raíz profunda N9 | — | Corteza viva N5 |
+| Lancero | — | — | Lanza ancestral N8 | — |
+| Espadachín | Racha N5 (0–5) | — | Estado de flujo N8 | Voluntad de acero N7, Desenvainado N9 |
+| Nigromante | — | — | — | Resurgir N7 |
+| Druida | — | — | Forma de huargo N8 | Letargo N5, Flujo estacional N9 |
+| Mercader | Libro mayor N7 (0–5) | — | Inversión N8 | — |
+| Monje | Combinación N2 (0–3), Eco de puño N9 (0–4) | — | Postura del tigre N8 | Cuerpo sereno N5 |
+| Pistolero | — | — | Doble pistola N8 | Pulso de tirador N9 |
+| Invocador de armas | Filo perfecto N7 (0–10) | — | Armería viva N8 | Hoja de repuesto N5 |
+| Cazador | — | Cazador paciente N7 | Vista de halcón N8 | — |
+| Bardo | Contrapunto N9 (0–3) | Estribillo N2 | Contrapunto N9 activo | — |
+| Brujo | — | — | Ansia N5, Desesperación N7, Forma demoníaca N8 | Desesperación en recarga o lista |
+| Domador | — | — | — | — |
 
-Fuera: Lancero y Domador (sin recurso propio), Nigromante y Brujo (solo redes de seguridad con espera larga), las demás redes de
-seguridad y las duraciones (pedirían un contador de tiempo).
-
-**Límites:** el HUD se actualiza cada segundo y al cambiar, así que las ventanas de pocos segundos se ven con retraso. Los bonos por
-inactividad (Desenvainado, Flujo, Cuerpo sereno, Pulso) están encendidos casi siempre fuera de combate.
+En las pasivas, rombo lleno = disponible o activa; vacío = recargando. Los bonos por inactividad (Desenvainado, Flujo,
+Cuerpo sereno, Pulso) están encendidos casi siempre fuera de combate, por eso tienen la prioridad más baja. El HUD se
+refresca cada segundo y en el tick siguiente a golpear, recibir daño, matar o lanzar.

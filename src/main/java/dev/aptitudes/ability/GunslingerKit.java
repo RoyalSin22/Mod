@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.boss.AnimatedBossEntity;
 import dev.aptitudes.boss.BossKind;
 import dev.aptitudes.role.RoleManager;
@@ -181,6 +183,14 @@ public final class GunslingerKit {
 		STATES.values().removeIf(s -> !windowOpen(now, s.doubleUntil) && now - s.lastShot > 600);
 	}
 
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.doubleUntil)));
+		if (RoleManager.activeRank(p, N + "9") > 0 && pulseReady(now, s == null ? -100_000 : s.lastShot)) out.add(Resource.save(N + "9", true));
+	}
+
 	public static void forget(ServerPlayerEntity p) {
 		STATES.remove(p.getUuid());
 	}
@@ -208,11 +218,5 @@ public final class GunslingerKit {
 
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
-	}
-
-	/** ROL-1: Pulso de tirador listo. */
-	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
-		State s = STATES.get(p.getUuid());
-		KitSupport.pip(p, out, N + "9", GunslingerRules.pulseReady(KitSupport.now(p), s == null ? -100_000 : s.lastShot) ? 1 : 0, 1);
 	}
 }

@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.role.RoleManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -211,17 +213,20 @@ public final class WeaponSummonerKit {
 		STATES.values().removeIf(s -> !windowOpen(now, s.livingUntil) && now >= s.spareReadyAt && s.hits == 0);
 	}
 
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "7") > 0) out.add(Resource.counter(N + "7", s.hits, PERFECT_EVERY));
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.livingUntil)));
+		if (RoleManager.activeRank(p, N + "5") > 0) out.add(Resource.save(N + "5", s == null || now >= s.spareReadyAt));
+	}
+
 	public static void forget(ServerPlayerEntity p) {
 		STATES.remove(p.getUuid());
 	}
 
 	private static State state(Entity p) {
 		return STATES.computeIfAbsent(p.getUuid(), u -> new State());
-	}
-
-	/** ROL-1: golpes hacia el Filo perfecto. */
-	static void hud(ServerPlayerEntity p, java.util.List<dev.aptitudes.network.MechanicPayload.Entry> out) {
-		State s = STATES.get(p.getUuid());
-		KitSupport.pip(p, out, N + "7", s == null ? 0 : s.hits, WeaponSummonerRules.PERFECT_EVERY);
 	}
 }

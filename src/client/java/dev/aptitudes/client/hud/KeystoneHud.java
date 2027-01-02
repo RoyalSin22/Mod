@@ -36,7 +36,7 @@ public final class KeystoneHud {
 
 	static void draw(DrawContext ctx) {
 		int x = 0;
-		int y = ROW_Y;
+		int y = ROW_Y - AbilityHud.mechanicExtraHeight();
 		KeystoneRules.Template[] all = KeystoneRules.Template.values();
 		long now = Util.getMeasuringTimeMs();
 		for (KeystonePayload.Entry e : entries) {
