@@ -20,6 +20,15 @@ class DummyMeterRulesTest {
 	}
 
 	@Test
+	void armorCyclesThroughPresets() {
+		assertEquals(10, DummyMeterRules.nextArmor(0));
+		assertEquals(20, DummyMeterRules.nextArmor(10));
+		assertEquals(0, DummyMeterRules.nextArmor(20));
+		// Un valor puesto por comando vuelve al ciclo.
+		assertEquals(0, DummyMeterRules.nextArmor(7));
+	}
+
+	@Test
 	void idleWindowResets() {
 		Meter m = new Meter();
 		m.hit(0, 10f);

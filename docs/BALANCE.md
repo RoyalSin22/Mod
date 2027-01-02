@@ -622,6 +622,17 @@ Recompensas: 2 + 2·s esmeraldas (+6 los de Jefe), 15 + 10·s XP de rol, +10 + 1
 Legendario dan además Fragmentos de alma (1 + s/2), y a veces un vale de armería (Élite, 1/3) o un emblema de
 maestría (Legendario, 1/4). Activos: 2 (3 desde Veterano, 300 de reputación).
 
+### ECO-2: entrega de sobrantes, ficha de expedición y Damnorath (aprobado por el autor, sin probar en partida)
+
+| Sistema | Valor |
+|---|---|
+| Entrega de sobrante (Difícil, Élite y Legendario) | 1 de: núcleo de torre, santuario, campamento o eclipse, Emblema de maestría, Plantilla de ascensión, Vale de armería, Cráneo del Gran Osario |
+| Pago | 10 esmeraldas y 6 fragmentos de alma fijos, sin bonus de rango, vale ni emblema; XP de rol 15 + 10·s y reputación 10 + 10·s |
+| Ficha de expedición | 1 brújula + 2 fragmentos de alma + 2 papeles, en la Mesa del gremio |
+| Damnorath | 1 garantizado por cofre de diamante del Custodio (reserva propia) |
+
+Al salir de la reserva ponderada del cofre, el resto de sus premios suben ligeramente (peso total 47 → 46).
+
 ## v65 — Trance, mancha, expediciones, afijos, fase 3 de jefes y Escorificador
 
 Valores provisionales. Cada uno puede cambiarse con la opción indicada en `docs/CONFIGURATION.md`; los que no tienen
@@ -794,7 +805,7 @@ cantidades en `data/aptitudes/recipe/ancla_del_velo.json`; no hay campos de conf
 # Cámaras del Templo del Custodio (T4 de la cadena narrativa; valores provisionales)
 
 Sin playtest. El contenido lo eligió el redactor por delegación del autor y crece con el metal. Cada cofre se puede abrir una
-vez por templo (cofre normal): en grupo se reparte lo que haya. La cámara de diamante albergará además el Damnorath (T5).
+vez por templo (cofre normal): en grupo se reparte lo que haya. La cámara de diamante da además 1 Damnorath garantizado (ECO-2).
 
 | Cámara | Tiradas | Contenido (peso) |
 |---|---|---|

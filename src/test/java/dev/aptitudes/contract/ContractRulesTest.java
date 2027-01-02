@@ -66,7 +66,7 @@ public class ContractRulesTest {
 	}
 
 	@Test public void campContractsAppendStableKindAndSevenTargets() {
-		assertEquals(ContractRules.Kind.values().length - 1, ContractRules.Kind.CAMP_CLEAR.ordinal());
+		assertEquals(ContractRules.Kind.SOUL_FOG.ordinal() + 1, ContractRules.Kind.CAMP_CLEAR.ordinal());
 		assertEquals(7, ContractRules.CAMP_TARGETS);
 		assertEquals(7, dev.aptitudes.dungeon.CampLayout.Kind.values().length);
 		assertEquals("HUNTER", dev.aptitudes.dungeon.CampLayout.Kind.values()[0].name());

@@ -649,6 +649,8 @@ Validación en partida (pendiente):
 - `world/BossArenaLayoutTest` (ampliado): las ruinas del Coloso cubren su sitio de invocación; el límite de celdas del muro sube a 200.
 - `config/V65ConfigValidationTest`: valores por defecto (sin cambio de comportamiento) y límites de las opciones nuevas.
 - `contract/ContractTierRewardsTest`: recompensas por nivel de reputación (esmeraldas, fragmentos y vales).
+- `contract/TrophyContractRulesTest`: tipo al final del enum, dificultades, pago fijo, objetivos y guardado (ECO-2).
+- `world/EconomyEcoTwoResourcesTest`: receta de la ficha y Damnorath garantizado en el cofre (ECO-2).
 - `contract/ContractAdvanceRulesTest`: un suceso sin objetivo (Nether, criaturas nuevas, expedición) hace avanzar las ofertas sin objetivo (objetivo −1); con objetivo 0 nunca avanzarían (regresión del tablón por niveles).
 
 Todo lo anterior se ejecuta con `./gradlew build`. Las pruebas de servidor (`Expeditions`, `Trance`, fases de
@@ -2087,6 +2089,16 @@ Desde T3d los chunks **nuevos** generan este templo solos (los ya generados cons
 7. `/aptitudes event start soul_fog` y espera al final (o detenlo con `stop`: no cuenta); un contrato de Evento
    de Niebla avanza al terminar el evento con éxito.
 
+# ECO-2 — sobrantes, ficha y Damnorath (verificación manual, pendiente)
+
+1. Mesa del gremio: brújula + 2 fragmentos de alma + 2 papeles dan 1 Ficha de expedición; úsala e inicia una expedición.
+2. `/loot give @s loot aptitudes:chests/custodian_diamond` varias veces: cada vez sale exactamente 1 Damnorath.
+3. Con ofertas Difíciles o superiores, cambia de día hasta ver «Entrega de sobrante»: paga 10 esmeraldas y 6 fragmentos, sin vale
+   ni emblema, y la tarjeta muestra el objeto pedido.
+4. Pulsa «Entregar» sin el objeto: aviso y no se quita nada. Con 2 unidades: se quita solo 1 y se puede cobrar.
+5. Sal y vuelve a entrar con el contrato activo: conserva objetivo, progreso y pago.
+6. En 426×240 y en español, comprueba que la tarjeta y el tooltip se leen (p. ej. con el Cráneo del Gran Osario).
+
 # v80 — Armadura Ascendida (verificación manual)
 
 1. `/give @s aptitudes:ascended_template` y `/give @s aptitudes:champion_heart 4`; coloca una pieza de netherita en la mesa de
@@ -2680,6 +2692,8 @@ Prueba automática: `logic/DummyMeterRulesTest` (lectura) y `world/GuildRecipeRe
    ataque). Sin enemigos cerca, le pegan y la lectura sale a su dueño. Invoca o acerca un monstruo y pégate con él: en menos de un
    segundo dejan el muñeco y te defienden. Aléjate más de 16 bloques: lo sueltan y los que te siguen vuelven contigo.
 9. **Efectos:** con Espejo no puedes copiar su forma, y el efecto de Infestación no se le aplica.
+10. **Armadura:** clic derecho con la mano vacía alterna 10, 20 y 0 y lo anuncia. El mismo golpe marca menos con 10 y aún menos con
+    20. Sal y vuelve a entrar: conserva el valor. Con un objeto en la mano principal no cambia.
 
 ## Resultados en partida (autor, 2026-12-26)
 
@@ -2732,3 +2746,11 @@ Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprend
 7. **Preset «Centrado» con poca altura** (p. ej. 1080p a escala 4): limitación conocida, la segunda fila puede rozar la
    mira; anota si molesta.
 
+
+## LOR-4: pistas parciales en las Crónicas (sin probar)
+
+1. Con un jugador sin lore del Custodio: las 4 entradas de la cripta aparecen como «Bloqueada».
+2. Vencer al Custodio y abrir Crónicas: las 4 muestran título en gris; al abrirlas, un párrafo y «Registro incompleto».
+   El contador de leídas no las suma.
+3. Superar la cripta: texto completo y cuentan como leídas.
+4. Repetir a 426×240: el aviso final se ve (desplazando si hace falta).

@@ -1610,6 +1610,7 @@ screen.aptitudes.guide.lore.count¦%s/%s lidas¦%s/%s lues¦%s/%s gelesen
 screen.aptitudes.guide.lore.kind.lore¦Lore¦Savoir¦Wissen
 screen.aptitudes.guide.lore.kind.chronicle¦Crônica¦Chronique¦Chronik
 screen.aptitudes.guide.lore.locked¦Bloqueada · continue explorando¦Verrouillée · continuez d’explorer¦Gesperrt · weiter erkunden
+screen.aptitudes.guide.lore.partial¦Registro incompleto. O resto está sob o templo.¦Récit incomplet. La suite repose sous le temple.¦Unvollständige Aufzeichnung. Der Rest liegt unter dem Tempel.
 screen.aptitudes.guide.tab.tutorial¦Capítulo recomendado · %s¦Chapitre recommandé · %s¦Empfohlenes Kapitel · %s
 screen.aptitudes.guide.tutorial¦Tutorial %s/%s: %s¦Tutoriel %s/%s : %s¦Tutorial %s/%s: %s
 screen.aptitudes.guide.bookmark.add¦Adicionar marcador¦Ajouter un signet¦Lesezeichen hinzufügen
@@ -1954,9 +1955,10 @@ item.aptitudes.craneo_gran_osario.tooltip¦Uma relíquia do maior ossuário da N
 item.aptitudes.llave_del_velo¦Chave do Véu¦Clé du Voile¦Schlüssel des Schleiers
 item.aptitudes.llave_del_velo.tooltip¦Abre a escotilha da Cripta da Névoa, sob a câmara do Custódio. É consumida.¦Ouvre la trappe de la Crypte de la Brume, sous la chambre du Gardien. Elle est consommée.¦Öffnet die Luke der Nebelgruft unter der Kammer des Wächters. Er wird verbraucht.
 item.aptitudes.training_dummy¦Boneco de treino¦Mannequin d'entraînement¦Übungspuppe
-item.aptitudes.training_dummy.tooltip¦Mostra o dano que recebe. Bata nele agachado e com a mão vazia para recolhê-lo.¦Affiche les dégâts reçus. Frappez-le accroupi, la main vide, pour le ramasser.¦Zeigt den erlittenen Schaden. Schlage sie schleichend mit leerer Hand, um sie aufzuheben.
+item.aptitudes.training_dummy.tooltip¦Mostra o dano que recebe. Bata nele agachado e com a mão vazia para recolhê-lo. Clique direito com a mão vazia para mudar a armadura.¦Affiche les dégâts reçus. Frappez-le accroupi, la main vide, pour le ramasser. Clic droit avec la main vide pour changer son armure.¦Zeigt den erlittenen Schaden. Schlage sie schleichend mit leerer Hand, um sie aufzuheben. Rechtsklick mit leerer Hand ändert die Rüstung.
 entity.aptitudes.training_dummy¦Boneco de treino¦Mannequin d'entraînement¦Übungspuppe
 aptitudes.dummy.reading¦Golpe %s · Total %s · DPS %s¦Coup %s · Total %s · DPS %s¦Treffer %s · Gesamt %s · DPS %s
+aptitudes.dummy.armor¦Armadura do boneco: %s¦Armure du mannequin : %s¦Rüstung der Puppe: %s
 block.aptitudes.crypt_hatch¦Escotilha da Cripta da Névoa¦Trappe de la Crypte de la Brume¦Luke der Nebelgruft
 temple.aptitudes.crypt.opened¦A escotilha da Cripta da Névoa se abre.¦La trappe de la Crypte de la Brume s’ouvre.¦Die Luke der Nebelgruft öffnet sich.
 temple.aptitudes.crypt.not_ready¦A escotilha está selada. Antes, derrote o Custódio.¦La trappe est scellée. Vainquez d’abord le Gardien.¦Die Luke ist versiegelt. Besiege zuerst den Wächter.
@@ -2053,6 +2055,7 @@ list_header¦Frases disponíveis:¦Phrases disponibles :¦Verfügbare Phrasen:
 add('contract.aptitudes.', """
 kind.soul_fog¦Convocar a Névoa das Almas¦Convoquer la Brume des âmes¦Seelennebel herbeirufen
 kind.camp_clear¦Limpe um acampamento de¦Nettoyez un camp de¦Säubere ein Lager von
+kind.trophy¦Entrega de sobra¦Livraison d'un surplus¦Abgabe von Überschuss
 line_camp_clear¦[%s] Limpe um acampamento de %s ×%s¦[%s] Nettoyez un camp de %s ×%s¦[%s] Säubere ein Lager von %s ×%s
 camp_type.hunter¦caçadores¦chasseurs¦Jägern
 camp_type.warlock¦bruxos¦sorciers¦Hexern
