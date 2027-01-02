@@ -5,3 +5,4 @@
 - **No escribas pruebas que llamen a métodos que no existen.** Si una prueba necesita una API nueva,
   impleméntala en el código principal en el mismo cambio y explícalo.
 - Prueba lógica pura; las clases que cargan registros de Minecraft no se prueban con JUnit simple.
+- Python: `tools/textures/test_generator_checks.py` (los `--check` de atlas, niebla e iconos de estado comparan píxeles).

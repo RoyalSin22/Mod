@@ -7,6 +7,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from png_check import same_pixels
+
 
 def fog():
     size, frames = 16, 8
@@ -34,7 +36,7 @@ def main():
     path = args.folder / "arena_fog.png"
     data = fog()
     if args.check:
-        if not path.is_file() or path.read_bytes() != data:
+        if not same_pixels(path, Image.open(BytesIO(data))):
             raise SystemExit(f"Textura ausente o desactualizada: {path}")
     else:
         path.write_bytes(data)
