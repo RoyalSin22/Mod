@@ -3,6 +3,7 @@ package dev.aptitudes.contract;
 import dev.aptitudes.boss.BossKind;
 import dev.aptitudes.data.Skill;
 import dev.aptitudes.event.WorldEventKind;
+import dev.aptitudes.item.ModItems;
 import net.minecraft.entity.EntityType;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -23,6 +24,10 @@ public final class ContractTargets {
 			EntityType.SPIDER, EntityType.ENDERMAN);
 	public static final List<Item> DELIVERY = List.of(Items.IRON_INGOT, Items.WHEAT, Items.CARROT, Items.COD,
 			Items.SALMON, Items.POTATO);
+	/** ECO-2: sobrantes que piden los contratos de trofeo. Guardado como número en la oferta: no reordenar. */
+	public static final List<Item> TROPHY = List.of(ModItems.TOWER_CORE, ModItems.SHRINE_SIGIL, ModItems.WARLORD_MEDALLION,
+			ModItems.ECLIPSE_CORE, ModItems.MASTERY_EMBLEM, ModItems.ASCENDED_TEMPLATE, ModItems.ARMORY_VOUCHER,
+			ModItems.CRANEO_GRAN_OSARIO);
 
 	/** Criaturas del Nether que cuentan para el contrato «Caza en el Nether» (v65). */
 	public static final List<EntityType<?>> NETHER = List.of(EntityType.BLAZE, EntityType.GHAST, EntityType.MAGMA_CUBE,
@@ -39,8 +44,9 @@ public final class ContractTargets {
 		return HUNT.indexOf(type);
 	}
 
-	public static boolean deliveryMatches(int target, ItemStack stack) {
-		return target >= 0 && target < DELIVERY.size() && stack.isOf(DELIVERY.get(target));
+	public static boolean deliveryMatches(ContractRules.Kind kind, int target, ItemStack stack) {
+		List<Item> items = kind == ContractRules.Kind.TROPHY ? TROPHY : DELIVERY;
+		return ContractRules.isHandIn(kind) && target >= 0 && target < items.size() && stack.isOf(items.get(target));
 	}
 
 	/** Nombre traducible del objetivo (vacío si el tipo no tiene objetivo concreto). */
@@ -54,6 +60,7 @@ public final class ContractTargets {
 					? Text.translatable("event.aptitudes." + WorldEventKind.values()[target].id() + ".name") : Text.empty();
 			case BOSS -> target >= 0 && target < BossKind.values().length
 					? Text.translatable(BossKind.values()[target].nameKey()) : Text.empty();
+			case TROPHY -> target >= 0 && target < TROPHY.size() ? TROPHY.get(target).getName() : Text.empty();
 			case CAMP_CLEAR -> target >= 0 && target < CAMP.size()
 					? Text.translatable("contract.aptitudes.camp_type." + CAMP.get(target)) : Text.empty();
 			default -> Text.empty();

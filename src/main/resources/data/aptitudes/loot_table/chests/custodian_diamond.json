@@ -112,11 +112,15 @@
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
         {
           "type": "minecraft:item",
-          "name": "aptitudes:resonador_del_umbral",
-          "weight": 1
+          "name": "aptitudes:resonador_del_umbral"
         }
       ]
     }

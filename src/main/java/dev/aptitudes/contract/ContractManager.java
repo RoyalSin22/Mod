@@ -86,23 +86,24 @@ public final class ContractManager {
 		List<Active> active = data.active();
 		if (slot < 0 || slot >= active.size()) return;
 		Active a = active.get(slot);
-		if (a.offer().kind() != Kind.DELIVERY || a.complete()) return;
+		Kind kind = a.offer().kind();
+		if (!ContractRules.isHandIn(kind) || a.complete()) return;
 		int need = a.offer().goal() - a.progress();
 		PlayerInventory inv = p.getInventory();
 		int have = 0;
 		for (int i = 0; i < inv.size(); i++) {
 			ItemStack s = inv.getStack(i);
-			if (ContractTargets.deliveryMatches(a.offer().target(), s)) have += s.getCount();
+			if (ContractTargets.deliveryMatches(kind, a.offer().target(), s)) have += s.getCount();
 		}
 		if (!ContractRules.canDeliver(have, need)) {
 			p.sendMessage(Text.translatable("contract.aptitudes.delivery_missing", need - have,
-					ContractTargets.name(Kind.DELIVERY, a.offer().target())).formatted(Formatting.RED), true);
+					ContractTargets.name(kind, a.offer().target())).formatted(Formatting.RED), true);
 			return;
 		}
 		int left = need;
 		for (int i = 0; i < inv.size() && left > 0; i++) {
 			ItemStack s = inv.getStack(i);
-			if (!ContractTargets.deliveryMatches(a.offer().target(), s)) continue;
+			if (!ContractTargets.deliveryMatches(kind, a.offer().target(), s)) continue;
 			int take = Math.min(left, s.getCount());
 			s.decrement(take);
 			left -= take;
