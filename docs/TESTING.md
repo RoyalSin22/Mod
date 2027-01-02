@@ -2756,3 +2756,8 @@ Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprend
    «La Concordia de los Gremios»; convocar la Niebla de almas → «La Frontera Invisible». Cada hito abre solo su entrada.
 4. Superar la cripta: texto completo de las 4 y cuentan como leídas.
 5. Repetir a 426×240: el aviso final se ve (desplazando si hace falta).
+
+# Expediciones: puzle de recolección (verificación manual, pendiente)
+
+1. En el módulo de recolección, suelta fragmentos de alma y vuelve a recogerlos: el progreso no cambia.
+2. Consigue fragmentos nuevos: el progreso sube uno por cada fragmento por encima del máximo que llevabas.

@@ -226,7 +226,7 @@ public final class Expeditions {
 					continue;
 				}
 			}
-			e.shardsSeen = shards;
+			e.shardsSeen = ExpeditionProgressRules.shardMark(shards, e.shardsSeen);
 		}
 		state.markDirty();
 	}

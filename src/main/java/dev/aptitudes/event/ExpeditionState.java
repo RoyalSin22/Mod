@@ -40,7 +40,7 @@ public final class ExpeditionState extends PersistentState {
 		/** Acciones hechas en el módulo actual. */
 		public int progress;
 		public final long startTick;
-		/** Fragmentos de alma en el inventario del dueño la última vez que se miró (módulo de recolección). */
+		/** Máximo de fragmentos de alma que ha llevado el grupo durante la expedición (módulo de recolección). */
 		public int shardsSeen;
 
 		public Expedition(UUID owner, double x, double y, double z, List<ExpeditionRules.Module> modules, long startTick) {
