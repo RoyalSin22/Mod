@@ -1626,6 +1626,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Las ofertas del día pueden cambiar al actualizar; los contratos ya aceptados no cambian.
 - Los contratos encadenados quedan fuera. **Sin probar en partida.**
 
+### Añadido (ENT-1, armadura ajustable del muñeco, 2027-01-01)
+- Clic derecho con la mano vacía alterna la armadura del muñeco entre 0, 10 y 20 puntos, para comparar el daño contra blancos
+  blandos y duros. El valor se guarda con el muñeco y cambiarlo reinicia las cuentas. **Sin probar en partida.**
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,

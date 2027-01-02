@@ -10,10 +10,11 @@ Un blanco fijo para medir el daño de cada rol de forma repetible (balance, QA-2
 - No se mueve, no ataca ni muere. Las habilidades lo tratan como enemigo.
 - Sobre la barra de acción: último golpe, daño total y DPS, por jugador. La cuenta se reinicia tras 5 s sin golpes.
 - Sin XP, botín, avance de contratos ni carga de recursos de rol por golpearlo, en la medida en que el código lo permita.
-- Sin armadura. Textura generada por script.
+- Armadura 0 por defecto. Desde el 2027-01-01 (decisión del autor), clic derecho con la mano vacía la alterna entre 0, 10 y 20.
+- Textura generada por script.
 
 ## Fuera de alcance
-Medir daño recibido, configurar armadura o vida del muñeco, comparar sesiones (ya está `/aptitudes telemetry`).
+Medir daño recibido, configurar la vida del muñeco, comparar sesiones (ya está `/aptitudes telemetry`).
 
 ## Enfoques considerados
 | Enfoque | A favor | En contra |

@@ -130,7 +130,8 @@ Blanco fijo para medir el daño. Se fabrica en la Mesa del gremio (1 bloque de h
 y se recoge golpeándolo agachado con la mano vacía (un Monje que pegue así lo recoge en vez de medir).
 
 - La barra de acción muestra a cada jugador el último golpe, el daño total y el DPS; la cuenta se reinicia tras 5 s sin golpes.
-- No se mueve, no ataca, no tiene armadura ni muere; `/kill` y el vacío sí lo eliminan. No tiene gravedad: si se rompe el bloque de
+- Clic derecho con la mano vacía alterna su armadura entre 0, 10 y 20 puntos (empieza en 0, se guarda y reinicia las cuentas).
+- No se mueve, no ataca ni muere; `/kill` y el vacío sí lo eliminan. No tiene gravedad: si se rompe el bloque de
   debajo, se queda flotando.
 - Las habilidades lo tratan como enemigo, pero golpearlo no da XP, botín, avance de contratos, curas ni recurso de rol.
 - Excepciones (combo, contadores que cambian el daño, efectos de área que no saltan sobre él): «Límites conocidos» de

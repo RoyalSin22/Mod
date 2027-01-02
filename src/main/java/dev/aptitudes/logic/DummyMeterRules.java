@@ -8,6 +8,15 @@ public final class DummyMeterRules {
 	private DummyMeterRules() {
 	}
 
+	/** Siguiente armadura del ciclo 0 → 10 → 20 → 0; cualquier otro valor vuelve a 0. */
+	public static int nextArmor(int current) {
+		return switch (current) {
+			case 0 -> 10;
+			case 10 -> 20;
+			default -> 0;
+		};
+	}
+
 	/** Lectura tras un golpe. */
 	public record Reading(float last, float total, double dps) {
 	}

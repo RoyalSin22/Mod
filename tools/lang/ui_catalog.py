@@ -1954,9 +1954,10 @@ item.aptitudes.craneo_gran_osario.tooltip¦Uma relíquia do maior ossuário da N
 item.aptitudes.llave_del_velo¦Chave do Véu¦Clé du Voile¦Schlüssel des Schleiers
 item.aptitudes.llave_del_velo.tooltip¦Abre a escotilha da Cripta da Névoa, sob a câmara do Custódio. É consumida.¦Ouvre la trappe de la Crypte de la Brume, sous la chambre du Gardien. Elle est consommée.¦Öffnet die Luke der Nebelgruft unter der Kammer des Wächters. Er wird verbraucht.
 item.aptitudes.training_dummy¦Boneco de treino¦Mannequin d'entraînement¦Übungspuppe
-item.aptitudes.training_dummy.tooltip¦Mostra o dano que recebe. Bata nele agachado e com a mão vazia para recolhê-lo.¦Affiche les dégâts reçus. Frappez-le accroupi, la main vide, pour le ramasser.¦Zeigt den erlittenen Schaden. Schlage sie schleichend mit leerer Hand, um sie aufzuheben.
+item.aptitudes.training_dummy.tooltip¦Mostra o dano que recebe. Bata nele agachado e com a mão vazia para recolhê-lo. Clique direito com a mão vazia para mudar a armadura.¦Affiche les dégâts reçus. Frappez-le accroupi, la main vide, pour le ramasser. Clic droit avec la main vide pour changer son armure.¦Zeigt den erlittenen Schaden. Schlage sie schleichend mit leerer Hand, um sie aufzuheben. Rechtsklick mit leerer Hand ändert die Rüstung.
 entity.aptitudes.training_dummy¦Boneco de treino¦Mannequin d'entraînement¦Übungspuppe
 aptitudes.dummy.reading¦Golpe %s · Total %s · DPS %s¦Coup %s · Total %s · DPS %s¦Treffer %s · Gesamt %s · DPS %s
+aptitudes.dummy.armor¦Armadura do boneco: %s¦Armure du mannequin : %s¦Rüstung der Puppe: %s
 block.aptitudes.crypt_hatch¦Escotilha da Cripta da Névoa¦Trappe de la Crypte de la Brume¦Luke der Nebelgruft
 temple.aptitudes.crypt.opened¦A escotilha da Cripta da Névoa se abre.¦La trappe de la Crypte de la Brume s’ouvre.¦Die Luke der Nebelgruft öffnet sich.
 temple.aptitudes.crypt.not_ready¦A escotilha está selada. Antes, derrote o Custódio.¦La trappe est scellée. Vainquez d’abord le Gardien.¦Die Luke ist versiegelt. Besiege zuerst den Wächter.
