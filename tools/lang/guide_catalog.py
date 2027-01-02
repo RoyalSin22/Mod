@@ -349,17 +349,17 @@ Desintegration (Erde, Feuer, Wind): Strahl über 24 Blöcke, 24 Schaden. Himmels
 chapter('armor', ('Armadura Ascendida', 'Armure ascendée', 'Aufgestiegene Rüstung'), (
     """Existe um único conjunto de 4 peças: a Armadura Ascendida, uma melhora da netherita. Para fabricá-la, use a MESA DE FERRARIA: Modelo de Ascensão + peça de netherita + Coração de Campeão (uma peça por vez).
 
-O Modelo de Ascensão sai de um Vale de Arsenal, dos baús do Templo do Custodiano e de sua cripta e, às vezes, de campeões. O Vale é vendido pelo aldeão da guilda e vem de contratos.
+O Modelo de Ascensão sai dos baús das torres (andares altos), de alguns acampamentos, das Três Torres Senhoriais, de campeões (10%% das vezes) e de um Vale de Arsenal. O Vale é vendido pelo aldeão da guilda, vem de contratos e aparece em baús do Templo do Custódio e de sua cripta.
 
 Com as 4 peças equipadas: −10%% de custo e de recarga e +10%% de dano de habilidades. Além disso, a armadura adota o aspecto da sua classe principal (cada classe tem um efeito próprio).""",
     """Il n'existe qu'un seul ensemble de 4 pièces : l'Armure ascendée, une amélioration de la netherite. Pour la fabriquer, utilisez la TABLE DE FORGERON : Gabarit d'ascension + pièce de netherite + Cœur de champion (une pièce à la fois).
 
-Le Gabarit d'ascension provient d'un Bon d'armurerie, des coffres du Temple du Gardien et de sa crypte, et parfois des champions. Le Bon est vendu par le villageois de guilde et récompense des contrats.
+Le Gabarit d'ascension provient des coffres des tours (étages supérieurs), de certains camps, des Trois Tours Seigneuriales, des champions (10 %% du temps) et d'un Bon d'armurerie. Le Bon est vendu par le villageois de guilde, récompense des contrats et se trouve dans des coffres du Temple du Gardien et de sa crypte.
 
 Avec les 4 pièces équipées : −10 %% de coût et de recharge et +10 %% de dégâts de compétences. De plus, l'armure prend l'aspect de votre rôle principal (chaque rôle a un effet propre).""",
     """Es gibt nur ein einziges Set aus 4 Teilen: die Aufgestiegene Rüstung, eine Verbesserung der Netherit-Rüstung. Hergestellt wird sie am SCHMIEDETISCH: Aufstiegsvorlage + Netherit-Teil + Championherz (ein Teil nach dem anderen).
 
-Die Aufstiegsvorlage stammt aus einem Rüstkammergutschein, aus den Truhen des Hüter-Tempels und seiner Krypta und manchmal von Champions. Den Gutschein verkauft der Gildendorfbewohner; er ist auch Vertragsbelohnung.
+Die Aufstiegsvorlage stammt aus Turmtruhen (obere Stockwerke), aus manchen Lagern, von den Drei Herrentürmen, von Champions (in 10 %% der Fälle) und aus einem Rüstkammergutschein. Den Gutschein verkauft der Gildendorfbewohner; er ist Vertragsbelohnung und liegt in Truhen des Tempels des Wächters und seiner Krypta.
 
 Mit allen 4 Teilen: −10 %% Kosten und Abklingzeit und +10 %% Fähigkeitsschaden. Außerdem nimmt die Rüstung den Aspekt deiner Hauptrolle an (jede Rolle hat einen eigenen Effekt)."""))
 
@@ -446,53 +446,62 @@ Tempel des Wächters (31×31, unterirdisch, aus Stein, Tiefenschiefer oder Schwa
 chapter('guild', ('Aldeão da guilda', 'Villageois de guilde', 'Gildendorfbewohner'), (
     """Coloque uma Mesa da Guilda perto de um aldeão sem profissão para torná-lo Mestre da Guilda. Consulte a receita real no grimório.
 
-Conforme o nível, vende: Fragmentos de Alma, Frascos de Estus e de Éter, materiais de classe, Vales de Arsenal, Oferendas de Renovação, Emblemas de Maestria e Núcleos Definitivos. Compra couro e ossos.
+Conforme o nível, vende: Fragmentos de Alma, Frascos de Estus e de Éter, Vales de Arsenal, Oferendas de Renovação, Emblemas de Maestria e Núcleos Definitivos. Compra couro e ossos.
 
 Faça a Mesa da Guilda na bancada. Use a Mesa da Guilda para as demais receitas de Aptitudes.""",
     """Placez une Table de guilde près d'un villageois sans métier pour en faire un Maître de guilde. Consultez la recette réelle dans le grimoire.
 
-Selon son niveau, il vend : Fragments d'âme, Fioles d'Estus et d'éther, matériaux de rôle, Bons d'armurerie, Offrandes de renouveau, Emblèmes de maîtrise et Noyaux ultimes. Il achète du cuir et des os.
+Selon son niveau, il vend : Fragments d'âme, Fioles d'Estus et d'éther, Bons d'armurerie, Offrandes de renouveau, Emblèmes de maîtrise et Noyaux ultimes. Il achète du cuir et des os.
 
 Fabriquez la Table de guilde à l’établi. Utilisez-la pour les autres recettes d’Aptitudes.""",
     """Stelle einen Gildentisch neben einen arbeitslosen Dorfbewohner, damit er Gildenmeister wird. Das tatsächliche Rezept findest du im Grimoire.
 
-Je nach Stufe verkauft er: Seelensplitter, Estus- und Ätherflakons, Rollenmaterialien, Rüstkammergutscheine, Opfergaben der Erneuerung, Meisterschaftsembleme und Ultimative Kerne. Er kauft Leder und Knochen.
+Je nach Stufe verkauft er: Seelensplitter, Estus- und Ätherflakons, Rüstkammergutscheine, Opfergaben der Erneuerung, Meisterschaftsembleme und Ultimative Kerne. Er kauft Leder und Knochen.
 
 Baue den Gildentisch an der Werkbank. Nutze ihn für die übrigen Rezepte von Aptitudes."""))
 
 chapter('recipes', ('Receitas', 'Recettes', 'Rezepte'), (
     """Este capítulo mostra o catálogo de receitas lidas do jogo. Busque um item e clique nele para ver os ingredientes, a disposição e a bancada necessária.
 
-Consulte assim a Fogueira, o Grimório, a Oferenda de Renovação, os Frascos de Estus e de Éter, ferramentas de alma, armaduras de classe, Emblema de Maestria, Núcleo Definitivo, Fragmentos de Alma, Mesa da Guilda e acessórios.
+Consulte assim a Fogueira, o Grimório, a Oferenda de Renovação, os Frascos de Estus e de Éter, ferramentas de alma, Ficha de expedição, Emblema de Maestria, Núcleo Definitivo, Fragmentos de Alma, Mesa da Guilda e acessórios.
 
-As armaduras de classe são fabricadas na Mesa da Guilda. Para o destilado, veja o capítulo Alquimia. As fichas mostram as receitas reais sincronizadas pelo servidor; não use uma lista de ingredientes fixa.""",
+A Armadura Ascendida é feita na mesa de ferraria (veja o capítulo). Para o destilado, veja o capítulo Alquimia. As fichas mostram as receitas reais sincronizadas pelo servidor; não use uma lista de ingredientes fixa.""",
     """Ce chapitre affiche le catalogue des recettes lues dans le jeu. Cherchez un objet et cliquez dessus pour voir les ingrédients, leur disposition et l'atelier nécessaire.
 
-Consultez ainsi le feu de camp, le Grimoire, l'Offrande de renouveau, les Fioles d'Estus et d'éther, les outils d'âme, les armures de rôle, l'Emblème de maîtrise, le Noyau ultime, les Fragments d'âme, la Table de guilde et les accessoires.
+Consultez ainsi le feu de camp, le Grimoire, l'Offrande de renouveau, les Fioles d'Estus et d'éther, les outils d'âme, le Jeton d'expédition, l'Emblème de maîtrise, le Noyau ultime, les Fragments d'âme, la Table de guilde et les accessoires.
 
-Les armures de rôle se fabriquent à la Table de guilde. Pour le brassage, voir le chapitre Alchimie. Les fiches affichent les recettes réelles synchronisées par le serveur, plutôt qu'une liste d'ingrédients figée.""",
+L'Armure ascendée se fabrique à la table de forgeron (voir son chapitre). Pour le brassage, voir le chapitre Alchimie. Les fiches affichent les recettes réelles synchronisées par le serveur, plutôt qu'une liste d'ingrédients figée.""",
     """Dieses Kapitel zeigt den aus dem Spiel gelesenen Rezeptkatalog. Suche einen Gegenstand und klicke ihn an, um Zutaten, Anordnung und benötigte Werkbank zu sehen.
 
-So findest du Leuchtfeuer, Grimoire, Opfergabe der Erneuerung, Estus- und Ätherflakons, Seelenwerkzeuge, Rollenrüstung, Meisterschaftsemblem, Ultimativen Kern, Seelensplitter, Gildentisch und Accessoires.
+So findest du Leuchtfeuer, Grimoire, Opfergabe der Erneuerung, Estus- und Ätherflakons, Seelenwerkzeuge, Expeditionsmarke, Meisterschaftsemblem, Ultimativen Kern, Seelensplitter, Gildentisch und Accessoires.
 
-Rollenrüstung entsteht am Gildentisch. Zum Brauen siehe das Kapitel Alchemie. Die Detailseiten zeigen die tatsächlichen, vom Server synchronisierten Rezepte statt einer festgeschriebenen Zutatenliste."""))
+Die Aufgestiegene Rüstung entsteht am Schmiedetisch (siehe ihr Kapitel). Zum Brauen siehe das Kapitel Alchemie. Die Detailseiten zeigen die tatsächlichen, vom Server synchronisierten Rezepte statt einer festgeschriebenen Zutatenliste."""))
 
 chapter('drops', ('Saque', 'Butin', 'Beute'), (
     """Fragmento de Alma: 5%% dos monstros abatidos por um jogador (+1%% por ponto de sorte); 4 de cada chefe (Wither, Dragão, Defensor, Guardião Ancião).
 Elites: 1-2 fragmentos, Essência de Elite (50%%) e mais XP.
-Campeões: 4-6 fragmentos, Coração de Campeão, 2-3 Essências e uma peça de armadura de classe.
-Baús de torres, santuários e acampamentos: fragmentos, frascos, itens de classe, armaduras, ferramentas de alma, acessórios, Oferendas e Emblemas.
-Aldeão da guilda: quase tudo acima por esmeraldas.""",
+Campeões: 4-6 fragmentos, Coração de Campeão, 2-3 Essências e, em 10%% das vezes, um Modelo de Ascensão.
+Baús das torres: fragmentos, frascos e itens de classe; nos andares altos, também acessórios, Emblemas e Modelos; no topo, ferramentas de alma, Oferendas e Núcleos Definitivos.
+Santuários: fragmentos, frascos e Oferendas. Acampamentos: conforme o acampamento, fragmentos, itens de classe ou Modelos.
+Recompensa das Três Torres Senhoriais: Modelos, Coração de Campeão, fragmentos e mais.
+O baú de diamante do Templo do Custódio sempre guarda o Damnorath.
+Aldeão da guilda: fragmentos, frascos, Vales de Arsenal, Oferendas, Emblemas e Núcleos Definitivos por esmeraldas (os Vales e as Oferendas também pedem fragmentos).""",
     """Fragment d'âme : 5%% des monstres tués par un joueur (+1%% par point de chance) ; 4 par boss (Wither, Dragon, Warden, Grand gardien).
 Élites : 1-2 fragments, Essence d'élite (50%%) et plus d'XP.
-Champions : 4-6 fragments, Cœur de champion, 2-3 Essences et une pièce d'armure de rôle.
-Coffres des tours, sanctuaires et camps : fragments, fioles, objets de rôle, armures, outils d'âme, accessoires, Offrandes et Emblèmes.
-Villageois de guilde : presque tout cela contre des émeraudes.""",
+Champions : 4-6 fragments, Cœur de champion, 2-3 Essences et, 10%% du temps, un Gabarit d'ascension.
+Coffres des tours : fragments, fioles et objets de rôle ; aux étages supérieurs, aussi des accessoires, Emblèmes et Gabarits ; au sommet, outils d'âme, Offrandes et Noyaux ultimes.
+Sanctuaires : fragments, fioles et Offrandes. Camps : selon le camp, fragments, objets de rôle ou Gabarits.
+Récompense des Trois Tours Seigneuriales : Gabarits, Cœur de champion, fragments et plus.
+Le coffre en diamant du Temple du Gardien contient toujours le Damnorath.
+Villageois de guilde : fragments, fioles, Bons d'armurerie, Offrandes, Emblèmes et Noyaux ultimes contre des émeraudes (les Bons et les Offrandes demandent aussi des fragments).""",
     """Seelensplitter: 5%% der von Spielern getöteten Monster (+1%% pro Glückspunkt); 4 pro Boss (Wither, Drache, Warden, Großer Wächter).
 Elitegegner: 1-2 Splitter, Eliteessenz (50%%) und mehr EP.
-Champions: 4-6 Splitter, Championsherz, 2-3 Essenzen und ein Rollenrüstungsteil.
-Turm-, Schrein- und Lagertruhen: Splitter, Flakons, Rollengegenstände, Rüstung, Seelenwerkzeuge, Accessoires, Opfergaben und Embleme.
-Gildendorfbewohner: fast alles davon gegen Smaragde."""))
+Champions: 4-6 Splitter, Championsherz, 2-3 Essenzen und in 10%% der Fälle eine Aufstiegsvorlage.
+Turmtruhen: Splitter, Flakons und Rollengegenstände; in den oberen Stockwerken auch Accessoires, Embleme und Vorlagen; an der Spitze Seelenwerkzeuge, Opfergaben und Ultimative Kerne.
+Schreine: Splitter, Flakons und Opfergaben. Lager: je nach Lager Splitter, Rollengegenstände oder Vorlagen.
+Belohnung der Drei Herrentürme: Vorlagen, Championsherz, Splitter und mehr.
+Die Diamanttruhe im Tempel des Wächters enthält immer den Damnorath.
+Gildendorfbewohner: Splitter, Flakons, Rüstkammergutscheine, Opfergaben, Embleme und Ultimative Kerne gegen Smaragde (Gutscheine und Opfergaben kosten zusätzlich Splitter)."""))
 
 chapter('paths', ('Caminhos e pedras angulares', 'Voies et pierres angulaires', 'Pfade und Schlüsselsteine'), (
     """Cada classe tem três caminhos: A, B e C. Aprender o primeiro grau escolhe UM e bloqueia os outros dois. Reinicie a árvore para mudar de caminho.

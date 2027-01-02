@@ -2755,7 +2755,15 @@ Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprend
 3. Superar la cripta: texto completo y cuentan como leídas.
 4. Repetir a 426×240: el aviso final se ve (desplazando si hace falta).
 
-# Expediciones: puzle de recolección (verificación manual, pendiente)
+## Expediciones: puzle de recolección (verificación manual, pendiente)
 
 1. En el módulo de recolección, suelta fragmentos de alma y vuelve a recogerlos: el progreso no cambia.
 2. Consigue fragmentos nuevos: el progreso sube uno por cada fragmento por encima del máximo que llevabas.
+
+## ECO-1: tiradas extra de botín y grimorio (sin probar)
+
+1. Lejos del spawn (anillo de Amenaza ≥ 1) y fuera de la Niebla, matar varios Errantes y Osarios naturales: nunca deben soltar
+   Jirón del velo espectral ni Núcleo del Osario.
+2. Lo mismo con la piedra angular Fortuna equipada. Los élites pueden seguir dando la esmeralda extra.
+3. Durante la Niebla, las criaturas del evento siguen soltando Jirón y Núcleo como antes.
+4. Grimorio: capítulos Botín, Recetas, Aldeano de gremio y Armadura Ascendida en español e inglés, también a 426×240.

@@ -56,8 +56,8 @@ import java.util.UUID;
  *   <li><b>Élite</b> (≈5 % de los monstruos): 1-2 modificadores, ×2 de vida, nombre visible.
  *       Suelta Fragmentos de alma, Esencia de élite (50 %) y más XP.</li>
  *   <li><b>Campeón</b> (≈0,5 %, y siempre uno en la azotea de las torres): 3 modificadores,
- *       ×4 de vida, barra de jefe para los jugadores cercanos. Suelta un Corazón de campeón,
- *       Esencias y una pieza de armadura de rol.</li>
+ *       ×4 de vida, barra de jefe para los jugadores cercanos. Suelta Fragmentos de alma, un Corazón de campeón,
+ *       Esencias y, a veces, una Plantilla de ascensión.</li>
  * </ul>
  * Los datos van en etiquetas de comando del mob, así sobreviven al guardar el mundo.
  */

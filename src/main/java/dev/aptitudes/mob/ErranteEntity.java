@@ -47,7 +47,7 @@ import java.util.EnumSet;
 import java.util.UUID;
 
 /** Errante Velado de la Niebla de almas. El Rasgado se resuelve en un solo tick del servidor. */
-public class ErranteEntity extends HostileEntity implements GeoEntity {
+public class ErranteEntity extends HostileEntity implements LootGate, GeoEntity {
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
 	private static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
 	private static final TrackedData<Long> ACTION = DataTracker.registerData(ErranteEntity.class, TrackedDataHandlerRegistry.LONG);
@@ -289,10 +289,14 @@ public class ErranteEntity extends HostileEntity implements GeoEntity {
 
 	@Override
 	protected void dropLoot(DamageSource source, boolean causedByPlayer) {
-		if (getWorld() instanceof ServerWorld world && causedByPlayer && !source.isOf(DamageTypes.GENERIC_KILL)
-				&& !source.isOf(DamageTypes.OUT_OF_WORLD) && WorldEventManager.canDropVeil(this, world)) {
-			super.dropLoot(source, true);
-		}
+		boolean adminKill = source.isOf(DamageTypes.GENERIC_KILL) || source.isOf(DamageTypes.OUT_OF_WORLD);
+		if (dropsTable(causedByPlayer, adminKill)) super.dropLoot(source, true);
+	}
+
+	@Override
+	public boolean dropsTable(boolean causedByPlayer, boolean adminKill) {
+		return getWorld() instanceof ServerWorld world
+				&& LootGate.erranteDrops(causedByPlayer, adminKill, WorldEventManager.canDropVeil(this, world));
 	}
 
 	public UUID fogSession() {

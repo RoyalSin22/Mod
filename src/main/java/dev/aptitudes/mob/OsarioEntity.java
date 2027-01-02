@@ -36,7 +36,7 @@ import java.util.Map;
 import static dev.aptitudes.mob.OsarioStrikeRules.Action;
 
 /** Osario Quebrado. El servidor resuelve los impactos; el cliente anima a partir del sello de la acción. */
-public class OsarioEntity extends HostileEntity implements GeoEntity {
+public class OsarioEntity extends HostileEntity implements LootGate, GeoEntity {
 	private static final String CLIP_PREFIX = "animation.osario_quebrado.";
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop(CLIP_PREFIX + "idle");
 	private static final RawAnimation WALK = RawAnimation.begin().thenLoop(CLIP_PREFIX + "walk");
@@ -227,6 +227,11 @@ public class OsarioEntity extends HostileEntity implements GeoEntity {
 	/** El Núcleo del Osario se obtiene de criaturas nacidas durante el evento. */
 	@Override
 	protected void dropLoot(DamageSource source, boolean causedByPlayer) {
-		if (getCommandTags().contains(WorldEventManager.TAG)) super.dropLoot(source, causedByPlayer);
+		if (dropsTable(causedByPlayer, false)) super.dropLoot(source, causedByPlayer);
+	}
+
+	@Override
+	public boolean dropsTable(boolean causedByPlayer, boolean adminKill) {
+		return LootGate.osarioDrops(getCommandTags().contains(WorldEventManager.TAG));
 	}
 }
