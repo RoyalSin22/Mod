@@ -5,10 +5,6 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
-### Añadido (ENT-1, armadura ajustable del muñeco, 2027-01-01)
-- Clic derecho con la mano vacía alterna la armadura del muñeco entre 0, 10 y 20 puntos, para comparar el daño contra blancos
-  blandos y duros. El valor se guarda con el muñeco y cambiarlo reinicia las cuentas. **Sin probar en partida.**
-
 ### Documentación (ECO-1, inventario de materiales)
 - Nuevo `docs/ECO1_INVENTARIO_MATERIALES.md`: fuentes y usos de 30 materiales, extraídos del código y los datos. Sin cambios de juego.
 - Deja anotados, sin corregir: la ficha de expedición no tiene fuente, el primer Eclipse depende de Damnorath y las tiradas extra de
@@ -1621,6 +1617,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   de 14 roles. El Domador no guarda ningún estado que mostrar. Como mucho 3 por rol, además del recurso base.
 - Los recursos base van primero; si la fila no cabe, continúa hacia arriba (antes se descartaba lo que sobraba) y suben
   los indicadores de piedra angular y sinergia. Solo visibilidad: no cambia ninguna cifra.
+
+### Añadido (ENT-1, armadura ajustable del muñeco, 2027-01-01)
+- Clic derecho con la mano vacía alterna la armadura del muñeco entre 0, 10 y 20 puntos, para comparar el daño contra blancos
+  blandos y duros. El valor se guarda con el muñeco y cambiarlo reinicia las cuentas. **Sin probar en partida.**
 
 ## [1.4.0] — 2026-11-06
 
