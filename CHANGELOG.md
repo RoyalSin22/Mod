@@ -1618,6 +1618,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Los recursos base van primero; si la fila no cabe, continúa hacia arriba (antes se descartaba lo que sobraba) y suben
   los indicadores de piedra angular y sinergia. Solo visibilidad: no cambia ninguna cifra.
 
+### Añadido (LOR-4: pistas parciales de las Crónicas de la cripta; sin probar en partida)
+- Tras vencer al Custodio, las 4 entradas que exigen la cripta (Concilio, Concordia, Frontera Invisible y Permanencia)
+  muestran su título y primer párrafo. El resto se revela al superar la cripta. No cuentan como leídas.
+
 ### Añadido (ECO-2, usos para sobrantes)
 - La **Ficha de expedición** se fabrica en la Mesa del gremio (1 brújula, 2 fragmentos de alma y 2 papeles). Antes no tenía fuente.
 - El **Damnorath** sale siempre, 1 por cofre, en el cofre de la cámara de diamante del Custodio (antes ≈10 %).

@@ -3560,6 +3560,7 @@
   "screen.aptitudes.guide.lore.kind.lore": "Lore",
   "screen.aptitudes.guide.lore.kind.chronicle": "Chronicle",
   "screen.aptitudes.guide.lore.locked": "Locked · keep exploring",
+  "screen.aptitudes.guide.lore.partial": "Incomplete record. The rest lies beneath the temple.",
   "screen.aptitudes.guide.tab.tutorial": "Recommended chapter · %s",
   "screen.aptitudes.guide.tutorial": "Tutorial %s/%s: %s",
   "screen.aptitudes.guide.bookmark.add": "Add bookmark",
