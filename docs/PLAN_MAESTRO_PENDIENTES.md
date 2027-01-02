@@ -128,7 +128,7 @@ Prioridad: **P0** bloquea a otros · **P1** alta · **P2** media · **P3** baja.
 | EVT-2 | Eventos | Lluvia de brasas: restos, grietas, zonas y expedición | Sin hacer | Claude | Sí | P3 | MOB-6 |
 | EVT-3 | Eventos | Eclipse: sonido ambiente y consecuencias temporales | Sin hacer | Claude | No | P3 | DET-2, MOB-6 |
 | LOR-4 | Lore | Pistas parciales de las 4 entradas que hoy exigen la cripta | **Hecho** (2027-01-02: dos párrafos, un hito por entrada: Mariscal, campeón de campamento, Niebla y Custodio); falta probar en partida | Claude | No | P2 | — |
-| LOR-5 | Lore | Documento único de coherencia: Hoguera, élites, manchas, Vasos, dos roles, Amenaza | Sin hacer | Claude | No | P2 | — |
+| LOR-5 | Lore | Documento único de coherencia: Hoguera, élites, manchas, Vasos, dos roles, Amenaza | Escrito (`docs/lore/12_COHERENCIA_DEL_MUNDO.md`); faltan las decisiones D-42 a D-47 | Claude | No | P2 | — |
 | LOR-6 | Lore | Documentos y reliquias por rol | Sin hacer | Claude | No | P3 | LOR-5 |
 | ECO-1 | Economía | Inventario de fuentes y usos de cada material | **Hecho** (2026-12-27): `docs/ECO1_INVENTARIO_MATERIALES.md`; sin probar en partida | Claude | No | P2 | — |
 | ECO-2 | Economía | Usos para sobrantes, trofeos y contratos encadenados; sin monedas nuevas | **Hecho salvo los contratos encadenados** (aplazados); sin probar en partida | Claude | Sí | P3 | ECO-1 |

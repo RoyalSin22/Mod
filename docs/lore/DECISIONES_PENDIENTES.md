@@ -44,7 +44,17 @@
 
 ## Abiertas (propuestas del redactor, a confirmar)
 
-Ninguna (2026-12-08: el autor cerró todas las abiertas; D-35 se reabre si, tras probar en partida, los Damnorath no bastan).
+D-07 a D-41 quedaron cerradas el 2026-12-08 (D-35 se reabre si, tras probar en partida, los Damnorath no bastan). Nuevas, de LOR-5
+(detalle y alternativas en [12_COHERENCIA_DEL_MUNDO.md](12_COHERENCIA_DEL_MUNDO.md)):
+
+| Id | Pregunta | Recomendación |
+|---|---|---|
+| D-42 | ¿Por qué se sube de nivel en la Hoguera? | En reposo se asienta lo practicado |
+| D-43 | ¿Qué hace élite a un monstruo? | Ha desarrollado su Esencia |
+| D-44 | ¿Qué es la mancha de experiencia? | Lo aprendido y no asentado, no un alma |
+| D-45 | ¿Qué son los Vasos de vida? | Instrumentos de la Primera Era |
+| D-46 | ¿Por qué dos roles? | Costumbre que queda de la Concordia |
+| D-47 | ¿Por qué hay más peligro lejos? | Las criaturas han tenido más tiempo sin contención |
 
 ## No decididas y no inventadas
 
