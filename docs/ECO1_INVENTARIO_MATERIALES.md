@@ -15,8 +15,8 @@ Fuentes = vías distintas (élites, cofres, contratos…; todos los cofres cuent
 | Material (`aptitudes:`) | Nombre es_es | Fuentes | Usos | Diagnóstico |
 |---|---|---|---|---|
 | `soul_shard` | Fragmento de alma | 11 | 12 | correcto; renovable (ECO-2: receta de la ficha) |
-| `jiron_velo_espectral` | Jirón de Velo Espectral | 2 | 2 | correcto; renovable por Niebla (hay una vía no prevista, §3.3) |
-| `nucleo_osario` | Núcleo del Osario | 2 | 1 | sumidero único; renovable por Niebla (§3.3) |
+| `jiron_velo_espectral` | Jirón de Velo Espectral | 2 | 2 | correcto; renovable por Niebla |
+| `nucleo_osario` | Núcleo del Osario | 2 | 1 | sumidero único; renovable por Niebla |
 | `craneo_gran_osario` | Cráneo del Gran Osario | 1 | 2 | correcto; ECO-2: también contrato de sobrantes |
 | `ancla_del_velo` | Ancla del Velo | 1 | 1 | sumidero único; limitado por templos |
 | `llave_del_velo` | Llave del Velo | 1 | 1 | sumidero único; limitado por criptas |
@@ -95,8 +95,8 @@ Usos:
 
 | Material | Fuentes | Usos |
 |---|---|---|
-| Jirón | Errante de la Niebla en curso, 85 % y muerto por jugador (`D:loot_table/entities/errante_velado.json`, `J:mob/ErranteEntity.java:291`); tirada extra (§3.3) | `ancla_del_velo` 3; `llave_del_velo` 3 |
-| Núcleo del Osario | Osario nacido en un evento, 85 % y muerto por jugador (`D:loot_table/entities/osario_quebrado.json`, `J:mob/OsarioEntity.java:229`); tirada extra (§3.3) | `ancla_del_velo` 2 |
+| Jirón | Errante de la Niebla en curso, 85 % y muerto por jugador (`D:loot_table/entities/errante_velado.json`, `J:mob/ErranteEntity.java`); la tirada extra respeta el mismo filtro (§3.3) | `ancla_del_velo` 3; `llave_del_velo` 3 |
+| Núcleo del Osario | Osario nacido en un evento, 85 % y muerto por jugador (`D:loot_table/entities/osario_quebrado.json`, `J:mob/OsarioEntity.java`); la tirada extra respeta el mismo filtro (§3.3) | `ancla_del_velo` 2 |
 | Cráneo | 1 por participante del Gran Osario (`J:boss/GreatOssuaryEntity.java:369`) | `llave_del_velo` 1 |
 | Ancla | `D:recipe/ancla_del_velo.json` (+1 diamante) | abre la Puerta del Custodio y se consume (`J:temple/Temples.java:216`) |
 | Llave del Velo | `D:recipe/llave_del_velo.json` | abre la trampilla de la cripta y se consume (`J:temple/Temples.java:240`) |
@@ -161,7 +161,7 @@ El juego base toma como mucho 2 ofertas al azar por nivel y el nivel 1 define 3 
 
 ## 3. Hallazgos
 
-ECO-2 resuelve 1 y 2, y en parte 7 y 8 (contratos de sobrantes). El resto sigue igual.
+ECO-2 resuelve 1 y 2, y en parte 7 y 8 (contratos de sobrantes). La corrección posterior resuelve 3, 4 y 6 y descarta 5. El resto sigue igual.
 
 1. **[Resuelto en ECO-2: receta en la Mesa del gremio] La ficha de expedición no tenía fuente.** Antes de ECO-2 no había receta, botín, oferta, comando ni entrega en Java; `Expeditions.start` solo se llama
    desde el objeto. En supervivencia no se podía iniciar una expedición, pero el tablón sí ofrecía contratos `EXPEDITION` en dificultad
@@ -169,21 +169,20 @@ ECO-2 resuelve 1 y 2, y en parte 7 y 8 (contratos de sobrantes). El resto sigue 
 2. **[Resuelto en ECO-2: Damnorath garantizado] El Eclipse dependía de un único cofre.** Sin calendario, solo lo inician Damnorath, el Astrolabio o un operador. El Astrolabio pide
    un fragmento que solo dan criaturas de un Eclipse: el primero de un mundo exige Damnorath (cofre de diamante; antes 10,2 % por templo, ahora 100 %).
    Sin él no hay fragmentos, Núcleo del eclipse, poción Velo del eclipse ni contratos de ese evento o jefe completables.
-3. **Jirón y Núcleo pueden salir fuera de la Niebla (leído en código, sin reproducir).** `ErranteEntity.dropLoot` y
-   `OsarioEntity.dropLoot` filtran por evento, pero la tirada extra de Amenaza (`J:logic/ThreatManager.java:68,250`; anillos I–V) y la
-   piedra angular Fortuna (`J:ability/Keystones.java:319`) llaman a la tabla de botín directamente y se saltan el filtro. Desde GEN-2
-   hay Errantes y Osarios naturales, que Amenaza no excluye. El 85 % de la tabla se sigue aplicando.
-4. **Textos del grimorio desfasados** (`es_es.json`):
+3. **[Resuelto: filtro común `mob/LootGate`; sin probar en partida] Jirón y Núcleo podían salir fuera de la Niebla.** La tirada
+   extra de Amenaza (`J:logic/ThreatManager.java`) y la de la piedra angular Fortuna (`J:ability/Keystones.java`) generaban la tabla
+   directamente y se saltaban el filtro de `ErranteEntity.dropLoot` y `OsarioEntity.dropLoot`. Ahora preguntan lo mismo que la
+   muerte normal; las probabilidades no cambian.
+4. **[Resuelto] Textos del grimorio desfasados** (`es_es.json`, estado anterior):
    - `guide.aptitudes.drops.body`: los campeones ya no sueltan «una pieza de armadura de rol» ni los cofres dan armaduras; el aldeano
      no vende «casi todo» (ni esencia, ni corazón).
    - `guide.aptitudes.recipes.body`: sigue la línea «Armadura de rol: … material del rol», retirada en V80.
    - `guide.aptitudes.guild.body`: dice que vende «materiales de rol»; no hay esa oferta.
    - `guide.aptitudes.armor.body`: la plantilla no sale de los cofres del Custodio ni de la cripta (dan vales); omite torres,
      campamentos y Tres Torres, que sí la dan.
-5. **Bestiario:** los jefes nombrados listan `soul_shard` como botín principal (`J:guide/BestiaryRules.java`, `boss(...)`), pero
-   `BossManager` solo suelta el núcleo; los fragmentos son el 5 % genérico (o la tirada de élite).
-6. **Comentarios de `ModItems` desfasados:** el Cráneo dice «sin uso hasta la receta» (ya existe) y el Fragmento «material de sets»
-   (ya no hay sets de rol).
+5. **[Descartado: no era un defecto] Bestiario.** Los jefes nombrados se crean como campeones (`BossManager.spawn` →
+   `Elites.makeElite(mob, true, …)`), así que `Elites.onDeath` suelta siempre 4–6 `soul_shard`, además del núcleo.
+6. **[Resuelto] Comentarios de `ModItems` desfasados** (Cráneo y Fragmento).
 7. **Demanda finita frente a fuentes renovables** (sobrantes previsibles):
    - Núcleos: como mucho 3 por arma de evolución y 2 por frasco (rango por defecto); hay 20 armas posibles por jugador.
    - Emblema y núcleo definitivo: uno por rol y evolución.

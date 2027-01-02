@@ -1634,6 +1634,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Clic derecho con la mano vacía alterna la armadura del muñeco entre 0, 10 y 20 puntos, para comparar el daño contra blancos
   blandos y duros. El valor se guarda con el muñeco y cambiarlo reinicia las cuentas. **Sin probar en partida.**
 
+### Corregido (fallos de ECO-1; sin probar en partida)
+- Las tiradas extra de botín (Amenaza y piedra angular Fortuna) respetan el mismo filtro que la muerte normal: un Errante u
+  Osario que no soltaría Jirón o Núcleo ya no lo da por la tirada extra. No cambian las probabilidades.
+- El grimorio describe las fuentes actuales de botín, recetas, aldeano del gremio y Plantilla de ascensión en todos los idiomas.
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,
