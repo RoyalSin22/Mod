@@ -17,7 +17,7 @@ git worktree list
 
 ## Flujo por versión
 
-1. **Una tarea de Codex = una versión = una rama** (`codex/vNN-tema`).
+1. **Una tarea de Codex = una versión = una rama** (`codex/<id>-<tema>`).
 2. Codex termina y entrega el informe (archivos, resumen, build, mensaje de commit y **ruta del worktree**).
 3. **Copia de seguridad** (opcional, recomendable en versiones grandes):
 
@@ -32,23 +32,26 @@ git worktree list
    gradlew.bat build
    ```
 
-5. Si sale `BUILD SUCCESSFUL`, **commit y push** desde ahí:
+5. Si sale `BUILD SUCCESSFUL`, **commit y push de la rama** desde ahí:
 
    ```bat
    git add -A
    git status
    git commit -m "feat: vNN - tema"
-   git push -u origin codex/vNN-tema
+   git push -u origin codex/<id>-<tema>
    ```
 
    Si la rama sale como `HEAD detached`, crea una rama nueva antes del commit:
-   `git switch -c codex/vNN-tema-trabajo`.
+   `git switch -c codex/<id>-<tema>-trabajo`.
 
 6. **Comprobar** que la rama tiene el commit en GitHub (el hash no debe ser el de `main`):
 
    ```bat
-   git ls-remote origin codex/vNN-tema
+   git ls-remote origin codex/<id>-<tema>
    ```
+
+   Tras el primer push, **abre la PR en borrador** con la ficha: es la reserva de la tarea (`AGENTS.md` §4).
+   El push a `main` y el merge no están autorizados.
 
 7. En GitHub, pestaña **Actions**: el build de la rama debe tener ✔.
 8. **Solo entonces** cierra o archiva la tarea en la app de Codex.
