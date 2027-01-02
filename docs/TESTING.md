@@ -2773,3 +2773,18 @@ Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprend
 ## Grimorio: capítulo Élites (sin probar)
 
 1. Abrir el capítulo Élites en español e inglés, también a 426×240: dice 8 % y el botín de campeones no nombra armadura.
+
+# EVT-1 — Etapas de la Niebla de almas (verificación manual, pendiente)
+
+Automático: `SoulFogStageRulesTest` (límites, Llamada ligada al Osario, avisos una sola vez, intensidad). En partida, con
+`fogDurationTicks = 1200` (un minuto; la Niebla forzada avanza con el reloj del mundo, no con `/time add`) y
+`/aptitudes event start soul_fog`:
+
+1. Al empezar: aviso de inicio de siempre; el HUD dice «Niebla de almas · Bruma» y la niebla es tenue.
+2. Al 15 %, 40 %, 75 % (Gran Osario) y 90 %: un aviso por etapa (Velo, Marea, Llamada, Reflujo) con su sonido, y el nombre
+   cambia en el HUD. La Llamada coincide con la aparición del Gran Osario.
+3. La niebla se ve más densa en la Llamada y se aclara en el Reflujo.
+4. Reinicia el servidor a mitad de una etapa: no se repite su aviso.
+5. Con `osarioBossFogPercent = 50`, la Llamada empieza al 50 %.
+6. Las oleadas siguen al mismo ritmo en todas las etapas.
+

@@ -1662,6 +1662,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Documentación: `docs/lore/12_COHERENCIA_DEL_MUNDO.md` fija la explicación de la Hoguera, las élites, la mancha de
   experiencia, los Vasos de vida, los dos roles y la Amenaza (D-42 a D-47). No añade textos al juego.
 
+### Añadido (EVT-1: la Niebla de almas en cinco etapas; sin probar en partida)
+- La Niebla pasa por cinco etapas: Bruma, Velo, Marea, Llamada y Reflujo. La Llamada empieza cuando aparece el Gran Osario
+  (`osarioBossFogPercent`, 75 % por defecto) y el Reflujo, al 90 %.
+- Al entrar en cada etapa hay un aviso en el chat y un sonido, una sola vez aunque se reinicie el servidor. El HUD muestra
+  «Niebla de almas · <etapa>» y la niebla se vuelve más o menos densa según la etapa.
+- Solo cambia lo que se percibe: las oleadas, las criaturas y el Gran Osario siguen igual.
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,

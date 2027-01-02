@@ -1945,6 +1945,16 @@ entity.aptitudes.custodio_cuatro_llaves¦O Custódio das Quatro Chaves¦Le Gardi
 item.aptitudes.faceless_colossus_spawn_egg¦Ovo gerador do Colosso Sem Rosto¦Œuf d'apparition du Colosse sans visage¦Spawn-Ei des gesichtslosen Kolosses
 bestiary.aptitudes.faceless_colossus.tip¦Guerreiro gigante com espadão. Anuncia um golpe amplo e um golpe descendente com onda: saia do círculo marcado. Com metade da vida sua armadura racha: fica mais rápido, investe de longe e recebe mais dano.¦Guerrier géant armé d'une grande épée. Il annonce un large balayage et un coup plongeant avec onde de choc : sortez du cercle marqué. À mi-vie son armure se fissure : il va plus vite, charge de loin et subit plus de dégâts.¦Riesiger Krieger mit Zweihänder. Er kündigt einen weiten Hieb und einen Abwärtsschlag mit Schockwelle an: Verlasse den markierten Kreis. Bei halber Lebenskraft bricht seine Rüstung: Er wird schneller, stürmt aus der Ferne an und erleidet mehr Schaden.
 event.aptitudes.soul_fog.boss¦O chão se racha. Algo enorme se ergue da Névoa das Almas…¦Le sol se fend. Quelque chose d’énorme surgit de la Brume des âmes…¦Der Boden reißt auf. Etwas Gewaltiges erhebt sich aus dem Seelennebel…
+event.aptitudes.soul_fog.hud¦%s · %s¦%s · %s¦%s · %s
+event.aptitudes.soul_fog.stage.mist.name¦Bruma¦Brume légère¦Dunst
+event.aptitudes.soul_fog.stage.veil.name¦Véu¦Voile¦Schleier
+event.aptitudes.soul_fog.stage.tide.name¦Maré¦Marée¦Flut
+event.aptitudes.soul_fog.stage.call.name¦Chamado¦Appel¦Ruf
+event.aptitudes.soul_fog.stage.ebb.name¦Refluxo¦Reflux¦Ebbe
+event.aptitudes.soul_fog.stage.veil.notice¦A névoa se adensa em um véu. O horizonte desaparece.¦La brume s’épaissit en un voile. L’horizon disparaît.¦Der Nebel verdichtet sich zu einem Schleier. Der Horizont verschwindet.
+event.aptitudes.soul_fog.stage.tide.notice¦A maré de almas sobe. Os sussurros vêm de todos os lados.¦La marée des âmes monte. Les murmures viennent de toutes parts.¦Die Flut der Seelen steigt. Das Flüstern kommt von überall.
+event.aptitudes.soul_fog.stage.call.notice¦A névoa responde a um chamado vindo de baixo. É a sua hora mais escura.¦La brume répond à un appel venu d’en bas. C’est son heure la plus sombre.¦Der Nebel antwortet einem Ruf aus der Tiefe. Dies ist seine dunkelste Stunde.
+event.aptitudes.soul_fog.stage.ebb.notice¦A névoa começa a recuar. As almas se afastam devagar.¦La brume commence à refluer. Les âmes s’éloignent lentement.¦Der Nebel beginnt zu weichen. Die Seelen ziehen sich langsam zurück.
 boss.aptitudes.gran_osario_reward¦%s caiu! Você fica com o crânio.¦%s est tombé ! Vous prenez son crâne.¦%s ist gefallen! Du nimmst seinen Schädel an dich.
 entity.aptitudes.gran_osario_quebrado¦Grande Ossuário Quebrado¦Grand Ossuaire brisé¦Großes Zerbrochenes Beinhaus
 item.aptitudes.gran_osario_quebrado_spawn_egg¦Ovo de aparição do Grande Ossuário Quebrado¦Œuf d’apparition du Grand Ossuaire brisé¦Spawn-Ei des Großen Zerbrochenen Beinhauses

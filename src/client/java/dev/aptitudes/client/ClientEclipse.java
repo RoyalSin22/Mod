@@ -31,6 +31,8 @@ public final class ClientEclipse {
 	private static int phase;
 	/** Evento en curso ({@code WorldEventKind#ordinal()}); 0 = Eclipse. */
 	private static int kind;
+	/** EVT-1: etapa de la Niebla de almas ({@code SoulFogStageRules.Stage#ordinal()}). */
+	private static int stage;
 	private static float target;
 	private static float current;
 	private static float previous;
@@ -42,6 +44,7 @@ public final class ClientEclipse {
 	public static void onPayload(EclipsePayload payload) {
 		phase = Math.max(0, payload.phase());
 		if (phase != 0) kind = MathHelper.clamp(payload.kind(), 0, SKY.length - 1);
+		stage = phase != 0 ? Math.max(0, payload.stage()) : 0;
 		target = MathHelper.clamp(payload.intensity(), 0f, 1f);
 		progress = MathHelper.clamp(payload.progress(), 0f, 1f);
 		if (phase == 0) target = 0f;
@@ -49,6 +52,7 @@ public final class ClientEclipse {
 
 	public static void clear() {
 		phase = 0;
+		stage = 0;
 		target = current = previous = progress = 0f;
 	}
 
@@ -88,6 +92,11 @@ public final class ClientEclipse {
 	/** Evento en curso ({@code WorldEventKind#ordinal()}). */
 	public static int kind() {
 		return kind;
+	}
+
+	/** EVT-1: etapa de la Niebla de almas en curso. */
+	public static dev.aptitudes.event.SoulFogStageRules.Stage fogStage() {
+		return dev.aptitudes.event.SoulFogStageRules.byOrdinal(stage);
 	}
 
 	/** ¿Se debe dibujar el sol eclipsado? Solo durante el Eclipse. */
