@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class SoulFogContractRulesTest {
 	@Test void kindIsAppendedAtTheEndSoSavedContractsKeepTheirOrdinals() {
 		Kind[] kinds = Kind.values();
-		assertEquals(Kind.CAMP_CLEAR, kinds[kinds.length - 1]);
+		assertEquals(12, Kind.CAMP_CLEAR.ordinal());
 		assertEquals(10, Kind.EXPEDITION.ordinal(), "los anteriores no se mueven");
 		assertEquals(11, Kind.SOUL_FOG.ordinal());
 	}
