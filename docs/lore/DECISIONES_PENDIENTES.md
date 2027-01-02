@@ -41,10 +41,16 @@
 | D-27 | Cerrada: las tandas T1–T7b están implementadas | 10 |
 | D-29 | Decisión ya tomada (T0/T1 autorizadas; el caballero coronado de la imagen no es un mob) | 10 |
 | D-30 | Sustituida: lo del aldeano por D-36 (tablón de contratos) y la espera por D-23 | 09 |
+| D-42 | **La Hoguera** es el lugar de descanso de los gremios: en reposo lo practicado se asienta (autor, 2027-01-02) | 12 |
+| D-43 | **Élites y campeones** son criaturas que han desarrollado su Esencia (o lo que queda de ella, como hipótesis, en los muertos) (autor, 2027-01-02) | 12 |
+| D-44 | **La mancha de experiencia** es lo aprendido y no asentado, ligado al lugar de la caída; no es un alma (autor, 2027-01-02) | 12 |
+| D-45 | **Los Vasos de vida** son instrumentos de la Primera Era guardados en los relicarios (autor, 2027-01-02) | 12 |
+| D-46 | **El segundo rol** es una costumbre que queda de la Concordia; se domina más despacio porque la dedicación se reparte (autor, 2027-01-02) | 12 |
+| D-47 | **La Amenaza:** lejos de donde hubo quien las contuviera, las criaturas han tenido más tiempo para fortalecerse (autor, 2027-01-02) | 12 |
 
 ## Abiertas (propuestas del redactor, a confirmar)
 
-Ninguna (2026-12-08: el autor cerró todas las abiertas; D-35 se reabre si, tras probar en partida, los Damnorath no bastan).
+Ninguna (2027-01-02; D-35 se reabre si, tras probar en partida, los Damnorath no bastan).
 
 ## No decididas y no inventadas
 

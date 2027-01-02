@@ -404,21 +404,21 @@ Amulette: Wächter (+3 Rüstung), Phönix (rettet alle 10 Min. vor dem Tod), Ark
 Klicke auf die Accessoire-Symbole, um die tatsächlichen Spielrezepte, Zutaten und Details zu sehen."""))
 
 chapter('elites', ('Elites e campeões', 'Élites et champions', 'Elitegegner und Champions'), (
-    """A chance básica de monstros ELITES é de 5%% (nome visível, vida dobrada e 1-2 modificadores: Veloz, Blindado, Vampírico, Brutal, Regenerador, Explosivo, Gélido, Teleportador, Gigante).
+    """A chance básica de monstros ELITES é de 8%% (nome visível, vida dobrada e 1-2 modificadores: Veloz, Blindado, Vampírico, Brutal, Regenerador, Explosivo, Gélido, Teleportador, Gigante).
 
 Algumas elites são CAMPEÕES (3 modificadores, vida quadruplicada e barra de chefe). Toda torre tem um esqueleto campeão no topo.
 
-Eles deixam Fragmentos de Alma, Essência de Elite e, os campeões, um Coração de Campeão e uma peça de armadura de classe.""",
-    """La chance de base d'apparition des monstres ÉLITES est de 5%% (nom visible, santé doublée et 1-2 modificateurs : Rapide, Blindé, Vampirique, Brutal, Régénérant, Explosif, Glacial, Insaisissable, Géant).
+Elites deixam Fragmentos de Alma e, na metade das vezes, Essência de Elite. Campeões deixam Fragmentos de Alma, um Coração de Campeão, 2-3 Essências e, em 10%% das vezes, um Modelo de Ascensão.""",
+    """La chance de base d'apparition des monstres ÉLITES est de 8%% (nom visible, santé doublée et 1-2 modificateurs : Rapide, Blindé, Vampirique, Brutal, Régénérant, Explosif, Glacial, Insaisissable, Géant).
 
 Certains élites sont des CHAMPIONS (3 modificateurs, quatre fois la santé et une barre de boss). Chaque tour abrite un squelette champion sur son toit.
 
-Ils lâchent des Fragments d'âme, de l'Essence d'élite et, pour les champions, un Cœur de champion et une pièce d'armure de rôle.""",
-    """Die Grundchance für ELITE-Monster beträgt 5%% (sichtbarer Name, doppeltes Leben und 1-2 Modifikatoren: Flink, Gepanzert, Vampirisch, Brutal, Regenerierend, Explosiv, Frostig, Teleportierend, Riesig).
+Les élites lâchent des Fragments d'âme et, une fois sur deux, de l'Essence d'élite. Les champions lâchent des Fragments d'âme, un Cœur de champion, 2-3 Essences et, 10%% du temps, un Gabarit d'ascension.""",
+    """Die Grundchance für ELITE-Monster beträgt 8%% (sichtbarer Name, doppeltes Leben und 1-2 Modifikatoren: Flink, Gepanzert, Vampirisch, Brutal, Regenerierend, Explosiv, Frostig, Teleportierend, Riesig).
 
 Einige Elitegegner sind CHAMPIONS (3 Modifikatoren, vierfaches Leben und Bossleiste). Jeder Turm hat einen Skelettchampion auf dem Dach.
 
-Sie lassen Seelensplitter und Eliteessenz fallen; Champions außerdem ein Championsherz und ein Rollenrüstungsteil."""))
+Elitegegner lassen Seelensplitter und in der Hälfte der Fälle Eliteessenz fallen. Champions lassen Seelensplitter, ein Championsherz, 2-3 Essenzen und in 10%% der Fälle eine Aufstiegsvorlage fallen."""))
 
 chapter('structures', ('Estruturas', 'Structures', 'Bauwerke'), (
     """TORRE EM RUÍNAS: pátio murado, porão e cinco andares com baús; geradores no segundo e terceiro andar, Sentinela no topo e baú escondido sob lã azul.

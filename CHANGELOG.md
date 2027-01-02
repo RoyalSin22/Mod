@@ -1656,6 +1656,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   Concordia al vencer a un campeón de campamento, la Frontera Invisible al convocar la Niebla de almas y la Permanencia al
   vencer al Custodio. La pista muestra los dos primeros párrafos (antes, uno) y sigue sin contar como leída.
 
+### Corregido (grimorio: capítulo Élites; y lore LOR-5; sin probar en partida)
+- El capítulo Élites decía 5 % de élites (son 8 % por defecto) y que los campeones soltaban una pieza de armadura de rol
+  (sueltan Plantilla de ascensión el 10 % de las veces). Corregido en todos los idiomas y en el README.
+- Documentación: `docs/lore/12_COHERENCIA_DEL_MUNDO.md` fija la explicación de la Hoguera, las élites, la mancha de
+  experiencia, los Vasos de vida, los dos roles y la Amenaza (D-42 a D-47). No añade textos al juego.
+
 ### Mantenimiento (colaboración entre agentes)
 - Las tareas se reservan con una PR en borrador; subir ramas de tarea y abrir esa PR tiene autorización permanente. El merge sigue siendo del autor.
 - Nueva plantilla de PR con la ficha de la tarea.
