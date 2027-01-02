@@ -3,8 +3,8 @@
 Punto **LOR-5** del plan maestro. Responde en un solo sitio a la pregunta «¿por qué pasa esto en el mundo?» para seis
 mecánicas que ya existen. **Es documentación:** no cambia el juego ni añade textos.
 
-Etiquetas: las de [README.md](README.md). **VERIFICADO** = comprobado en el código; **CANON** = ya fijado en otro
-archivo de esta carpeta (se cita); **PROPUESTA** = pendiente de que el autor la apruebe. Las cifras son los valores
+Las decisiones D-42 a D-47 se tomaron el 2027-01-02. Etiquetas: las de [README.md](README.md). **VERIFICADO** = comprobado en el código; **CANON** = ya fijado en otro
+archivo de esta carpeta (se cita) o aprobado aquí por el autor. Las cifras son los valores
 por defecto de la configuración.
 
 ## 0. Reglas comunes
@@ -24,7 +24,7 @@ puede sustituir un rol; con el Damnorath o el Astrolabio se convoca el Eclipse.
 
 **CANON:** es una institución que sobrevive de la Edad de los Gremios (02, período 4; 03).
 
-**PROPUESTA (D-42, recomendada A):**
+**CANON (D-42, autor, 2027-01-02): opción A.** La B queda descartada.
 
 | Opción | Explicación | Riesgo |
 |---|---|---|
@@ -42,7 +42,7 @@ vida) y una décima parte de ellos campeón (3 modificadores, cuádruple vida). 
 **CANON:** durante el Eclipse, élites y campeones reciben la influencia temporal de la Conciencia y persiguen a sus
 objetivos (06; `lore.aptitudes.event.eclipse_chronicle`). Fuera del Eclipse **existen sin ella**.
 
-**PROPUESTA (D-43, recomendada A):**
+**CANON (D-43, autor, 2027-01-02): opción A.** La B queda descartada.
 
 | Opción | Explicación | Riesgo |
 |---|---|---|
@@ -58,7 +58,7 @@ como llamas de alma que solo ve su dueño. Si muere antes de recuperarla, se pie
 
 **CANON:** ninguno.
 
-**PROPUESTA (D-44, recomendada A):**
+**CANON (D-44, autor, 2027-01-02): opción A.** La B queda descartada.
 
 | Opción | Explicación | Riesgo |
 |---|---|---|
@@ -74,7 +74,7 @@ del Custodio da uno por jugador y cada vaso sirve una sola vez.
 
 **CANON:** la Orden de los Cuatro Sellos preservó el templo (05, PROPUESTA en ese archivo).
 
-**PROPUESTA (D-45, recomendada A):**
+**CANON (D-45, autor, 2027-01-02): opción A.** La B queda descartada.
 
 | Opción | Explicación | Riesgo |
 |---|---|---|
@@ -92,7 +92,7 @@ Ofrenda en la Hoguera.
 **CANON:** en la Concordia, los maestros viajaban y los aprendices conocían técnicas de otros lugares
 (`lore.aptitudes.faction.concordance`).
 
-**PROPUESTA (D-46):** el segundo oficio es una costumbre que queda de la Concordia. Se domina más despacio porque la
+**CANON (D-46, autor, 2027-01-02):** el segundo oficio es una costumbre que queda de la Concordia. Se domina más despacio porque la
 dedicación se reparte. **No afirmar:** que se herede, ni que haya combinaciones prohibidas.
 
 ## 6. Amenaza por distancia
@@ -103,7 +103,7 @@ invocaciones, criaturas de evento ni con nombre.
 
 **CANON:** ninguno. El mundo del jugador es el de la Era del Olvido, con ruinas (02, período 10).
 
-**PROPUESTA (D-47, recomendada A):**
+**CANON (D-47, autor, 2027-01-02): opción A.** La B queda descartada.
 
 | Opción | Explicación | Riesgo |
 |---|---|---|
@@ -114,12 +114,10 @@ invocaciones, criaturas de evento ni con nombre.
 
 ## Errores detectados al preparar este documento
 
-Ninguno se corrige aquí.
+Corregidos el 2027-01-02: el capítulo Élites del grimorio (8 % y botín de los campeones), el comentario de
+`elite/Elites` y el mismo porcentaje en el `README.md` del proyecto. Siguen pendientes:
 
 | Dónde | Dice | El código hace |
 |---|---|---|
-| Grimorio, capítulo Élites (`guide.aptitudes.elites.body`) | Un 5 % son élites | 8 % (`eliteChance`) |
-| El mismo capítulo | Los campeones sueltan «una pieza de armadura de rol» | Sueltan Plantilla de ascensión el 10 % de las veces (`elite/Elites`) |
-| Comentario de `elite/Elites` | ≈5 % élites, ≈0,5 % campeones | ≈8 % y ≈0,8 % |
 | README de esta carpeta | Los textos no están conectados al Grimorio | Se leen en la pestaña Crónicas (D-15) |
 | 02 y 06 | El sacrificio está pendiente y los eventos van por calendario | El Damnorath ya convoca el Eclipse y el calendario se retiró (D-26) |

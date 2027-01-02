@@ -2769,3 +2769,7 @@ Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprend
 2. Lo mismo con la piedra angular Fortuna equipada. Los élites pueden seguir dando la esmeralda extra.
 3. Durante la Niebla, las criaturas del evento siguen soltando Jirón y Núcleo como antes.
 4. Grimorio: capítulos Botín, Recetas, Aldeano de gremio y Armadura Ascendida en español e inglés, también a 426×240.
+
+## Grimorio: capítulo Élites (sin probar)
+
+1. Abrir el capítulo Élites en español e inglés, también a 426×240: dice 8 % y el botín de campeones no nombra armadura.
