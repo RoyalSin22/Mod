@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.party.PartyManager;
 import dev.aptitudes.role.Role;
@@ -247,6 +249,18 @@ public final class SwordsmanKit {
 				clearFlow(p);
 			}
 		}
+	}
+
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "5") > 0 && windowOpen(now, s.lastKill + STREAK_WINDOW_TICKS)) {
+			out.add(Resource.counter(N + "5", s.streak, STREAK_MAX));
+		}
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.flowUntil)));
+		if (RoleManager.activeRank(p, N + "7") > 0) out.add(Resource.save(N + "7", s == null || now >= s.steelReadyAt));
+		if (RoleManager.activeRank(p, N + "9") > 0 && sheathed(s == null ? -100_000 : s.lastAttack, now)) out.add(Resource.save(N + "9", true));
 	}
 
 	public static void forget(ServerPlayerEntity p) {

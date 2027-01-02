@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.elite.Elites;
 import dev.aptitudes.role.RoleData;
 import dev.aptitudes.role.RoleManager;
@@ -216,6 +218,14 @@ public final class MerchantKit {
 		if (now % 200 == 0) {
 			for (State s : STATES.values()) s.auctions.values().removeIf(until -> !windowOpen(now, until));
 		}
+	}
+
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "7") > 0) out.add(Resource.counter(N + "7", s.ledger, LEDGER_MAX_CHARGES));
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.investUntil)));
 	}
 
 	public static void forget(ServerPlayerEntity p) {

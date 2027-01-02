@@ -46,4 +46,13 @@ class BardRulesTest {
 		assertFalse(BardRules.counterReached(2));
 		assertTrue(BardRules.counterReached(3));
 	}
+
+	@Test
+	void counterpointProgressShowsRecentSongsAndFillsWhileActive() {
+		org.junit.jupiter.api.Assertions.assertEquals(0, BardRules.counterProgress(java.util.List.of(), 0, false));
+		org.junit.jupiter.api.Assertions.assertEquals(1,
+				BardRules.counterProgress(java.util.List.of(0L, 100L), 250, false));
+		org.junit.jupiter.api.Assertions.assertEquals(BardRules.COUNTER_SONGS,
+				BardRules.counterProgress(java.util.List.of(), 250, true));
+	}
 }

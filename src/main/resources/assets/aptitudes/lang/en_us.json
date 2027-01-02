@@ -1429,6 +1429,7 @@
   "screen.aptitudes.hud.reset": "Reset",
   "screen.aptitudes.hud.drag": "Drag the ability bar to move it",
   "mech.aptitudes.overdrive_on": "Overdrive %ss",
+  "mech.aptitudes.seconds": "%ss",
   "mech.aptitudes.day": "Day: healing",
   "mech.aptitudes.night": "Night: +damage",
   "mech.aptitudes.tiger": "Tiger",

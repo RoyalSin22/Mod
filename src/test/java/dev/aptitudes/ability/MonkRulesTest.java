@@ -56,4 +56,10 @@ class MonkRulesTest {
 		assertEquals(30 + 20, MonkRules.voidDamage(500, 1), 1e-9, "extra topado en 20");
 		assertEquals(30, MonkRules.voidDamage(0, 1), 1e-9);
 	}
+
+	@Test
+	void shownComboExpiresWithItsWindow() {
+		org.junit.jupiter.api.Assertions.assertEquals(2, MonkRules.shownCombo(2, 100, 100 + MonkRules.COMBO_WINDOW_TICKS));
+		org.junit.jupiter.api.Assertions.assertEquals(0, MonkRules.shownCombo(2, 100, 101 + MonkRules.COMBO_WINDOW_TICKS));
+	}
 }

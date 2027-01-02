@@ -129,6 +129,12 @@ public final class MageRules {
 			return ready;
 		}
 
+		/** ROL-1: activas distintas que cuentan ahora (todas si ya hay una gratis pendiente). Para el HUD. */
+		public int progress(long now) {
+			if (ready) return CONCAT_NEEDED;
+			return (int) recent.stream().filter(c -> now - c.at() <= CONCAT_WINDOW_TICKS).map(Cast::key).distinct().count();
+		}
+
 		/** Gasta la activa gratis. */
 		public void take() {
 			ready = false;

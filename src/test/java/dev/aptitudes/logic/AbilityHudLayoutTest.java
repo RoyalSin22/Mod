@@ -82,4 +82,13 @@ class AbilityHudLayoutTest {
 		assertTrue(layout.right() <= width);
 		assertTrue(layout.bottom() <= height);
 	}
+
+	@org.junit.jupiter.api.Test
+	void extraRowsEnlargeTheBoxAndKeepItOnScreen() {
+		var base = AbilityHudLayout.place(480, 270, 170, 1f, 0, -1000, HudPreset.CLASSIC, false);
+		var taller = AbilityHudLayout.place(480, 270, 170, 1f, 0, -1000, HudPreset.CLASSIC, false, 30);
+		org.junit.jupiter.api.Assertions.assertEquals(base.y() + 30, taller.y());
+		org.junit.jupiter.api.Assertions.assertEquals(base.top(), taller.top());
+		org.junit.jupiter.api.Assertions.assertEquals(base.scale(), taller.scale());
+	}
 }

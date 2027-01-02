@@ -1612,6 +1612,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   se movieron sin reescribirlos a sus `references/`.
 - `tools/agents/agent_docs.py` copia y comprueba las guías; el CI ejecuta `--check`.
 
+### Añadido (ROL-1: recursos de nodos en el HUD; sin probar en partida)
+- El HUD muestra contadores, bonos preparados, pasivas con recarga y los segundos de las formas y ventanas de los nodos
+  de 14 roles. El Domador no guarda ningún estado que mostrar. Como mucho 3 por rol, además del recurso base.
+- Los recursos base van primero; si la fila no cabe, continúa hacia arriba (antes se descartaba lo que sobraba) y suben
+  los indicadores de piedra angular y sinergia. Solo visibilidad: no cambia ninguna cifra.
+
 ### Mantenimiento (colaboración entre agentes)
 - Las tareas se reservan con una PR en borrador; subir ramas de tarea y abrir esa PR tiene autorización permanente. El merge sigue siendo del autor.
 - Nueva plantilla de PR con la ficha de la tarea.

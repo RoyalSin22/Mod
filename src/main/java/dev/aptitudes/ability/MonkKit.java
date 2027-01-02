@@ -1,5 +1,7 @@
 package dev.aptitudes.ability;
 
+import dev.aptitudes.logic.HudResourceRules.Resource;
+import static dev.aptitudes.logic.HudResourceRules.seconds;
 import dev.aptitudes.Aptitudes;
 import dev.aptitudes.logic.AttributeApplier;
 import dev.aptitudes.role.RoleManager;
@@ -219,6 +221,16 @@ public final class MonkKit {
 			}
 			if (s != null && !s.shredded.isEmpty() && !windowOpen(now, s.tigerUntil)) clearTiger(p, s);
 		}
+	}
+
+	/** ROL-1: recursos de los nodos para el HUD (solo lee el estado). */
+	static void hud(ServerPlayerEntity p, java.util.List<Resource> out) {
+		State s = STATES.get(p.getUuid());
+		long now = KitSupport.now(p);
+		if (s != null && RoleManager.activeRank(p, N + "2") > 0) out.add(Resource.counter(N + "2", shownCombo(s.combo, s.lastHit, now), COMBO_HIT));
+		if (s != null && RoleManager.activeRank(p, N + "9") > 0) out.add(Resource.counter(N + "9", s.hits, ECHO_EVERY));
+		if (s != null && RoleManager.activeRank(p, N + "8") > 0) out.add(Resource.timer(N + "8", seconds(now, s.tigerUntil)));
+		if (RoleManager.activeRank(p, N + "5") > 0 && sereneActive(now, s == null ? -100_000 : s.lastHurt)) out.add(Resource.save(N + "5", true));
 	}
 
 	public static void forget(ServerPlayerEntity p) {
