@@ -1187,7 +1187,7 @@ public class GuideScreen extends Screen {
 				new ItemStack(Items.WRITTEN_BOOK), null, mouseX, mouseY, tip);
 		Text body = Text.translatable(entry.bodyKey());
 		if (partial) {
-			body = Text.literal(dev.aptitudes.guide.LoreCatalog.firstParagraph(body.getString()) + "\n\n")
+			body = Text.literal(dev.aptitudes.guide.LoreCatalog.leadingParagraphs(body.getString(), dev.aptitudes.guide.LoreCatalog.HINT_PARAGRAPHS) + "\n\n")
 					.append(Text.translatable("screen.aptitudes.guide.lore.partial").formatted(Formatting.DARK_GRAY));
 		}
 		List<OrderedText> lines = textRenderer.wrapLines(body, pw - 10);

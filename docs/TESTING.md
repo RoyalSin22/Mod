@@ -2749,8 +2749,23 @@ Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprend
 
 ## LOR-4: pistas parciales en las Crónicas (sin probar)
 
-1. Con un jugador sin lore del Custodio: las 4 entradas de la cripta aparecen como «Bloqueada».
-2. Vencer al Custodio y abrir Crónicas: las 4 muestran título en gris; al abrirlas, un párrafo y «Registro incompleto».
-   El contador de leídas no las suma.
-3. Superar la cripta: texto completo y cuentan como leídas.
-4. Repetir a 426×240: el aviso final se ve (desplazando si hace falta).
+1. Con un jugador sin lore: las 4 entradas de la cripta aparecen como «Bloqueada».
+2. Vence al Custodio y abre Crónicas: solo «Los Investigadores de la Permanencia» muestra el título en gris; al abrirla,
+   dos párrafos y «Registro incompleto». El contador de leídas no la suma.
+3. Lo mismo con cada hito: caída del Mariscal (Tres Torres) → «El Concilio de las Tres Vías»; campeón de campamento →
+   «La Concordia de los Gremios»; convocar la Niebla de almas → «La Frontera Invisible». Cada hito abre solo su entrada.
+4. Superar la cripta: texto completo de las 4 y cuentan como leídas.
+5. Repetir a 426×240: el aviso final se ve (desplazando si hace falta).
+
+## Expediciones: puzle de recolección (verificación manual, pendiente)
+
+1. En el módulo de recolección, suelta fragmentos de alma y vuelve a recogerlos: el progreso no cambia.
+2. Consigue fragmentos nuevos: el progreso sube uno por cada fragmento por encima del máximo que llevabas.
+
+## ECO-1: tiradas extra de botín y grimorio (sin probar)
+
+1. Lejos del spawn (anillo de Amenaza ≥ 1) y fuera de la Niebla, matar varios Errantes y Osarios naturales: nunca deben soltar
+   Jirón del velo espectral ni Núcleo del Osario.
+2. Lo mismo con la piedra angular Fortuna equipada. Los élites pueden seguir dando la esmeralda extra.
+3. Durante la Niebla, las criaturas del evento siguen soltando Jirón y Núcleo como antes.
+4. Grimorio: capítulos Botín, Recetas, Aldeano de gremio y Armadura Ascendida en español e inglés, también a 426×240.

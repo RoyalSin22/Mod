@@ -39,4 +39,15 @@ class ExpeditionProgressRulesTest {
 		assertEquals(0, ExpeditionProgressRules.shardGain(4, 5)); // gastó fragmentos: no resta progreso
 		assertEquals(0, ExpeditionProgressRules.shardGain(5, 5));
 	}
+
+	@Test void droppingAndPickingUpTheSameShardsAddsNothing() {
+		int seen = 5, gained = 0;
+		for (int total : new int[] {0, 5, 2, 5}) { // tirar y recoger
+			gained += ExpeditionProgressRules.shardGain(total, seen);
+			seen = ExpeditionProgressRules.shardMark(total, seen);
+		}
+		assertEquals(0, gained);
+		assertEquals(5, seen);
+		assertEquals(1, ExpeditionProgressRules.shardGain(6, seen)); // uno de verdad nuevo sí cuenta
+	}
 }

@@ -9,6 +9,7 @@ import dev.aptitudes.data.ThreatData;
 import dev.aptitudes.elite.Elites;
 import dev.aptitudes.event.EclipseManager;
 import dev.aptitudes.event.WorldEventManager;
+import dev.aptitudes.mob.LootGate;
 import dev.aptitudes.network.ThreatPayload;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -21,6 +22,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.Monster;
 import net.minecraft.loot.context.LootContextParameterSet;
@@ -239,6 +241,8 @@ public final class ThreatManager {
 		boolean valid = eligible(mob, true) && world.getGameRules().getBoolean(GameRules.DO_MOB_LOOT)
 				&& source.getAttacker() instanceof ServerPlayerEntity player && !player.isCreative() && !player.isSpectator();
 		if (!ThreatRules.bonusLoot(Aptitudes.config().threatEnabled, valid, data.claimed(), data.loot(), world.random.nextDouble())) return;
+		// ECO-1: la tirada extra respeta el mismo filtro de botín que la muerte normal.
+		if (!LootGate.extraRollAllowed(mob, source.isOf(DamageTypes.GENERIC_KILL) || source.isOf(DamageTypes.OUT_OF_WORLD))) return;
 		ServerPlayerEntity killer = (ServerPlayerEntity) source.getAttacker();
 		var context = new LootContextParameterSet.Builder(world)
 				.add(LootContextParameters.THIS_ENTITY, mob).add(LootContextParameters.ORIGIN, mob.getPos())

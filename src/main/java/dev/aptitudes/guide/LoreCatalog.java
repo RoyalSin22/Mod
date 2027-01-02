@@ -65,18 +65,45 @@ public final class LoreCatalog {
 	}
 
 	/**
-	 * LOR-4: ¿se ve solo el primer párrafo? Las entradas que exigen la cripta (opcional) dan una pista parcial a quien ya
-	 * venció al Custodio, que está encima de ella. No cuenta como leída.
+	 * LOR-4: hito que abre la pista de cada entrada que exige la cripta (opcional). Una fuente distinta por entrada, elegida
+	 * por el autor (2027-01-02), para que el jugador encuentre los fragmentos por caminos diferentes.
+	 */
+	private static final java.util.Map<String, String> HINT_SOURCES = java.util.Map.of(
+			"chronology.council_three_ways", LoreRules.LORE_MARSHAL_FALLEN,
+			"faction.concordance", LoreRules.LORE_CAMP_CHAMPION_DEFEATED,
+			"cosmology.veil_frontier", LoreRules.LORE_SOUL_FOG_TRIGGER,
+			"faction.permanence", LoreRules.LORE_CUSTODIAN_DEFEATED);
+
+	/** Párrafos que se leen en una pista parcial. */
+	public static final int HINT_PARAGRAPHS = 2;
+
+	/** Id de {@link LoreRules} que da la pista de la entrada, o {@code null} si no tiene. */
+	public static String hintSource(Entry entry) {
+		return HINT_SOURCES.get(entry.id());
+	}
+
+	/**
+	 * LOR-4: ¿se ven solo los primeros párrafos? Solo las entradas que exigen la cripta, cuando el jugador tiene su hito de
+	 * pista y aún no la ha superado. No cuenta como leída.
 	 */
 	public static boolean partial(Entry entry, Predicate<String> has) {
-		return entry.source().equals(LoreRules.LORE_CRYPT_CLEARED) && !unlocked(entry, has)
-				&& has.test(LoreRules.LORE_CUSTODIAN_DEFEATED);
+		String hint = hintSource(entry);
+		return hint != null && entry.source().equals(LoreRules.LORE_CRYPT_CLEARED) && !unlocked(entry, has) && has.test(hint);
 	}
 
 	/** El texto hasta la primera línea en blanco. */
 	public static String firstParagraph(String body) {
-		int end = body.indexOf("\n\n");
-		return end < 0 ? body : body.substring(0, end);
+		return leadingParagraphs(body, 1);
+	}
+
+	/** Los {@code count} primeros párrafos (separados por una línea en blanco); el texto entero si tiene menos. */
+	public static String leadingParagraphs(String body, int count) {
+		int end = -1;
+		for (int i = 0; i < Math.max(1, count); i++) {
+			end = body.indexOf("\n\n", end < 0 ? 0 : end + 2);
+			if (end < 0) return body;
+		}
+		return body.substring(0, end);
 	}
 
 	/** Cuántas entradas están desbloqueadas. */

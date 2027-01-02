@@ -1641,6 +1641,21 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   arte en uso no tiene. Se desactiva para esos iconos.
 - Las tres comprobaciones entran en el CI.
 
+### Corregido (expediciones: puzle de recolección)
+- El módulo de recolección ya no se completa soltando o guardando fragmentos de alma y recuperándolos: solo cuenta lo que
+  supere el máximo que el grupo ha llevado durante la expedición. Si gastas fragmentos, debes superar ese máximo antes de
+  volver a sumar. Los guardados antes de empezar la expedición y sacados después siguen contando. **Sin probar en partida.**
+
+### Corregido (fallos de ECO-1; sin probar en partida)
+- Las tiradas extra de botín (Amenaza y piedra angular Fortuna) respetan el mismo filtro que la muerte normal: un Errante u
+  Osario que no soltaría Jirón o Núcleo ya no lo da por la tirada extra. No cambian las probabilidades.
+- El grimorio describe las fuentes actuales de botín, recetas, aldeano del gremio y Plantilla de ascensión en todos los idiomas.
+
+### Cambiado (LOR-4: una fuente de pista por entrada; sin probar en partida)
+- Cada entrada de la cripta da su pista con un hito distinto: el Concilio al caer el Mariscal de las Tres Torres, la
+  Concordia al vencer a un campeón de campamento, la Frontera Invisible al convocar la Niebla de almas y la Permanencia al
+  vencer al Custodio. La pista muestra los dos primeros párrafos (antes, uno) y sigue sin contar como leída.
+
 ### Mantenimiento (colaboración entre agentes)
 - Las tareas se reservan con una PR en borrador; subir ramas de tarea y abrir esa PR tiene autorización permanente. El merge sigue siendo del autor.
 - Nueva plantilla de PR con la ficha de la tarea.

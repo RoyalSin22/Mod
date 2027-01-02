@@ -305,7 +305,10 @@ public final class Keystones {
 		boolean marked = consumeFortuneMark(player, mob);
 		if (player.getRandom().nextDouble() < ComboKeystoneRules.fortuneChance(cfg.keystoneFortuneChance, marked)) {
 			var key = mob.getLootTable();
-			if (key != null) {
+			// ECO-1: la tirada extra respeta el mismo filtro de botín que la muerte normal.
+			if (key != null && dev.aptitudes.mob.LootGate.extraRollAllowed(mob,
+					source.isOf(net.minecraft.entity.damage.DamageTypes.GENERIC_KILL)
+							|| source.isOf(net.minecraft.entity.damage.DamageTypes.OUT_OF_WORLD))) {
 				var table = world.getServer().getReloadableRegistries().getLootTable(key);
 				var params = new net.minecraft.loot.context.LootContextParameterSet.Builder(world)
 						.add(net.minecraft.loot.context.LootContextParameters.THIS_ENTITY, mob)

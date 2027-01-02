@@ -117,9 +117,10 @@ public final class ModItems {
 
 	// ------------------------------------------------------- Objetos de alma
 
-	/** Fragmento de alma: 5 % de los monstruos, 4 de los jefes. Material de sets, frascos y herramientas. */
+	/** Jirón del velo espectral: lo suelta el Errante Velado nacido en la Niebla de almas. */
 	public static final Item JIRON_VELO_ESPECTRAL = register("jiron_velo_espectral",
 			new Item(new Item.Settings().maxCount(64).rarity(Rarity.UNCOMMON)));
+	/** Fragmento de alma: 5 % de los monstruos, 4 de los jefes de Minecraft. Recetas, mejoras de frascos y forja, y comercio. */
 	public static final Item SOUL_SHARD = register("soul_shard", new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
 	/** T2: lo suelta el Osario Quebrado durante la Niebla de almas (restos con un núcleo de ectoplasma). */
 	public static final Item NUCLEO_OSARIO = register("nucleo_osario",
@@ -128,7 +129,7 @@ public final class ModItems {
 	public static final Item ANCLA_DEL_VELO = register("ancla_del_velo",
 			new VeilAnchorItem(new Item.Settings().maxCount(16).rarity(Rarity.RARE)));
 
-	/** V68: trofeo del Gran Osario Quebrado, jefe de la Niebla. Material narrativo: sin uso hasta la receta de la mazmorra del Custodio. */
+	/** V68: trofeo del Gran Osario Quebrado, jefe de la Niebla. Se gasta en la Llave del velo o en un contrato de sobrante. */
 	public static final Item CRANEO_GRAN_OSARIO = register("craneo_gran_osario",
 			new TrophyItem("item.aptitudes.craneo_gran_osario.tooltip", new Item.Settings().maxCount(16).rarity(Rarity.EPIC)));
 
