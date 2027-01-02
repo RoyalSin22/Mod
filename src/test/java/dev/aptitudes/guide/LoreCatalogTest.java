@@ -68,19 +68,40 @@ class LoreCatalogTest {
 	}
 
 	@Test
-	void cryptEntriesShowAPartialHintAfterTheCustodian() {
-		var custodian = java.util.Set.of(LoreRules.LORE_CUSTODIAN_DEFEATED);
-		var both = java.util.Set.of(LoreRules.LORE_CUSTODIAN_DEFEATED, LoreRules.LORE_CRYPT_CLEARED);
-		int partial = 0;
+	void eachCryptEntryHasItsOwnHintSource() {
+		java.util.Map<String, String> expected = java.util.Map.of(
+				"chronology.council_three_ways", LoreRules.LORE_MARSHAL_FALLEN,
+				"faction.concordance", LoreRules.LORE_CAMP_CHAMPION_DEFEATED,
+				"cosmology.veil_frontier", LoreRules.LORE_SOUL_FOG_TRIGGER,
+				"faction.permanence", LoreRules.LORE_CUSTODIAN_DEFEATED);
 		for (LoreCatalog.Entry e : LoreCatalog.ENTRIES) {
-			org.junit.jupiter.api.Assertions.assertFalse(LoreCatalog.partial(e, id -> false));
-			org.junit.jupiter.api.Assertions.assertFalse(LoreCatalog.partial(e, both::contains));
-			if (LoreCatalog.partial(e, custodian::contains)) {
-				partial++;
-				org.junit.jupiter.api.Assertions.assertFalse(LoreCatalog.unlocked(e, custodian::contains));
-			}
+			String hint = LoreCatalog.hintSource(e);
+			org.junit.jupiter.api.Assertions.assertEquals(expected.get(e.id()), hint, e.id());
+			org.junit.jupiter.api.Assertions.assertFalse(LoreCatalog.partial(e, id -> false), e.id());
+			if (hint == null) continue;
+			org.junit.jupiter.api.Assertions.assertEquals(LoreRules.LORE_CRYPT_CLEARED, e.source(), e.id());
+			org.junit.jupiter.api.Assertions.assertTrue(LoreRules.isValidLoreId(hint), hint);
+			var onlyHint = java.util.Set.of(hint);
+			var withCrypt = java.util.Set.of(hint, LoreRules.LORE_CRYPT_CLEARED);
+			org.junit.jupiter.api.Assertions.assertTrue(LoreCatalog.partial(e, onlyHint::contains), e.id());
+			org.junit.jupiter.api.Assertions.assertFalse(LoreCatalog.unlocked(e, onlyHint::contains), e.id());
+			org.junit.jupiter.api.Assertions.assertFalse(LoreCatalog.partial(e, withCrypt::contains), e.id());
 		}
-		org.junit.jupiter.api.Assertions.assertEquals(4, partial);
+	}
+
+	@Test
+	void aHintDoesNotOpenTheOtherCryptEntries() {
+		var custodian = java.util.Set.of(LoreRules.LORE_CUSTODIAN_DEFEATED);
+		int partial = 0;
+		for (LoreCatalog.Entry e : LoreCatalog.ENTRIES) if (LoreCatalog.partial(e, custodian::contains)) partial++;
+		org.junit.jupiter.api.Assertions.assertEquals(1, partial);
+	}
+
+	@Test
+	void leadingParagraphsStopsAtTheRequestedBlankLine() {
+		org.junit.jupiter.api.Assertions.assertEquals("uno\n\ndos", LoreCatalog.leadingParagraphs("uno\n\ndos\n\ntres", 2));
+		org.junit.jupiter.api.Assertions.assertEquals("uno\n\ndos", LoreCatalog.leadingParagraphs("uno\n\ndos", 5));
+		org.junit.jupiter.api.Assertions.assertEquals("uno", LoreCatalog.leadingParagraphs("uno\n\ndos", 0));
 	}
 
 	@Test
