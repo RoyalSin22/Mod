@@ -558,7 +558,7 @@ Comandos: `/unique` (lista) · `/unique admin give <jugador> <habilidad>` · `/u
 ## v13: élites, campeones y accesorios
 
 ### Élites y campeones
-- **Élite** (5 % de los monstruos, `eliteChance` en la config): 1-2 modificadores, ×2 de vida,
+- **Élite** (8 % de los monstruos, `eliteChance` en la config): 1-2 modificadores, ×2 de vida,
   nombre visible. Suelta Fragmentos de alma, **Esencia de élite** (50 %) y más XP.
 - **Campeón** (10 % de las élites, y siempre uno en la azotea de cada torre): 3 modificadores,
   ×4 de vida y **barra de jefe**. Suelta un **Corazón de campeón**, esencias y, a veces, una Plantilla de ascensión; se anuncia en el chat quién lo derrota.
