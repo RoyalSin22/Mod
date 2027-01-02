@@ -40,10 +40,13 @@ python3 tools/textures/import_weapon_art.py --check
 python3 tools/models/gen_weapon_models.py src/main/resources/assets/aptitudes/models/item --check
 python3 tools/models/gen_bonfire_model.py src/main/resources/assets/aptitudes/models/block --check
 python3 tools/textures/gen_ascended_armor.py src/main/resources/assets/aptitudes/textures --check
+python3 tools/textures/gen_tree_atlas.py src/main/resources/assets/aptitudes/textures/gui/tree --check
+python3 tools/textures/gen_status_effects.py src/main/resources/assets/aptitudes/textures/mob_effect --check
+python3 tools/textures/gen_arena_fog.py src/main/resources/assets/aptitudes/textures/block --check
 ```
 
-Los demás `--check` no están en el CI: ejecútalos si tocas su generador. A 2026-12-29 fallan sin cambios de arte
-`gen_arena_fog.py` (`arena_fog.png`) y `gen_status_effects.py` (`mana.png`); compara antes de regenerar.
+Los demás `--check` no están en el CI: ejecútalos si tocas su generador. Comparan los PNG por píxeles
+(`tools/textures/png_check.py`) en el CI; los que aún comparan bytes pueden fallar según quién escribió el PNG.
 
 ## Receta: objeto nuevo
 

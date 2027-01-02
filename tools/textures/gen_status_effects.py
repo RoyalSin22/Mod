@@ -9,6 +9,7 @@ from pathlib import Path
 from PIL import Image
 
 from gen_items import render
+from png_check import same_pixels
 
 
 ICONS = {
@@ -79,13 +80,13 @@ def main():
     for name, (template, colors) in ICONS.items():
         assert all(len(row) == 16 for row in template), name
         icon = Image.new('RGBA', (18, 18))
-        icon.paste(render(template, colors), (1, 1))
+        # Sin destello especular: así se aprobó el arte que ya usa el juego.
+        icon.paste(render(template, colors, specular=False), (1, 1))
         rendered[name] = icon
         path = args.folder / f'{name}.png'
         if args.check:
-            with Image.open(path) as saved:
-                if saved.size != icon.size or saved.convert('RGBA').tobytes() != icon.tobytes():
-                    raise SystemExit(f'Icono diferente: {path}')
+            if not same_pixels(path, icon):
+                raise SystemExit(f'Icono diferente: {path}')
         else:
             args.folder.mkdir(parents=True, exist_ok=True)
             icon.save(path)

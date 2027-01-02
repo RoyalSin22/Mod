@@ -9,6 +9,8 @@ import re
 
 from PIL import Image, ImageDraw
 
+from png_check import same_pixels
+
 from gen_node_icons import EFFECT_COLORS, GLYPHS, KEYSTONE_COLORS, KEYSTONE_GLYPHS, MATERIALS, glyph, paint
 
 ROLE_DIR = Path(__file__).resolve().parents[2] / 'src/main/java/dev/aptitudes/role'
@@ -204,7 +206,9 @@ def main():
     for name, data in files.items():
         path = args.output / name
         if args.check:
-            if not path.exists() or path.read_bytes() != data:
+            # El PNG se compara por píxeles; el índice JSON, byte a byte.
+            ok = same_pixels(path, atlas) if name.endswith('.png') else path.is_file() and path.read_bytes() == data
+            if not ok:
                 parser.exit(1, f'Atlas ausente o desactualizado: {path}\n')
         else:
             path.write_bytes(data)

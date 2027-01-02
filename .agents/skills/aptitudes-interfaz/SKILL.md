@@ -65,8 +65,7 @@ python3 tools/textures/gen_node_icons.py $G/node --check
 python3 tools/textures/gen_tree_atlas.py $G/tree --check
 ```
 
-Ninguno está en `.github/workflows/build.yml`: ejecútalos a mano. A 2026-12-29 todos pasan salvo `gen_tree_atlas.py`
-(«Atlas ausente o desactualizado»): no lo regeneres de paso sin revisar la diferencia.
+En `.github/workflows/build.yml` solo está `gen_tree_atlas.py` (compara píxeles): los demás ejecútalos a mano.
 
 ## Errores comunes
 

@@ -1634,6 +1634,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Clic derecho con la mano vacía alterna la armadura del muñeco entre 0, 10 y 20 puntos, para comparar el daño contra blancos
   blandos y duros. El valor se guarda con el muñeco y cambiarlo reinicia las cuentas. **Sin probar en partida.**
 
+### Corregido (comprobaciones de texturas; no cambia nada en el juego)
+- Los `--check` del atlas del árbol y de la niebla de arena fallaban aunque la imagen fuera idéntica: comparaban bytes y la
+  compresión PNG depende de quien escribe el archivo. Ahora comparan píxeles.
+- `gen_status_effects.py` no reproducía los iconos de maná, frenesí y velo de eclipse: añadía un destello especular que el
+  arte en uso no tiene. Se desactiva para esos iconos.
+- Las tres comprobaciones entran en el CI.
+
 ## [1.4.0] — 2026-11-06
 
 Más opciones para jugar en grupo y seguir progresando: contratos, logros, sendas hasta el nivel 50,
