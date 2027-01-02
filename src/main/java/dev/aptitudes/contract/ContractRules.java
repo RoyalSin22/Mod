@@ -19,7 +19,9 @@ public final class ContractRules {
 		/** Convocar la Niebla de almas: al aceptarlo empieza el evento; se completa al sobrevivirlo (T5/D-30). */
 		SOUL_FOG,
 		/** V90: un contrato por tipo de campamento, con objetivo numérico estable. */
-		CAMP_CLEAR }
+		CAMP_CLEAR,
+		/** ECO-2: entregar un sobrante (núcleo de jefe, emblema, plantilla, vale o cráneo). */
+		TROPHY }
 	/** Dificultades. Élite con el rol en Maestro y Legendario en Definitivo. Solo se añade al final. */
 	public enum Difficulty { EASY, NORMAL, HARD, ELITE, LEGENDARY }
 
@@ -33,6 +35,10 @@ public final class ContractRules {
 	public static final int EVENT_TARGETS = 3;
 	public static final int BOSS_TARGETS = 4;
 	public static final int CAMP_TARGETS = 7;
+	public static final int TROPHY_TARGETS = 8;
+	/** ECO-2: pago fijo de los contratos de sobrantes, sin bonus de rango. */
+	public static final int TROPHY_EMERALDS = 10;
+	public static final int TROPHY_FRAGMENTS = 6;
 	public static final int OFFERS_PER_DAY = 3;
 	public static final int MAX_ACTIVE = 3;
 
@@ -63,10 +69,11 @@ public final class ContractRules {
 			case NORMAL -> List.of(Kind.HUNT, Kind.DELIVERY, Kind.FISHING, Kind.PROFESSION, Kind.ENCHANTING, Kind.FORGE,
 					Kind.NEW_MOB, Kind.SOUL_FOG);
 			case HARD -> List.of(Kind.HUNT, Kind.DELIVERY, Kind.ENCHANTING, Kind.FORGE, Kind.EVENT, Kind.NETHER, Kind.NEW_MOB,
-					Kind.SOUL_FOG, Kind.CAMP_CLEAR);
+					Kind.SOUL_FOG, Kind.CAMP_CLEAR, Kind.TROPHY);
 			case ELITE -> List.of(Kind.HUNT, Kind.DELIVERY, Kind.ENCHANTING, Kind.FORGE, Kind.EVENT, Kind.NETHER, Kind.NEW_MOB,
-					Kind.EXPEDITION, Kind.SOUL_FOG, Kind.CAMP_CLEAR);
-			case LEGENDARY -> List.of(Kind.HUNT, Kind.EVENT, Kind.BOSS, Kind.NEW_MOB, Kind.EXPEDITION, Kind.CAMP_CLEAR);
+					Kind.EXPEDITION, Kind.SOUL_FOG, Kind.CAMP_CLEAR, Kind.TROPHY);
+			case LEGENDARY -> List.of(Kind.HUNT, Kind.EVENT, Kind.BOSS, Kind.NEW_MOB, Kind.EXPEDITION, Kind.CAMP_CLEAR,
+					Kind.TROPHY);
 		};
 	}
 
@@ -81,7 +88,7 @@ public final class ContractRules {
 			case ENCHANTING -> 1 + s;
 			case PROFESSION -> 150 * s;
 			case FORGE -> s >= 4 ? 2 : 1;
-			case EVENT, BOSS, EXPEDITION, SOUL_FOG, CAMP_CLEAR -> 1;
+			case EVENT, BOSS, EXPEDITION, SOUL_FOG, CAMP_CLEAR, TROPHY -> 1;
 			case NETHER -> 4 + 4 * s + e;
 			case NEW_MOB -> 1 + s;
 		};
@@ -105,6 +112,7 @@ public final class ContractRules {
 			case EVENT -> random.nextInt(EVENT_TARGETS);
 			case BOSS -> random.nextInt(BOSS_TARGETS);
 			case CAMP_CLEAR -> random.nextInt(CAMP_TARGETS);
+			case TROPHY -> random.nextInt(TROPHY_TARGETS);
 			default -> -1;
 		};
 	}
@@ -125,9 +133,14 @@ public final class ContractRules {
 			int fragments = (difficulty.ordinal() >= 3 ? 1 + s / 2 : 0) + (difficulty.ordinal() >= 2 ? tier : 0);
 			boolean voucher = (difficulty == Difficulty.ELITE && random.nextInt(3) == 0)
 					|| (difficulty == Difficulty.HARD && tier == 2 && random.nextInt(4) == 0);
+			if (kind == Kind.TROPHY) {
+				emeralds = TROPHY_EMERALDS;
+				fragments = TROPHY_FRAGMENTS;
+				voucher = false;
+			}
 			offers.add(new Offer(kind, difficulty, targetFor(kind, random), goal(kind, difficulty, random.nextInt(3)),
 					emeralds, fragments, 15 + s * 10, 10 + s * 10, voucher,
-					difficulty == Difficulty.LEGENDARY && random.nextInt(4) == 0));
+					kind != Kind.TROPHY && difficulty == Difficulty.LEGENDARY && random.nextInt(4) == 0));
 		}
 		return List.copyOf(offers);
 	}
@@ -135,6 +148,11 @@ public final class ContractRules {
 	public static int progress(int current, int amount, int goal) {
 		if (amount <= 0) return Math.max(0, Math.min(goal, current));
 		return (int) Math.min(Math.max(0L, goal), (long) Math.max(0, current) + amount);
+	}
+
+	/** ¿Se cumple entregando objetos desde el inventario (botón «Entregar»)? */
+	public static boolean isHandIn(Kind kind) {
+		return kind == Kind.DELIVERY || kind == Kind.TROPHY;
 	}
 
 	/** Una entrega solo se acepta completa: si faltan objetos no se quita ninguno. */
