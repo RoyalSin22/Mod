@@ -7,6 +7,7 @@ import dev.aptitudes.logic.DummyMeterRules;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
+import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -108,13 +109,32 @@ public class TrainingDummyEntity extends MobEntity {
 	 */
 	static ActionResult pickUp(PlayerEntity player, World world, Hand hand, Entity entity, @Nullable EntityHitResult hit) {
 		if (world.isClient() || !(entity instanceof TrainingDummyEntity dummy) || !dummy.isAlive() || player.isSpectator()
-				|| !player.isSneaking() || !player.getMainHandStack().isEmpty()
-				|| !player.canModifyBlocks() || !world.canPlayerModifyAt(player, dummy.getBlockPos())) {
+				|| !player.isSneaking() || !player.getMainHandStack().isEmpty() || !dummy.mayHandle(player)) {
 			return ActionResult.PASS;
 		}
 		dummy.dropStack(new ItemStack(ModItems.TRAINING_DUMMY));
 		dummy.discard();
 		return ActionResult.SUCCESS;
+	}
+
+	/** Clic derecho con la mano vacía: cambia la armadura (se guarda con la entidad) y empieza las cuentas de cero. */
+	@Override
+	protected ActionResult interactMob(PlayerEntity player, Hand hand) {
+		if (hand != Hand.MAIN_HAND || !player.getMainHandStack().isEmpty() || player.isSpectator() || !mayHandle(player)) {
+			return ActionResult.PASS;
+		}
+		if (getWorld().isClient()) return ActionResult.SUCCESS;
+		EntityAttributeInstance armor = getAttributeInstance(EntityAttributes.GENERIC_ARMOR);
+		if (armor == null) return ActionResult.PASS;
+		int next = DummyMeterRules.nextArmor((int) armor.getBaseValue());
+		armor.setBaseValue(next);
+		meters.clear();
+		player.sendMessage(Text.translatable("aptitudes.dummy.armor", next), true);
+		return ActionResult.CONSUME;
+	}
+
+	private boolean mayHandle(PlayerEntity player) {
+		return player.canModifyBlocks() && getWorld().canPlayerModifyAt(player, getBlockPos());
 	}
 
 	private static String number(double value) {

@@ -64,6 +64,21 @@ public final class LoreCatalog {
 		return has.test(entry.source());
 	}
 
+	/**
+	 * LOR-4: ¿se ve solo el primer párrafo? Las entradas que exigen la cripta (opcional) dan una pista parcial a quien ya
+	 * venció al Custodio, que está encima de ella. No cuenta como leída.
+	 */
+	public static boolean partial(Entry entry, Predicate<String> has) {
+		return entry.source().equals(LoreRules.LORE_CRYPT_CLEARED) && !unlocked(entry, has)
+				&& has.test(LoreRules.LORE_CUSTODIAN_DEFEATED);
+	}
+
+	/** El texto hasta la primera línea en blanco. */
+	public static String firstParagraph(String body) {
+		int end = body.indexOf("\n\n");
+		return end < 0 ? body : body.substring(0, end);
+	}
+
 	/** Cuántas entradas están desbloqueadas. */
 	public static int unlockedCount(Predicate<String> has) {
 		int n = 0;

@@ -66,4 +66,26 @@ class LoreCatalogTest {
 	@Test void unknownIdIsNull() {
 		assertNull(LoreCatalog.byId("no.existe"));
 	}
+
+	@Test
+	void cryptEntriesShowAPartialHintAfterTheCustodian() {
+		var custodian = java.util.Set.of(LoreRules.LORE_CUSTODIAN_DEFEATED);
+		var both = java.util.Set.of(LoreRules.LORE_CUSTODIAN_DEFEATED, LoreRules.LORE_CRYPT_CLEARED);
+		int partial = 0;
+		for (LoreCatalog.Entry e : LoreCatalog.ENTRIES) {
+			org.junit.jupiter.api.Assertions.assertFalse(LoreCatalog.partial(e, id -> false));
+			org.junit.jupiter.api.Assertions.assertFalse(LoreCatalog.partial(e, both::contains));
+			if (LoreCatalog.partial(e, custodian::contains)) {
+				partial++;
+				org.junit.jupiter.api.Assertions.assertFalse(LoreCatalog.unlocked(e, custodian::contains));
+			}
+		}
+		org.junit.jupiter.api.Assertions.assertEquals(4, partial);
+	}
+
+	@Test
+	void firstParagraphStopsAtTheBlankLine() {
+		org.junit.jupiter.api.Assertions.assertEquals("uno", LoreCatalog.firstParagraph("uno\n\ndos"));
+		org.junit.jupiter.api.Assertions.assertEquals("uno", LoreCatalog.firstParagraph("uno"));
+	}
 }

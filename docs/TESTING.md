@@ -2692,6 +2692,8 @@ Prueba automática: `logic/DummyMeterRulesTest` (lectura) y `world/GuildRecipeRe
    ataque). Sin enemigos cerca, le pegan y la lectura sale a su dueño. Invoca o acerca un monstruo y pégate con él: en menos de un
    segundo dejan el muñeco y te defienden. Aléjate más de 16 bloques: lo sueltan y los que te siguen vuelven contigo.
 9. **Efectos:** con Espejo no puedes copiar su forma, y el efecto de Infestación no se le aplica.
+10. **Armadura:** clic derecho con la mano vacía alterna 10, 20 y 0 y lo anuncia. El mismo golpe marca menos con 10 y aún menos con
+    20. Sal y vuelve a entrar: conserva el valor. Con un objeto en la mano principal no cambia.
 
 ## Resultados en partida (autor, 2026-12-26)
 
@@ -2744,3 +2746,11 @@ Con `/roles primary <rol>`, `/roles admin setlevel @s <rol> 50` y el nodo aprend
 7. **Preset «Centrado» con poca altura** (p. ej. 1080p a escala 4): limitación conocida, la segunda fila puede rozar la
    mira; anota si molesta.
 
+
+## LOR-4: pistas parciales en las Crónicas (sin probar)
+
+1. Con un jugador sin lore del Custodio: las 4 entradas de la cripta aparecen como «Bloqueada».
+2. Vencer al Custodio y abrir Crónicas: las 4 muestran título en gris; al abrirlas, un párrafo y «Registro incompleto».
+   El contador de leídas no las suma.
+3. Superar la cripta: texto completo y cuentan como leídas.
+4. Repetir a 426×240: el aviso final se ve (desplazando si hace falta).

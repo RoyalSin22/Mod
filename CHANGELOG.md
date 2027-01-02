@@ -1618,6 +1618,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Los recursos base van primero; si la fila no cabe, continúa hacia arriba (antes se descartaba lo que sobraba) y suben
   los indicadores de piedra angular y sinergia. Solo visibilidad: no cambia ninguna cifra.
 
+### Añadido (LOR-4: pistas parciales de las Crónicas de la cripta; sin probar en partida)
+- Tras vencer al Custodio, las 4 entradas que exigen la cripta (Concilio, Concordia, Frontera Invisible y Permanencia)
+  muestran su título y primer párrafo. El resto se revela al superar la cripta. No cuentan como leídas.
+
 ### Añadido (ECO-2, usos para sobrantes)
 - La **Ficha de expedición** se fabrica en la Mesa del gremio (1 brújula, 2 fragmentos de alma y 2 papeles). Antes no tenía fuente.
 - El **Damnorath** sale siempre, 1 por cofre, en el cofre de la cámara de diamante del Custodio (antes ≈10 %).
@@ -1625,6 +1629,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   armería o Cráneo del Gran Osario. Paga 10 esmeraldas y 6 fragmentos de alma, más XP de rol y reputación.
 - Las ofertas del día pueden cambiar al actualizar; los contratos ya aceptados no cambian.
 - Los contratos encadenados quedan fuera. **Sin probar en partida.**
+
+### Añadido (ENT-1, armadura ajustable del muñeco, 2027-01-01)
+- Clic derecho con la mano vacía alterna la armadura del muñeco entre 0, 10 y 20 puntos, para comparar el daño contra blancos
+  blandos y duros. El valor se guarda con el muñeco y cambiarlo reinicia las cuentas. **Sin probar en partida.**
 
 ### Corregido (comprobaciones de texturas; no cambia nada en el juego)
 - Los `--check` del atlas del árbol y de la niebla de arena fallaban aunque la imagen fuera idéntica: comparaban bytes y la
